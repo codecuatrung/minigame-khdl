@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
-import { findSubmissionByStudentId } from "@/server/application/quizService";
-import { withApiHandler } from "@/server/infrastructure/http";
+import { findSubmissionByStudentId } from "@backend/application/quizService";
+import { withApiHandler } from "@backend/infrastructure/http";
 
 export const GET = withApiHandler(async (request) => {
   const studentId = request.nextUrl.searchParams.get("studentId") || "";

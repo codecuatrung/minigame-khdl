@@ -4,7 +4,7 @@
  */
 import { cookies } from "next/headers";
 import { APP_CONFIG } from "../infrastructure/config";
-import { getDatabase, writeAuditLog } from "../infrastructure/database";
+import { getDatabase, writeAuditLog } from "../../database/sqlite";
 import { AppError } from "../infrastructure/http";
 import {
   DUMMY_PASSWORD_HASH,

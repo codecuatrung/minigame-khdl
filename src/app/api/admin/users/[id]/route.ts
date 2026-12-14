@@ -3,12 +3,12 @@ import {
   requireAuth,
   updateUser,
   type UserRole,
-} from "@/server/application/authService";
+} from "@backend/application/authService";
 import {
   AppError,
   adminApiLimiter,
   withApiHandler,
-} from "@/server/infrastructure/http";
+} from "@backend/infrastructure/http";
 
 export const PATCH = withApiHandler<{ params: Promise<{ id: string }> }>(
   async (request, apiCtx, context) => {

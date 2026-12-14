@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
-import { getMajorBySlug } from "@/data/majors";
-import { findSubmissionByCode, getRewards } from "@/server/application/quizService";
-import { AppError, withApiHandler } from "@/server/infrastructure/http";
+import { getMajorBySlug } from "@database/seeds/majors";
+import { findSubmissionByCode, getRewards } from "@backend/application/quizService";
+import { AppError, withApiHandler } from "@backend/infrastructure/http";
 
 export const GET = withApiHandler<{ params: Promise<{ code: string }> }>(
   async (_request, _apiCtx, context) => {

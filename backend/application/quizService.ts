@@ -2,8 +2,8 @@
  * Application Layer: Quiz Domain, Question Bank Management & Authoritative Server-Side Grading.
  */
 import crypto from "node:crypto";
-import { MAJORS, getMajorBySlug } from "../../data/majors";
-import { getDatabase, writeAuditLog } from "../infrastructure/database";
+import { MAJORS, getMajorBySlug } from "../../database/seeds/majors";
+import { getDatabase, writeAuditLog } from "../../database/sqlite";
 import { AppError } from "../infrastructure/http";
 import type { AuthUser } from "./authService";
 

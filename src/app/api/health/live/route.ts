@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
-import { APP_CONFIG } from "@/server/infrastructure/config";
-import { withApiHandler } from "@/server/infrastructure/http";
+import { APP_CONFIG } from "@backend/infrastructure/config";
+import { withApiHandler } from "@backend/infrastructure/http";
 
 export const GET = withApiHandler(
   async () => {

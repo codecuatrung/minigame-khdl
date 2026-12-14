@@ -4,8 +4,8 @@ import {
   listUsers,
   requireAuth,
   type UserRole,
-} from "@/server/application/authService";
-import { adminApiLimiter, withApiHandler } from "@/server/infrastructure/http";
+} from "@backend/application/authService";
+import { adminApiLimiter, withApiHandler } from "@backend/infrastructure/http";
 
 export const GET = withApiHandler(
   async (request) => {

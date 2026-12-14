@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
-import { requireAuth } from "@/server/application/authService";
-import { updateQuestion } from "@/server/application/quizService";
-import { adminApiLimiter, withApiHandler } from "@/server/infrastructure/http";
+import { requireAuth } from "@backend/application/authService";
+import { updateQuestion } from "@backend/application/quizService";
+import { adminApiLimiter, withApiHandler } from "@backend/infrastructure/http";
 
 export const PATCH = withApiHandler<{ params: Promise<{ id: string }> }>(
   async (request, apiCtx, context) => {

@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server";
-import { submitQuiz } from "@/server/application/quizService";
+import { submitQuiz } from "@backend/application/quizService";
 import {
   publicSubmitLimiter,
   withApiHandler,
-} from "@/server/infrastructure/http";
+} from "@backend/infrastructure/http";
 
 export const POST = withApiHandler(
   async (request) => {

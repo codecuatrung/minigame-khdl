@@ -8,10 +8,10 @@
 import fs from "node:fs";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
-import questionsData from "../../data/questions.json" with { type: "json" };
-import { REWARD_TIERS } from "../../data/rewards";
-import { APP_CONFIG } from "./config";
-import { hashPassword } from "./security";
+import questionsData from "./seeds/questions.json" with { type: "json" };
+import { REWARD_TIERS } from "./seeds/rewards";
+import { APP_CONFIG } from "../backend/infrastructure/config";
+import { hashPassword } from "../backend/infrastructure/security";
 
 export interface Migration {
   version: number;

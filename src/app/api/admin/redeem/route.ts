@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
-import { requireAuth } from "@/server/application/authService";
-import { redeemGift } from "@/server/application/redemptionService";
-import { adminApiLimiter, withApiHandler } from "@/server/infrastructure/http";
+import { requireAuth } from "@backend/application/authService";
+import { redeemGift } from "@backend/application/redemptionService";
+import { adminApiLimiter, withApiHandler } from "@backend/infrastructure/http";
 
 export const POST = withApiHandler(
   async (request, apiCtx) => {

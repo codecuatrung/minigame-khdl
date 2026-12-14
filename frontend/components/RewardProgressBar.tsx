@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { Check, Lock, Sparkles } from "lucide-react";
-import { REWARD_TIERS } from "@/data/rewards";
+import { REWARD_TIERS } from "@database/seeds/rewards";
 
 interface RewardProgressBarProps {
   score: number;

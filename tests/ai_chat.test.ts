@@ -9,9 +9,9 @@ process.env.DATABASE_PATH = path.join(tmpDir, "ai-test.db");
 process.env.GEMINI_API_KEY = "";
 (process.env as Record<string, string>).NODE_ENV = "test";
 
-import { resetDbConnectionForTests } from "../src/server/infrastructure/database.ts";
-import { answerAssistantQuestion } from "../src/server/application/aiAssistantService.ts";
-import { getQuestionsByMajor, submitQuiz } from "../src/server/application/quizService.ts";
+import { resetDbConnectionForTests } from "../database/sqlite.ts";
+import { answerAssistantQuestion } from "../backend/application/aiAssistantService.ts";
+import { getQuestionsByMajor, submitQuiz } from "../backend/application/quizService.ts";
 
 test.after(() => {
   resetDbConnectionForTests();

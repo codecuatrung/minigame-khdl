@@ -5,8 +5,8 @@ import {
   clearAuthCookies,
   getCurrentSessionUser,
   setAuthCookies,
-} from "@/server/application/authService";
-import { authRateLimiter, withApiHandler } from "@/server/infrastructure/http";
+} from "@backend/application/authService";
+import { authRateLimiter, withApiHandler } from "@backend/infrastructure/http";
 
 export const GET = withApiHandler(
   async (request) => {

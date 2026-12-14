@@ -2,7 +2,7 @@
  * Application Layer: Atomic Gift Redemption, Inventory Stock Management,
  * Event Analytics, Audit Logs & Full JSON Backup Snapshot.
  */
-import { getDatabase, writeAuditLog } from "../infrastructure/database";
+import { getDatabase, writeAuditLog } from "../../database/sqlite";
 import { AppError } from "../infrastructure/http";
 import type { AuthUser } from "./authService";
 import {

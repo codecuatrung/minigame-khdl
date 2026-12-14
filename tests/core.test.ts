@@ -12,13 +12,13 @@ process.env.DATABASE_PATH = path.join(tmpDir, "test.db");
 import {
   getDatabaseHealth,
   resetDbConnectionForTests,
-} from "../src/server/infrastructure/database.ts";
+} from "../database/sqlite.ts";
 import {
   authenticateCredentials,
   createUser,
   listUsers,
   updateUser,
-} from "../src/server/application/authService.ts";
+} from "../backend/application/authService.ts";
 import {
   QUIZ_ROUND_SIZE,
   findSubmissionByCode,
@@ -28,13 +28,13 @@ import {
   getShuffledQuizQuestions,
   submitQuiz,
   updateQuestion,
-} from "../src/server/application/quizService.ts";
+} from "../backend/application/quizService.ts";
 import {
   exportBackupSnapshot,
   listAuditLogs,
   redeemGift,
   updateRewardStock,
-} from "../src/server/application/redemptionService.ts";
+} from "../backend/application/redemptionService.ts";
 
 test.after(() => {
   resetDbConnectionForTests();
@@ -45,37 +45,33 @@ test.after(() => {
   }
 });
 
-test("Database migrations seed 180 questions (30 per major), 4 rewards, and default RBAC accounts", () => {
+test("Database migrations seed 360 questions (60 per major), 4 rewards, and default RBAC accounts", () => {
   const health = getDatabaseHealth();
   assert.equal(health.status, "ok");
   assert.equal(health.schemaVersion, 2);
-  assert.equal(health.counts.questions, 180);
+  assert.equal(health.counts.questions, 360);
   assert.equal(health.counts.rewards, 4);
   assert.equal(health.counts.users, 2);
 });
 
-test("Question & option shuffling draws 10 unique questions, avoids repeats, and grades shuffled answers accurately", () => {
+test("Question & option shuffling draws 10 unique questions, avoids repeats across 6 rounds (60 questions), and grades shuffled answers accurately", () => {
   const allDs = getQuestionsByMajor("data-science");
-  assert.equal(allDs.length, 30);
+  assert.equal(allDs.length, 60);
 
-  // 3 consecutive rounds with excludeIds cover all 30 unique questions with ZERO overlap
-  const round1 = getShuffledQuizQuestions("data-science", { count: 10 });
-  assert.equal(round1.questions.length, 10);
-  assert.equal(round1.poolSize, 30);
-  assert.equal(round1.shuffled, true);
-
-  const ids1 = round1.questions.map((q) => q.id);
-  const round2 = getShuffledQuizQuestions("data-science", { count: 10, excludeIds: ids1 });
-  const ids2 = round2.questions.map((q) => q.id);
-  assert.equal(ids2.filter((id) => ids1.includes(id)).length, 0);
-
-  const round3 = getShuffledQuizQuestions("data-science", {
-    count: 10,
-    excludeIds: [...ids1, ...ids2],
-  });
-  const ids3 = round3.questions.map((q) => q.id);
-  const allDrawn = new Set([...ids1, ...ids2, ...ids3]);
-  assert.equal(allDrawn.size, 30);
+  // 6 consecutive rounds with excludeIds cover all 60 unique questions with ZERO overlap
+  const seenSoFar: string[] = [];
+  let round1!: ReturnType<typeof getShuffledQuizQuestions>;
+  for (let r = 0; r < 6; r++) {
+    const draw = getShuffledQuizQuestions("data-science", { count: 10, excludeIds: seenSoFar });
+    if (r === 0) round1 = draw;
+    assert.equal(draw.questions.length, 10);
+    assert.equal(draw.poolSize, 60);
+    assert.equal(draw.shuffled, true);
+    const ids = draw.questions.map((q) => q.id);
+    assert.equal(ids.filter((id) => seenSoFar.includes(id)).length, 0);
+    seenSoFar.push(...ids);
+  }
+  assert.equal(new Set(seenSoFar).size, 60);
 
   // Every shuffled question has clean A./B./C./D. labels and valid optionOrder mapping back to canonical DB index
   for (const q of round1.questions) {
@@ -124,7 +120,7 @@ test("Question & option shuffling draws 10 unique questions, avoids repeats, and
 
 test("Quiz grading, duplicate student protection, and leaderboard work accurately", () => {
   const dsQuestions = getQuestionsByMajor("data-science");
-  assert.equal(dsQuestions.length, 30);
+  assert.equal(dsQuestions.length, 60);
 
   // Submit 10/10 perfect answers from the first 10 questions
   const perfectAnswers = dsQuestions.slice(0, 10).map((q) => ({
@@ -235,7 +231,7 @@ test("RBAC Auth, Atomic Gift Redemption, Inventory Update, Question Edit, Audit 
 
   // Backup snapshot
   const snapshot = exportBackupSnapshot(auth.user, meta);
-  assert.equal(snapshot.questions.length, 180);
+  assert.equal(snapshot.questions.length, 360);
   assert.equal(snapshot.rewards.length, 4);
   assert.ok(findSubmissionByCode(code));
 });

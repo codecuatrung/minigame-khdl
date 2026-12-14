@@ -2,9 +2,9 @@ import { NextResponse } from "next/server";
 import {
   answerAssistantQuestion,
   type ChatMessageInput,
-} from "@/server/application/aiAssistantService";
-import { AppError, withApiHandler } from "@/server/infrastructure/http";
-import { SlidingWindowRateLimiter } from "@/server/infrastructure/security";
+} from "@backend/application/aiAssistantService";
+import { AppError, withApiHandler } from "@backend/infrastructure/http";
+import { SlidingWindowRateLimiter } from "@backend/infrastructure/security";
 
 const chatRateLimiter = new SlidingWindowRateLimiter(40, 60);
 
