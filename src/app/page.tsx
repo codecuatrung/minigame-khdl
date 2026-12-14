@@ -226,7 +226,7 @@ export default function HomePage() {
         >
           <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-red-500/40 bg-red-500/15 px-4 py-1.5 text-xs sm:text-sm font-bold text-red-200">
             <span>🎄</span>
-            <span>MINIGAME GIÁNG SINH • 60 CÂU HỎI VUI NHỘN • 4 MỐC QUÀ</span>
+            <span>MINIGAME GIÁNG SINH • 180 CÂU HỎI ĐẢO NGẪU NHIÊN • 4 MỐC QUÀ</span>
             <span>🎁</span>
           </div>
 

@@ -213,28 +213,32 @@ function runMigrations(db: DatabaseSync): void {
 }
 
 function seedCoreData(db: DatabaseSync): void {
-  // 1. Seed 60 questions
+  // 1. Idempotently seed all questions from questions.json (supports seamless upgrade from 60 -> 180+)
+  const allMajors = questionsData as Record<
+    string,
+    Array<{
+      id: string;
+      question: string;
+      options: string[];
+      correctIndex: number;
+      explanation: string;
+    }>
+  >;
+  const expectedQuestionCount = Object.values(allMajors).reduce(
+    (sum, list) => sum + list.length,
+    0
+  );
   const qCount = (
     db.prepare("SELECT COUNT(*) as count FROM questions").get() as {
       count: number;
     }
   ).count;
 
-  if (qCount === 0) {
+  if (qCount < expectedQuestionCount) {
     const insertQ = db.prepare(`
       INSERT OR IGNORE INTO questions (id, major_slug, sort_order, question, options_json, correct_index, explanation)
       VALUES (?, ?, ?, ?, ?, ?, ?)
     `);
-    const allMajors = questionsData as Record<
-      string,
-      Array<{
-        id: string;
-        question: string;
-        options: string[];
-        correctIndex: number;
-        explanation: string;
-      }>
-    >;
     db.exec("BEGIN");
     try {
       for (const [majorSlug, list] of Object.entries(allMajors)) {

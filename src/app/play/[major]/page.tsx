@@ -11,6 +11,7 @@ import {
   VolumeX,
   Sparkles,
   AlertCircle,
+  Shuffle,
 } from "lucide-react";
 import SnowfallCanvas from "@/components/SnowfallCanvas";
 import RewardProgressBar from "@/components/RewardProgressBar";
@@ -35,6 +36,7 @@ export default function PlayQuizPage() {
 
   const [major, setMajor] = useState<MajorConfig | undefined>(fallbackMajor);
   const [questions, setQuestions] = useState<QuizQuestion[]>([]);
+  const [poolSize, setPoolSize] = useState<number>(30);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState("");
 
@@ -79,10 +81,29 @@ export default function PlayQuizPage() {
     }
   }, []);
 
-  // Load questions from backend API (SQLite DB)
+  // Load shuffled questions from backend API (SQLite DB) with anti-repeat memory per device
   useEffect(() => {
     setLoading(true);
-    fetch(`/api/questions?major=${encodeURIComponent(majorSlug)}`)
+    const storageKey = `huph_seen_q_${majorSlug}`;
+    let seenIds: string[] = [];
+    try {
+      const raw = localStorage.getItem(storageKey);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) {
+          seenIds = parsed.filter((id): id is string => typeof id === "string");
+        }
+      }
+    } catch {
+      seenIds = [];
+    }
+
+    const params = new URLSearchParams({ major: majorSlug, count: "10" });
+    if (seenIds.length > 0) {
+      params.set("exclude", seenIds.join(","));
+    }
+
+    fetch(`/api/questions?${params.toString()}`, { cache: "no-store" })
       .then(async (res) => {
         if (!res.ok) {
           const data = await res.json().catch(() => ({}));
@@ -91,10 +112,25 @@ export default function PlayQuizPage() {
         return res.json();
       })
       .then((data) => {
+        const drawn: QuizQuestion[] = data.questions || [];
+        const totalPool = Number(data.poolSize || drawn.length || 30);
         setMajor(data.major);
-        setQuestions(data.questions || []);
+        setQuestions(drawn);
+        setPoolSize(totalPool);
         startTimeRef.current = Date.now();
         setLoading(false);
+
+        // Remember recently drawn IDs so subsequent plays on this device get fresh non-repeating questions
+        try {
+          const maxRemember = Math.max(0, totalPool - drawn.length);
+          const merged = [...seenIds, ...drawn.map((q) => q.id)];
+          const uniqueRecent = Array.from(new Set(merged));
+          const trimmed =
+            maxRemember > 0 ? uniqueRecent.slice(-maxRemember) : [];
+          localStorage.setItem(storageKey, JSON.stringify(trimmed));
+        } catch {
+          // ignore localStorage quota errors
+        }
       })
       .catch((err) => {
         setLoadError(err.message || "Lỗi tải bộ câu hỏi.");
@@ -173,9 +209,15 @@ export default function PlayQuizPage() {
     setIsAnswered(true);
     setTimedOut(false);
 
+    const canonicalOptionIndex =
+      Array.isArray(currentQuestion.optionOrder) &&
+      typeof currentQuestion.optionOrder[optionIndex] === "number"
+        ? currentQuestion.optionOrder[optionIndex]
+        : optionIndex;
+
     setAnswers((prev) => [
       ...prev,
-      { questionId: currentQuestion.id, selectedIndex: optionIndex },
+      { questionId: currentQuestion.id, selectedIndex: canonicalOptionIndex },
     ]);
 
     const isCorrect = optionIndex === currentQuestion.correctIndex;
@@ -356,6 +398,14 @@ export default function PlayQuizPage() {
           </div>
 
           <div className="flex items-center gap-2">
+            {/* Shuffled pool badge */}
+            <span
+              className="hidden sm:inline-flex items-center gap-1 rounded-xl border border-emerald-400/35 bg-emerald-500/10 px-2.5 py-1.5 text-[11px] font-bold text-emerald-300"
+              title="Đảo ngẫu nhiên câu hỏi từ kho và đảo thứ tự đáp án A/B/C/D chống trùng lặp"
+            >
+              <Shuffle className="h-3.5 w-3.5" />
+              Đảo {questions.length}/{poolSize} câu
+            </span>
             {/* 20s Countdown Pill */}
             {!needPlayerInfo && (
               <div

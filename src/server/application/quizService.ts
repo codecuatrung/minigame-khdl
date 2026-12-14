@@ -7,6 +7,8 @@ import { getDatabase, writeAuditLog } from "../infrastructure/database";
 import { AppError } from "../infrastructure/http";
 import type { AuthUser } from "./authService";
 
+export const QUIZ_ROUND_SIZE = 10;
+
 export interface QuestionDTO {
   id: string;
   major_slug: string;
@@ -15,6 +17,11 @@ export interface QuestionDTO {
   options: string[];
   correctIndex: number;
   explanation: string;
+}
+
+export interface PlayableQuestionDTO extends QuestionDTO {
+  /** Maps displayed option index (0..3) back to canonical DB option index (0..3) */
+  optionOrder: number[];
 }
 
 export interface RewardDTO {
@@ -113,6 +120,84 @@ export function getQuestionsByMajor(majorSlug?: string): QuestionDTO[] {
     correctIndex: row.correct_index,
     explanation: row.explanation,
   }));
+}
+
+const OPTION_LABELS = ["A", "B", "C", "D"] as const;
+
+function cryptoShuffle<T>(items: T[]): T[] {
+  const arr = [...items];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = crypto.randomInt(0, i + 1);
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function stripOptionPrefix(text: string): string {
+  return text.replace(/^[A-Da-d]\.\s*/, "").trim();
+}
+
+export function shuffleQuestionOptions(q: QuestionDTO): PlayableQuestionDTO {
+  const indices = q.options.map((_, idx) => idx);
+  const optionOrder = cryptoShuffle(indices);
+  const shuffledOptions = optionOrder.map((origIdx, displayIdx) => {
+    const label = OPTION_LABELS[displayIdx] ?? String(displayIdx + 1);
+    return `${label}. ${stripOptionPrefix(q.options[origIdx] ?? "")}`;
+  });
+  const newCorrectIndex = optionOrder.indexOf(q.correctIndex);
+
+  return {
+    ...q,
+    options: shuffledOptions,
+    optionOrder,
+    correctIndex: newCorrectIndex >= 0 ? newCorrectIndex : 0,
+  };
+}
+
+/**
+ * Draw a randomized set of questions (default 10) from a major's full pool (e.g. 30 questions).
+ * - Prioritizes questions NOT in `excludeIds` to eliminate repeat questions across plays.
+ * - Randomizes both question order AND A/B/C/D answer option order using crypto.randomInt.
+ */
+export function getShuffledQuizQuestions(
+  majorSlug: string,
+  opts?: { count?: number; excludeIds?: string[] }
+): {
+  questions: PlayableQuestionDTO[];
+  poolSize: number;
+  roundSize: number;
+  shuffled: boolean;
+} {
+  const all = getQuestionsByMajor(majorSlug);
+  const poolSize = all.length;
+  const targetCount = Math.min(
+    poolSize,
+    Math.max(1, Math.min(20, opts?.count ?? QUIZ_ROUND_SIZE))
+  );
+
+  const excludeSet = new Set(
+    (opts?.excludeIds || []).map((id) => id.trim()).filter(Boolean)
+  );
+
+  const unseen = all.filter((q) => !excludeSet.has(q.id));
+  const seen = all.filter((q) => excludeSet.has(q.id));
+
+  let picked: QuestionDTO[];
+  if (unseen.length >= targetCount) {
+    picked = cryptoShuffle(unseen).slice(0, targetCount);
+  } else {
+    const needed = targetCount - unseen.length;
+    const filler = cryptoShuffle(seen).slice(0, needed);
+    picked = cryptoShuffle([...unseen, ...filler]);
+  }
+
+  const playable = picked.map(shuffleQuestionOptions);
+  return {
+    questions: playable,
+    poolSize,
+    roundSize: playable.length,
+    shuffled: true,
+  };
 }
 
 export function updateQuestion(
@@ -271,21 +356,44 @@ export function submitQuiz(input: {
     return { submission: existing, alreadyPlayed: true };
   }
 
-  const questions = getQuestionsByMajor(majorSlug);
-  if (questions.length === 0) {
+  const allMajorQuestions = getQuestionsByMajor(majorSlug);
+  if (allMajorQuestions.length === 0) {
     throw new AppError(500, "Chưa có câu hỏi", "Bộ câu hỏi của ngành này chưa được khởi tạo.");
   }
 
-  const answerMap = new Map<string, number>();
+  const roundSize = Math.min(QUIZ_ROUND_SIZE, allMajorQuestions.length);
+  const questionById = new Map<string, QuestionDTO>();
+  for (const q of allMajorQuestions) {
+    questionById.set(q.id, q);
+  }
+
+  // Deduplicate submitted question IDs & cap to roundSize (anti-cheat: cannot submit >10 or repeat same ID)
+  const seenSubmitted = new Set<string>();
+  const validSubmitted: Array<{ question: QuestionDTO; selectedIndex: number }> = [];
   for (const a of input.answers || []) {
-    if (a && typeof a.questionId === "string") {
-      answerMap.set(a.questionId, Number(a.selectedIndex));
+    if (!a || typeof a.questionId !== "string") continue;
+    const q = questionById.get(a.questionId);
+    if (!q || seenSubmitted.has(q.id)) continue;
+    seenSubmitted.add(q.id);
+    validSubmitted.push({
+      question: q,
+      selectedIndex: Number.isInteger(Number(a.selectedIndex)) ? Number(a.selectedIndex) : -1,
+    });
+    if (validSubmitted.length >= roundSize) break;
+  }
+
+  // If fewer than roundSize answers were submitted (e.g. incomplete payload), pad unanswered slots
+  if (validSubmitted.length < roundSize) {
+    for (const q of allMajorQuestions) {
+      if (seenSubmitted.has(q.id)) continue;
+      seenSubmitted.add(q.id);
+      validSubmitted.push({ question: q, selectedIndex: -1 });
+      if (validSubmitted.length >= roundSize) break;
     }
   }
 
   let score = 0;
-  const gradedAnswers = questions.map((q) => {
-    const selectedIndex = answerMap.has(q.id) ? answerMap.get(q.id)! : -1;
+  const gradedAnswers = validSubmitted.map(({ question: q, selectedIndex }) => {
     const isCorrect = selectedIndex === q.correctIndex;
     if (isCorrect) score += 1;
     return {
@@ -321,7 +429,7 @@ export function submitQuiz(input: {
     normalizeStudentId(studentId),
     majorSlug,
     score,
-    questions.length,
+    roundSize,
     highest ? highest.id : null,
     JSON.stringify(unlocked.map((r) => r.id)),
     JSON.stringify(gradedAnswers),

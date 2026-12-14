@@ -7,6 +7,7 @@ export interface QuizQuestion {
   id: string;
   question: string;
   options: string[];
+  optionOrder?: number[];
   correctIndex: number;
   explanation: string;
 }

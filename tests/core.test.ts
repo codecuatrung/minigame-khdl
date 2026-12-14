@@ -20,10 +20,12 @@ import {
   updateUser,
 } from "../src/server/application/authService.ts";
 import {
+  QUIZ_ROUND_SIZE,
   findSubmissionByCode,
   getLeaderboard,
   getQuestionsByMajor,
   getRewards,
+  getShuffledQuizQuestions,
   submitQuiz,
   updateQuestion,
 } from "../src/server/application/quizService.ts";
@@ -43,21 +45,89 @@ test.after(() => {
   }
 });
 
-test("Database migrations seed 60 questions, 4 rewards, and default RBAC accounts", () => {
+test("Database migrations seed 180 questions (30 per major), 4 rewards, and default RBAC accounts", () => {
   const health = getDatabaseHealth();
   assert.equal(health.status, "ok");
   assert.equal(health.schemaVersion, 2);
-  assert.equal(health.counts.questions, 60);
+  assert.equal(health.counts.questions, 180);
   assert.equal(health.counts.rewards, 4);
   assert.equal(health.counts.users, 2);
 });
 
+test("Question & option shuffling draws 10 unique questions, avoids repeats, and grades shuffled answers accurately", () => {
+  const allDs = getQuestionsByMajor("data-science");
+  assert.equal(allDs.length, 30);
+
+  // 3 consecutive rounds with excludeIds cover all 30 unique questions with ZERO overlap
+  const round1 = getShuffledQuizQuestions("data-science", { count: 10 });
+  assert.equal(round1.questions.length, 10);
+  assert.equal(round1.poolSize, 30);
+  assert.equal(round1.shuffled, true);
+
+  const ids1 = round1.questions.map((q) => q.id);
+  const round2 = getShuffledQuizQuestions("data-science", { count: 10, excludeIds: ids1 });
+  const ids2 = round2.questions.map((q) => q.id);
+  assert.equal(ids2.filter((id) => ids1.includes(id)).length, 0);
+
+  const round3 = getShuffledQuizQuestions("data-science", {
+    count: 10,
+    excludeIds: [...ids1, ...ids2],
+  });
+  const ids3 = round3.questions.map((q) => q.id);
+  const allDrawn = new Set([...ids1, ...ids2, ...ids3]);
+  assert.equal(allDrawn.size, 30);
+
+  // Every shuffled question has clean A./B./C./D. labels and valid optionOrder mapping back to canonical DB index
+  for (const q of round1.questions) {
+    assert.equal(q.options.length, 4);
+    assert.ok(q.options[0].startsWith("A. "));
+    assert.ok(q.options[1].startsWith("B. "));
+    assert.ok(q.options[2].startsWith("C. "));
+    assert.ok(q.options[3].startsWith("D. "));
+    assert.equal(new Set(q.optionOrder).size, 4);
+    const dbQ = allDs.find((x) => x.id === q.id)!;
+    assert.equal(q.optionOrder[q.correctIndex], dbQ.correctIndex);
+  }
+
+  // Submitting shuffled answers mapped through optionOrder achieves exact 10/10
+  const mappedPerfect = round1.questions.map((q) => ({
+    questionId: q.id,
+    selectedIndex: q.optionOrder[q.correctIndex],
+  }));
+
+  const shuffledSubmit = submitQuiz({
+    playerName: "Trần Thị B",
+    studentId: "23010888",
+    majorSlug: "data-science",
+    answers: mappedPerfect,
+    durationSeconds: 42,
+  });
+  assert.equal(shuffledSubmit.submission.score, 10);
+  assert.equal(shuffledSubmit.submission.total_questions, QUIZ_ROUND_SIZE);
+  assert.equal(shuffledSubmit.submission.highest_reward_id, "R4");
+
+  // Anti-cheat: repeating the same question 15 times cannot exceed 1 point for that question
+  const cheatAnswers = Array.from({ length: 15 }, () => ({
+    questionId: allDs[0].id,
+    selectedIndex: allDs[0].correctIndex,
+  }));
+  const cheatAttempt = submitQuiz({
+    playerName: "Lê Văn C",
+    studentId: "23010777",
+    majorSlug: "data-science",
+    answers: cheatAnswers,
+    durationSeconds: 15,
+  });
+  assert.equal(cheatAttempt.submission.score, 1);
+  assert.equal(cheatAttempt.submission.total_questions, 10);
+});
+
 test("Quiz grading, duplicate student protection, and leaderboard work accurately", () => {
   const dsQuestions = getQuestionsByMajor("data-science");
-  assert.equal(dsQuestions.length, 10);
+  assert.equal(dsQuestions.length, 30);
 
-  // Submit 10/10 perfect answers
-  const perfectAnswers = dsQuestions.map((q) => ({
+  // Submit 10/10 perfect answers from the first 10 questions
+  const perfectAnswers = dsQuestions.slice(0, 10).map((q) => ({
     questionId: q.id,
     selectedIndex: q.correctIndex,
   }));
@@ -87,10 +157,10 @@ test("Quiz grading, duplicate student protection, and leaderboard work accuratel
   assert.equal(duplicate.alreadyPlayed, true);
   assert.equal(duplicate.submission.code, first.submission.code);
 
-  // Leaderboard includes player
+  // Leaderboard includes players
   const lb = getLeaderboard(10);
-  assert.equal(lb.summary.totalPlayers, 1);
-  assert.equal(lb.entries[0].code, first.submission.code);
+  assert.ok(lb.summary.totalPlayers >= 1);
+  assert.ok(lb.entries.some((e) => e.code === first.submission.code));
 });
 
 test("RBAC Auth, Atomic Gift Redemption, Inventory Update, Question Edit, Audit Logs & Backup", () => {
@@ -165,7 +235,7 @@ test("RBAC Auth, Atomic Gift Redemption, Inventory Update, Question Edit, Audit 
 
   // Backup snapshot
   const snapshot = exportBackupSnapshot(auth.user, meta);
-  assert.equal(snapshot.questions.length, 60);
+  assert.equal(snapshot.questions.length, 180);
   assert.equal(snapshot.rewards.length, 4);
   assert.ok(findSubmissionByCode(code));
 });
