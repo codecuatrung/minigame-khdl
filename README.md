@@ -16,13 +16,13 @@
 
 ---
 
-## Tài khoản & Phân quyền mặc định (RBAC 3 vai trò)
+## Phân quyền Quản trị BTC (RBAC 3 vai trò)
 
-- **Admin (`admin` / `Admin@12345`)**: Toàn quyền phát quà QR, chỉnh tồn kho, sửa ngân hàng 360 câu hỏi, quản lý tài khoản RBAC, xem Audit Logs và tải Backup DB.
-- **Staff (`staff` / `Staff@12345`)**: Quét/nhập mã QR xác nhận phát quà, cập nhật tồn kho, xem thống kê.
+- **Admin (`admin`)**: Toàn quyền phát quà QR, chỉnh tồn kho, sửa ngân hàng 360 câu hỏi, quản lý tài khoản RBAC, xem Audit Logs và tải Backup DB.
+- **Staff (`staff`)**: Quét/nhập mã QR xác nhận phát quà, cập nhật tồn kho, xem thống kê.
 - **Viewer**: Chỉ xem báo cáo thống kê (tạo thêm trong tab *Phân quyền RBAC*).
 
-> Có thể đổi mật khẩu mặc định và `AUTH_SECRET` qua file `.env` (tham khảo `.env.example`).
+> Có thể cấu hình mật khẩu BTC và `AUTH_SECRET` qua biến môi trường hoặc file `.env` (tham khảo `.env.example`).
 
 ---
 

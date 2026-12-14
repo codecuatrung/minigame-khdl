@@ -11,7 +11,7 @@ import { DatabaseSync } from "node:sqlite";
 import questionsData from "./seeds/questions.json" with { type: "json" };
 import { REWARD_TIERS } from "./seeds/rewards";
 import { APP_CONFIG } from "../backend/infrastructure/config";
-import { hashPassword } from "../backend/infrastructure/security";
+import { hashPassword, verifyPassword } from "../backend/infrastructure/security";
 
 export interface Migration {
   version: number;
@@ -319,6 +319,31 @@ function seedCoreData(db: DatabaseSync): void {
       "staff",
       hashPassword(APP_CONFIG.defaultStaffPassword)
     );
+  } else {
+    // Rotate legacy seeded default passwords automatically on existing volumes without overriding custom ones
+    const legacyRotations = [
+      {
+        username: APP_CONFIG.defaultAdminUser.toLowerCase(),
+        legacyPassword: "Admin@12345",
+        nextPassword: APP_CONFIG.defaultAdminPassword,
+      },
+      {
+        username: APP_CONFIG.defaultStaffUser.toLowerCase(),
+        legacyPassword: "Staff@12345",
+        nextPassword: APP_CONFIG.defaultStaffPassword,
+      },
+    ];
+    for (const item of legacyRotations) {
+      if (item.nextPassword === item.legacyPassword) continue;
+      const row = db
+        .prepare("SELECT id, password_hash FROM users WHERE username = ?")
+        .get(item.username) as { id: number; password_hash: string } | undefined;
+      if (row && verifyPassword(item.legacyPassword, row.password_hash)) {
+        db.prepare(
+          "UPDATE users SET password_hash = ?, token_version = token_version + 1 WHERE id = ?"
+        ).run(hashPassword(item.nextPassword), row.id);
+      }
+    }
   }
 }
 
