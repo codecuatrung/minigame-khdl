@@ -1,0 +1,56 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: huph-winter-quest-web
+    restart: unless-stopped
+    ports:
+      - "${APP_PORT:-3000}:3000"
+    environment:
+      - APP_ENVIRONMENT=${APP_ENVIRONMENT:-Production}
+      - DATABASE_PATH=/data/huph-christmas.db
+      - AUTH_SECRET=${AUTH_SECRET:-change-this-to-a-long-random-secret-key-2026}
+      - ADMIN_USER=${ADMIN_USER:-admin}
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD:-Admin@12345}
+      - STAFF_USER=${STAFF_USER:-staff}
+      - STAFF_PASSWORD=${STAFF_PASSWORD:-Staff@12345}
+      - ACCESS_TOKEN_MINUTES=${ACCESS_TOKEN_MINUTES:-60}
+      - REFRESH_TOKEN_DAYS=${REFRESH_TOKEN_DAYS:-7}
+      - LOGIN_MAX_FAILURES=${LOGIN_MAX_FAILURES:-5}
+      - LOGIN_LOCKOUT_SECONDS=${LOGIN_LOCKOUT_SECONDS:-300}
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - GEMINI_MODEL=${GEMINI_MODEL:-gemini-2.5-flash}
+    volumes:
+      - huph_data:/data
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:3000/api/health/live"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+  # Optional PostgreSQL profile: run with `docker compose --profile postgres up -d`
+  postgres:
+    image: postgres:16-alpine
+    container_name: huph-winter-quest-postgres
+    profiles: ["postgres"]
+    restart: unless-stopped
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    environment:
+      - POSTGRES_DB=${POSTGRES_DB:-huph_winter_quest}
+      - POSTGRES_USER=${POSTGRES_USER:-huph_admin}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-Huph@2026!Postgres}
+    volumes:
+      - huph_pgdata:/var/lib/postgresql/data
+      - ./supabase/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-huph_admin} -d ${POSTGRES_DB:-huph_winter_quest}"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  huph_data:
+  huph_pgdata:

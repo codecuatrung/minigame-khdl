@@ -1,0 +1,397 @@
+/**
+ * Application Layer: Quiz Domain, Question Bank Management & Authoritative Server-Side Grading.
+ */
+import crypto from "node:crypto";
+import { MAJORS, getMajorBySlug } from "../../data/majors";
+import { getDatabase, writeAuditLog } from "../infrastructure/database";
+import { AppError } from "../infrastructure/http";
+import type { AuthUser } from "./authService";
+
+export interface QuestionDTO {
+  id: string;
+  major_slug: string;
+  sort_order: number;
+  question: string;
+  options: string[];
+  correctIndex: number;
+  explanation: string;
+}
+
+export interface RewardDTO {
+  id: string;
+  tier_name: string;
+  min_score: number;
+  name: string;
+  short_name: string;
+  description: string;
+  emoji: string;
+  stock_total: number;
+  stock_remaining: number;
+}
+
+export interface SubmissionDTO {
+  id: number;
+  code: string;
+  player_name: string;
+  student_id: string;
+  student_id_norm: string;
+  major_slug: string;
+  score: number;
+  total_questions: number;
+  highest_reward_id: string | null;
+  unlocked_rewards: string[];
+  answers: Array<{
+    questionId: string;
+    selectedIndex: number;
+    correctIndex: number;
+    isCorrect: boolean;
+  }>;
+  duration_seconds: number;
+  redeemed: boolean;
+  redeemed_at: string | null;
+  redeemed_by: string | null;
+  created_at: string;
+}
+
+export function normalizeStudentId(raw: string): string {
+  return raw.trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+}
+
+export function mapSubmissionRow(row: Record<string, unknown>): SubmissionDTO {
+  return {
+    id: Number(row.id),
+    code: String(row.code),
+    player_name: String(row.player_name),
+    student_id: String(row.student_id),
+    student_id_norm: String(row.student_id_norm),
+    major_slug: String(row.major_slug),
+    score: Number(row.score),
+    total_questions: Number(row.total_questions),
+    highest_reward_id: row.highest_reward_id ? String(row.highest_reward_id) : null,
+    unlocked_rewards: JSON.parse(String(row.unlocked_rewards_json || "[]")),
+    answers: JSON.parse(String(row.answers_json || "[]")),
+    duration_seconds: Number(row.duration_seconds || 0),
+    redeemed: Boolean(row.redeemed),
+    redeemed_at: row.redeemed_at ? String(row.redeemed_at) : null,
+    redeemed_by: row.redeemed_by ? String(row.redeemed_by) : null,
+    created_at: String(row.created_at),
+  };
+}
+
+export function getQuestionsByMajor(majorSlug?: string): QuestionDTO[] {
+  const db = getDatabase();
+  const rows = (
+    majorSlug && majorSlug !== "all"
+      ? db
+          .prepare(
+            `SELECT id, major_slug, sort_order, question, options_json, correct_index, explanation
+             FROM questions WHERE major_slug = ? ORDER BY sort_order ASC`
+          )
+          .all(majorSlug)
+      : db
+          .prepare(
+            `SELECT id, major_slug, sort_order, question, options_json, correct_index, explanation
+             FROM questions ORDER BY major_slug ASC, sort_order ASC`
+          )
+          .all()
+  ) as Array<{
+    id: string;
+    major_slug: string;
+    sort_order: number;
+    question: string;
+    options_json: string;
+    correct_index: number;
+    explanation: string;
+  }>;
+
+  return rows.map((row) => ({
+    id: row.id,
+    major_slug: row.major_slug,
+    sort_order: row.sort_order,
+    question: row.question,
+    options: JSON.parse(row.options_json) as string[],
+    correctIndex: row.correct_index,
+    explanation: row.explanation,
+  }));
+}
+
+export function updateQuestion(
+  id: string,
+  patch: {
+    question: string;
+    options: string[];
+    correctIndex: number;
+    explanation: string;
+  },
+  actor: AuthUser,
+  meta: { ip: string; requestId: string }
+): QuestionDTO {
+  const db = getDatabase();
+  const existing = db
+    .prepare("SELECT * FROM questions WHERE id = ?")
+    .get(id) as Record<string, unknown> | undefined;
+  if (!existing) {
+    throw new AppError(404, "Không tìm thấy câu hỏi", `Mã câu hỏi '${id}' không tồn tại.`);
+  }
+  if (!patch.question.trim() || !Array.isArray(patch.options) || patch.options.length !== 4) {
+    throw new AppError(400, "Dữ liệu câu hỏi không hợp lệ", "Câu hỏi cần có nội dung và đúng 4 phương án A/B/C/D.");
+  }
+  if (patch.correctIndex < 0 || patch.correctIndex > 3) {
+    throw new AppError(400, "Đáp án đúng không hợp lệ", "Đáp án đúng phải từ 0 đến 3.");
+  }
+
+  db.prepare(
+    `UPDATE questions
+     SET question = ?, options_json = ?, correct_index = ?, explanation = ?, updated_at = datetime('now', 'localtime')
+     WHERE id = ?`
+  ).run(
+    patch.question.trim(),
+    JSON.stringify(patch.options.map((o) => o.trim())),
+    patch.correctIndex,
+    patch.explanation.trim(),
+    id
+  );
+
+  writeAuditLog({
+    actor: actor.username,
+    actorRole: actor.role,
+    action: "QUESTION_UPDATED",
+    target: id,
+    detail: { major: String(existing.major_slug) },
+    ip: meta.ip,
+    requestId: meta.requestId,
+  });
+
+  const updated = db
+    .prepare(
+      `SELECT id, major_slug, sort_order, question, options_json, correct_index, explanation FROM questions WHERE id = ?`
+    )
+    .get(id) as {
+    id: string;
+    major_slug: string;
+    sort_order: number;
+    question: string;
+    options_json: string;
+    correct_index: number;
+    explanation: string;
+  };
+
+  return {
+    id: updated.id,
+    major_slug: updated.major_slug,
+    sort_order: updated.sort_order,
+    question: updated.question,
+    options: JSON.parse(updated.options_json),
+    correctIndex: updated.correct_index,
+    explanation: updated.explanation,
+  };
+}
+
+export function getRewards(): RewardDTO[] {
+  const db = getDatabase();
+  return db
+    .prepare(
+      `SELECT id, tier_name, min_score, name, short_name, description, emoji, stock_total, stock_remaining
+       FROM rewards ORDER BY min_score ASC`
+    )
+    .all() as unknown as RewardDTO[];
+}
+
+export function findSubmissionByCode(code: string): SubmissionDTO | null {
+  const db = getDatabase();
+  const row = db
+    .prepare("SELECT * FROM submissions WHERE UPPER(code) = UPPER(?)")
+    .get(code.trim()) as Record<string, unknown> | undefined;
+  return row ? mapSubmissionRow(row) : null;
+}
+
+export function findSubmissionByStudentId(studentId: string): SubmissionDTO | null {
+  const db = getDatabase();
+  const norm = normalizeStudentId(studentId);
+  if (!norm) return null;
+  const row = db
+    .prepare(
+      "SELECT * FROM submissions WHERE student_id_norm = ? ORDER BY created_at DESC LIMIT 1"
+    )
+    .get(norm) as Record<string, unknown> | undefined;
+  return row ? mapSubmissionRow(row) : null;
+}
+
+function generateUniqueCode(): string {
+  const db = getDatabase();
+  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  for (let attempt = 0; attempt < 25; attempt++) {
+    const bytes = crypto.randomBytes(6);
+    let p1 = "";
+    let p2 = "";
+    for (let i = 0; i < 3; i++) p1 += chars[bytes[i] % chars.length];
+    for (let i = 3; i < 6; i++) p2 += chars[bytes[i] % chars.length];
+    const code = `HUPH-${p1}-${p2}`;
+    const exists = db.prepare("SELECT 1 FROM submissions WHERE code = ?").get(code);
+    if (!exists) return code;
+  }
+  return `HUPH-${Date.now().toString(36).toUpperCase()}`;
+}
+
+export function submitQuiz(input: {
+  playerName: string;
+  studentId: string;
+  majorSlug: string;
+  answers: Array<{ questionId: string; selectedIndex: number }>;
+  durationSeconds?: number;
+}): {
+  submission: SubmissionDTO;
+  alreadyPlayed: boolean;
+  rewardStockWarning?: string;
+} {
+  const playerName = input.playerName.trim();
+  const studentId = input.studentId.trim();
+  const majorSlug = input.majorSlug.trim();
+
+  if (playerName.length < 2 || playerName.length > 80) {
+    throw new AppError(
+      400,
+      "Họ tên không hợp lệ",
+      "Vui lòng nhập Họ và tên từ 2 đến 80 ký tự."
+    );
+  }
+  if (studentId.length < 3 || studentId.length > 40) {
+    throw new AppError(
+      400,
+      "MSV / SĐT không hợp lệ",
+      "Vui lòng nhập Mã sinh viên hoặc Số điện thoại hợp lệ."
+    );
+  }
+  if (!getMajorBySlug(majorSlug)) {
+    throw new AppError(400, "Ngành học không tồn tại", "Vui lòng chọn 1 trong 6 ngành học HUPH.");
+  }
+
+  const existing = findSubmissionByStudentId(studentId);
+  if (existing) {
+    return { submission: existing, alreadyPlayed: true };
+  }
+
+  const questions = getQuestionsByMajor(majorSlug);
+  if (questions.length === 0) {
+    throw new AppError(500, "Chưa có câu hỏi", "Bộ câu hỏi của ngành này chưa được khởi tạo.");
+  }
+
+  const answerMap = new Map<string, number>();
+  for (const a of input.answers || []) {
+    if (a && typeof a.questionId === "string") {
+      answerMap.set(a.questionId, Number(a.selectedIndex));
+    }
+  }
+
+  let score = 0;
+  const gradedAnswers = questions.map((q) => {
+    const selectedIndex = answerMap.has(q.id) ? answerMap.get(q.id)! : -1;
+    const isCorrect = selectedIndex === q.correctIndex;
+    if (isCorrect) score += 1;
+    return {
+      questionId: q.id,
+      selectedIndex,
+      correctIndex: q.correctIndex,
+      isCorrect,
+    };
+  });
+
+  const rewards = getRewards();
+  const unlocked = rewards.filter((r) => score >= r.min_score);
+  const highest = unlocked.length > 0 ? unlocked[unlocked.length - 1] : null;
+
+  let rewardStockWarning: string | undefined;
+  if (highest && highest.stock_remaining <= 0) {
+    rewardStockWarning = `Quà ${highest.short_name} tạm hết tồn kho, vui lòng liên hệ BTC để nhận quà tương đương.`;
+  }
+
+  const code = generateUniqueCode();
+  const db = getDatabase();
+
+  db.prepare(
+    `INSERT INTO submissions (
+      code, player_name, student_id, student_id_norm, major_slug,
+      score, total_questions, highest_reward_id, unlocked_rewards_json,
+      answers_json, duration_seconds
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+  ).run(
+    code,
+    playerName,
+    studentId,
+    normalizeStudentId(studentId),
+    majorSlug,
+    score,
+    questions.length,
+    highest ? highest.id : null,
+    JSON.stringify(unlocked.map((r) => r.id)),
+    JSON.stringify(gradedAnswers),
+    Math.max(0, Math.min(3600, Math.round(input.durationSeconds ?? 0)))
+  );
+
+  const created = findSubmissionByCode(code);
+  if (!created) {
+    throw new AppError(500, "Lỗi lưu kết quả", "Không thể ghi nhận lượt chơi.");
+  }
+
+  return {
+    submission: created,
+    alreadyPlayed: false,
+    rewardStockWarning,
+  };
+}
+
+export function getMajorCounts(): Record<string, number> {
+  const db = getDatabase();
+  const rows = db
+    .prepare("SELECT major_slug, COUNT(*) as count FROM submissions GROUP BY major_slug")
+    .all() as Array<{ major_slug: string; count: number }>;
+
+  const counts: Record<string, number> = {};
+  for (const m of MAJORS) counts[m.slug] = 0;
+  for (const r of rows) counts[r.major_slug] = Number(r.count);
+  return counts;
+}
+
+export function getLeaderboard(limit = 20) {
+  const db = getDatabase();
+  const entries = db
+    .prepare(
+      `SELECT id, code, player_name, major_slug, score, total_questions, highest_reward_id, duration_seconds, created_at
+       FROM submissions
+       ORDER BY score DESC, duration_seconds ASC, created_at ASC
+       LIMIT ?`
+    )
+    .all(limit) as Array<{
+    id: number;
+    code: string;
+    player_name: string;
+    major_slug: string;
+    score: number;
+    total_questions: number;
+    highest_reward_id: string | null;
+    duration_seconds: number;
+    created_at: string;
+  }>;
+
+  const summary = db
+    .prepare(
+      `SELECT COUNT(*) as total_players,
+              COALESCE(AVG(score), 0) as avg_score,
+              SUM(CASE WHEN score = 10 THEN 1 ELSE 0 END) as perfect_count
+       FROM submissions`
+    )
+    .get() as {
+    total_players: number;
+    avg_score: number;
+    perfect_count: number;
+  };
+
+  return {
+    entries,
+    summary: {
+      totalPlayers: Number(summary.total_players || 0),
+      avgScore: Number(Number(summary.avg_score || 0).toFixed(1)),
+      perfectCount: Number(summary.perfect_count || 0),
+    },
+  };
+}

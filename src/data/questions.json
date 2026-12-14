@@ -1,0 +1,734 @@
+{
+  "data-science": [
+    {
+      "id": "DS_01",
+      "question": "Ông già Noel muốn lập bảng tính ghi tên và quà tặng của các bạn nhỏ trên máy tính, phần mềm văn phòng quen thuộc nào hay được dùng nhất?",
+      "options": [
+        "A. Microsoft Excel / Google Sheets",
+        "B. Paint vẽ tranh",
+        "C. Máy tính bỏ túi",
+        "D. Trình nghe nhạc"
+      ],
+      "correctIndex": 0,
+      "explanation": "Excel và Google Sheets là 'người bạn quốc dân' để quản lý bảng biểu, danh sách quà tặng!"
+    },
+    {
+      "id": "DS_02",
+      "question": "Ngôn ngữ lập trình Python rất nổi tiếng trong ngành Khoa học dữ liệu có logo là hình con vật nào?",
+      "options": [
+        "A. Con tuần lộc",
+        "B. Hai con rắn (con trăn)",
+        "C. Con gấu Bắc Cực",
+        "D. Con chim cánh cụt"
+      ],
+      "correctIndex": 1,
+      "explanation": "Python trong tiếng Anh nghĩa là con trăn – biểu tượng cực kỳ quen thuộc của dân công nghệ!"
+    },
+    {
+      "id": "DS_03",
+      "question": "Đêm Giáng sinh, Ông già Noel muốn tìm đường đi ngắn nhất và ít tắc đường nhất để phát quà thì nên mở ứng dụng nào trên điện thoại?",
+      "options": [
+        "A. Google Maps",
+        "B. Ghi chú (Notes)",
+        "C. Lịch (Calendar)",
+        "D. Báo thức"
+      ],
+      "correctIndex": 0,
+      "explanation": "Google Maps dùng dữ liệu giao thông thời gian thực để chỉ đường nhanh nhất cho Ông già Noel."
+    },
+    {
+      "id": "DS_04",
+      "question": "Nếu một bảng danh sách quà Noel quá khổng lồ với hàng tỷ thông tin, người ta thường gọi kho dữ liệu khổng lồ đó là gì?",
+      "options": [
+        "A. Dữ liệu lớn (Big Data)",
+        "B. Dữ liệu tí hon",
+        "C. Dữ liệu đông lạnh",
+        "D. Dữ liệu bông tuyết"
+      ],
+      "correctIndex": 0,
+      "explanation": "Big Data là cụm từ siêu quen thuộc chỉ những tập dữ liệu khổng lồ trong thời đại số."
+    },
+    {
+      "id": "DS_05",
+      "question": "Bạn muốn đặt mật khẩu bảo vệ file 'Danh sách quà bí mật đêm Noel', mật khẩu nào dưới đây là an toàn nhất?",
+      "options": [
+        "A. 123456",
+        "B. noel2026",
+        "C. Huph@Noel#2026!",
+        "D. password"
+      ],
+      "correctIndex": 2,
+      "explanation": "Mật khẩu mạnh nên có cả chữ hoa, chữ thường, số và ký tự đặc biệt để không ai đoán ra!"
+    },
+    {
+      "id": "DS_06",
+      "question": "Khi bạn vừa tìm kiếm 'mũ Ông già Noel' trên mạng, lát sau lướt Facebook thấy quảng cáo toàn mũ Noel. Đó là nhờ công nghệ nào?",
+      "options": [
+        "A. Trí tuệ nhân tạo (AI) & Gợi ý dữ liệu",
+        "B. Phép thuật của tuần lộc",
+        "C. Do màn hình bị lỗi",
+        "D. Do thời tiết quá lạnh"
+      ],
+      "correctIndex": 0,
+      "explanation": "Các nền tảng mạng xã hội dùng dữ liệu tìm kiếm và AI để gợi ý đúng thứ bạn đang quan tâm."
+    },
+    {
+      "id": "DS_07",
+      "question": "Hai chữ số nào là 'ngôn ngữ gốc' tạo nên mọi dữ liệu trong máy tính mà dân Khoa học dữ liệu hay thấy trên hình nền công nghệ?",
+      "options": [
+        "A. Số 0 và số 1",
+        "B. Số 2 và số 4",
+        "C. Số 8 và số 9",
+        "D. Số 5 và số 7"
+      ],
+      "correctIndex": 0,
+      "explanation": "Hệ nhị phân chỉ gồm 0 và 1 – tạo nên toàn bộ thế giới số xung quanh chúng ta!"
+    },
+    {
+      "id": "DS_08",
+      "question": "Để xem biểu đồ thống kê xem năm nay sinh viên HUPH thích nhận Móc khóa hay Túi Tote nhiều hơn, biểu đồ nào dễ nhìn nhất?",
+      "options": [
+        "A. Biểu đồ cột hoặc biểu đồ tròn",
+        "B. Bản đồ thế giới",
+        "C. Bảng cửu chương",
+        "D. Thời khóa biểu"
+      ],
+      "correctIndex": 0,
+      "explanation": "Biểu đồ cột/tròn giúp nhìn một phát là biết ngay món quà nào đang dẫn đầu!"
+    },
+    {
+      "id": "DS_09",
+      "question": "Món đồ công nghệ nào gần như 'vật bất ly thân' của sinh viên ngành Khoa học dữ liệu khi đi học lẫn làm bài tập mùa Noel?",
+      "options": [
+        "A. Chiếc Laptop",
+        "B. Cây đàn Guitar",
+        "C. Vợt cầu lông",
+        "D. Chảo chống dính"
+      ],
+      "correctIndex": 0,
+      "explanation": "Dân Khoa học dữ liệu đi đâu cũng ôm chiếc Laptop để code, xử lý số liệu và vẽ biểu đồ."
+    },
+    {
+      "id": "DS_10",
+      "question": "Nếu muốn nhờ công cụ AI viết giúp một lời chúc Giáng sinh thật hay gửi crush, bạn sẽ nhập yêu cầu vào đâu?",
+      "options": [
+        "A. Chatbot AI (như Gemini, ChatGPT...)",
+        "B. Ứng dụng Đèn pin",
+        "C. Ứng dụng La bàn",
+        "D. Thùng rác máy tính"
+      ],
+      "correctIndex": 0,
+      "explanation": "AI tạo sinh giúp sáng tạo lời chúc, thiệp Noel và đủ thứ ý tưởng hay ho chỉ trong vài giây!"
+    }
+  ],
+  "nutrition": [
+    {
+      "id": "NU_01",
+      "question": "Món ăn truyền thống cực kỳ nổi tiếng thường xuất hiện ở chính giữa bàn tiệc Giáng sinh phương Tây là món gì?",
+      "options": [
+        "A. Gà tây nướng",
+        "B. Bánh chưng",
+        "C. Xôi gấc",
+        "D. Phở cuốn"
+      ],
+      "correctIndex": 0,
+      "explanation": "Gà tây nướng vàng ươm là biểu tượng ẩm thực kinh điển của đêm tiệc Giáng sinh!"
+    },
+    {
+      "id": "NU_02",
+      "question": "Chiếc bánh ngọt Giáng sinh nổi tiếng có hình dáng giống một khúc gỗ phủ kem sô-cô-la được gọi là bánh gì?",
+      "options": [
+        "A. Bánh khúc cây (Bûche de Noël)",
+        "B. Bánh trung thu",
+        "C. Bánh giò",
+        "D. Bánh tráng trộn"
+      ],
+      "correctIndex": 0,
+      "explanation": "Bánh khúc cây vừa đẹp mắt vừa ngọt ngào, rất quen thuộc mỗi mùa Noel về."
+    },
+    {
+      "id": "NU_03",
+      "question": "Kẹo gậy Giáng sinh (Candy Cane) có sọc đỏ trắng rất đẹp mắt, nhưng nếu ăn quá nhiều kẹo ngọt mỗi ngày sẽ dễ bị gì nhất?",
+      "options": [
+        "A. Sâu răng và tăng cân",
+        "B. Cao thêm 10cm ngay lập tức",
+        "C. Mắt nhìn xuyên tường",
+        "D. Hết buồn ngủ cả tuần"
+      ],
+      "correctIndex": 0,
+      "explanation": "Ăn ngọt vui thôi đừng vui quá nhé, nhớ đánh răng sạch sẽ sau khi ăn kẹo Noel!"
+    },
+    {
+      "id": "NU_04",
+      "question": "Đêm Giáng sinh trời lạnh buốt, uống một ly gì sau đây vừa giúp ấm bụng vừa tốt cho sức khỏe hơn nước ngọt có ga?",
+      "options": [
+        "A. Trà gừng mật ong ấm hoặc sữa ấm",
+        "B. Nước đá lạnh nguyên chất",
+        "C. 3 lon nước tăng lực liên tiếp",
+        "D. Nước muối thật mặn"
+      ],
+      "correctIndex": 0,
+      "explanation": "Trà gừng mật ong hoặc sữa ấm giúp giữ ấm cơ thể và rất êm dịu cho dạ dày mùa đông."
+    },
+    {
+      "id": "NU_05",
+      "question": "Bánh quy Giáng sinh hình người nhỏ nhắn thơm mùi ấm nóng thường được làm từ loại gia vị quen thuộc nào?",
+      "options": [
+        "A. Gừng và quế (Bánh quy gừng)",
+        "B. Ớt hiểm siêu cay",
+        "C. Mắm tôm",
+        "D. Tỏi sống"
+      ],
+      "correctIndex": 0,
+      "explanation": "Bánh quy gừng (Gingerbread) thơm nức mùi gừng và quế là món quà siêu dễ thương dịp Noel."
+    },
+    {
+      "id": "NU_06",
+      "question": "Đi ăn buffet tiệc Giáng sinh có rất nhiều thịt nướng và đồ chiên rán, bạn nên ăn kèm thêm nhóm thực phẩm nào để đỡ ngán và dễ tiêu?",
+      "options": [
+        "A. Rau xanh và trái cây tươi",
+        "B. Thêm thật nhiều mỡ hành",
+        "C. Chỉ ăn toàn bánh kem",
+        "D. Uống thêm thật nhiều siro đường"
+      ],
+      "correctIndex": 0,
+      "explanation": "Rau xanh và trái cây giàu chất xơ giúp cân bằng bữa tiệc, nhẹ bụng và đẹp da hơn hẳn!"
+    },
+    {
+      "id": "NU_07",
+      "question": "Vào mùa đông trời lạnh ít cảm thấy khát nước, nhưng chúng ta vẫn nên làm gì mỗi ngày để cơ thể không bị khô da, mệt mỏi?",
+      "options": [
+        "A. Uống đủ nước ấm đều đặn trong ngày",
+        "B. Nhịn uống nước cả ngày cho đỡ lạnh",
+        "C. Chỉ uống trà sữa thay nước lọc",
+        "D. Ăn thật nhiều muối"
+      ],
+      "correctIndex": 0,
+      "explanation": "Trời lạnh cơ thể vẫn mất nước, nên nhớ mang theo bình nước ấm bên mình nhé!"
+    },
+    {
+      "id": "NU_08",
+      "question": "Món ăn sáng nào sau đây vừa gọn nhẹ, đủ chất cho sinh viên HUPH đi học sáng mùa đông Giáng sinh?",
+      "options": [
+        "A. Bánh mì trứng + hộp sữa tươi",
+        "B. Nhịn đói luôn đến trưa",
+        "C. Chỉ ăn 2 viên kẹo dẻo",
+        "D. Uống một cốc nước lạnh"
+      ],
+      "correctIndex": 0,
+      "explanation": "Bữa sáng đủ tinh bột, đạm và sữa giúp tỉnh táo học bài hết công suất!"
+    },
+    {
+      "id": "NU_09",
+      "question": "Sau đêm tiệc Noel còn thừa nhiều đồ ăn ngon, cách đơn giản nhất để giữ đồ ăn không bị ôi thiu là gì?",
+      "options": [
+        "A. Cho vào hộp đậy kín và cất vào tủ lạnh sớm",
+        "B. Để nguyên trên bàn đến tối hôm sau",
+        "C. Phơi ra ngoài ban công",
+        "D. Đổ nước lọc vào ngâm"
+      ],
+      "correctIndex": 0,
+      "explanation": "Đậy kín và bảo quản trong tủ lạnh giúp giữ thực phẩm an toàn, tránh vi khuẩn sinh sôi."
+    },
+    {
+      "id": "NU_10",
+      "question": "Trái cây mùa đông nào chứa nhiều Vitamin C giúp tăng sức đề kháng, phòng cảm lạnh dịp Giáng sinh?",
+      "options": [
+        "A. Cam, quýt, bưởi, dâu tây",
+        "B. Khoai tây chiên",
+        "C. Kẹo mút dâu",
+        "D. Bánh quy bơ"
+      ],
+      "correctIndex": 0,
+      "explanation": "Ăn cam, quýt tươi mỗi ngày là cách siêu dễ và ngon miệng để nạp Vitamin C mùa lạnh!"
+    }
+  ],
+  "medical-lab": [
+    {
+      "id": "ML_01",
+      "question": "Thiết bị 'huyền thoại' trong phòng xét nghiệm giúp chúng ta nhìn thấy những vi khuẩn hay tế bào siêu nhỏ bé là gì?",
+      "options": [
+        "A. Kính hiển vi",
+        "B. Kính râm thời trang",
+        "C. Kính lúp đồ chơi",
+        "D. Ống nhòm đi biển"
+      ],
+      "correctIndex": 0,
+      "explanation": "Kính hiển vi là biểu tượng không thể thiếu của ngành Kỹ thuật xét nghiệm y học!"
+    },
+    {
+      "id": "ML_02",
+      "question": "Chiếc áo khoác dài đặc trưng mà sinh viên ngành Xét nghiệm luôn mặc khi bước vào phòng thực hành có màu gì?",
+      "options": [
+        "A. Màu trắng (Áo blouse trắng)",
+        "B. Màu đỏ Ông già Noel",
+        "C. Màu vàng neon",
+        "D. Màu đen toàn tập"
+      ],
+      "correctIndex": 0,
+      "explanation": "Chiếc áo blouse trắng gọn gàng, sạch sẽ là niềm tự hào của sinh viên khối ngành sức khỏe."
+    },
+    {
+      "id": "ML_03",
+      "question": "Dụng cụ hình trụ nhỏ bằng thủy tinh hoặc nhựa thường dùng để đựng dung dịch, mẫu thử trong phòng lab gọi là gì?",
+      "options": [
+        "A. Ống nghiệm",
+        "B. Cốc trà sữa",
+        "C. Bát ăn cơm",
+        "D. Bình tưới cây"
+      ],
+      "correctIndex": 0,
+      "explanation": "Ống nghiệm là vật dụng quen thuộc nhất mà ai nghĩ đến phòng xét nghiệm cũng nhớ ngay!"
+    },
+    {
+      "id": "ML_04",
+      "question": "Khi trực phòng xét nghiệm vào đêm Giáng sinh, sinh viên có được vừa làm xét nghiệm vừa ăn bánh quy Noel trên bàn lab không?",
+      "options": [
+        "A. Tuyệt đối KHÔNG được ăn uống trong phòng xét nghiệm",
+        "B. Được ăn thoải mái cho đỡ đói",
+        "C. Chỉ được ăn bánh ngọt, không ăn đồ mặn",
+        "D. Ăn lén là được"
+      ],
+      "correctIndex": 0,
+      "explanation": "Nguyên tắc vàng trong phòng lab: Không ăn uống để đảm bảo an toàn và tránh nhiễm bẩn mẫu."
+    },
+    {
+      "id": "ML_05",
+      "question": "Trước khi cầm vào ống nghiệm hay mẫu bệnh phẩm, kỹ thuật viên xét nghiệm bắt buộc phải đeo gì ở hai bàn tay?",
+      "options": [
+        "A. Găng tay y tế",
+        "B. Găng tay len mùa đông",
+        "C. Găng tay đấm bốc",
+        "D. Không cần đeo gì"
+      ],
+      "correctIndex": 0,
+      "explanation": "Găng tay y tế giúp bảo vệ cả người làm xét nghiệm lẫn độ chính xác của mẫu thử."
+    },
+    {
+      "id": "ML_06",
+      "question": "Hệ nhóm máu cơ bản và quen thuộc nhất ở con người gồm 4 nhóm nào dưới đây?",
+      "options": [
+        "A. A, B, AB, O",
+        "B. X, Y, Z, W",
+        "C. 1, 2, 3, 4",
+        "D. Đỏ, Xanh, Vàng, Tím"
+      ],
+      "correctIndex": 0,
+      "explanation": "4 nhóm máu A, B, AB, O là kiến thức cơ bản ai cũng từng nghe qua khi đi hiến máu hoặc khám sức khỏe."
+    },
+    {
+      "id": "ML_07",
+      "question": "Vào mùa đông Giáng sinh dễ bị cảm sốt, dụng cụ nhỏ gọn nào giúp kiểm tra nhanh xem cơ thể có đang bị sốt hay không?",
+      "options": [
+        "A. Nhiệt kế",
+        "B. Thước kẻ",
+        "C. Cân đồng hồ",
+        "D. Compa"
+      ],
+      "correctIndex": 0,
+      "explanation": "Nhiệt kế giúp đo chính xác thân nhiệt (bình thường khoảng 36.5°C – 37°C)."
+    },
+    {
+      "id": "ML_08",
+      "question": "Trên mỗi ống mẫu xét nghiệm đều phải dán tem có ghi rõ họ tên và mã vạch để làm gì?",
+      "options": [
+        "A. Tránh nhầm lẫn kết quả giữa người này với người khác",
+        "B. Trang trí ống nghiệm cho đẹp mắt",
+        "C. Để ống nghiệm nặng hơn",
+        "D. Cho giống hộp quà Noel"
+      ],
+      "correctIndex": 0,
+      "explanation": "Định danh chính xác từng mẫu là bước cực kỳ quan trọng để không bao giờ trả nhầm kết quả."
+    },
+    {
+      "id": "ML_09",
+      "question": "Dịch bệnh đường hô hấp nào rất hay xuất hiện vào mùa lạnh dịp Giáng sinh khiến nhiều người phải đi test nhanh?",
+      "options": [
+        "A. Cúm mùa (Cúm A/B)",
+        "B. Say nắng mùa hè",
+        "C. Cháy nắng đi biển",
+        "D. Ngứa do phấn hoa mùa xuân"
+      ],
+      "correctIndex": 0,
+      "explanation": "Mùa đông lạnh ẩm là thời điểm virus cúm mùa dễ lây lan nhất, nhớ giữ ấm cơ thể nhé!"
+    },
+    {
+      "id": "ML_10",
+      "question": "Thói quen nhỏ nào cần làm ngay sau khi tháo găng tay và rời khỏi phòng thực hành xét nghiệm?",
+      "options": [
+        "A. Rửa tay sạch sẽ bằng xà phòng hoặc dung dịch sát khuẩn",
+        "B. Đưa tay lên dụi mắt ngay",
+        "C. Cầm điện thoại lướt luôn không cần rửa",
+        "D. Lau tay vào quần áo"
+      ],
+      "correctIndex": 0,
+      "explanation": "Rửa tay sạch sẽ luôn là thói quen bảo vệ sức khỏe đơn giản mà hiệu quả nhất."
+    }
+  ],
+  "rehab": [
+    {
+      "id": "RH_01",
+      "question": "Đêm Giáng sinh ngồi còng lưng cày phim hoặc chơi game liên tục 4–5 tiếng sẽ dễ gây cảm giác gì nhất?",
+      "options": [
+        "A. Đau lưng và mỏi cổ vai gáy",
+        "B. Khỏe mạnh dẻo dai hơn",
+        "C. Chân chạy nhanh hơn",
+        "D. Không có cảm giác gì"
+      ],
+      "correctIndex": 0,
+      "explanation": "Nhớ ngồi thẳng lưng và đứng dậy vươn vai mỗi 45–60 phút để bảo vệ cột sống nhé!"
+    },
+    {
+      "id": "RH_02",
+      "question": "Khi đi dạo phố Noel hàng cây số bị mỏi nhức bàn chân, cách thư giãn đơn giản và dễ chịu nhất khi về nhà là gì?",
+      "options": [
+        "A. Ngâm chân nước ấm và xoa bóp nhẹ nhàng",
+        "B. Nhảy dây thêm 500 cái",
+        "C. Ngâm chân vào xô đá lạnh 1 tiếng",
+        "D. Đi giày cao gót trong nhà"
+      ],
+      "correctIndex": 0,
+      "explanation": "Ngâm chân nước ấm giúp lưu thông máu, thư giãn cơ bàn chân và ngủ cực ngon!"
+    },
+    {
+      "id": "RH_03",
+      "question": "Ông già Noel phải mang túi quà rất nặng, nếu đổi sang đeo balo thì nên đeo như thế nào để không bị lệch vai?",
+      "options": [
+        "A. Đeo đều cả 2 quai lên hai vai",
+        "B. Chỉ đeo 1 quai bên vai phải",
+        "C. Đội lên đỉnh đầu",
+        "D. Kéo lê trên mặt đất"
+      ],
+      "correctIndex": 0,
+      "explanation": "Đeo đều 2 quai giúp chia đều trọng lượng, giữ thẳng cột sống và tránh đau mỏi một bên vai."
+    },
+    {
+      "id": "RH_04",
+      "question": "Trước khi tham gia chạy bộ buổi sáng trời lạnh dịp Giáng sinh, việc đầu tiên bạn cần làm là gì?",
+      "options": [
+        "A. Khởi động xoay các khớp và giãn cơ nhẹ nhàng 5–10 phút",
+        "B. Chạy nước rút hết tốc lực ngay lập tức",
+        "C. Ăn thật no rồi chạy ngay",
+        "D. Đứng yên một chỗ không cử động"
+      ],
+      "correctIndex": 0,
+      "explanation": "Khởi động kỹ giúp làm nóng cơ thể, giảm hẳn nguy cơ chuột rút hay chấn thương trời lạnh."
+    },
+    {
+      "id": "RH_05",
+      "question": "Nếu đang đi chơi Noel không may bị trẹo cổ chân khiến chân sưng đau lên ngay lúc đó, bạn nên làm gì trước tiên?",
+      "options": [
+        "A. Ngồi nghỉ và chườm túi đá lạnh bọc khăn để giảm sưng",
+        "B. Nhờ bạn kéo giật chân thật mạnh",
+        "C. Cố gắng chạy tiếp cho quen",
+        "D. Xoa dầu nóng thật mạnh ngay lập tức"
+      ],
+      "correctIndex": 0,
+      "explanation": "Mới bị trẹo chân sưng đau thì chườm lạnh và nghỉ ngơi là cách sơ cứu đúng và an toàn nhất!"
+    },
+    {
+      "id": "RH_06",
+      "question": "Ngủ với một chiếc gối quá cao hoặc quá cứng vào đêm đông dễ khiến sáng hôm sau thức dậy bị tình trạng gì?",
+      "options": [
+        "A. Đau cứng cổ, khó quay đầu",
+        "B. Mọc thêm tóc",
+        "C. Đau ngón chân cái",
+        "D. Giọng hát hay hơn"
+      ],
+      "correctIndex": 0,
+      "explanation": "Chọn gối có độ cao vừa phải giúp đốt sống cổ thẳng tự nhiên, ngủ dậy sảng khoái hơn nhiều."
+    },
+    {
+      "id": "RH_07",
+      "question": "Khi cần nhấc một thùng quà Giáng sinh khá nặng từ dưới sàn lên, tư thế nào an toàn cho lưng nhất?",
+      "options": [
+        "A. Gập đầu gối ngồi xuống, giữ thẳng lưng rồi dùng lực chân đứng lên",
+        "B. Giữ thẳng hai chân rồi cúi gập lưng xuống nhấc mạnh",
+        "C. Nhấc bằng một tay rồi xoay vặn người",
+        "D. Đá thùng quà đi"
+      ],
+      "correctIndex": 0,
+      "explanation": "Gập gối – thẳng lưng là 'bí kíp' bảo vệ cột sống thắt lưng ai cũng nên áp dụng hằng ngày."
+    },
+    {
+      "id": "RH_08",
+      "question": "Vật dụng hỗ trợ quen thuộc nào thường giúp người bị đau chân hoặc vừa tháo bột đi lại an toàn hơn?",
+      "options": [
+        "A. Đôi nạng hoặc gậy chống",
+        "B. Giày trượt patin",
+        "C. Ván trượt Skateboard",
+        "D. Dép xốp đế trơn"
+      ],
+      "correctIndex": 0,
+      "explanation": "Nạng và gậy chống giúp giảm tải trọng lên chân bị đau và giữ thăng bằng cực tốt."
+    },
+    {
+      "id": "RH_09",
+      "question": "Đi dạo phố Giáng sinh quãng đường dài, bạn nên chọn loại giày nào để bàn chân êm ái và ít bị phồng rộp nhất?",
+      "options": [
+        "A. Giày thể thao vừa chân, đế êm",
+        "B. Giày chật hơn cỡ chân 1 size",
+        "C. Giày cao gót mũi siêu nhọn",
+        "D. Dép đế cứng phẳng lì"
+      ],
+      "correctIndex": 0,
+      "explanation": "Một đôi giày thể thao êm ái sẽ giúp bạn đi chơi Noel cả tối mà chân vẫn nhẹ tênh!"
+    },
+    {
+      "id": "RH_10",
+      "question": "Thói quen vận động nhẹ nhàng nào mỗi ngày rất tốt cho xương khớp của cả sinh viên lẫn ông bà lớn tuổi?",
+      "options": [
+        "A. Đi bộ, tập thể dục buổi sáng hoặc vươn vai giãn cơ",
+        "B. Nằm yên trên giường suốt 24 giờ",
+        "C. Chỉ cử động mỗi ngón tay lướt điện thoại",
+        "D. Ngồi khoanh chân suốt cả ngày"
+      ],
+      "correctIndex": 0,
+      "explanation": "Vận động đều đặn mỗi ngày chính là 'liều thuốc bổ' miễn phí và tuyệt vời nhất cho cơ xương khớp!"
+    }
+  ],
+  "public-health": [
+    {
+      "id": "PH_01",
+      "question": "Đêm Giáng sinh đi chơi ở nhà thờ hay phố đi bộ rất đông người, mang theo vật dụng nhỏ gọn nào giúp hạn chế hít phải khói bụi và lây cảm cúm?",
+      "options": [
+        "A. Khẩu trang sạch",
+        "B. Kính bơi",
+        "C. Mũ bảo hiểm xe máy",
+        "D. Bịt tai chống ồn"
+      ],
+      "correctIndex": 0,
+      "explanation": "Đeo khẩu trang ở nơi đông người hoặc khi không khí nhiều bụi giúp bảo vệ đường hô hấp cực tốt."
+    },
+    {
+      "id": "PH_02",
+      "question": "Trước khi cầm bánh quy hay đồ ăn vặt đêm Noel, hành động đơn giản nhất để loại bỏ vi khuẩn trên tay là gì?",
+      "options": [
+        "A. Rửa tay bằng xà phòng với nước sạch (hoặc nước rửa tay khô)",
+        "B. Lau nhanh tay vào áo khoác",
+        "C. Thổi vào bàn tay 3 cái",
+        "D. Vỗ tay thật to"
+      ],
+      "correctIndex": 0,
+      "explanation": "Rửa tay sạch bằng xà phòng là biện pháp phòng bệnh rẻ nhất nhưng hiệu quả hàng đầu!"
+    },
+    {
+      "id": "PH_03",
+      "question": "Khẩu hiệu an toàn giao thông cực kỳ quen thuộc trong các buổi tiệc tùng Giáng sinh cuối năm là gì?",
+      "options": [
+        "A. Đã uống rượu bia – Không lái xe",
+        "B. Uống xong cứ chạy thật nhanh cho kịp giờ",
+        "C. Vừa lái xe vừa nhắn tin chúc Noel",
+        "D. Không cần đội mũ bảo hiểm"
+      ],
+      "correctIndex": 0,
+      "explanation": "An toàn là trên hết! Nếu có uống rượu bia dịp lễ, hãy đi xe công nghệ hoặc nhờ người thân đón nhé."
+    },
+    {
+      "id": "PH_04",
+      "question": "Ở Việt Nam, khi gặp tình huống khẩn cấp cần gọi xe cấp cứu y tế, chúng ta bấm số điện thoại nào?",
+      "options": [
+        "A. 115",
+        "B. 113",
+        "C. 114",
+        "D. 1080"
+      ],
+      "correctIndex": 0,
+      "explanation": "Ghi nhớ nhanh: 113 (Công an) – 114 (Cứu hỏa) – 115 (Cấp cứu y tế)."
+    },
+    {
+      "id": "PH_05",
+      "question": "Sau khi vui chơi ngắm cây thông Noel ở quảng trường, bạn nên làm gì với ly trà sữa hay vỏ bánh kẹo đã dùng xong?",
+      "options": [
+        "A. Bỏ đúng vào thùng rác (phân loại rác nếu có)",
+        "B. Tiện tay vứt luôn dưới gốc cây thông",
+        "C. Giấu vào bồn hoa công cộng",
+        "D. Đá sang chỗ người bên cạnh"
+      ],
+      "correctIndex": 0,
+      "explanation": "Giữ gìn vệ sinh môi trường chung giúp thành phố luôn xanh – sạch – đẹp mùa lễ hội!"
+    },
+    {
+      "id": "PH_06",
+      "question": "Trời mùa đông miền Bắc đêm Giáng sinh rất lạnh, ra đường nhớ làm gì để không bị cảm lạnh?",
+      "options": [
+        "A. Mặc đủ ấm, quàng khăn giữ ấm cổ và đội mũ",
+        "B. Mặc áo cộc tay cho thoáng mát",
+        "C. Đi chân trần trên nền gạch lạnh",
+        "D. Tắm nước lạnh lúc nửa đêm"
+      ],
+      "correctIndex": 0,
+      "explanation": "Giữ ấm vùng cổ, ngực và bàn chân giúp chống lại gió lạnh mùa đông hiệu quả."
+    },
+    {
+      "id": "PH_07",
+      "question": "Mỗi tối ngủ đủ 7–8 tiếng thay vì thức khuya triền miên cày phim dịp cuối năm sẽ giúp cơ thể thế nào?",
+      "options": [
+        "A. Tinh thần minh mẫn, da đẹp và tăng sức đề kháng",
+        "B. Lúc nào cũng mệt mỏi uể oải",
+        "C. Mắt thâm quầng như gấu trúc",
+        "D. Dễ bị cảm cúm hơn"
+      ],
+      "correctIndex": 0,
+      "explanation": "Giấc ngủ chất lượng là nền tảng để cơ thể tái tạo năng lượng và chống lại bệnh tật."
+    },
+    {
+      "id": "PH_08",
+      "question": "Hành động nào sau đây là KHÔNG NÊN khi tham gia lễ hội Giáng sinh ở không gian đông người, có nhiều trẻ em?",
+      "options": [
+        "A. Hút thuốc lá phả khói ra xung quanh",
+        "B. Mỉm cười thân thiện",
+        "C. Nhường đường cho trẻ nhỏ",
+        "D. Xếp hàng ngay ngắn chụp ảnh"
+      ],
+      "correctIndex": 0,
+      "explanation": "Khói thuốc lá thụ động gây hại trực tiếp cho trẻ nhỏ và những người xung quanh."
+    },
+    {
+      "id": "PH_09",
+      "question": "Mục tiêu lớn nhất của ngành Y tế công cộng tại Trường ĐH Y tế Công cộng là gì?",
+      "options": [
+        "A. Phòng bệnh và bảo vệ, nâng cao sức khỏe cho cả cộng đồng",
+        "B. Chỉ tập trung trang trí cây thông Noel",
+        "C. Chỉ bán thuốc giảm đau",
+        "D. Chỉ tổ chức giải đá bóng"
+      ],
+      "correctIndex": 0,
+      "explanation": "Phòng bệnh hơn chữa bệnh – Y tế công cộng chăm lo sức khỏe cho cả cộng đồng!"
+    },
+    {
+      "id": "PH_10",
+      "question": "Tiêm vắc-xin phòng cúm mùa trước mùa đông mang lại lợi ích gì cho bản thân và gia đình?",
+      "options": [
+        "A. Giúp cơ thể tạo miễn dịch, giảm nguy cơ mắc bệnh hoặc bị nặng",
+        "B. Giúp không bao giờ cần mặc áo ấm nữa",
+        "C. Giúp ăn bao nhiêu bánh kem cũng không tăng cân",
+        "D. Không có tác dụng gì"
+      ],
+      "correctIndex": 0,
+      "explanation": "Tiêm vắc-xin là lá chắn chủ động giúp bạn và người thân đón một mùa Giáng sinh thật khỏe mạnh."
+    }
+  ],
+  "social-work": [
+    {
+      "id": "SW_01",
+      "question": "Ý nghĩa đẹp đẽ và ấm áp nhất của mùa lễ Giáng sinh mà mọi người thường nhắc đến là gì?",
+      "options": [
+        "A. Yêu thương, sum vầy và sẻ chia với mọi người",
+        "B. Càng mua nhiều đồ đắt tiền càng tốt",
+        "C. Chỉ ở một mình không nói chuyện với ai",
+        "D. Phải thức trắng cả đêm"
+      ],
+      "correctIndex": 0,
+      "explanation": "Giáng sinh là dịp tuyệt vời để lan tỏa yêu thương và quan tâm đến những người xung quanh."
+    },
+    {
+      "id": "SW_02",
+      "question": "Nếu biết một bạn sinh viên cùng lớp phải đón Giáng sinh một mình xa nhà và đang hơi buồn, bạn nên làm gì?",
+      "options": [
+        "A. Chủ động hỏi thăm, trò chuyện hoặc rủ bạn đi chơi Noel cùng nhóm",
+        "B. Mặc kệ vì không phải việc của mình",
+        "C. Trêu chọc bạn ấy cô đơn",
+        "D. Đăng bài kể xấu bạn ấy"
+      ],
+      "correctIndex": 0,
+      "explanation": "Một lời rủ đi chơi hay lời hỏi thăm nhỏ đôi khi lại sưởi ấm cả mùa đông của một người!"
+    },
+    {
+      "id": "SW_03",
+      "question": "Hoạt động sinh viên HUPH quyên góp áo ấm, sách vở gửi tặng trẻ em vùng cao dịp cuối năm gọi là hoạt động gì?",
+      "options": [
+        "A. Hoạt động thiện nguyện / tình nguyện vì cộng đồng",
+        "B. Hoạt động kinh doanh lợi nhuận",
+        "C. Hoạt động thi đấu thể thao",
+        "D. Hoạt động quảng cáo"
+      ],
+      "correctIndex": 0,
+      "explanation": "Sinh viên Công tác xã hội luôn đi đầu trong các chiến dịch thiện nguyện đầy ý nghĩa."
+    },
+    {
+      "id": "SW_04",
+      "question": "Câu tục ngữ Việt Nam nào thể hiện rõ nhất tinh thần sẻ chia, giúp đỡ nhau của ngành Công tác xã hội?",
+      "options": [
+        "A. Lá lành đùm lá rách",
+        "B. Nước đến chân mới nhảy",
+        "C. Đứng núi này trông núi nọ",
+        "D. Ăn cây nào rào cây ấy"
+      ],
+      "correctIndex": 0,
+      "explanation": "'Lá lành đùm lá rách' là truyền thống nhân ái tuyệt đẹp, gắn liền với sứ mệnh của ngành CTXH."
+    },
+    {
+      "id": "SW_05",
+      "question": "Đêm Giáng sinh đường phố đông xe cộ, nếu thấy một cụ già đang loay hoay muốn sang đường, bạn sẽ làm gì?",
+      "options": [
+        "A. Chủ động đến hỏi và dắt cụ sang đường an toàn",
+        "B. Đứng nhìn xem cụ tự sang thế nào",
+        "C. Bấm còi xe thật to giục cụ đi nhanh",
+        "D. Quay clip lại rồi bỏ đi"
+      ],
+      "correctIndex": 0,
+      "explanation": "Hành động tử tế nhỏ bé nhưng mang lại sự an toàn và niềm vui rất lớn cho người cao tuổi."
+    },
+    {
+      "id": "SW_06",
+      "question": "Khi một người bạn tìm đến bạn để tâm sự chuyện buồn vào dịp cuối năm, điều bạn nên làm nhất là gì?",
+      "options": [
+        "A. Lắng nghe chân thành, tôn trọng và động viên bạn",
+        "B. Ngắt lời và chê bai bạn ấy yếu đuối",
+        "C. Vừa nghe vừa cắm mặt chơi game không quan tâm",
+        "D. Kể bí mật của bạn ấy cho cả lớp biết"
+      ],
+      "correctIndex": 0,
+      "explanation": "Lắng nghe thấu cảm chính là kỹ năng 'siêu năng lực' của sinh viên Công tác xã hội!"
+    },
+    {
+      "id": "SW_07",
+      "question": "Nếu muốn tặng quần áo cũ cho các em nhỏ có hoàn cảnh khó khăn dịp Giáng sinh, bạn nên chọn những bộ đồ như thế nào?",
+      "options": [
+        "A. Đồ còn sạch sẽ, lành lặn, giặt thơm tho và gấp gọn gàng",
+        "B. Đồ rách nát, ố bẩn không mặc được nữa",
+        "C. Vứt đại vào bao tải không cần kiểm tra",
+        "D. Chỉ tặng đồ mùa hè mỏng tang cho vùng cao lạnh giá"
+      ],
+      "correctIndex": 0,
+      "explanation": "'Của cho không bằng cách cho' – tặng đồ sạch đẹp, chỉn chu là cách thể hiện sự tôn trọng người nhận."
+    },
+    {
+      "id": "SW_08",
+      "question": "Tổ chức một buổi tiệc Noel nho nhỏ, phát bánh kẹo và chơi trò chơi cùng các em nhỏ ở mái ấm tình thương mang lại điều gì?",
+      "options": [
+        "A. Niềm vui, sự ấm áp và cảm giác được yêu thương cho các em",
+        "B. Chỉ làm mất thời gian vô ích",
+        "C. Khiến các em buồn hơn",
+        "D. Không mang lại ý nghĩa gì"
+      ],
+      "correctIndex": 0,
+      "explanation": "Nụ cười hồn nhiên của các em nhỏ chính là món quà Giáng sinh quý giá nhất!"
+    },
+    {
+      "id": "SW_09",
+      "question": "Món quà tinh thần miễn phí nhưng lại có sức mạnh lan tỏa niềm vui cực lớn trong ngày Giáng sinh là gì?",
+      "options": [
+        "A. Một nụ cười thân thiện và lời chúc Giáng sinh chân thành",
+        "B. Một cái nhăn mặt khó chịu",
+        "C. Sự thờ ơ lạnh nhạt",
+        "D. Lời phàn nàn cáu gắt"
+      ],
+      "correctIndex": 0,
+      "explanation": "Đừng ngại gửi một lời chúc 'Giáng sinh an lành!' đến gia đình, thầy cô và bạn bè nhé!"
+    },
+    {
+      "id": "SW_10",
+      "question": "Đâu là những nhóm người rất cần nhận được sự quan tâm, sẻ chia nhiều hơn trong mùa đông Giáng sinh giá lạnh?",
+      "options": [
+        "A. Người vô gia cư, cụ già neo đơn và trẻ em có hoàn cảnh khó khăn",
+        "B. Những người đang đi nghỉ dưỡng sang chảnh",
+        "C. Các siêu sao điện ảnh",
+        "D. Không có ai cần giúp đỡ cả"
+      ],
+      "correctIndex": 0,
+      "explanation": "Đồng hành và hỗ trợ các nhóm yếu thế trong xã hội chính là trái tim của ngành Công tác xã hội."
+    }
+  ]
+}

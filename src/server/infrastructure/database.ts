@@ -1,0 +1,377 @@
+/**
+ * Production SQLite Infrastructure with:
+ * - Versioned schema migrations (`schema_migrations`)
+ * - WAL mode, foreign keys, busy_timeout
+ * - Automatic idempotent seeding of 60 HUPH questions, 4 reward tiers, and default RBAC accounts
+ * - Health probe helper and full JSON backup export
+ */
+import fs from "node:fs";
+import path from "node:path";
+import { DatabaseSync } from "node:sqlite";
+import questionsData from "../../data/questions.json" with { type: "json" };
+import { REWARD_TIERS } from "../../data/rewards";
+import { APP_CONFIG } from "./config";
+import { hashPassword } from "./security";
+
+export interface Migration {
+  version: number;
+  name: string;
+  sql: string;
+}
+
+const MIGRATIONS: Migration[] = [
+  {
+    version: 1,
+    name: "initial_quiz_rewards_submissions",
+    sql: `
+      CREATE TABLE IF NOT EXISTS questions (
+        id TEXT PRIMARY KEY,
+        major_slug TEXT NOT NULL,
+        sort_order INTEGER NOT NULL,
+        question TEXT NOT NULL,
+        options_json TEXT NOT NULL,
+        correct_index INTEGER NOT NULL,
+        explanation TEXT NOT NULL,
+        updated_at TEXT NOT NULL DEFAULT (datetime('now', 'localtime'))
+      );
+
+      CREATE INDEX IF NOT EXISTS idx_questions_major
+        ON questions(major_slug, sort_order);
+
+      CREATE TABLE IF NOT EXISTS rewards (
+        id TEXT PRIMARY KEY,
+        tier_name TEXT NOT NULL,
+        min_score INTEGER NOT NULL,
+        name TEXT NOT NULL,
+        short_name TEXT NOT NULL,
+        description TEXT NOT NULL,
+        emoji TEXT NOT NULL,
+        stock_total INTEGER NOT NULL,
+        stock_remaining INTEGER NOT NULL
+      );
+
+      CREATE TABLE IF NOT EXISTS submissions (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        code TEXT UNIQUE NOT NULL,
+        player_name TEXT NOT NULL,
+        student_id TEXT NOT NULL,
+        student_id_norm TEXT NOT NULL,
+        major_slug TEXT NOT NULL,
+        score INTEGER NOT NULL,
+        total_questions INTEGER NOT NULL DEFAULT 10,
+        highest_reward_id TEXT,
+        unlocked_rewards_json TEXT NOT NULL,
+        answers_json TEXT NOT NULL,
+        duration_seconds INTEGER NOT NULL DEFAULT 0,
+        redeemed INTEGER NOT NULL DEFAULT 0,
+        redeemed_at TEXT,
+        redeemed_by TEXT,
+        created_at TEXT NOT NULL DEFAULT (datetime('now', 'localtime'))
+      );
+
+      CREATE INDEX IF NOT EXISTS idx_submissions_code ON submissions(code);
+      CREATE INDEX IF NOT EXISTS idx_submissions_student_norm ON submissions(student_id_norm);
+      CREATE INDEX IF NOT EXISTS idx_submissions_major ON submissions(major_slug);
+    `,
+  },
+  {
+    version: 2,
+    name: "rbac_users_refresh_tokens_audit_logs",
+    sql: `
+      CREATE TABLE IF NOT EXISTS users (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        username TEXT UNIQUE NOT NULL,
+        display_name TEXT NOT NULL,
+        role TEXT NOT NULL CHECK(role IN ('admin', 'staff', 'viewer')),
+        password_hash TEXT NOT NULL,
+        token_version INTEGER NOT NULL DEFAULT 1,
+        is_active INTEGER NOT NULL DEFAULT 1,
+        created_at TEXT NOT NULL DEFAULT (datetime('now', 'localtime')),
+        last_login_at TEXT
+      );
+
+      CREATE TABLE IF NOT EXISTS refresh_tokens (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+        token_hash TEXT UNIQUE NOT NULL,
+        expires_at INTEGER NOT NULL,
+        revoked INTEGER NOT NULL DEFAULT 0,
+        created_at TEXT NOT NULL DEFAULT (datetime('now', 'localtime'))
+      );
+
+      CREATE INDEX IF NOT EXISTS idx_refresh_tokens_hash ON refresh_tokens(token_hash);
+
+      CREATE TABLE IF NOT EXISTS audit_logs (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        actor TEXT NOT NULL,
+        actor_role TEXT NOT NULL,
+        action TEXT NOT NULL,
+        target TEXT NOT NULL,
+        detail_json TEXT NOT NULL DEFAULT '{}',
+        ip TEXT NOT NULL DEFAULT '127.0.0.1',
+        request_id TEXT NOT NULL DEFAULT '',
+        created_at TEXT NOT NULL DEFAULT (datetime('now', 'localtime'))
+      );
+
+      CREATE INDEX IF NOT EXISTS idx_audit_logs_created ON audit_logs(created_at DESC);
+      CREATE INDEX IF NOT EXISTS idx_audit_logs_action ON audit_logs(action);
+    `,
+  },
+];
+
+declare global {
+  // eslint-disable-next-line no-var
+  var __huphSqliteDb: DatabaseSync | undefined;
+  // eslint-disable-next-line no-var
+  var __huphSqlitePath: string | undefined;
+}
+
+export function resetDbConnectionForTests(): void {
+  if (globalThis.__huphSqliteDb) {
+    try {
+      globalThis.__huphSqliteDb.close();
+    } catch {
+      // ignore
+    }
+    globalThis.__huphSqliteDb = undefined;
+    globalThis.__huphSqlitePath = undefined;
+  }
+}
+
+export function getDatabase(): DatabaseSync {
+  const targetPath = APP_CONFIG.databasePath;
+  if (globalThis.__huphSqliteDb && globalThis.__huphSqlitePath === targetPath) {
+    return globalThis.__huphSqliteDb;
+  }
+
+  if (globalThis.__huphSqliteDb) {
+    try {
+      globalThis.__huphSqliteDb.close();
+    } catch {
+      // ignore
+    }
+  }
+
+  if (targetPath !== ":memory:") {
+    const dir = path.dirname(targetPath);
+    if (!fs.existsSync(dir)) {
+      fs.mkdirSync(dir, { recursive: true });
+    }
+  }
+
+  const db = new DatabaseSync(targetPath);
+  db.exec("PRAGMA journal_mode = WAL;");
+  db.exec("PRAGMA foreign_keys = ON;");
+  db.exec("PRAGMA busy_timeout = 5000;");
+
+  runMigrations(db);
+  seedCoreData(db);
+
+  globalThis.__huphSqliteDb = db;
+  globalThis.__huphSqlitePath = targetPath;
+  return db;
+}
+
+function runMigrations(db: DatabaseSync): void {
+  db.exec(`
+    CREATE TABLE IF NOT EXISTS schema_migrations (
+      version INTEGER PRIMARY KEY,
+      name TEXT NOT NULL,
+      applied_at TEXT NOT NULL DEFAULT (datetime('now', 'localtime'))
+    );
+  `);
+
+  const appliedRows = db
+    .prepare("SELECT version FROM schema_migrations")
+    .all() as Array<{ version: number }>;
+  const applied = new Set(appliedRows.map((r) => Number(r.version)));
+
+  for (const m of MIGRATIONS) {
+    if (applied.has(m.version)) continue;
+    db.exec("BEGIN");
+    try {
+      db.exec(m.sql);
+      db.prepare(
+        "INSERT INTO schema_migrations (version, name) VALUES (?, ?)"
+      ).run(m.version, m.name);
+      db.exec("COMMIT");
+    } catch (err) {
+      db.exec("ROLLBACK");
+      throw err;
+    }
+  }
+
+  // Ensure updated_at exists on pre-existing v1 questions table if upgraded from earlier build
+  const cols = db.prepare("PRAGMA table_info(questions)").all() as Array<{
+    name: string;
+  }>;
+  if (!cols.some((c) => c.name === "updated_at")) {
+    db.exec(
+      "ALTER TABLE questions ADD COLUMN updated_at TEXT NOT NULL DEFAULT ''"
+    );
+  }
+}
+
+function seedCoreData(db: DatabaseSync): void {
+  // 1. Seed 60 questions
+  const qCount = (
+    db.prepare("SELECT COUNT(*) as count FROM questions").get() as {
+      count: number;
+    }
+  ).count;
+
+  if (qCount === 0) {
+    const insertQ = db.prepare(`
+      INSERT OR IGNORE INTO questions (id, major_slug, sort_order, question, options_json, correct_index, explanation)
+      VALUES (?, ?, ?, ?, ?, ?, ?)
+    `);
+    const allMajors = questionsData as Record<
+      string,
+      Array<{
+        id: string;
+        question: string;
+        options: string[];
+        correctIndex: number;
+        explanation: string;
+      }>
+    >;
+    db.exec("BEGIN");
+    try {
+      for (const [majorSlug, list] of Object.entries(allMajors)) {
+        list.forEach((item, idx) => {
+          insertQ.run(
+            item.id,
+            majorSlug,
+            idx + 1,
+            item.question,
+            JSON.stringify(item.options),
+            item.correctIndex,
+            item.explanation
+          );
+        });
+      }
+      db.exec("COMMIT");
+    } catch (err) {
+      db.exec("ROLLBACK");
+      throw err;
+    }
+  }
+
+  // 2. Seed 4 reward tiers
+  const rCount = (
+    db.prepare("SELECT COUNT(*) as count FROM rewards").get() as {
+      count: number;
+    }
+  ).count;
+
+  if (rCount === 0) {
+    const insertR = db.prepare(`
+      INSERT OR IGNORE INTO rewards (id, tier_name, min_score, name, short_name, description, emoji, stock_total, stock_remaining)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+    `);
+    db.exec("BEGIN");
+    try {
+      for (const tier of REWARD_TIERS) {
+        insertR.run(
+          tier.id,
+          tier.tierName,
+          tier.minScore,
+          tier.name,
+          tier.shortName,
+          tier.description,
+          tier.emoji,
+          tier.defaultStock,
+          tier.defaultStock
+        );
+      }
+      db.exec("COMMIT");
+    } catch (err) {
+      db.exec("ROLLBACK");
+      throw err;
+    }
+  }
+
+  // 3. Seed default RBAC admin & staff accounts if users table is empty
+  const uCount = (
+    db.prepare("SELECT COUNT(*) as count FROM users").get() as {
+      count: number;
+    }
+  ).count;
+
+  if (uCount === 0) {
+    const insertU = db.prepare(`
+      INSERT OR IGNORE INTO users (username, display_name, role, password_hash)
+      VALUES (?, ?, ?, ?)
+    `);
+    insertU.run(
+      APP_CONFIG.defaultAdminUser.toLowerCase(),
+      "Quản Trị Hệ Thống BTC",
+      "admin",
+      hashPassword(APP_CONFIG.defaultAdminPassword)
+    );
+    insertU.run(
+      APP_CONFIG.defaultStaffUser.toLowerCase(),
+      "Nhân Viên Gian Hàng Quà",
+      "staff",
+      hashPassword(APP_CONFIG.defaultStaffPassword)
+    );
+  }
+}
+
+export function writeAuditLog(entry: {
+  actor: string;
+  actorRole: string;
+  action: string;
+  target: string;
+  detail?: Record<string, unknown>;
+  ip?: string;
+  requestId?: string;
+}): void {
+  const db = getDatabase();
+  db.prepare(
+    `INSERT INTO audit_logs (actor, actor_role, action, target, detail_json, ip, request_id)
+     VALUES (?, ?, ?, ?, ?, ?, ?)`
+  ).run(
+    entry.actor,
+    entry.actorRole,
+    entry.action,
+    entry.target,
+    JSON.stringify(entry.detail || {}),
+    entry.ip || "127.0.0.1",
+    entry.requestId || ""
+  );
+}
+
+export function getDatabaseHealth() {
+  const db = getDatabase();
+  const migrationRow = db
+    .prepare(
+      "SELECT MAX(version) as version, COUNT(*) as count FROM schema_migrations"
+    )
+    .get() as { version: number; count: number };
+  const qCount = (
+    db.prepare("SELECT COUNT(*) as c FROM questions").get() as { c: number }
+  ).c;
+  const rCount = (
+    db.prepare("SELECT COUNT(*) as c FROM rewards").get() as { c: number }
+  ).c;
+  const sCount = (
+    db.prepare("SELECT COUNT(*) as c FROM submissions").get() as { c: number }
+  ).c;
+  const uCount = (
+    db.prepare("SELECT COUNT(*) as c FROM users").get() as { c: number }
+  ).c;
+
+  return {
+    status: "ok",
+    engine: "sqlite3 (node:sqlite WAL)",
+    schemaVersion: Number(migrationRow.version || 0),
+    migrationsApplied: Number(migrationRow.count || 0),
+    counts: {
+      questions: Number(qCount),
+      rewards: Number(rCount),
+      submissions: Number(sCount),
+      users: Number(uCount),
+    },
+  };
+}
