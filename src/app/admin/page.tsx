@@ -953,7 +953,7 @@ export default function AdminPage() {
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h2 className="text-base font-extrabold text-white">
-                  Ngân Hàng 60 Câu Hỏi (Chỉnh sửa trực tiếp trong Database)
+                  Ngân Hàng 180 Câu Hỏi (30 câu/ngành • Đảo 10 câu/lượt)
                 </h2>
                 <p className="text-xs text-slate-400">
                   Mọi thay đổi được ghi Audit Log và áp dụng ngay cho người chơi mới
@@ -966,7 +966,7 @@ export default function AdminPage() {
               >
                 {MAJORS.map((m) => (
                   <option key={m.slug} value={m.slug}>
-                    {m.name} (10 câu)
+                    {m.name} (30 câu)
                   </option>
                 ))}
               </select>

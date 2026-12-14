@@ -119,6 +119,246 @@
       ],
       "correctIndex": 0,
       "explanation": "AI tạo sinh giúp sáng tạo lời chúc, thiệp Noel và đủ thứ ý tưởng hay ho chỉ trong vài giây!"
+    },
+    {
+      "id": "DS_21",
+      "question": "Ông già Noel muốn gửi thiệp chúc mừng Giáng sinh cùng lúc tới 2.000 sinh viên HUPH qua mạng, kênh nào gọn nhẹ và chuyên nghiệp nhất?",
+      "options": [
+        "A. Nhắn tin từng người qua SMS",
+        "B. Gửi thư tay qua chim bồ câu",
+        "C. Gọi điện thoại bàn từng số",
+        "D. Email (Thư điện tử)"
+      ],
+      "correctIndex": 3,
+      "explanation": "Email giúp gửi hàng loạt thông báo, thiệp điện tử và tài liệu siêu nhanh chỉ với một cú nhấp chuột!"
+    },
+    {
+      "id": "DS_22",
+      "question": "Nút bấm hình hai mũi tên đan chéo nhau trên trình phát nhạc Giáng sinh có chức năng gì?",
+      "options": [
+        "A. Tắt tiếng loa ngay lập tức",
+        "B. Phát ngẫu nhiên (Shuffle) danh sách bài hát",
+        "C. Tăng độ sáng màn hình",
+        "D. Xóa hết bài hát trong máy"
+      ],
+      "correctIndex": 1,
+      "explanation": "Chế độ Shuffle trộn ngẫu nhiên các bài hát – giống hệt cách hệ thống đảo câu hỏi liên tục để người chơi không bị trùng!"
+    },
+    {
+      "id": "DS_23",
+      "question": "Nếu muốn làm một bài khảo sát nhanh xem sinh viên HUPH thích nhận quà Noel gì nhất, công cụ miễn phí nào của Google hay được dùng nhất?",
+      "options": [
+        "A. Google Dịch (Translate)",
+        "B. Google Earth",
+        "C. Google Forms (Biểu mẫu)",
+        "D. Google Máy tính"
+      ],
+      "correctIndex": 2,
+      "explanation": "Google Forms thu thập câu trả lời và tự động vẽ biểu đồ thống kê cực kỳ tiện lợi cho dân dữ liệu!"
+    },
+    {
+      "id": "DS_24",
+      "question": "Trong bảng tính Excel, ký tự nào luôn phải gõ đầu tiên khi bạn muốn viết một công thức tính tổng quà Noel?",
+      "options": [
+        "A. Dấu ngoặc kép (\")",
+        "B. Dấu chấm hỏi (?)",
+        "C. Dấu thăng (#)",
+        "D. Dấu bằng (=)"
+      ],
+      "correctIndex": 3,
+      "explanation": "Mọi công thức trong Excel hay Google Sheets đều bắt đầu bằng dấu '=' như =SUM(...) vậy đó!"
+    },
+    {
+      "id": "DS_25",
+      "question": "Khi lướt web tìm ý tưởng trang trí cây thông Noel, biểu tượng hình chiếc ổ khóa nhỏ bên cạnh địa chỉ trang web (https://) báo hiệu điều gì?",
+      "options": [
+        "A. Bạn phải trả tiền mới được xem",
+        "B. Kết nối trang web được mã hóa an toàn",
+        "C. Trang web đang bị khóa không vào được",
+        "D. Máy tính sắp hết pin"
+      ],
+      "correctIndex": 1,
+      "explanation": "Biểu tượng ổ khóa HTTPS cho thấy dữ liệu trao đổi giữa bạn và trang web được bảo mật an toàn hơn!"
+    },
+    {
+      "id": "DS_26",
+      "question": "Tệp ảnh chụp kỷ niệm đêm Noel có đuôi mở rộng nào sau đây là phổ biến nhất?",
+      "options": [
+        "A. .XLSX hoặc .CSV",
+        "B. .MP3 hoặc .WAV",
+        "C. .EXE hoặc .BAT",
+        "D. .JPG hoặc .PNG"
+      ],
+      "correctIndex": 3,
+      "explanation": ".JPG và .PNG là hai định dạng ảnh quốc dân mà điện thoại hay máy tính nào cũng mở được ngay!"
+    },
+    {
+      "id": "DS_27",
+      "question": "Ông già Noel muốn biết trung bình mỗi bạn nhỏ nhận được bao nhiêu món quà trong năm nay, phép tính thống kê cơ bản đó gọi là gì?",
+      "options": [
+        "A. Độ lệch chuẩn",
+        "B. Số lớn nhất (Max)",
+        "C. Số nhỏ nhất (Min)",
+        "D. Giá trị trung bình (Mean / Average)"
+      ],
+      "correctIndex": 3,
+      "explanation": "Tính trung bình cộng giúp tóm tắt xu hướng chung của cả một tập dữ liệu khổng lồ chỉ bằng một con số!"
+    },
+    {
+      "id": "DS_28",
+      "question": "Khi điện thoại báo 'Bộ nhớ đầy' ngay lúc đang chuẩn bị quay clip văn nghệ Giáng sinh, giải pháp nhanh nhất là gì?",
+      "options": [
+        "A. Đập nhẹ vào mặt sau điện thoại",
+        "B. Đổi hình nền sang màu đen",
+        "C. Xóa bớt tệp rác, video trùng lặp hoặc sao lưu lên đám mây",
+        "D. Tắt nguồn rồi bật lại 10 lần"
+      ],
+      "correctIndex": 2,
+      "explanation": "Dọn dẹp dữ liệu thừa giúp giải phóng dung lượng và giúp máy chạy mượt mà hơn hẳn!"
+    },
+    {
+      "id": "DS_29",
+      "question": "Công nghệ nhận diện khuôn mặt (Face ID) giúp mở khóa điện thoại trong tích tắc hoạt động dựa trên lĩnh vực nào?",
+      "options": [
+        "A. Thị giác máy tính & Trí tuệ nhân tạo (AI)",
+        "B. Cảm biến đo nhiệt độ phòng",
+        "C. Sóng radio FM",
+        "D. La bàn từ trường"
+      ],
+      "correctIndex": 0,
+      "explanation": "AI phân tích hàng nghìn điểm đặc trưng trên khuôn mặt để nhận ra đúng chủ nhân chiếc điện thoại!"
+    },
+    {
+      "id": "DS_30",
+      "question": "Khi bảng dữ liệu khảo sát có hàng trăm ô bị bỏ trống hoặc nhập sai định dạng, bước chỉnh sửa lại cho chuẩn trước khi phân tích gọi là gì?",
+      "options": [
+        "A. Làm sạch dữ liệu (Data Cleaning)",
+        "B. Rửa máy tính bằng xà phòng",
+        "C. Xóa trắng toàn bộ ổ cứng",
+        "D. Đổi màu nền bảng tính"
+      ],
+      "correctIndex": 0,
+      "explanation": "'Làm sạch dữ liệu' chiếm tới phần lớn thời gian của dân Khoa học dữ liệu để đảm bảo kết quả phân tích chính xác!"
+    },
+    {
+      "id": "DS_31",
+      "question": "Biểu tượng hình chiếc kính lúp trên các ứng dụng web và điện thoại luôn đại diện cho chức năng nào?",
+      "options": [
+        "A. Chụp ảnh màn hình",
+        "B. Bật đèn pin",
+        "C. Phóng to màn hình 500%",
+        "D. Tìm kiếm (Search)"
+      ],
+      "correctIndex": 3,
+      "explanation": "Bấm vào kính lúp và gõ từ khóa là cách nhanh nhất để tìm đúng thứ bạn cần giữa biển thông tin!"
+    },
+    {
+      "id": "DS_32",
+      "question": "Để tránh bị người lạ đăng nhập trộm tài khoản mạng xã hội dịp cuối năm, tính năng bảo mật nào nên bật thêm ngoài mật khẩu?",
+      "options": [
+        "A. Xác thực hai yếu tố (2FA – mã OTP / ứng dụng xác thực)",
+        "B. Tắt toàn bộ thông báo điện thoại",
+        "C. Đặt mật khẩu trùng với ngày sinh",
+        "D. Chia sẻ mật khẩu cho bạn thân giữ hộ"
+      ],
+      "correctIndex": 0,
+      "explanation": "Bật 2FA giống như lắp thêm một lớp khóa thứ hai cực kỳ chắc chắn cho tài khoản của bạn!"
+    },
+    {
+      "id": "DS_33",
+      "question": "Khi xem dự báo thời tiết đêm Giáng sinh trên điện thoại thấy biểu tượng bông tuyết hoặc nhiệt độ 14°C, thông tin đó đến từ đâu?",
+      "options": [
+        "A. Do dung lượng pin còn lại",
+        "B. Dữ liệu khí tượng từ vệ tinh và các trạm quan trắc",
+        "C. Do độ sáng của màn hình",
+        "D. Do điện thoại tự đoán bừa"
+      ],
+      "correctIndex": 1,
+      "explanation": "Các mô hình khoa học dữ liệu xử lý hàng triệu điểm đo khí tượng để dự báo thời tiết từng giờ cho bạn!"
+    },
+    {
+      "id": "DS_34",
+      "question": "Nút hình thùng rác trên máy tính (Recycle Bin / Trash) có tác dụng gì khi bạn lỡ tay xóa nhầm file danh sách quà Noel?",
+      "options": [
+        "A. Nghiền nát file ngay lập tức không thể cứu",
+        "B. Tự động gửi file cho người khác",
+        "C. Lưu tạm file đã xóa để bạn có thể khôi phục lại nếu cần",
+        "D. Biến file thành nhạc chuông"
+      ],
+      "correctIndex": 2,
+      "explanation": "Nhờ có thùng rác tạm thời mà biết bao sinh viên đã 'cứu sống' được file bài tập lỡ tay bấm nhầm Delete!"
+    },
+    {
+      "id": "DS_35",
+      "question": "Trong các dự án Khoa học dữ liệu, file văn bản đơn giản ngăn cách các cột dữ liệu bằng dấu phẩy rất hay dùng có đuôi là gì?",
+      "options": [
+        "A. .PDF",
+        "B. .PPTX",
+        "C. .CSV (Comma-Separated Values)",
+        "D. .MP4"
+      ],
+      "correctIndex": 2,
+      "explanation": "File .CSV siêu nhẹ, dễ đọc và là định dạng 'ruột' để nạp dữ liệu vào Python hay Excel!"
+    },
+    {
+      "id": "DS_36",
+      "question": "Khi gửi file báo cáo hoặc thiệp Giáng sinh muốn giữ nguyên phông chữ và bố cục trên mọi điện thoại, bạn nên xuất ra định dạng nào?",
+      "options": [
+        "A. File âm thanh (.mp3)",
+        "B. File PDF (.pdf)",
+        "C. File nén (.zip)",
+        "D. File thực thi (.exe)"
+      ],
+      "correctIndex": 1,
+      "explanation": "Định dạng PDF giúp tài liệu hiển thị đồng nhất, đẹp mắt trên mọi thiết bị mà không lo bị nhảy chữ!"
+    },
+    {
+      "id": "DS_37",
+      "question": "Trợ lý ảo trên điện thoại như Siri hay Google Assistant hiểu được câu nói 'Mở nhạc Giáng sinh' của bạn là nhờ công nghệ gì?",
+      "options": [
+        "A. Cảm biến vân tay",
+        "B. Nhận dạng giọng nói & Xử lý ngôn ngữ tự nhiên (NLP)",
+        "C. Cáp sạc nhanh",
+        "D. Đèn flash camera"
+      ],
+      "correctIndex": 1,
+      "explanation": "NLP giúp máy tính nghe hiểu và phản hồi ngôn ngữ tự nhiên của con người ngày càng thông minh!"
+    },
+    {
+      "id": "DS_38",
+      "question": "Tổ hợp phím tắt nào giúp bạn 'quay xe' hoàn tác (Undo) ngay lập tức khi lỡ xóa nhầm một đoạn văn bản trên máy tính?",
+      "options": [
+        "A. Ctrl + Z (hoặc Cmd + Z trên Mac)",
+        "B. Ctrl + X",
+        "C. Alt + Tab",
+        "D. Windows + L"
+      ],
+      "correctIndex": 0,
+      "explanation": "Ctrl + Z được mệnh danh là 'cỗ máy thời gian' cứu cánh mỗi khi thao tác nhầm trên máy tính!"
+    },
+    {
+      "id": "DS_39",
+      "question": "Khi tham gia trò chơi trực tuyến đông người cùng lúc tại hội trường HUPH, yếu tố nào quyết định tốc độ tải câu hỏi nhanh hay chậm?",
+      "options": [
+        "A. Hình nền màn hình khóa",
+        "B. Độ lớn của loa ngoài",
+        "C. Tốc độ kết nối mạng Internet (Wi-Fi / 4G / 5G)",
+        "D. Màu sắc ốp lưng điện thoại"
+      ],
+      "correctIndex": 2,
+      "explanation": "Mạng khỏe và file dữ liệu tối ưu gọn nhẹ giúp cả trăm người chơi cùng lúc vẫn mượt mà không giật lag!"
+    },
+    {
+      "id": "DS_40",
+      "question": "Hình ảnh trực quan hóa dữ liệu biến những bảng số khô khan thành biểu đồ sinh động, dễ hiểu được gọi là gì?",
+      "options": [
+        "A. Trực quan hóa dữ liệu (Data Visualization)",
+        "B. Sao lưu ổ cứng",
+        "C. Mã hóa bí mật",
+        "D. Nén dữ liệu"
+      ],
+      "correctIndex": 0,
+      "explanation": "Một biểu đồ đẹp có giá trị hơn ngàn lời nói – giúp ai nhìn vào cũng nắm bắt ngay câu chuyện của dữ liệu!"
     }
   ],
   "nutrition": [
@@ -241,6 +481,246 @@
       ],
       "correctIndex": 0,
       "explanation": "Ăn cam, quýt tươi mỗi ngày là cách siêu dễ và ngon miệng để nạp Vitamin C mùa lạnh!"
+    },
+    {
+      "id": "NU_21",
+      "question": "Loại chất dinh dưỡng nào có nhiều trong thịt, cá, trứng, sữa và các loại đậu giúp xây dựng cơ bắp cho cơ thể?",
+      "options": [
+        "A. Nước tinh khiết",
+        "B. Đường hóa học",
+        "C. Chất xơ không hòa tan",
+        "D. Chất đạm (Protein)"
+      ],
+      "correctIndex": 3,
+      "explanation": "Chất đạm là 'viên gạch' xây dựng tế bào, cơ bắp và giúp cơ thể khỏe mạnh, dẻo dai!"
+    },
+    {
+      "id": "NU_22",
+      "question": "Khi trang trí đĩa trái cây Giáng sinh hình cây thông, loại quả màu xanh lá nào giàu chất béo tốt, mềm béo rất hợp ăn kèm bánh mì?",
+      "options": [
+        "A. Quả chanh muối",
+        "B. Quả ớt hiểm",
+        "C. Quả mướp đắng sống",
+        "D. Quả bơ (Avocado)"
+      ],
+      "correctIndex": 3,
+      "explanation": "Quả bơ vừa tạo màu xanh cây thông cực xinh, vừa giàu axit béo không bão hòa tốt cho tim mạch!"
+    },
+    {
+      "id": "NU_23",
+      "question": "Trong bữa tiệc Noel có nhiều món nướng, tại sao các chuyên gia dinh dưỡng khuyên nên hạn chế ăn phần thịt bị cháy đen?",
+      "options": [
+        "A. Vì phần cháy chứa quá nhiều vitamin",
+        "B. Vì phần cháy khét sinh ra chất không tốt cho sức khỏe",
+        "C. Vì ăn vào sẽ bị mất giọng",
+        "D. Vì làm răng đổi sang màu xanh"
+      ],
+      "correctIndex": 1,
+      "explanation": "Nướng thịt vừa chín tới vàng thơm sẽ giữ trọn vị ngon và an toàn hơn hẳn phần bị cháy đen!"
+    },
+    {
+      "id": "NU_24",
+      "question": "Mùa đông ít ánh nắng mặt trời, cơ thể dễ bị thiếu hụt loại Vitamin nào giúp hấp thu Canxi cho xương chắc khỏe?",
+      "options": [
+        "A. Vitamin Z",
+        "B. Vitamin U",
+        "C. Vitamin D",
+        "D. Vitamin Kẹo"
+      ],
+      "correctIndex": 2,
+      "explanation": "Tắm nắng nhẹ buổi sáng và ăn thực phẩm giàu Vitamin D (cá hồi, trứng, sữa) giúp xương luôn cứng cáp!"
+    },
+    {
+      "id": "NU_25",
+      "question": "Loại đường tự nhiên có sẵn trong trái cây tươi và mật ong khác với việc uống quá nhiều nước ngọt có ga ở điểm nào?",
+      "options": [
+        "A. Trái cây không hề có nước",
+        "B. Trái cây đi kèm chất xơ, vitamin và khoáng chất có lợi",
+        "C. Nước ngọt có ga nhiều chất xơ hơn",
+        "D. Hai loại giống hệt nhau 100%"
+      ],
+      "correctIndex": 1,
+      "explanation": "Ăn trái cây tươi cung cấp cả chất xơ và vitamin, giúp đường hấp thu từ từ và tốt cho sức khỏe hơn nhiều!"
+    },
+    {
+      "id": "NU_26",
+      "question": "Khi chọn mua sữa tươi hay sữa hạt cho bữa sáng mùa đông, loại nào giúp kiểm soát lượng đường nạp vào tốt nhất?",
+      "options": [
+        "A. Sữa có thêm siro hương liệu",
+        "B. Nước đường đóng chai",
+        "C. Sữa đặc pha thật ngọt",
+        "D. Sữa không đường hoặc sữa ít đường"
+      ],
+      "correctIndex": 3,
+      "explanation": "Sữa không đường giữ trọn vị béo thanh tự nhiên và giúp bạn tránh nạp thừa đường mỗi ngày!"
+    },
+    {
+      "id": "NU_27",
+      "question": "Nhóm thực phẩm nào cung cấp nguồn năng lượng chính (tinh bột) cho não bộ hoạt động minh mẫn khi ôn thi cuối kỳ?",
+      "options": [
+        "A. Nước lọc đun sôi để nguội",
+        "B. Muối tinh khiết",
+        "C. Dầu ô liu",
+        "D. Cơm, bánh mì nguyên cám, khoai lang, yến mạch"
+      ],
+      "correctIndex": 3,
+      "explanation": "Tinh bột phức hợp từ gạo, khoai, ngũ cốc nguyên hạt giải phóng năng lượng bền bỉ cho trí não!"
+    },
+    {
+      "id": "NU_28",
+      "question": "Món ăn nhẹ buổi chiều mùa đông nào vừa ấm áp, ít dầu mỡ lại giàu đạm thực vật cực tốt cho sinh viên?",
+      "options": [
+        "A. Một bát tào phớ nóng hoặc ly sữa đậu nành ấm",
+        "B. Một đĩa khoai tây chiên ngập dầu",
+        "C. Một cốc đá bào siro",
+        "D. Ba gói bim bim cay"
+      ],
+      "correctIndex": 0,
+      "explanation": "Đậu nành giàu đạm thực vật và isoflavone – ấm bụng, nhẹ nhàng mà lại cực kỳ tiết kiệm!"
+    },
+    {
+      "id": "NU_29",
+      "question": "Thói quen nào khi đi siêu thị mua đồ chuẩn bị tiệc Giáng sinh giúp bạn chọn được thực phẩm tươi ngon nhất?",
+      "options": [
+        "A. Chọn rau củ tươi màu tự nhiên, thịt cá có nguồn gốc rõ ràng và bảo quản lạnh chuẩn",
+        "B. Chỉ chọn đồ giảm giá hết hạn trong ngày",
+        "C. Để thịt tươi ngoài cốp xe cả ngày",
+        "D. Mua thực phẩm có bao bì rách hở"
+      ],
+      "correctIndex": 0,
+      "explanation": "Thực phẩm tươi sạch ngay từ khâu đi chợ là bước đầu tiên cho một bữa tiệc Noel ngon miệng và an toàn!"
+    },
+    {
+      "id": "NU_30",
+      "question": "Uống một cốc nước ấm vào buổi sáng ngay sau khi thức dậy mùa đông mang lại lợi ích gì?",
+      "options": [
+        "A. Gây buồn ngủ trở lại ngay lập tức",
+        "B. Làm cơ thể lạnh buốt hơn",
+        "C. Đánh thức hệ tiêu hóa, bù nước sau giấc ngủ và làm ấm cơ thể",
+        "D. Làm mất hết năng lượng bữa sáng"
+      ],
+      "correctIndex": 2,
+      "explanation": "Một ly nước ấm buổi sáng là thói quen siêu đơn giản giúp cơ thể khởi động nhẹ nhàng và khỏe khoắn!"
+    },
+    {
+      "id": "NU_31",
+      "question": "Món bánh ngọt Giáng sinh nổi tiếng của nước Ý có hình dáng cao như chiếc vòm, bên trong trộn nho khô và vỏ cam sấy gọi là gì?",
+      "options": [
+        "A. Bánh cuốn Thanh Trì",
+        "B. Bánh xèo miền Tây",
+        "C. Bánh bèo chén",
+        "D. Bánh Panettone"
+      ],
+      "correctIndex": 3,
+      "explanation": "Panettone mềm xốp, thơm lừng hương bơ và trái cây sấy là biểu tượng Giáng sinh trứ danh của nước Ý!"
+    },
+    {
+      "id": "NU_32",
+      "question": "Để tránh lãng phí thức ăn sau tiệc Noel (Zero Food Waste), cách thông minh nhất khi bày biện bàn tiệc là gì?",
+      "options": [
+        "A. Đổ chung mọi món thừa vào một chỗ",
+        "B. Gọi thật nhiều món chỉ để chụp ảnh",
+        "C. Lấy lượng thức ăn vừa đủ ăn, hết lại lấy thêm",
+        "D. Múc đầy ắp đĩa rồi bỏ thừa lại một nửa"
+      ],
+      "correctIndex": 2,
+      "explanation": "Lấy vừa đủ ăn vừa giúp bạn giữ dáng mùa lễ hội, vừa thể hiện sự trân trọng thực phẩm và môi trường!"
+    },
+    {
+      "id": "NU_33",
+      "question": "Gia vị quen thuộc màu vàng cam thường dùng để pha trà ấm hoặc nấu ăn mùa đông, nổi tiếng với đặc tính chống viêm tự nhiên là gì?",
+      "options": [
+        "A. Bột ngọt",
+        "B. Phẩm màu công nghiệp",
+        "C. Nghệ (Curcumin) và Gừng",
+        "D. Đường kính trắng"
+      ],
+      "correctIndex": 2,
+      "explanation": "Trà nghệ mật ong hay trà gừng ấm đều là 'thức uống vàng' cho cổ họng và dạ dày mùa lạnh!"
+    },
+    {
+      "id": "NU_34",
+      "question": "Khi đọc bảng thành phần dinh dưỡng (Nutrition Facts) trên hộp bánh kẹo Noel, thành phần nào đứng ở vị trí đầu tiên?",
+      "options": [
+        "A. Thành phần ít nhất trong sản phẩm",
+        "B. Thành phần chiếm tỷ lệ khối lượng nhiều nhất trong sản phẩm",
+        "C. Tên nhà in bao bì",
+        "D. Số điện thoại người giao hàng"
+      ],
+      "correctIndex": 1,
+      "explanation": "Nguyên liệu nào nhiều nhất luôn được liệt kê đầu tiên – mẹo nhỏ giúp bạn soi xem bánh có quá nhiều đường hay không!"
+    },
+    {
+      "id": "NU_35",
+      "question": "Bữa ăn cân bằng theo 'Đĩa dinh dưỡng lành mạnh' thường khuyến khích rau củ và trái cây chiếm khoảng bao nhiêu diện tích đĩa ăn?",
+      "options": [
+        "A. Không cần có chút rau nào",
+        "B. Chỉ một cọng ngò trang trí",
+        "C. Khoảng một nửa (1/2) đĩa ăn",
+        "D. 100% toàn bộ đĩa chỉ có thịt mỡ"
+      ],
+      "correctIndex": 2,
+      "explanation": "1/2 đĩa rau củ trái cây + 1/4 đạm + 1/4 tinh bột là công thức bữa ăn cân đối siêu dễ nhớ!"
+    },
+    {
+      "id": "NU_36",
+      "question": "Loại cá biển nào nổi tiếng giàu axit béo Omega-3 rất tốt cho trí nhớ và đôi mắt của sinh viên mùa ôn thi?",
+      "options": [
+        "A. Cá hồi, cá thu, cá trích",
+        "B. Cá gỗ",
+        "C. Cá chép giấy trang trí",
+        "D. Cá ngựa nhựa đồ chơi"
+      ],
+      "correctIndex": 0,
+      "explanation": "Omega-3 trong các loại cá béo giúp tăng cường chức năng não bộ và bảo vệ sức khỏe tim mạch!"
+    },
+    {
+      "id": "NU_37",
+      "question": "Nếu muốn làm một ly sinh tố 'Xanh Noel' vừa đẹp mắt vừa bổ dưỡng mà không cần cho thêm đường cát, bạn có thể kết hợp nguyên liệu nào?",
+      "options": [
+        "A. Rau muống sống + nước mắm",
+        "B. Chuối chín + rau cải bó xôi (hoặc bơ) + sữa tươi không đường",
+        "C. Dưa chuột + muối ớt",
+        "D. Lá thông thật + nước lọc"
+      ],
+      "correctIndex": 1,
+      "explanation": "Vị ngọt tự nhiên của chuối chín giúp ly sinh tố xanh mướt trở nên thơm ngon mà chẳng cần thêm đường!"
+    },
+    {
+      "id": "NU_38",
+      "question": "Ăn nhiều muối và đồ chế biến sẵn quá mặn trong thời gian dài dễ làm tăng nguy cơ mắc bệnh lý nào nhất?",
+      "options": [
+        "A. Tăng huyết áp và bệnh tim mạch",
+        "B. Chảy máu cam do lạnh",
+        "C. Mọc thêm răng khôn",
+        "D. Cận thị nặng hơn"
+      ],
+      "correctIndex": 0,
+      "explanation": "Giảm muối (ăn nhạt hơn một chút) mỗi ngày là bí quyết vàng để bảo vệ trái tim và mạch máu!"
+    },
+    {
+      "id": "NU_39",
+      "question": "Thực phẩm lên men tự nhiên quen thuộc nào giúp bổ sung lợi khuẩn (Probiotics) cho đường ruột khỏe mạnh sau những bữa tiệc nhiều đạm?",
+      "options": [
+        "A. Nước tăng lực có ga",
+        "B. Sữa chua ăn hoặc sữa chua uống",
+        "C. Kẹo mút nhiều màu",
+        "D. Bánh quy bơ"
+      ],
+      "correctIndex": 1,
+      "explanation": "Sữa chua cung cấp hàng tỷ lợi khuẩn giúp hệ tiêu hóa hoạt động trơn tru và nhẹ bụng hơn!"
+    },
+    {
+      "id": "NU_40",
+      "question": "Khi đi dã ngoại hoặc tham gia sự kiện ngoài trời cả ngày dịp Noel, mang theo loại đồ ăn nhẹ nào gọn gàng, sạch sẽ và bổ dưỡng nhất?",
+      "options": [
+        "A. Chuối, táo, các loại hạt rang và chai nước lọc",
+        "B. Kem ốc quế dễ chảy",
+        "C. Nồi lẩu đang sôi",
+        "D. Bánh kem 3 tầng"
+      ],
+      "correctIndex": 0,
+      "explanation": "Trái cây nguyên vỏ như chuối, quýt và các loại hạt cực kỳ tiện mang theo, nạp năng lượng sạch mọi lúc!"
     }
   ],
   "medical-lab": [
@@ -363,6 +843,246 @@
       ],
       "correctIndex": 0,
       "explanation": "Rửa tay sạch sẽ luôn là thói quen bảo vệ sức khỏe đơn giản mà hiệu quả nhất."
+    },
+    {
+      "id": "ML_21",
+      "question": "Trong máu người, loại tế bào nào đóng vai trò như 'chiến binh miễn dịch' giúp cơ thể chống lại vi khuẩn và virus gây bệnh?",
+      "options": [
+        "A. Tế bào bạch cầu",
+        "B. Tiểu cầu",
+        "C. Tế bào biểu bì tóc",
+        "D. Tế bào hồng cầu"
+      ],
+      "correctIndex": 0,
+      "explanation": "Bạch cầu là đội quân bảo vệ cơ thể – khi bị nhiễm trùng, số lượng bạch cầu thường tăng lên để chiến đấu!"
+    },
+    {
+      "id": "ML_22",
+      "question": "Thành phần nào trong máu giúp hình thành cục máu đông để cầm máu nhanh chóng khi bạn vô tình bị đứt tay?",
+      "options": [
+        "A. Nước cất",
+        "B. Hồng cầu",
+        "C. Tiểu cầu",
+        "D. Khí oxy"
+      ],
+      "correctIndex": 2,
+      "explanation": "Tiểu cầu lập tức tập trung đến vết thương để 'vá' lại mạch máu, ngăn không cho máu chảy thêm!"
+    },
+    {
+      "id": "ML_23",
+      "question": "Dung dịch sát khuẩn quen thuộc thường dùng để lau sạch vùng da trước khi lấy máu xét nghiệm là gì?",
+      "options": [
+        "A. Cồn y tế 70 độ (hoặc dung dịch sát khuẩn chuyên dụng)",
+        "B. Nước đường pha loãng",
+        "C. Dầu ăn thực vật",
+        "D. Nước hoa xịt phòng"
+      ],
+      "correctIndex": 0,
+      "explanation": "Cồn 70 độ sát khuẩn hiệu quả vùng da lấy mẫu, đảm bảo vô trùng trước khi chích kim!"
+    },
+    {
+      "id": "ML_24",
+      "question": "Dây cao su mềm mà kỹ thuật viên thường buộc nhẹ vào bắp tay trước khi lấy máu tĩnh mạch gọi là dây gì?",
+      "options": [
+        "A. Dây ruy-băng gói quà",
+        "B. Dây nhảy thể dục",
+        "C. Dây buộc tóc",
+        "D. Dây garo"
+      ],
+      "correctIndex": 3,
+      "explanation": "Dây garo giúp tĩnh mạch nổi rõ hơn để kỹ thuật viên lấy máu nhẹ nhàng, nhanh chóng và ít đau nhất!"
+    },
+    {
+      "id": "ML_25",
+      "question": "Khi làm xét nghiệm nước tiểu tổng quát, loại mẫu nước tiểu nào thường được bác sĩ khuyến khích lấy để cho kết quả phản ánh rõ nhất?",
+      "options": [
+        "A. Nước tiểu pha thêm nước lọc",
+        "B. Nước tiểu để qua 3 ngày ngoài nắng",
+        "C. Nước tiểu giữa dòng vào buổi sáng sớm",
+        "D. Nước trà xanh"
+      ],
+      "correctIndex": 2,
+      "explanation": "Lấy mẫu giữa dòng vào cốc vô trùng giúp tránh tạp chất bên ngoài và phản ánh chính xác các chỉ số!"
+    },
+    {
+      "id": "ML_26",
+      "question": "Tủ bảo quản chuyên dụng trong phòng xét nghiệm giúp giữ máu, vắc-xin và hóa chất luôn ở nhiệt độ chuẩn gọi là gì?",
+      "options": [
+        "A. Lò vi sóng",
+        "B. Tủ lạnh y tế / Tủ bảo quản sinh phẩm",
+        "C. Tủ quần áo gỗ",
+        "D. Nồi chiên không dầu"
+      ],
+      "correctIndex": 1,
+      "explanation": "Nhiệt độ bảo quản chuẩn xác quyết định trực tiếp đến chất lượng mẫu bệnh phẩm và độ tin cậy của kết quả!"
+    },
+    {
+      "id": "ML_27",
+      "question": "Tại sao sinh viên ngành Kỹ thuật xét nghiệm khi vào phòng thực hành phải buộc tóc gọn gàng và không để móng tay dài?",
+      "options": [
+        "A. Để tiết kiệm dầu gội",
+        "B. Vì quy định thời trang mùa đông",
+        "C. Để đảm bảo an toàn, vệ sinh vô trùng và dễ thao tác đeo găng tay y tế",
+        "D. Để chạy nhanh hơn"
+      ],
+      "correctIndex": 2,
+      "explanation": "Tóc gọn gàng và móng tay cắt ngắn giúp tránh vướng vào thiết bị, hóa chất và không làm rách găng tay y tế!"
+    },
+    {
+      "id": "ML_28",
+      "question": "Xét nghiệm tổng phân tích tế bào máu ngoại vi (công thức máu) thường lấy mẫu từ đâu trên cơ thể?",
+      "options": [
+        "A. Sợi tóc",
+        "B. Móng chân",
+        "C. Nước bọt",
+        "D. Máu tĩnh mạch (thường ở vùng khuỷu tay)"
+      ],
+      "correctIndex": 3,
+      "explanation": "Chỉ cần một lượng nhỏ máu tĩnh mạch là máy phân tích hiện đại đã đếm được hàng loạt chỉ số hồng cầu, bạch cầu, tiểu cầu!"
+    },
+    {
+      "id": "ML_29",
+      "question": "Ký hiệu nguy hiểm sinh học (Biohazard) màu đen trên nền vàng hoặc đỏ thường thấy ở phòng xét nghiệm có ý nghĩa gì?",
+      "options": [
+        "A. Khu vực phát bánh kẹo miễn phí",
+        "B. Lối thoát hiểm sân thượng",
+        "C. Nơi sạc điện thoại công cộng",
+        "D. Cảnh báo vật liệu/chất thải có nguy cơ lây nhiễm sinh học, cần xử lý an toàn"
+      ],
+      "correctIndex": 3,
+      "explanation": "Nhận biết biển báo Biohazard giúp mọi người tuân thủ đúng quy trình an toàn sinh học trong cơ sở y tế!"
+    },
+    {
+      "id": "ML_30",
+      "question": "Sau khi lấy máu xét nghiệm xong, bạn nên dùng bông gòn ấn giữ nhẹ vào vị trí lấy máu trong bao lâu để tránh bầm tím?",
+      "options": [
+        "A. Dùng nước nóng dội trực tiếp ngay",
+        "B. Gãi thật mạnh vào chỗ vừa lấy máu",
+        "C. Khoảng 3–5 phút và không day mạnh vết chích",
+        "D. Tháo bông vứt đi sau 1 giây"
+      ],
+      "correctIndex": 2,
+      "explanation": "Ấn giữ nhẹ nhàng 3–5 phút (không day) giúp vết chích cầm máu gọn đẹp và không để lại vết bầm!"
+    },
+    {
+      "id": "ML_31",
+      "question": "Môi trường lỏng trong suốt màu vàng nhạt chiếm hơn một nửa thể tích máu, chứa nước, protein và các chất dinh dưỡng gọi là gì?",
+      "options": [
+        "A. Huyết tương",
+        "B. Mật ong",
+        "C. Nước muối sinh lý",
+        "D. Dịch vị dạ dày"
+      ],
+      "correctIndex": 0,
+      "explanation": "Huyết tương đóng vai trò vận chuyển tế bào máu, hormone, dinh dưỡng và chất thải đi khắp cơ thể!"
+    },
+    {
+      "id": "ML_32",
+      "question": "Nhóm máu nào được mệnh danh là nhóm máu 'chuyên cho' hồng cầu (có thể truyền hồng cầu khẩn cấp cho các nhóm khác trong hệ ABO)?",
+      "options": [
+        "A. Nhóm máu A",
+        "B. Nhóm máu B",
+        "C. Nhóm máu O (đặc biệt là O Rh-)",
+        "D. Nhóm máu AB"
+      ],
+      "correctIndex": 2,
+      "explanation": "Người mang nhóm máu O luôn được trân trọng trong các đợt hiến máu vì tính ứng dụng cấp cứu cực cao!"
+    },
+    {
+      "id": "ML_33",
+      "question": "Thiết bị tạo nhiệt khô hoặc hơi nước áp suất cao dùng để tiệt trùng dụng cụ phòng thí nghiệm, tiêu diệt hoàn toàn vi khuẩn gọi là gì?",
+      "options": [
+        "A. Bình đun siêu tốc",
+        "B. Nồi hấp tiệt trùng (Autoclave)",
+        "C. Quạt sưởi mini",
+        "D. Máy sấy tóc cầm tay"
+      ],
+      "correctIndex": 1,
+      "explanation": "Nồi hấp tiệt trùng đảm bảo dụng cụ y tế và phòng lab sạch bóng vi sinh vật trước khi sử dụng!"
+    },
+    {
+      "id": "ML_34",
+      "question": "Khi quan sát tiêu bản dưới kính hiển vi, bộ phận nào giúp phóng đại hình ảnh mẫu vật lên gấp hàng trăm đến hàng nghìn lần?",
+      "options": [
+        "A. Chân đế kính",
+        "B. Nút tắt mở đèn",
+        "C. Dây cắm điện",
+        "D. Hệ thống thị kính và vật kính"
+      ],
+      "correctIndex": 3,
+      "explanation": "Sự kết hợp giữa thị kính (10x) và vật kính (4x, 10x, 40x, 100x) mở ra cả thế giới vi mô kỳ diệu!"
+    },
+    {
+      "id": "ML_35",
+      "question": "Xét nghiệm chức năng gan thường kiểm tra hai chỉ số men gan rất quen thuộc trên phiếu kết quả là gì?",
+      "options": [
+        "A. CPU và RAM",
+        "B. AST (GOT) và ALT (GPT)",
+        "C. A4 và A5",
+        "D. Wi-Fi và Bluetooth"
+      ],
+      "correctIndex": 1,
+      "explanation": "AST và ALT là hai 'tín hiệu' quan trọng phản ánh tình trạng sức khỏe của lá gan!"
+    },
+    {
+      "id": "ML_36",
+      "question": "Trong phòng xét nghiệm hóa sinh, nước dùng để pha hóa chất và rửa dụng cụ tinh khiết phải là loại nước nào?",
+      "options": [
+        "A. Nước khoáng có ga",
+        "B. Nước cất / Nước siêu tinh khiết (Deionized water)",
+        "C. Nước máy trực tiếp từ vòi",
+        "D. Nước mưa hứng ngoài sân"
+      ],
+      "correctIndex": 1,
+      "explanation": "Nước cất loại bỏ hoàn toàn ion khoáng và tạp chất để không làm sai lệch phản ứng hóa học!"
+    },
+    {
+      "id": "ML_37",
+      "question": "Thời gian trả kết quả của một bộ test nhanh kháng nguyên (như test cúm, test COVID-19) thông thường mất khoảng bao lâu?",
+      "options": [
+        "A. Khoảng 6 tháng",
+        "B. Khoảng 15 ngày",
+        "C. Chỉ 1 phần nghìn giây",
+        "D. Khoảng 15–20 phút"
+      ],
+      "correctIndex": 3,
+      "explanation": "Test nhanh cho kết quả chỉ sau 15 phút nhờ nguyên lý sắc ký miễn dịch siêu tiện lợi!"
+    },
+    {
+      "id": "ML_38",
+      "question": "Khi phát hiện ống mẫu xét nghiệm bị vỡ hoặc đổ dung dịch trên bàn làm việc phòng lab, sinh viên cần làm gì đầu tiên?",
+      "options": [
+        "A. Báo ngay cho giảng viên/kỹ thuật viên phụ trách và xử lý theo quy trình an toàn",
+        "B. Dùng tay không nhặt mảnh thủy tinh",
+        "C. Bỏ chạy ra khỏi phòng không nói gì",
+        "D. Lấy giấy ăn lau sơ rồi giấu đi"
+      ],
+      "correctIndex": 0,
+      "explanation": "Báo cáo kịp thời và xử lý đúng quy trình giúp đảm bảo an toàn tuyệt đối cho cả phòng thực hành!"
+    },
+    {
+      "id": "ML_39",
+      "question": "Bộ phận nào trong cơ thể hoạt động như 'nhà máy lọc máu' tự nhiên, thải độc tố qua đường nước tiểu?",
+      "options": [
+        "A. Hai quả thận",
+        "B. Lá phổi",
+        "C. Dạ dày",
+        "D. Tuyến nước bọt"
+      ],
+      "correctIndex": 0,
+      "explanation": "Thận lọc hàng trăm lít máu mỗi ngày – nhớ uống đủ nước để giúp thận làm việc nhẹ nhàng nhé!"
+    },
+    {
+      "id": "ML_40",
+      "question": "Đức tính quan trọng hàng đầu của một kỹ thuật viên xét nghiệm y học khi đọc và nhập kết quả cho bệnh nhân là gì?",
+      "options": [
+        "A. Làm càng nhanh càng tốt, sai sửa sau",
+        "B. Cẩn trọng, trung thực và chính xác tuyệt đối",
+        "C. Đoán đại cho tiết kiệm thời gian",
+        "D. Chép kết quả người này sang người kia"
+      ],
+      "correctIndex": 1,
+      "explanation": "Mỗi con số xét nghiệm gắn liền với sức khỏe và phác đồ điều trị của người bệnh nên sự chính xác luôn là số 1!"
     }
   ],
   "rehab": [
@@ -485,6 +1205,246 @@
       ],
       "correctIndex": 0,
       "explanation": "Vận động đều đặn mỗi ngày chính là 'liều thuốc bổ' miễn phí và tuyệt vời nhất cho cơ xương khớp!"
+    },
+    {
+      "id": "RH_21",
+      "question": "Sau một buổi tập thể thao hoặc đi bộ đường dài dịp Noel khiến cơ bắp hơi căng mỏi nhẹ, động tác nào giúp cơ hồi phục nhanh hơn?",
+      "options": [
+        "A. Giãn cơ (Stretching) nhẹ nhàng sau tập",
+        "B. Ngồi gập người bất động ngay lập tức",
+        "C. Uống nước đá thật lạnh",
+        "D. Nâng tạ nặng thêm 30 phút"
+      ],
+      "correctIndex": 0,
+      "explanation": "Giãn cơ sau vận động giúp giảm căng cứng cơ, tăng độ linh hoạt và hạn chế đau nhức ngày hôm sau!"
+    },
+    {
+      "id": "RH_22",
+      "question": "Khi ngồi làm việc hoặc học online trước laptop quá lâu, màn hình nên đặt ở độ cao như thế nào là chuẩn công thái học (Ergonomics)?",
+      "options": [
+        "A. Cạnh trên màn hình ngang tầm mắt, cách mắt khoảng 50–70 cm",
+        "B. Đặt sát cách mũi 10 cm",
+        "C. Đặt lệch hẳn sang bên trái 90 độ",
+        "D. Đặt sát xuống mặt đùi để cúi đầu nhìn"
+      ],
+      "correctIndex": 0,
+      "explanation": "Đặt màn hình ngang tầm mắt giúp cổ luôn thẳng tự nhiên, giảm áp lực lên đốt sống cổ!"
+    },
+    {
+      "id": "RH_23",
+      "question": "Nếu chiếc ghế học bài hơi cao khiến hai bàn chân bạn bị lơ lửng không chạm sàn, giải pháp đơn giản nhất là gì?",
+      "options": [
+        "A. Ngồi khoanh chân lên ghế suốt cả ngày",
+        "B. Đặt thêm một chiếc ghế kê chân nhỏ hoặc hộp cứng dưới chân",
+        "C. Kiễng mũi chân liên tục 4 tiếng",
+        "D. Nằm trượt dài xuống ghế"
+      ],
+      "correctIndex": 1,
+      "explanation": "Bàn chân đặt vững trên mặt phẳng giúp phân tán lực đều qua hông và đùi, giữ lưng thẳng thoải mái!"
+    },
+    {
+      "id": "RH_24",
+      "question": "Dụng cụ tập luyện hình tròn to bằng cao su đàn hồi thường dùng trong phòng tập Phục hồi chức năng để tập thăng bằng và cơ lõi gọi là gì?",
+      "options": [
+        "A. Quả cầu mây",
+        "B. Bóng bowling nặng 7kg",
+        "C. Bóng bay trang trí Noel",
+        "D. Bóng tập Yoga / Bóng trị liệu (Gym Ball)"
+      ],
+      "correctIndex": 3,
+      "explanation": "Bóng trị liệu giúp kích hoạt nhóm cơ lõi (core) và cải thiện khả năng giữ thăng bằng cực kỳ thú vị!"
+    },
+    {
+      "id": "RH_25",
+      "question": "Khi bị chuột rút bắp chân đột ngột lúc đang ngủ đêm đông lạnh, bạn nên xử lý nhanh như thế nào?",
+      "options": [
+        "A. Bật dậy chạy nhảy ngay lập tức",
+        "B. Duỗi thẳng chân và nhẹ nhàng kéo mũi bàn chân hướng về phía đầu gối",
+        "C. Đấm thật mạnh vào bắp chân",
+        "D. Co gập chân thật chặt và giữ cứng"
+      ],
+      "correctIndex": 1,
+      "explanation": "Kéo giãn nhẹ nhàng cơ đang co thắt giúp giải phóng cơn chuột rút nhanh chóng và an toàn!"
+    },
+    {
+      "id": "RH_26",
+      "question": "Dây đàn hồi kháng lực (Resistance Band) nhỏ gọn thường được chuyên viên phục hồi chức năng dùng để làm gì?",
+      "options": [
+        "A. Tập tăng sức mạnh cơ bắp và độ linh hoạt khớp một cách an toàn",
+        "B. Buộc tóc trang trí",
+        "C. Dùng để buộc hàng trên xe máy",
+        "D. Làm dây nhảy qua lửa"
+      ],
+      "correctIndex": 0,
+      "explanation": "Dây kháng lực tạo lực cản êm ái, giúp tập phục hồi cơ khớp hiệu quả ngay tại nhà!"
+    },
+    {
+      "id": "RH_27",
+      "question": "Tư thế ngủ nào được đánh giá là thân thiện với cột sống lưng và cổ nhất?",
+      "options": [
+        "A. Gối đầu lên 3 chiếc gối chồng cao",
+        "B. Ngủ gục mặt xuống bàn học",
+        "C. Nằm ngửa hoặc nằm nghiêng với gối ôm kẹp nhẹ giữa hai đầu gối",
+        "D. Nằm sấp vặn cổ sang một bên suốt đêm"
+      ],
+      "correctIndex": 2,
+      "explanation": "Nằm nghiêng có gối kẹp giữa hai chân giúp giữ khung chậu và cột sống thẳng hàng suốt giấc ngủ!"
+    },
+    {
+      "id": "RH_28",
+      "question": "Khi leo cầu thang bộ tại giảng đường HUPH, cách bước nào giúp bảo vệ khớp gối và giữ thăng bằng tốt nhất?",
+      "options": [
+        "A. Đi giật lùi xuống cầu thang",
+        "B. Nhảy cóc một lần 3–4 bậc thật nhanh",
+        "C. Bước chắc cả bàn chân lên bậc, giữ lưng thẳng và dùng tay vịn nếu cần",
+        "D. Vừa đi cầu thang vừa cúi gằm nhắn tin"
+      ],
+      "correctIndex": 2,
+      "explanation": "Đi cầu thang đúng cách vừa là bài tập tim mạch tuyệt vời vừa bảo vệ khớp gối an toàn!"
+    },
+    {
+      "id": "RH_29",
+      "question": "Hiện tượng tê bì, châm chích ở ngón cái, ngón trỏ và ngón giữa khi dùng chuột máy tính quá nhiều thường liên quan đến hội chứng gì?",
+      "options": [
+        "A. Hội chứng sợ cây thông Noel",
+        "B. Hội chứng ống cổ tay",
+        "C. Hội chứng mỏi mắt do nắng",
+        "D. Hội chứng đau gót chân"
+      ],
+      "correctIndex": 1,
+      "explanation": "Kê cổ tay thẳng hàng với bàn phím và nghỉ giải lao thường xuyên giúp phòng hội chứng ống cổ tay!"
+    },
+    {
+      "id": "RH_30",
+      "question": "Bài tập xoay tròn khớp cổ, khớp vai, khớp hông và cổ chân trước khi vận động có tác dụng chính là gì?",
+      "options": [
+        "A. Chỉ để cho đẹp đội hình",
+        "B. Tiêu hao hết năng lượng trước khi tập",
+        "C. Kích thích tiết dịch khớp, làm trơn và tăng biên độ vận động của khớp",
+        "D. Làm khớp bị khô hơn"
+      ],
+      "correctIndex": 2,
+      "explanation": "Dịch khớp hoạt động như 'dầu bôi trơn' tự nhiên – khởi động kỹ giúp khớp vận hành trơn tru!"
+    },
+    {
+      "id": "RH_31",
+      "question": "Mục tiêu nhân văn cốt lõi của ngành Kỹ thuật phục hồi chức năng là giúp người bệnh điều gì?",
+      "options": [
+        "A. Thay thế hoàn toàn việc ăn uống",
+        "B. Chỉ nằm nghỉ một chỗ không bao giờ vận động",
+        "C. Chỉ tập luyện cho vận động viên Olympic",
+        "D. Khôi phục khả năng vận động, tự lập sinh hoạt và hòa nhập cuộc sống tốt nhất"
+      ],
+      "correctIndex": 3,
+      "explanation": "Phục hồi chức năng giúp người bệnh tìm lại niềm vui tự chủ trong từng bước đi, từng cử động hằng ngày!"
+    },
+    {
+      "id": "RH_32",
+      "question": "Khi phải đứng nấu ăn hoặc rửa bát chuẩn bị tiệc Noel lâu một chỗ, mẹo nhỏ nào giúp giảm mỏi thắt lưng?",
+      "options": [
+        "A. Đứng ưỡn bụng ra phía trước thật mạnh",
+        "B. Đứng kiễng gót cả hai chân",
+        "C. Đặt một bục nhỏ thấp dưới bàn để luân phiên gác nhẹ một chân lên",
+        "D. Cúi gập lưng 90 độ suốt 1 tiếng"
+      ],
+      "correctIndex": 2,
+      "explanation": "Luân phiên kê cao một chân giúp giảm độ võng cột sống thắt lưng và đỡ mỏi lưng rõ rệt!"
+    },
+    {
+      "id": "RH_33",
+      "question": "Tập hít thở bằng cơ hoành (hít vào bụng phình nhẹ, thở ra bụng xẹp xuống) mang lại lợi ích gì cho cơ thể?",
+      "options": [
+        "A. Làm phổi nhỏ lại",
+        "B. Chỉ dùng khi đi bơi lặn",
+        "C. Gây tức ngực khó thở",
+        "D. Tăng lượng oxy trao đổi, giảm căng thẳng và hỗ trợ phục hồi hô hấp"
+      ],
+      "correctIndex": 3,
+      "explanation": "Thở cơ hoành là kỹ thuật vàng trong phục hồi chức năng hô hấp và thư giãn thần kinh!"
+    },
+    {
+      "id": "RH_34",
+      "question": "Nếu bạn thấy một người cao tuổi ở nhà bắt đầu đi lại chậm chạp, bước ngắn và dễ vấp, việc cải tạo không gian sống nào rất hữu ích?",
+      "options": [
+        "A. Tắt bớt đèn hành lang cho tiết kiệm điện",
+        "B. Trải thêm nhiều tấm thảm nhỏ dễ trượt",
+        "C. Đặt đồ đạc chắn ngang lối đi",
+        "D. Lắp thêm thanh tay vịn ở nhà vệ sinh/cầu thang và dọn gọn dây điện, thảm trơn"
+      ],
+      "correctIndex": 3,
+      "explanation": "Môi trường sống an toàn, đủ ánh sáng và có tay vịn giúp giảm đáng kể nguy cơ té ngã ở người lớn tuổi!"
+    },
+    {
+      "id": "RH_35",
+      "question": "Khi đi xe buýt hoặc đứng trên tàu điện đông người dịp Giáng sinh, tư thế đứng nào giúp bạn giữ thăng bằng vững vàng nhất?",
+      "options": [
+        "A. Đứng hai chân rộng bằng vai, hơi chùng nhẹ đầu gối và nắm chắc tay vịn",
+        "B. Đứng chụm sát hai chân và khóa cứng gối",
+        "C. Đứng bằng một chân không cần bám",
+        "D. Ngả người hoàn toàn vào người bên cạnh"
+      ],
+      "correctIndex": 0,
+      "explanation": "Mở rộng chân để bằng vai giúp hạ thấp trọng tâm, giữ thăng bằng cực vững khi xe phanh gấp!"
+    },
+    {
+      "id": "RH_36",
+      "question": "Trong vật lý trị liệu, phương pháp sử dụng ánh sáng đèn hồng ngoại chiếu ấm vùng cơ đau nhức nhằm mục đích gì?",
+      "options": [
+        "A. Nhuộm nâu da",
+        "B. Làm ấm mô cơ, tăng tuần hoàn máu tại chỗ và giảm đau mỏi cơ",
+        "C. Chụp X-quang kiểm tra xương gãy",
+        "D. Làm đông lạnh vùng da"
+      ],
+      "correctIndex": 1,
+      "explanation": "Nhiệt trị liệu bằng đèn hồng ngoại giúp thư giãn cơ co thắt rất dễ chịu dưới sự hướng dẫn của chuyên viên!"
+    },
+    {
+      "id": "RH_37",
+      "question": "Thói quen mặc quần áo quá chật hoặc đi tất quá bó sát cổ chân trong mùa đông có thể gây bất lợi gì?",
+      "options": [
+        "A. Giúp máu chảy nhanh gấp đôi",
+        "B. Giúp chạy marathon không mệt",
+        "C. Cản trở lưu thông máu ngoại vi, dễ gây tê lạnh bàn chân",
+        "D. Làm chân cao thêm"
+      ],
+      "correctIndex": 2,
+      "explanation": "Trang phục ấm áp nhưng vừa vặn thoải mái giúp máu lưu thông tốt đến tận đầu ngón tay, ngón chân!"
+    },
+    {
+      "id": "RH_38",
+      "question": "Sau một ngày học tập căng thẳng, động tác 'tư thế em bé' (Child's Pose) trong Yoga – quỳ gối, cúi người vươn dài hai tay về trước – giúp kéo giãn vùng nào?",
+      "options": [
+        "A. Chỉ luyện cơ hàm",
+        "B. Vùng cơ lưng, vai và hông, giúp thư giãn cột sống cực kỳ dễ chịu",
+        "C. Làm căng cứng cơ cổ",
+        "D. Chỉ kéo giãn ngón út bàn chân"
+      ],
+      "correctIndex": 1,
+      "explanation": "Đây là động tác thư giãn quốc dân giúp giải tỏa áp lực dọc theo toàn bộ cột sống chỉ sau 1 phút!"
+    },
+    {
+      "id": "RH_39",
+      "question": "Khi dùng điện thoại bằng một tay quá lâu để nhắn tin chúc Noel, ngón tay nào dễ bị mỏi và đau gân nhất?",
+      "options": [
+        "A. Ngón tay cái",
+        "B. Ngón áp út",
+        "C. Ngón trỏ bàn tay còn lại",
+        "D. Ngón chân cái"
+      ],
+      "correctIndex": 0,
+      "explanation": "Hãy dùng cả hai tay hoặc tính năng nhập liệu bằng giọng nói để ngón cái được nghỉ ngơi nhé!"
+    },
+    {
+      "id": "RH_40",
+      "question": "Nguyên tắc quan trọng khi bắt đầu tập luyện thể dục trở lại sau một thời gian dài nghỉ ngơi là gì?",
+      "options": [
+        "A. Bỏ qua bước khởi động cho tiết kiệm thời gian",
+        "B. Tập hết sức ngay ngày đầu tiên cho bù lại",
+        "C. Tập xuyên đêm không cần ngủ",
+        "D. Tập từ nhẹ đến nặng, từ chậm đến nhanh để cơ thể thích nghi dần"
+      ],
+      "correctIndex": 3,
+      "explanation": "Tăng tiến từ từ giúp hệ cơ xương khớp và tim mạch thích nghi an toàn, bền vững!"
     }
   ],
   "public-health": [
@@ -607,6 +1567,246 @@
       ],
       "correctIndex": 0,
       "explanation": "Tiêm vắc-xin là lá chắn chủ động giúp bạn và người thân đón một mùa Giáng sinh thật khỏe mạnh."
+    },
+    {
+      "id": "PH_21",
+      "question": "Bộ Y tế thường khuyến cáo người dân rửa tay bằng xà phòng theo quy trình chuẩn gồm mấy bước?",
+      "options": [
+        "A. 12 bước nhảy",
+        "B. 1 bước nhúng nước lạnh",
+        "C. 2 bước vẩy tay cho khô",
+        "D. 6 bước rửa tay thường quy"
+      ],
+      "correctIndex": 3,
+      "explanation": "6 bước rửa tay trong ít nhất 20–30 giây giúp làm sạch cả lòng bàn tay, mu bàn tay, kẽ ngón và đầu ngón tay!"
+    },
+    {
+      "id": "PH_22",
+      "question": "Khi đi ăn hàng quán dịp Giáng sinh, tiêu chí đơn giản nào giúp bạn nhận biết quán ăn đảm bảo vệ sinh an toàn thực phẩm?",
+      "options": [
+        "A. Nhân viên dùng tay trần bốc thức ăn chín",
+        "B. Thức ăn bày sát mặt đường đầy khói bụi",
+        "C. Quán sạch sẽ, thức ăn có tủ kính che đậy bụi bẩn/ruồi nhặng, nhân viên gọn gàng",
+        "D. Nước rửa bát đọng vũng ngay bàn ăn"
+      ],
+      "correctIndex": 2,
+      "explanation": "Chọn hàng quán sạch sẽ, che đậy kỹ càng giúp bảo vệ chiếc bụng khỏe suốt mùa lễ hội!"
+    },
+    {
+      "id": "PH_23",
+      "question": "Bệnh truyền nhiễm đường tiêu hóa nào dễ bùng phát nếu ăn thực phẩm ôi thiu, hải sản tái sống hoặc uống nước chưa đun sôi?",
+      "options": [
+        "A. Cận thị học đường",
+        "B. Gãy xương cẳng tay",
+        "C. Tiêu chảy cấp / Ngộ độc thực phẩm",
+        "D. Viêm khớp gối"
+      ],
+      "correctIndex": 2,
+      "explanation": "'Ăn chín, uống sôi' luôn là nguyên tắc vàng đơn giản mà cực kỳ hiệu quả của Y tế công cộng!"
+    },
+    {
+      "id": "PH_24",
+      "question": "Để bảo vệ đôi mắt cho sinh viên thường xuyên học tập với máy tính và điện thoại, quy tắc nghỉ ngơi '20-20-20' nghĩa là gì?",
+      "options": [
+        "A. Ngồi nhìn màn hình 20 tiếng liên tục",
+        "B. Cứ 20 phút nhìn màn hình, nhìn xa 20 feet (~6 mét) trong ít nhất 20 giây",
+        "C. Giảm độ sáng về 0% trong 20 ngày",
+        "D. Chớp mắt 20 lần rồi ngủ 20 tiếng"
+      ],
+      "correctIndex": 1,
+      "explanation": "Quy tắc 20-20-20 giúp cơ mắt được thư giãn, giảm mỏi mắt và khô mắt rõ rệt!"
+    },
+    {
+      "id": "PH_25",
+      "question": "Trong các lễ hội pháo hoa hoặc đốt nến trang trí đêm Giáng sinh, hành động nào giúp phòng ngừa tai nạn bỏng và cháy nổ?",
+      "options": [
+        "A. Để trẻ nhỏ tự chơi bật lửa một mình",
+        "B. Cầm pháo sáng chĩa vào người bên cạnh",
+        "C. Đặt nến đang cháy ngay dưới cành thông khô",
+        "D. Giữ khoảng cách an toàn, đặt nến xa rèm vải/cây thông nhựa và không tự ý đốt pháo nổ trái phép"
+      ],
+      "correctIndex": 3,
+      "explanation": "An toàn phòng cháy chữa cháy giúp đêm Giáng sinh trọn vẹn niềm vui và bình an cho mọi nhà!"
+    },
+    {
+      "id": "PH_26",
+      "question": "Việc phân loại rác tại nguồn (rác tái chế, rác hữu cơ, rác còn lại) tại trường học và khu dân cư mang lại lợi ích gì cho sức khỏe cộng đồng?",
+      "options": [
+        "A. Chỉ để tốn thêm túi đựng",
+        "B. Không có tác dụng gì",
+        "C. Làm thùng rác nặng hơn",
+        "D. Giảm ô nhiễm môi trường, tiết kiệm tài nguyên và hạn chế nguồn lây bệnh"
+      ],
+      "correctIndex": 3,
+      "explanation": "Môi trường xanh – sạch – đẹp chính là nền tảng vững chắc cho sức khỏe của cả cộng đồng!"
+    },
+    {
+      "id": "PH_27",
+      "question": "Khi thời tiết chuyển mùa lạnh đột ngột dịp cuối năm, nhóm đối tượng nào trong gia đình cần được đặc biệt chú ý giữ ấm và theo dõi sức khỏe?",
+      "options": [
+        "A. Chỉ những người đang mặc áo đỏ",
+        "B. Người cao tuổi, trẻ nhỏ và người có bệnh nền mạn tính (tim mạch, hô hấp)",
+        "C. Chỉ những người thích ăn kem",
+        "D. Không ai cần chú ý cả"
+      ],
+      "correctIndex": 1,
+      "explanation": "Người già và trẻ nhỏ có khả năng điều hòa thân nhiệt kém hơn nên rất cần được quan tâm giữ ấm!"
+    },
+    {
+      "id": "PH_28",
+      "question": "Sử dụng thuốc kháng sinh thế nào là đúng và giúp phòng chống tình trạng 'kháng kháng sinh' nguy hiểm?",
+      "options": [
+        "A. Tự ra hiệu thuốc mua kháng sinh mỗi khi hắt hơi sổ mũi nhẹ",
+        "B. Thấy đỡ mệt là tự ý bỏ thuốc giữa chừng",
+        "C. Dùng chung đơn thuốc kháng sinh của người khác",
+        "D. Chỉ dùng khi có đơn chỉ định của bác sĩ, uống đủ liều và đúng thời gian"
+      ],
+      "correctIndex": 3,
+      "explanation": "Không tự ý dùng kháng sinh bừa bãi là cách mỗi người góp phần bảo vệ hiệu quả thuốc chữa bệnh cho tương lai!"
+    },
+    {
+      "id": "PH_29",
+      "question": "Tổ chức Y tế Thế giới (WHO) khuyến nghị người trưởng thành nên duy trì vận động thể lực mức độ vừa phải ít nhất bao nhiêu phút mỗi tuần?",
+      "options": [
+        "A. 150 tiếng mỗi tuần",
+        "B. Ít nhất 150 phút mỗi tuần (khoảng 30 phút/ngày, 5 ngày/tuần)",
+        "C. Không cần vận động chút nào",
+        "D. Chỉ cần 5 phút mỗi tháng"
+      ],
+      "correctIndex": 1,
+      "explanation": "Chỉ 30 phút đi bộ nhanh, đạp xe hay tập thể dục mỗi ngày đã giúp giảm hẳn nguy cơ bệnh tim mạch, tiểu đường!"
+    },
+    {
+      "id": "PH_30",
+      "question": "Khi tham gia giao thông buổi tối mùa đông có sương mù, người đi bộ hoặc đạp xe nên mặc trang phục màu gì để các phương tiện khác dễ nhìn thấy?",
+      "options": [
+        "A. Trang phục sáng màu (trắng, vàng, cam) hoặc có dải phản quang",
+        "B. Trang phục đen tuyền từ đầu đến chân",
+        "C. Áo tàng hình hòa vào bóng tối",
+        "D. Màu xám sẫm trùng màu mặt đường"
+      ],
+      "correctIndex": 0,
+      "explanation": "Trang phục sáng màu giúp tài xế nhận diện bạn từ xa dễ dàng hơn, đảm bảo an toàn giao thông ban đêm!"
+    },
+    {
+      "id": "PH_31",
+      "question": "Hành động đơn giản nào giúp phòng tránh sâu răng và các bệnh răng miệng sau những bữa tiệc bánh kẹo Giáng sinh?",
+      "options": [
+        "A. Ăn kẹo xong đi ngủ luôn không cần đánh răng",
+        "B. Dùng răng để cắn mở nắp chai nước ngọt",
+        "C. Chỉ đánh răng vào ngày lễ",
+        "D. Đánh răng ít nhất 2 lần/ngày bằng kem đánh răng có Fluor và súc miệng sau khi ăn ngọt"
+      ],
+      "correctIndex": 3,
+      "explanation": "Chăm sóc răng miệng đều đặn giúp bạn luôn tự tin nở nụ cười rạng rỡ trong mọi bức ảnh check-in!"
+    },
+    {
+      "id": "PH_32",
+      "question": "Bệnh dại là bệnh truyền nhiễm cực kỳ nguy hiểm; nếu không may bị chó hoặc mèo cào/cắn, việc đầu tiên cần làm ngay lập tức là gì?",
+      "options": [
+        "A. Băng kín lại và mặc kệ không đi khám",
+        "B. Rửa kỹ vết thương dưới vòi nước sạch với xà phòng trong 15 phút và đến cơ sở y tế tiêm phòng",
+        "C. Chờ 1 tháng sau xem có sao không",
+        "D. Đắp lá cây hoặc ớt bột lên vết thương"
+      ],
+      "correctIndex": 1,
+      "explanation": "Rửa sạch vết thương bằng xà phòng và tiêm vắc-xin phòng dại kịp thời là biện pháp bảo vệ tính mạng duy nhất!"
+    },
+    {
+      "id": "PH_33",
+      "question": "Tác hại lớn nhất của việc lạm dụng thuốc lá điện tử (Vape/Pod) ở giới trẻ hiện nay là gì?",
+      "options": [
+        "A. Giúp học thuộc bài nhanh hơn",
+        "B. Gây nghiện Nicotine, tổn thương phổi, tim mạch và ảnh hưởng não bộ đang phát triển",
+        "C. Giúp phổi khỏe và thơm hơn",
+        "D. Hoàn toàn chỉ là hơi nước vô hại"
+      ],
+      "correctIndex": 1,
+      "explanation": "Thuốc lá điện tử chứa Nicotine và nhiều hóa chất độc hại – nói KHÔNG để bảo vệ lá phổi xanh của bạn!"
+    },
+    {
+      "id": "PH_34",
+      "question": "Nguồn nước sinh hoạt bị ô nhiễm hoặc không đảm bảo vệ sinh dễ gây ra những vấn đề sức khỏe nào cho cộng đồng?",
+      "options": [
+        "A. Giúp tóc mọc nhanh hơn",
+        "B. Tăng cường thị lực ban đêm",
+        "C. Các bệnh đường tiêu hóa, bệnh ngoài da và đau mắt đỏ",
+        "D. Không ảnh hưởng gì tới sức khỏe"
+      ],
+      "correctIndex": 2,
+      "explanation": "Nước sạch và vệ sinh môi trường là một trong những trụ cột quan trọng nhất của Y tế công cộng!"
+    },
+    {
+      "id": "PH_35",
+      "question": "Khi đi du lịch hoặc về quê ăn Tết, đón Giáng sinh bằng ô tô đường dài, thói quen an toàn nào bắt buộc phải thực hiện ngay khi lên xe?",
+      "options": [
+        "A. Thắt dây an toàn đúng quy cách trên suốt hành trình",
+        "B. Ngồi thò đầu ra ngoài cửa sổ",
+        "C. Đứng nhảy múa trên lối đi khi xe đang chạy",
+        "D. Chỉ thắt dây khi thấy cảnh sát giao thông"
+      ],
+      "correctIndex": 0,
+      "explanation": "Dây an toàn giúp giữ chặt cơ thể vào ghế, giảm thiểu chấn thương nghiêm trọng khi xảy ra va chạm!"
+    },
+    {
+      "id": "PH_36",
+      "question": "Chữ 'HUPH' viết tắt của Trường Đại học Y tế Công cộng trong tiếng Anh có nghĩa là gì?",
+      "options": [
+        "A. Happy University of Party & Holiday",
+        "B. Healthy University of People & Home",
+        "C. Hanoi University of Public Health",
+        "D. Hanoi Union of Pharmacy & Hospital"
+      ],
+      "correctIndex": 2,
+      "explanation": "Hanoi University of Public Health – ngôi trường đào tạo những cán bộ y tế vì sức khỏe cộng đồng!"
+    },
+    {
+      "id": "PH_37",
+      "question": "Để phòng ngừa cận thị học đường ở học sinh, sinh viên, điều kiện ánh sáng góc học tập nào là phù hợp nhất?",
+      "options": [
+        "A. Đủ ánh sáng tự nhiên hoặc đèn học chiếu sáng đều, không gây chói hay sấp bóng",
+        "B. Tắt hết đèn chỉ dùng ánh sáng màn hình điện thoại",
+        "C. Ngồi học trong bóng tối hoàn toàn",
+        "D. Đặt đèn chiếu thẳng trực tiếp vào mắt"
+      ],
+      "correctIndex": 0,
+      "explanation": "Ánh sáng học tập hợp lý giúp bảo vệ thị lực và giảm căng thẳng thần kinh khi đọc sách!"
+    },
+    {
+      "id": "PH_38",
+      "question": "Khi nghe tin có dịch bệnh truyền nhiễm lưu hành tại địa phương, nguồn thông tin nào đáng tin cậy nhất để cập nhật khuyến cáo phòng bệnh?",
+      "options": [
+        "A. Cổng thông tin Bộ Y tế, WHO, CDC và cơ quan y tế chính thống",
+        "B. Lời tiên tri trên mạng",
+        "C. Các bài đăng giật gân bán hàng online",
+        "D. Tin đồn truyền miệng chưa kiểm chứng"
+      ],
+      "correctIndex": 0,
+      "explanation": "Tiếp nhận thông tin y tế từ nguồn chính thống giúp cộng đồng phòng bệnh bình tĩnh và hiệu quả!"
+    },
+    {
+      "id": "PH_39",
+      "question": "Thực hành '3 không' với túi ni-lông và đồ nhựa dùng một lần trong sự kiện Giáng sinh góp phần bảo vệ điều gì?",
+      "options": [
+        "A. Chỉ để trang trí cho lạ",
+        "B. Làm sự kiện thiếu đồ đựng",
+        "C. Giảm rác thải nhựa, bảo vệ hệ sinh thái và sức khỏe con người khỏi vi nhựa",
+        "D. Không liên quan gì tới môi trường"
+      ],
+      "correctIndex": 2,
+      "explanation": "Mang theo bình nước cá nhân và túi vải Tote HUPH là hành động xanh cực kỳ thiết thực!"
+    },
+    {
+      "id": "PH_40",
+      "question": "Sức khỏe theo định nghĩa nổi tiếng của Tổ chức Y tế Thế giới (WHO) bao gồm sự thoải mái toàn diện về những mặt nào?",
+      "options": [
+        "A. Cả thể chất, tinh thần và xã hội (không chỉ là không có bệnh tật)",
+        "B. Chỉ cần cơ bắp to khỏe là đủ",
+        "C. Chỉ cần không bị cảm cúm",
+        "D. Chỉ cần ăn thật nhiều"
+      ],
+      "correctIndex": 0,
+      "explanation": "Khỏe thể chất, vui tinh thần và gắn kết xã hội tốt đẹp chính là trạng thái sức khỏe trọn vẹn nhất!"
     }
   ],
   "social-work": [
@@ -729,6 +1929,246 @@
       ],
       "correctIndex": 0,
       "explanation": "Đồng hành và hỗ trợ các nhóm yếu thế trong xã hội chính là trái tim của ngành Công tác xã hội."
+    },
+    {
+      "id": "SW_21",
+      "question": "Kỹ năng 'đặt mình vào vị trí của người khác để hiểu được cảm xúc và suy nghĩ của họ' trong Công tác xã hội gọi là gì?",
+      "options": [
+        "A. Sự phán xét",
+        "B. Sự thờ ơ",
+        "C. Sự thấu cảm (Empathy)",
+        "D. Sự thương hại"
+      ],
+      "correctIndex": 2,
+      "explanation": "Thấu cảm khác với thương hại – thấu cảm là đồng hành bình đẳng và tôn trọng cảm xúc của người đối diện!"
+    },
+    {
+      "id": "SW_22",
+      "question": "Khi một người bạn gặp khó khăn tâm lý tìm đến chia sẻ, nguyên tắc đạo đức quan trọng hàng đầu của người làm Công tác xã hội là gì?",
+      "options": [
+        "A. Bảo mật thông tin cá nhân và câu chuyện của thân chủ/bạn bè",
+        "B. Ghi âm bí mật rồi phát tán",
+        "C. Kể lại cho người khác làm chuyện phiếm",
+        "D. Đăng ngay lên nhóm chat để mọi người bàn tán"
+      ],
+      "correctIndex": 0,
+      "explanation": "Sự tin tưởng chỉ được xây dựng khi câu chuyện riêng tư của người chia sẻ luôn được giữ kín an toàn!"
+    },
+    {
+      "id": "SW_23",
+      "question": "Nếu thấy một em nhỏ bị lạc bố mẹ giữa quảng trường đông người đêm Giáng sinh, cách hỗ trợ an toàn và đúng đắn nhất là gì?",
+      "options": [
+        "A. Dắt bé đi lung tung khắp phố tự tìm",
+        "B. Trấn an bé, đứng tại chỗ dễ nhìn và liên hệ ngay lực lượng bảo vệ, công an hoặc BTC sự kiện",
+        "C. Chụp ảnh đăng mạng rồi bỏ đi",
+        "D. Bỏ mặc bé đứng khóc một mình"
+      ],
+      "correctIndex": 1,
+      "explanation": "Nhờ lực lượng chức năng hoặc loa thông báo của Ban Tổ Chức là cách nhanh và an toàn nhất để bé sớm gặp lại bố mẹ!"
+    },
+    {
+      "id": "SW_24",
+      "question": "Trong các hoạt động tình nguyện cộng đồng, tinh thần 'Trao cần câu hơn trao xâu cá' mang ý nghĩa sâu sắc gì?",
+      "options": [
+        "A. Cho quà một lần rồi không quan tâm nữa",
+        "B. Hỗ trợ kiến thức, kỹ năng và cơ hội để người yếu thế tự lực vươn lên bền vững",
+        "C. Chỉ đi câu cá vào ngày nghỉ",
+        "D. Làm thay toàn bộ mọi việc của họ"
+      ],
+      "correctIndex": 1,
+      "explanation": "Trao quyền và nâng cao năng lực tự lập là mục tiêu cốt lõi, bền vững nhất của Công tác xã hội hiện đại!"
+    },
+    {
+      "id": "SW_25",
+      "question": "Khi giao tiếp với người lớn tuổi trong viện dưỡng lão dịp thăm hỏi Giáng sinh, thái độ và cách nói chuyện nào phù hợp nhất?",
+      "options": [
+        "A. Lễ phép, nói rõ ràng, tốc độ vừa phải, kiên nhẫn lắng nghe và mỉm cười ấm áp",
+        "B. Cắm mặt vào điện thoại suốt buổi thăm",
+        "C. Ngắt lời các cụ vì thấy kể chuyện dài",
+        "D. Nói quá nhanh và dùng toàn tiếng lóng mạng xã hội"
+      ],
+      "correctIndex": 0,
+      "explanation": "Với người cao tuổi, sự kiên nhẫn lắng nghe và thái độ kính trọng chính là món quà quý giá nhất!"
+    },
+    {
+      "id": "SW_26",
+      "question": "Nếu phát hiện một bạn học sinh/sinh viên có dấu hiệu bị bạo lực học đường hoặc cô lập kéo dài, hành động tích cực nào giúp ích cho bạn ấy?",
+      "options": [
+        "A. Chê bạn ấy không biết tự bảo vệ mình",
+        "B. Giả vờ như không biết gì",
+        "C. Quay clip cổ vũ cho đám đông",
+        "D. Lắng nghe, đồng hành cùng bạn và kết nối với thầy cô, phòng tham vấn tâm lý hoặc gia đình"
+      ],
+      "correctIndex": 3,
+      "explanation": "Kết nối đúng nguồn lực hỗ trợ chuyên nghiệp giúp bảo vệ an toàn và sức khỏe tinh thần cho người bị hại!"
+    },
+    {
+      "id": "SW_27",
+      "question": "Trong một lớp học có sinh viên đến từ nhiều vùng miền và dân tộc khác nhau, ứng xử văn minh dịp lễ hội là gì?",
+      "options": [
+        "A. Chỉ chơi theo nhóm phân biệt vùng miền",
+        "B. Tôn trọng sự đa dạng văn hóa, phong tục và bình đẳng với tất cả mọi người",
+        "C. Chế giễu giọng nói hoặc phong tục quê hương bạn",
+        "D. Ép buộc bạn phải giống hệt mình"
+      ],
+      "correctIndex": 1,
+      "explanation": "Tôn trọng sự đa dạng tạo nên một môi trường đại học cởi mở, đoàn kết và giàu bản sắc!"
+    },
+    {
+      "id": "SW_28",
+      "question": "Khi viết bài truyền thông kêu gọi quyên góp thiện nguyện mùa đông, cách đưa thông tin nào thể hiện sự minh bạch và uy tín?",
+      "options": [
+        "A. Công khai rõ mục đích, kế hoạch trao tặng và cập nhật đầy đủ danh sách thu – chi sau chương trình",
+        "B. Không cần báo cáo lại sau khi nhận tiền",
+        "C. Giữ kín toàn bộ thông tin tài khoản và kết quả",
+        "D. Dùng hình ảnh cắt ghép sai sự thật"
+      ],
+      "correctIndex": 0,
+      "explanation": "Minh bạch và trách nhiệm giải trình giữ trọn niềm tin của cộng đồng dành cho các hoạt động thiện nguyện!"
+    },
+    {
+      "id": "SW_29",
+      "question": "Một lời khen ngợi chân thành dành cho nỗ lực của bạn bè trong nhóm dự án Giáng sinh có tác động tích cực như thế nào?",
+      "options": [
+        "A. Không có tác dụng gì cả",
+        "B. Khiến nhóm làm việc chậm lại",
+        "C. Tăng động lực, sự tự tin và gắn kết tinh thần đồng đội",
+        "D. Làm bạn ấy kiêu ngạo ngay lập tức"
+      ],
+      "correctIndex": 2,
+      "explanation": "Ghi nhận đúng lúc giúp mọi người cảm thấy công sức của mình được trân trọng và thêm hào hứng cống hiến!"
+    },
+    {
+      "id": "SW_30",
+      "question": "Khi sử dụng mạng xã hội trong mùa lễ hội, quy tắc ứng xử nào giúp xây dựng môi trường mạng tích cực, lành mạnh?",
+      "options": [
+        "A. Đăng ảnh người khác khi chưa được đồng ý",
+        "B. Chia sẻ tin giả gây hoang mang",
+        "C. Suy nghĩ kỹ trước khi bình luận, lan tỏa thông tin tích cực và tôn trọng người khác",
+        "D. Thả bình luận tiêu cực, công kích người lạ cho vui"
+      ],
+      "correctIndex": 2,
+      "explanation": "Mỗi bình luận tử tế trên mạng xã hội cũng là một hành động công tác xã hội đầy ý nghĩa trong kỷ nguyên số!"
+    },
+    {
+      "id": "SW_31",
+      "question": "Nếu bạn muốn tham gia hoạt động tình nguyện nhưng điều kiện tài chính sinh viên còn hạn hẹp, bạn vẫn có thể đóng góp bằng cách nào?",
+      "options": [
+        "A. Phải vay nợ để đi làm từ thiện",
+        "B. Đóng góp thời gian, công sức, kỹ năng tổ chức, truyền thông hoặc dạy học miễn phí",
+        "C. Chỉ đứng ngoài cổ vũ",
+        "D. Không thể tham gia bất kỳ hoạt động nào"
+      ],
+      "correctIndex": 1,
+      "explanation": "Thời gian, trí tuệ và nhiệt huyết tuổi trẻ đôi khi còn quý giá hơn cả vật chất!"
+    },
+    {
+      "id": "SW_32",
+      "question": "Khi trò chuyện với người khiếm thính (người điếc) trong một sự kiện cộng đồng, cách giao tiếp tinh tế nhất là gì?",
+      "options": [
+        "A. Bỏ đi ngay vì ngại giao tiếp",
+        "B. Hét thật to vào tai họ",
+        "C. Quay lưng lại khi đang nói chuyện",
+        "D. Giữ giao tiếp bằng mắt, biểu cảm khuôn mặt thân thiện, nói rõ khẩu hình hoặc viết chữ/ngôn ngữ ký hiệu"
+      ],
+      "correctIndex": 3,
+      "explanation": "Sự kiên nhẫn và tinh tế trong giao tiếp xóa nhòa mọi rào cản giữa con người với con người!"
+    },
+    {
+      "id": "SW_33",
+      "question": "Mục đích của hoạt động 'Tham vấn tâm lý học đường' tại trường đại học là gì?",
+      "options": [
+        "A. Hỗ trợ sinh viên giải tỏa áp lực học tập, định hướng bản thân và vượt qua khó khăn tâm lý",
+        "B. Để chấm điểm rèn luyện thấp hơn",
+        "C. Để công khai bí mật của sinh viên",
+        "D. Chỉ dành cho những người mắc bệnh nặng"
+      ],
+      "correctIndex": 0,
+      "explanation": "Tìm đến chuyên viên tham vấn tâm lý khi căng thẳng là hành động chủ động chăm sóc bản thân rất văn minh!"
+    },
+    {
+      "id": "SW_34",
+      "question": "Đêm Giáng sinh trên xe buýt đông khách, khi thấy một phụ nữ mang thai hoặc người bế em nhỏ bước lên xe, hành động đẹp nhất là gì?",
+      "options": [
+        "A. Nhắm mắt giả vờ ngủ say",
+        "B. Cúi mặt bấm điện thoại coi như không thấy",
+        "C. Chủ động đứng dậy nhường ghế ngồi và hỗ trợ giữ đồ nếu cần",
+        "D. Bảo họ tự đi tìm chỗ khác"
+      ],
+      "correctIndex": 2,
+      "explanation": "Một hành động nhường ghế nhỏ bé nhưng lan tỏa nét đẹp văn hóa thanh lịch của sinh viên HUPH!"
+    },
+    {
+      "id": "SW_35",
+      "question": "Khi tổ chức trò chơi tập thể cho trẻ em vùng cao dịp Giáng sinh, tiêu chí chọn trò chơi nào là phù hợp nhất?",
+      "options": [
+        "A. Trò chơi quá phức tạp toàn thuật ngữ khó",
+        "B. Chỉ chọn 2 bạn chơi, cả lớp ngồi nhìn",
+        "C. Vui nhộn, an toàn, dễ hiểu, không phân biệt thắng thua quá nặng nề để bé nào cũng được hòa nhập",
+        "D. Trò chơi quá nguy hiểm dễ té ngã"
+      ],
+      "correctIndex": 2,
+      "explanation": "Trò chơi hòa nhập giúp mọi đứa trẻ đều cảm thấy mình là một phần quan trọng của niềm vui chung!"
+    },
+    {
+      "id": "SW_36",
+      "question": "Trong gia đình, hành động giản dị nào giúp gắn kết tình cảm giữa các thế hệ trong dịp cuối năm?",
+      "options": [
+        "A. Tranh cãi chuyện cũ suốt bữa ăn",
+        "B. Ăn thật nhanh rồi về phòng đóng kín cửa",
+        "C. Mỗi người cầm một chiếc điện thoại ngồi một góc",
+        "D. Cùng nhau dọn dẹp nhà cửa, nấu bữa cơm ấm cúng và trò chuyện, lắng nghe nhau"
+      ],
+      "correctIndex": 3,
+      "explanation": "Sự hiện diện trọn vẹn bên gia đình chính là món quà Giáng sinh ấm áp nhất!"
+    },
+    {
+      "id": "SW_37",
+      "question": "Khái niệm 'Bình đẳng giới' trong cộng đồng được hiểu đơn giản và đúng đắn nhất là gì?",
+      "options": [
+        "A. Không liên quan đến đời sống hằng ngày",
+        "B. Nam và nữ có vị trí, vai trò ngang nhau, được tạo điều kiện và cơ hội phát triển như nhau",
+        "C. Chỉ ưu tiên một giới duy nhất",
+        "D. Nam và nữ phải làm mọi việc giống hệt nhau về thể lực"
+      ],
+      "correctIndex": 1,
+      "explanation": "Bình đẳng giới giúp mỗi cá nhân được tự do phát huy hết năng lực và ước mơ của mình!"
+    },
+    {
+      "id": "SW_38",
+      "question": "Khi một thành viên trong nhóm tình nguyện mắc sai sót nhỏ khi chuẩn bị quà Noel, trưởng nhóm nên ứng xử như thế nào?",
+      "options": [
+        "A. Bỏ mặc hậu quả không xử lý",
+        "B. Quát mắng và đổ hết lỗi lên đầu bạn ấy",
+        "C. Khai trừ bạn khỏi nhóm ngay lập tức",
+        "D. Bình tĩnh cùng bạn tìm cách khắc phục, động viên tinh thần thay vì trách mắng trước đám đông"
+      ],
+      "correctIndex": 3,
+      "explanation": "Lãnh đạo bằng sự thấu cảm giúp đội nhóm đoàn kết hơn và học hỏi được từ chính sai sót!"
+    },
+    {
+      "id": "SW_39",
+      "question": "Tại sao các chương trình thiện nguyện hiện nay thường khuyến khích tặng đồ dùng học tập, sách vở hoặc hỗ trợ sinh kế cho gia đình khó khăn?",
+      "options": [
+        "A. Vì không ai thích nhận quà khác",
+        "B. Vì sách vở nhẹ hơn bánh kẹo",
+        "C. Chỉ để chụp ảnh cho đẹp",
+        "D. Vì đầu tư cho giáo dục và sinh kế giúp thay đổi tương lai lâu dài cho trẻ em và gia đình"
+      ],
+      "correctIndex": 3,
+      "explanation": "Tri thức và sinh kế bền vững là chiếc chìa khóa mở ra tương lai tươi sáng cho cộng đồng!"
+    },
+    {
+      "id": "SW_40",
+      "question": "Thông điệp đẹp nhất mà sinh viên ngành Công tác xã hội HUPH luôn mang theo trong mọi hoạt động cộng đồng là gì?",
+      "options": [
+        "A. 'Kết nối yêu thương – Thấu cảm sẻ chia – Vì một cộng đồng nhân ái, không ai bị bỏ lại phía sau'",
+        "B. 'Thờ ơ trước khó khăn của người khác'",
+        "C. 'Chỉ giúp đỡ khi có lợi ích riêng'",
+        "D. 'Mạnh ai nấy sống, việc ai nấy làm'"
+      ],
+      "correctIndex": 0,
+      "explanation": "Không ai bị bỏ lại phía sau – đó chính là trái tim ấm áp của ngành Công tác xã hội!"
     }
   ]
 }
