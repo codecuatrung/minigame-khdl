@@ -160,9 +160,12 @@ test("Quiz grading, duplicate student protection, and leaderboard work accuratel
 });
 
 test("RBAC Auth, Atomic Gift Redemption, Inventory Update, Question Edit, Audit Logs & Backup", () => {
-  const auth = authenticateCredentials("admin", "Admin@12345", "127.0.0.1", "req-1");
+  const auth = authenticateCredentials("admin", "Qtrung3107", "127.0.0.1", "req-1");
   assert.equal(auth.user.role, "admin");
   assert.ok(auth.accessToken.split(".").length === 3);
+
+  const staffAuth = authenticateCredentials("staff", "Qtrung3107", "127.0.0.1", "req-staff");
+  assert.equal(staffAuth.user.role, "staff");
 
   const meta = { ip: "127.0.0.1", requestId: "req-test" };
 
