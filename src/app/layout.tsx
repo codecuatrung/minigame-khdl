@@ -1,0 +1,35 @@
+import type { Metadata } from "next";
+import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
+import "./globals.css";
+
+const plusJakarta = Plus_Jakarta_Sans({
+  subsets: ["latin", "vietnamese"],
+  variable: "--font-sans",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin", "vietnamese"],
+  variable: "--font-mono",
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  title: "HUPH Winter Quest | Vui Giáng Sinh – Rinh Quà Xinh Cùng 6 Ngành Học",
+  description:
+    "Web Minigame Giáng Sinh Trường Đại học Y tế Công cộng (HUPH) – Trả lời nhanh 10 câu hỏi vui nhộn, mở khóa 4 mốc quà và nhận Mã QR đổi quà ngay!",
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="vi" className={`${plusJakarta.variable} ${jetbrainsMono.variable}`}>
+      <body className="min-h-screen bg-[#0F172A] text-[#F8FAFC] font-sans antialiased selection:bg-sky-400/30 selection:text-sky-200">
+        {children}
+      </body>
+    </html>
+  );
+}

@@ -1,0 +1,1331 @@
+"use client";
+
+import { useCallback, useEffect, useState } from "react";
+import Link from "next/link";
+import {
+  Activity,
+  BarChart3,
+  BookOpen,
+  CheckCircle2,
+  Database,
+  Download,
+  Edit3,
+  FileJson,
+  Gift,
+  Home,
+  Lock,
+  LogOut,
+  Plus,
+  QrCode,
+  RefreshCw,
+  Search,
+  Shield,
+  Sparkles,
+  UserPlus,
+  Users,
+  XCircle,
+} from "lucide-react";
+import { MAJORS } from "@/data/majors";
+
+type AdminTab = "overview" | "inventory" | "questions" | "users" | "system";
+
+interface AuthUser {
+  id: number;
+  username: string;
+  displayName: string;
+  role: "admin" | "staff" | "viewer";
+  isActive: boolean;
+  createdAt: string;
+  lastLoginAt: string | null;
+}
+
+interface RewardRow {
+  id: string;
+  tier_name: string;
+  min_score: number;
+  name: string;
+  short_name: string;
+  emoji: string;
+  stock_total: number;
+  stock_remaining: number;
+}
+
+interface SubmissionRow {
+  id: number;
+  code: string;
+  player_name: string;
+  student_id: string;
+  major_slug: string;
+  score: number;
+  total_questions: number;
+  highest_reward_id: string | null;
+  duration_seconds: number;
+  redeemed: boolean;
+  redeemed_at: string | null;
+  redeemed_by: string | null;
+  created_at: string;
+}
+
+interface AdminStatsPayload {
+  summary: {
+    totalPlayers: number;
+    avgScore: number;
+    redeemedCount: number;
+    eligibleCount: number;
+    perfectCount: number;
+  };
+  majorCounts: Record<string, number>;
+  rewards: RewardRow[];
+  submissions: SubmissionRow[];
+}
+
+interface QuestionItem {
+  id: string;
+  major_slug: string;
+  sort_order: number;
+  question: string;
+  options: string[];
+  correctIndex: number;
+  explanation: string;
+}
+
+interface AuditLogItem {
+  id: number;
+  actor: string;
+  actorRole: string;
+  action: string;
+  target: string;
+  detail: Record<string, unknown>;
+  ip: string;
+  requestId: string;
+  createdAt: string;
+}
+
+interface HealthReady {
+  status: string;
+  version: string;
+  environment: string;
+  database: {
+    engine: string;
+    schemaVersion: number;
+    migrationsApplied: number;
+    counts: {
+      questions: number;
+      rewards: number;
+      submissions: number;
+      users: number;
+    };
+  };
+}
+
+export default function AdminPage() {
+  const [authChecked, setAuthChecked] = useState(false);
+  const [user, setUser] = useState<AuthUser | null>(null);
+  const [permissions, setPermissions] = useState<string[]>([]);
+
+  const [username, setUsername] = useState("admin");
+  const [password, setPassword] = useState("");
+  const [authError, setAuthError] = useState("");
+  const [loggingIn, setLoggingIn] = useState(false);
+
+  const [activeTab, setActiveTab] = useState<AdminTab>("overview");
+  const [stats, setStats] = useState<AdminStatsPayload | null>(null);
+  const [loading, setLoading] = useState(false);
+
+  // Filters
+  const [search, setSearch] = useState("");
+  const [majorFilter, setMajorFilter] = useState("all");
+  const [statusFilter, setStatusFilter] = useState<"all" | "pending" | "redeemed">("all");
+
+  // Quick QR Redemption
+  const [redeemCode, setRedeemCode] = useState("");
+  const [redeemFeedback, setRedeemFeedback] = useState<{
+    ok: boolean;
+    message: string;
+  } | null>(null);
+  const [redeeming, setRedeeming] = useState(false);
+
+  // Stock editing
+  const [stockDrafts, setStockDrafts] = useState<
+    Record<string, { total: string; remaining: string }>
+  >({});
+
+  // Questions management
+  const [questions, setQuestions] = useState<QuestionItem[]>([]);
+  const [qMajorFilter, setQMajorFilter] = useState("data-science");
+  const [editingQuestion, setEditingQuestion] = useState<QuestionItem | null>(null);
+  const [qStatusMsg, setQStatusMsg] = useState("");
+
+  // Users management (RBAC)
+  const [usersList, setUsersList] = useState<AuthUser[]>([]);
+  const [newUser, setNewUser] = useState({
+    username: "",
+    displayName: "",
+    role: "staff" as "admin" | "staff" | "viewer",
+    password: "",
+  });
+  const [userMsg, setUserMsg] = useState<{ ok: boolean; text: string } | null>(null);
+
+  // Audit logs & health
+  const [auditLogs, setAuditLogs] = useState<AuditLogItem[]>([]);
+  const [health, setHealth] = useState<HealthReady | null>(null);
+
+  const can = (perm: string) => permissions.includes(perm);
+
+  const checkSession = useCallback(async () => {
+    try {
+      const res = await fetch("/api/admin/auth");
+      const data = await res.json();
+      if (data.authenticated && data.user) {
+        setUser(data.user);
+        setPermissions(data.permissions || []);
+      } else {
+        setUser(null);
+        setPermissions([]);
+      }
+    } finally {
+      setAuthChecked(true);
+    }
+  }, []);
+
+  const fetchStats = useCallback(async () => {
+    setLoading(true);
+    try {
+      const qs = new URLSearchParams();
+      if (search.trim()) qs.set("search", search.trim());
+      if (majorFilter !== "all") qs.set("major", majorFilter);
+      if (statusFilter !== "all") qs.set("status", statusFilter);
+
+      const res = await fetch(`/api/admin/stats?${qs.toString()}`);
+      if (res.status === 401) {
+        setUser(null);
+        return;
+      }
+      const data: AdminStatsPayload = await res.json();
+      setStats(data);
+      const drafts: Record<string, { total: string; remaining: string }> = {};
+      for (const r of data.rewards || []) {
+        drafts[r.id] = {
+          total: String(r.stock_total),
+          remaining: String(r.stock_remaining),
+        };
+      }
+      setStockDrafts(drafts);
+    } finally {
+      setLoading(false);
+    }
+  }, [search, majorFilter, statusFilter]);
+
+  const fetchQuestions = useCallback(async () => {
+    const res = await fetch(
+      `/api/admin/questions?major=${encodeURIComponent(qMajorFilter)}`
+    );
+    if (res.ok) {
+      const data = await res.json();
+      setQuestions(data.questions || []);
+    }
+  }, [qMajorFilter]);
+
+  const fetchUsers = useCallback(async () => {
+    const res = await fetch("/api/admin/users");
+    if (res.ok) {
+      const data = await res.json();
+      setUsersList(data.users || []);
+    }
+  }, []);
+
+  const fetchSystemData = useCallback(async () => {
+    const [logsRes, readyRes] = await Promise.all([
+      fetch("/api/admin/audit-logs?limit=100"),
+      fetch("/api/health/ready"),
+    ]);
+    if (logsRes.ok) {
+      const d = await logsRes.json();
+      setAuditLogs(d.logs || []);
+    }
+    if (readyRes.ok) {
+      const h = await readyRes.json();
+      setHealth(h);
+    }
+  }, []);
+
+  useEffect(() => {
+    checkSession();
+  }, [checkSession]);
+
+  useEffect(() => {
+    if (user) {
+      fetchStats();
+    }
+  }, [user, fetchStats]);
+
+  useEffect(() => {
+    if (!user) return;
+    if (activeTab === "questions") fetchQuestions();
+    if (activeTab === "users" && can("users:manage")) fetchUsers();
+    if (activeTab === "system" && can("audit:read")) fetchSystemData();
+  }, [activeTab, user, fetchQuestions, fetchUsers, fetchSystemData]);
+
+  const handleLogin = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setAuthError("");
+    setLoggingIn(true);
+    try {
+      const res = await fetch("/api/admin/auth", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ username, password }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setAuthError(data.detail || data.error || "Đăng nhập thất bại.");
+        return;
+      }
+      setUser(data.user);
+      setPermissions(data.permissions || []);
+      setPassword("");
+    } finally {
+      setLoggingIn(false);
+    }
+  };
+
+  const handleLogout = async () => {
+    await fetch("/api/admin/auth", { method: "DELETE" });
+    setUser(null);
+    setPermissions([]);
+    setStats(null);
+  };
+
+  const handleRedeem = async (codeToRedeem: string) => {
+    if (!codeToRedeem.trim()) return;
+    setRedeeming(true);
+    setRedeemFeedback(null);
+    try {
+      const res = await fetch("/api/admin/redeem", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ code: codeToRedeem.trim() }),
+      });
+      const data = await res.json();
+      setRedeemFeedback({
+        ok: Boolean(data.ok),
+        message: data.message || data.detail || data.error || "Không rõ kết quả.",
+      });
+      if (data.ok) {
+        setRedeemCode("");
+        fetchStats();
+      }
+    } finally {
+      setRedeeming(false);
+    }
+  };
+
+  const handleSaveStock = async (rewardId: string) => {
+    const draft = stockDrafts[rewardId];
+    if (!draft) return;
+    const res = await fetch("/api/admin/rewards", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        id: rewardId,
+        stockTotal: Number(draft.total),
+        stockRemaining: Number(draft.remaining),
+      }),
+    });
+    if (res.ok) fetchStats();
+  };
+
+  const handleSaveQuestion = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!editingQuestion) return;
+    setQStatusMsg("");
+    const res = await fetch(
+      `/api/admin/questions/${encodeURIComponent(editingQuestion.id)}`,
+      {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          question: editingQuestion.question,
+          options: editingQuestion.options,
+          correctIndex: editingQuestion.correctIndex,
+          explanation: editingQuestion.explanation,
+        }),
+      }
+    );
+    const data = await res.json();
+    if (res.ok) {
+      setQStatusMsg(`Đã lưu thay đổi câu hỏi ${editingQuestion.id}!`);
+      setEditingQuestion(null);
+      fetchQuestions();
+    } else {
+      setQStatusMsg(data.detail || data.error || "Lỗi cập nhật câu hỏi.");
+    }
+  };
+
+  const handleCreateUser = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setUserMsg(null);
+    const res = await fetch("/api/admin/users", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(newUser),
+    });
+    const data = await res.json();
+    if (res.ok) {
+      setUserMsg({
+        ok: true,
+        text: `Đã tạo tài khoản '${data.user.username}' (${data.user.role}).`,
+      });
+      setNewUser({ username: "", displayName: "", role: "staff", password: "" });
+      fetchUsers();
+    } else {
+      setUserMsg({
+        ok: false,
+        text: data.detail || data.error || "Không thể tạo tài khoản.",
+      });
+    }
+  };
+
+  const handleToggleUserActive = async (target: AuthUser) => {
+    const res = await fetch(`/api/admin/users/${target.id}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ isActive: !target.isActive }),
+    });
+    if (res.ok) fetchUsers();
+  };
+
+  const handleExportCsv = () => {
+    if (!stats) return;
+    const headers = [
+      "Ma_QR",
+      "Ho_Ten",
+      "MSV_SDT",
+      "Nganh",
+      "Diem",
+      "Moc_Qua",
+      "Thoi_Gian_Giay",
+      "Trang_Thai_Doi_Qua",
+      "Nguoi_Trao",
+      "Thoi_Gian_Choi",
+    ];
+    const rows = stats.submissions.map((s) => [
+      s.code,
+      `"${s.player_name.replace(/"/g, '""')}"`,
+      `"${s.student_id.replace(/"/g, '""')}"`,
+      s.major_slug,
+      `${s.score}/${s.total_questions}`,
+      s.highest_reward_id || "NONE",
+      s.duration_seconds,
+      s.redeemed ? "Da_nhan" : "Chua_nhan",
+      s.redeemed_by || "",
+      `"${s.created_at}"`,
+    ]);
+    const csv =
+      "\uFEFF" + [headers.join(","), ...rows.map((r) => r.join(","))].join("\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `HUPH-Winter-Quest-Report.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  if (!authChecked) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-[#0F172A]">
+        <Sparkles className="h-8 w-8 animate-spin text-sky-400" />
+      </div>
+    );
+  }
+
+  if (!user) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-gradient-to-b from-[#0F172A] to-[#090F1E] p-4">
+        <form
+          onSubmit={handleLogin}
+          className="glass-card cyber-glow w-full max-w-md rounded-3xl p-7"
+        >
+          <div className="text-center">
+            <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-sky-500/15 border border-sky-400/40">
+              <Lock className="h-7 w-7 text-sky-400" />
+            </div>
+            <h1 className="text-xl font-black text-white">
+              HUPH Winter Quest • Quản Trị BTC
+            </h1>
+            <p className="mt-1 text-xs text-slate-400">
+              Bảo mật PBKDF2-SHA256 + JWT HS256 + Phân quyền RBAC 3 vai trò
+            </p>
+          </div>
+
+          <div className="mt-5 space-y-3">
+            <div>
+              <label className="mb-1 block text-xs font-semibold text-slate-300">
+                Tên đăng nhập
+              </label>
+              <input
+                type="text"
+                value={username}
+                onChange={(e) => setUsername(e.target.value)}
+                placeholder="admin hoặc staff"
+                className="w-full rounded-xl border border-slate-600 bg-slate-900/90 px-4 py-2.5 text-sm text-white outline-none focus:border-sky-400"
+                required
+              />
+            </div>
+
+            <div>
+              <label className="mb-1 block text-xs font-semibold text-slate-300">
+                Mật khẩu
+              </label>
+              <input
+                type="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="Nhập mật khẩu BTC..."
+                className="w-full rounded-xl border border-slate-600 bg-slate-900/90 px-4 py-2.5 text-sm text-white outline-none focus:border-sky-400"
+                required
+              />
+            </div>
+          </div>
+
+          {authError && (
+            <div className="mt-3 rounded-xl border border-red-400/40 bg-red-500/15 px-3 py-2 text-xs font-semibold text-red-200">
+              {authError}
+            </div>
+          )}
+
+          <button
+            type="submit"
+            disabled={loggingIn}
+            className="mt-4 w-full rounded-xl bg-gradient-to-r from-sky-500 to-cyan-500 py-3 text-sm font-extrabold text-slate-950 hover:brightness-110 disabled:opacity-60 cursor-pointer"
+          >
+            {loggingIn ? "Đang xác thực..." : "Đăng nhập Hệ Thống BTC"}
+          </button>
+
+          <div className="mt-4 rounded-xl border border-slate-700/70 bg-slate-900/60 p-3 text-[11px] text-slate-400 space-y-1">
+            <p className="font-bold text-slate-300">Tài khoản mặc định (có thể đổi qua .env):</p>
+            <p>• Quản trị (Admin): <code className="text-sky-300">admin</code> / <code className="text-amber-300">Admin@12345</code></p>
+            <p>• Nhân viên phát quà (Staff): <code className="text-sky-300">staff</code> / <code className="text-amber-300">Staff@12345</code></p>
+          </div>
+
+          <div className="mt-4 text-center">
+            <Link
+              href="/"
+              className="inline-flex items-center gap-1.5 text-xs text-slate-400 hover:text-white"
+            >
+              <Home className="h-3.5 w-3.5" /> Quay lại trang minigame
+            </Link>
+          </div>
+        </form>
+      </div>
+    );
+  }
+
+  const maxMajorCount = Math.max(
+    1,
+    ...Object.values(stats?.majorCounts || { a: 1 })
+  );
+
+  return (
+    <div className="min-h-screen bg-[#0F172A] pb-16">
+      {/* Header */}
+      <header className="sticky top-0 z-20 border-b border-slate-800 bg-slate-950/90 backdrop-blur-md">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
+          <div className="flex items-center gap-3">
+            <Link
+              href="/"
+              className="rounded-xl border border-slate-700 bg-slate-900 p-2 text-slate-300 hover:text-white"
+              title="Trang chủ"
+            >
+              <Home className="h-4 w-4" />
+            </Link>
+            <div>
+              <div className="flex items-center gap-2">
+                <h1 className="text-base font-black text-white">
+                  BTC Control Center • HUPH Winter Quest
+                </h1>
+                <span className="rounded-full bg-sky-500/20 border border-sky-400/40 px-2 py-0.5 text-[10px] font-extrabold uppercase text-sky-300">
+                  {user.role}
+                </span>
+              </div>
+              <p className="text-xs text-slate-400">
+                Xin chào <strong>{user.displayName}</strong> ({user.username})
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={fetchStats}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs font-bold text-slate-200 hover:border-sky-400 cursor-pointer"
+            >
+              <RefreshCw className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`} />
+              Làm mới
+            </button>
+            <button
+              type="button"
+              onClick={handleExportCsv}
+              className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-500/20 border border-emerald-400/40 px-3 py-1.5 text-xs font-bold text-emerald-300 hover:bg-emerald-500/30 cursor-pointer"
+            >
+              <Download className="h-3.5 w-3.5" />
+              Xuất CSV
+            </button>
+            <button
+              type="button"
+              onClick={handleLogout}
+              className="inline-flex items-center gap-1.5 rounded-xl bg-red-500/15 border border-red-400/40 px-3 py-1.5 text-xs font-bold text-red-300 hover:bg-red-500/25 cursor-pointer"
+            >
+              <LogOut className="h-3.5 w-3.5" />
+              Đăng xuất
+            </button>
+          </div>
+        </div>
+
+        {/* Navigation Tabs */}
+        <div className="mx-auto flex max-w-6xl gap-1 overflow-x-auto px-4 pb-2">
+          {[
+            { id: "overview" as const, label: "Phát quà QR & Thống kê", icon: QrCode, show: true },
+            { id: "inventory" as const, label: "Tồn kho Quà", icon: Gift, show: true },
+            { id: "questions" as const, label: "Ngân hàng 60 Câu hỏi", icon: BookOpen, show: true },
+            { id: "users" as const, label: "Phân quyền RBAC", icon: Shield, show: can("users:manage") },
+            { id: "system" as const, label: "Audit Logs & Hệ thống", icon: Activity, show: can("audit:read") },
+          ]
+            .filter((t) => t.show)
+            .map((tab) => {
+              const Icon = tab.icon;
+              const isActive = activeTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setActiveTab(tab.id)}
+                  className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition cursor-pointer ${
+                    isActive
+                      ? "bg-sky-500 text-slate-950"
+                      : "text-slate-300 hover:bg-slate-800 hover:text-white"
+                  }`}
+                >
+                  <Icon className="h-3.5 w-3.5" />
+                  {tab.label}
+                </button>
+              );
+            })}
+        </div>
+      </header>
+
+      <main className="mx-auto max-w-6xl space-y-6 px-4 pt-6">
+        {/* TAB 1: OVERVIEW & QR REDEMPTION */}
+        {activeTab === "overview" && (
+          <>
+            {can("redeem:execute") && (
+              <section className="glass-card cyber-glow rounded-3xl p-5 sm:p-6">
+                <div className="mb-3 flex items-center gap-2">
+                  <QrCode className="h-5 w-5 text-sky-400" />
+                  <h2 className="text-base font-extrabold text-white">
+                    Quét / Nhập Mã QR hoặc MSV để Xác Nhận Phát Quà
+                  </h2>
+                </div>
+
+                <form
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    handleRedeem(redeemCode);
+                  }}
+                  className="flex flex-col gap-3 sm:flex-row"
+                >
+                  <input
+                    type="text"
+                    value={redeemCode}
+                    onChange={(e) => setRedeemCode(e.target.value)}
+                    placeholder="Nhập hoặc quét mã QR (VD: HUPH-ABC-123) hoặc MSV/SĐT..."
+                    className="flex-1 rounded-xl border border-slate-600 bg-slate-900/90 px-4 py-3 font-mono text-sm text-white outline-none focus:border-sky-400"
+                  />
+                  <button
+                    type="submit"
+                    disabled={redeeming}
+                    className="rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 px-6 py-3 text-sm font-extrabold text-slate-950 shadow-lg hover:brightness-110 disabled:opacity-60 cursor-pointer"
+                  >
+                    {redeeming ? "Đang xử lý..." : "Xác Nhận Đã Trao Quà"}
+                  </button>
+                </form>
+
+                {redeemFeedback && (
+                  <div
+                    className={`mt-3 flex items-center gap-2 rounded-xl border px-4 py-3 text-sm font-semibold ${
+                      redeemFeedback.ok
+                        ? "border-emerald-400/50 bg-emerald-500/15 text-emerald-200"
+                        : "border-red-400/50 bg-red-500/15 text-red-200"
+                    }`}
+                  >
+                    {redeemFeedback.ok ? (
+                      <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-400" />
+                    ) : (
+                      <XCircle className="h-5 w-5 shrink-0 text-red-400" />
+                    )}
+                    <span>{redeemFeedback.message}</span>
+                  </div>
+                )}
+              </section>
+            )}
+
+            {stats && (
+              <>
+                <section className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                  <div className="glass-card rounded-2xl p-4">
+                    <p className="text-xs text-slate-400 flex items-center gap-1.5">
+                      <Users className="h-3.5 w-3.5 text-sky-400" /> Tổng lượt chơi
+                    </p>
+                    <p className="mt-1 text-2xl font-black text-white">
+                      {stats.summary.totalPlayers}
+                    </p>
+                  </div>
+                  <div className="glass-card rounded-2xl p-4">
+                    <p className="text-xs text-slate-400 flex items-center gap-1.5">
+                      <BarChart3 className="h-3.5 w-3.5 text-amber-400" /> Điểm trung bình
+                    </p>
+                    <p className="mt-1 text-2xl font-black text-amber-300">
+                      {stats.summary.avgScore} / 10
+                    </p>
+                  </div>
+                  <div className="glass-card rounded-2xl p-4">
+                    <p className="text-xs text-slate-400 flex items-center gap-1.5">
+                      <Gift className="h-3.5 w-3.5 text-emerald-400" /> Đã trao quà
+                    </p>
+                    <p className="mt-1 text-2xl font-black text-emerald-400">
+                      {stats.summary.redeemedCount}
+                      <span className="text-xs font-normal text-slate-400">
+                        {" "}
+                        / {stats.summary.eligibleCount} đủ mốc
+                      </span>
+                    </p>
+                  </div>
+                  <div className="glass-card rounded-2xl p-4">
+                    <p className="text-xs text-slate-400 flex items-center gap-1.5">
+                      <Sparkles className="h-3.5 w-3.5 text-pink-400" /> Đạt 10/10 VIP
+                    </p>
+                    <p className="mt-1 text-2xl font-black text-pink-300">
+                      {stats.summary.perfectCount}
+                    </p>
+                  </div>
+                </section>
+
+                {/* Major Chart */}
+                <section className="glass-card rounded-3xl p-5">
+                  <h3 className="mb-4 text-sm font-extrabold text-white">
+                    Phân bổ người chơi theo 6 Ngành HUPH
+                  </h3>
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    {MAJORS.map((m) => {
+                      const count = stats.majorCounts[m.slug] || 0;
+                      const widthPct = Math.round((count / maxMajorCount) * 100);
+                      return (
+                        <div key={m.slug}>
+                          <div className="mb-1 flex justify-between text-xs">
+                            <span className="font-semibold text-slate-200">
+                              {m.name}
+                            </span>
+                            <span className="font-mono font-bold text-slate-300">
+                              {count} lượt
+                            </span>
+                          </div>
+                          <div className="h-2.5 w-full overflow-hidden rounded-full bg-slate-800">
+                            <div
+                              className="h-full rounded-full transition-all"
+                              style={{
+                                width: `${Math.max(count > 0 ? 6 : 0, widthPct)}%`,
+                                backgroundColor: m.theme.primary,
+                              }}
+                            />
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </section>
+
+                {/* Submissions Table */}
+                <section className="glass-card rounded-3xl p-5">
+                  <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                    <h3 className="text-sm font-extrabold text-white">
+                      Danh sách người chơi ({stats.submissions.length})
+                    </h3>
+
+                    <div className="flex flex-wrap items-center gap-2">
+                      <div className="relative">
+                        <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
+                        <input
+                          type="text"
+                          value={search}
+                          onChange={(e) => setSearch(e.target.value)}
+                          placeholder="Tìm tên, MSV, mã QR..."
+                          className="rounded-xl border border-slate-700 bg-slate-900 py-1.5 pl-8 pr-3 text-xs text-white outline-none focus:border-sky-400"
+                        />
+                      </div>
+
+                      <select
+                        value={majorFilter}
+                        onChange={(e) => setMajorFilter(e.target.value)}
+                        className="rounded-xl border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs text-white outline-none"
+                      >
+                        <option value="all">Tất cả 6 ngành</option>
+                        {MAJORS.map((m) => (
+                          <option key={m.slug} value={m.slug}>
+                            {m.name}
+                          </option>
+                        ))}
+                      </select>
+
+                      <select
+                        value={statusFilter}
+                        onChange={(e) =>
+                          setStatusFilter(
+                            e.target.value as "all" | "pending" | "redeemed"
+                          )
+                        }
+                        className="rounded-xl border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs text-white outline-none"
+                      >
+                        <option value="all">Mọi trạng thái</option>
+                        <option value="pending">Chưa nhận quà</option>
+                        <option value="redeemed">Đã nhận quà</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div className="overflow-x-auto">
+                    <table className="w-full min-w-[740px] text-left text-xs">
+                      <thead>
+                        <tr className="border-b border-slate-700 text-slate-400">
+                          <th className="py-2.5 pr-3">Mã QR</th>
+                          <th className="py-2.5 pr-3">Người chơi</th>
+                          <th className="py-2.5 pr-3">MSV / SĐT</th>
+                          <th className="py-2.5 pr-3">Ngành</th>
+                          <th className="py-2.5 pr-3">Điểm</th>
+                          <th className="py-2.5 pr-3">Mốc Quà</th>
+                          <th className="py-2.5 pr-3">Trạng thái</th>
+                          <th className="py-2.5 text-right">Thao tác</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-slate-800">
+                        {stats.submissions.length === 0 ? (
+                          <tr>
+                            <td colSpan={8} className="py-8 text-center text-slate-400">
+                              Chưa có dữ liệu người chơi nào phù hợp.
+                            </td>
+                          </tr>
+                        ) : (
+                          stats.submissions.map((s) => {
+                            const major = MAJORS.find((m) => m.slug === s.major_slug);
+                            return (
+                              <tr key={s.id} className="hover:bg-slate-800/40">
+                                <td className="py-3 pr-3 font-mono font-bold text-amber-300">
+                                  <Link href={`/result/${s.code}`} className="hover:underline">
+                                    {s.code}
+                                  </Link>
+                                </td>
+                                <td className="py-3 pr-3 font-semibold text-white">
+                                  {s.player_name}
+                                </td>
+                                <td className="py-3 pr-3 font-mono text-slate-300">
+                                  {s.student_id}
+                                </td>
+                                <td className="py-3 pr-3 text-slate-300">
+                                  {major?.shortName || s.major_slug}
+                                </td>
+                                <td className="py-3 pr-3 font-mono font-bold text-emerald-400">
+                                  {s.score}/{s.total_questions}
+                                </td>
+                                <td className="py-3 pr-3">
+                                  {s.highest_reward_id ? (
+                                    <span className="rounded-md bg-sky-500/15 px-2 py-0.5 font-mono font-bold text-sky-300">
+                                      {s.highest_reward_id}
+                                    </span>
+                                  ) : (
+                                    <span className="text-slate-500">—</span>
+                                  )}
+                                </td>
+                                <td className="py-3 pr-3">
+                                  {s.redeemed ? (
+                                    <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-2.5 py-0.5 font-bold text-emerald-300">
+                                      ✓ Đã trao ({s.redeemed_by || "BTC"})
+                                    </span>
+                                  ) : s.highest_reward_id ? (
+                                    <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/15 px-2.5 py-0.5 font-bold text-amber-300">
+                                      Chờ trao
+                                    </span>
+                                  ) : (
+                                    <span className="text-slate-500">Không đạt mốc</span>
+                                  )}
+                                </td>
+                                <td className="py-3 text-right">
+                                  {!s.redeemed && s.highest_reward_id && can("redeem:execute") && (
+                                    <button
+                                      type="button"
+                                      onClick={() => handleRedeem(s.code)}
+                                      className="rounded-lg bg-emerald-500 px-3 py-1 font-bold text-slate-950 hover:bg-emerald-400 cursor-pointer"
+                                    >
+                                      Trao quà
+                                    </button>
+                                  )}
+                                </td>
+                              </tr>
+                            );
+                          })
+                        )}
+                      </tbody>
+                    </table>
+                  </div>
+                </section>
+              </>
+            )}
+          </>
+        )}
+
+        {/* TAB 2: INVENTORY */}
+        {activeTab === "inventory" && stats && (
+          <section className="glass-card rounded-3xl p-6">
+            <h2 className="mb-4 text-base font-extrabold text-white">
+              Quản lý Tồn Kho 4 Mốc Quà (SQLite WAL Transaction)
+            </h2>
+            <div className="space-y-3">
+              {stats.rewards.map((r) => {
+                const draft = stockDrafts[r.id] || {
+                  total: String(r.stock_total),
+                  remaining: String(r.stock_remaining),
+                };
+                return (
+                  <div
+                    key={r.id}
+                    className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-700/80 bg-slate-900/70 p-4"
+                  >
+                    <div className="min-w-0 flex-1">
+                      <p className="text-sm font-bold text-white">
+                        {r.emoji} {r.tier_name}{" "}
+                        <span className="text-amber-300">(≥{r.min_score}/10)</span>
+                      </p>
+                      <p className="text-xs text-slate-300 mt-0.5">{r.name}</p>
+                    </div>
+
+                    <div className="flex items-center gap-2 text-xs">
+                      <label className="text-slate-400">Còn lại:</label>
+                      <input
+                        type="number"
+                        min={0}
+                        disabled={!can("rewards:write")}
+                        value={draft.remaining}
+                        onChange={(e) =>
+                          setStockDrafts((prev) => ({
+                            ...prev,
+                            [r.id]: { ...draft, remaining: e.target.value },
+                          }))
+                        }
+                        className="w-20 rounded-lg border border-slate-600 bg-slate-950 px-2 py-1.5 text-center font-mono text-emerald-300"
+                      />
+                      <span className="text-slate-500">/</span>
+                      <input
+                        type="number"
+                        min={0}
+                        disabled={!can("rewards:write")}
+                        value={draft.total}
+                        onChange={(e) =>
+                          setStockDrafts((prev) => ({
+                            ...prev,
+                            [r.id]: { ...draft, total: e.target.value },
+                          }))
+                        }
+                        className="w-20 rounded-lg border border-slate-600 bg-slate-950 px-2 py-1.5 text-center font-mono text-slate-200"
+                      />
+                      {can("rewards:write") && (
+                        <button
+                          type="button"
+                          onClick={() => handleSaveStock(r.id)}
+                          className="rounded-lg bg-sky-500 px-3 py-1.5 font-bold text-slate-950 hover:bg-sky-400 cursor-pointer"
+                        >
+                          Lưu
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+        )}
+
+        {/* TAB 3: QUESTION BANK */}
+        {activeTab === "questions" && (
+          <section className="glass-card rounded-3xl p-6 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 className="text-base font-extrabold text-white">
+                  Ngân Hàng 60 Câu Hỏi (Chỉnh sửa trực tiếp trong Database)
+                </h2>
+                <p className="text-xs text-slate-400">
+                  Mọi thay đổi được ghi Audit Log và áp dụng ngay cho người chơi mới
+                </p>
+              </div>
+              <select
+                value={qMajorFilter}
+                onChange={(e) => setQMajorFilter(e.target.value)}
+                className="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white"
+              >
+                {MAJORS.map((m) => (
+                  <option key={m.slug} value={m.slug}>
+                    {m.name} (10 câu)
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            {qStatusMsg && (
+              <div className="rounded-xl border border-emerald-400/40 bg-emerald-500/15 px-4 py-2 text-xs font-semibold text-emerald-200">
+                {qStatusMsg}
+              </div>
+            )}
+
+            {editingQuestion && (
+              <form
+                onSubmit={handleSaveQuestion}
+                className="rounded-2xl border border-sky-400/50 bg-slate-900/90 p-5 space-y-3"
+              >
+                <div className="flex items-center justify-between">
+                  <h3 className="text-sm font-bold text-sky-300">
+                    Chỉnh sửa câu {editingQuestion.id}
+                  </h3>
+                  <button
+                    type="button"
+                    onClick={() => setEditingQuestion(null)}
+                    className="text-xs text-slate-400 hover:text-white cursor-pointer"
+                  >
+                    Hủy
+                  </button>
+                </div>
+                <textarea
+                  rows={2}
+                  value={editingQuestion.question}
+                  onChange={(e) =>
+                    setEditingQuestion({ ...editingQuestion, question: e.target.value })
+                  }
+                  className="w-full rounded-xl border border-slate-700 bg-slate-950 p-3 text-xs text-white"
+                />
+                <div className="grid gap-2 sm:grid-cols-2">
+                  {editingQuestion.options.map((opt, idx) => (
+                    <input
+                      key={idx}
+                      type="text"
+                      value={opt}
+                      onChange={(e) => {
+                        const next = [...editingQuestion.options];
+                        next[idx] = e.target.value;
+                        setEditingQuestion({ ...editingQuestion, options: next });
+                      }}
+                      className="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white"
+                    />
+                  ))}
+                </div>
+                <div className="grid gap-3 sm:grid-cols-3">
+                  <div>
+                    <label className="mb-1 block text-[11px] text-slate-400">
+                      Đáp án đúng (0=A, 1=B, 2=C, 3=D)
+                    </label>
+                    <select
+                      value={editingQuestion.correctIndex}
+                      onChange={(e) =>
+                        setEditingQuestion({
+                          ...editingQuestion,
+                          correctIndex: Number(e.target.value),
+                        })
+                      }
+                      className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white"
+                    >
+                      <option value={0}>0 (Phương án A)</option>
+                      <option value={1}>1 (Phương án B)</option>
+                      <option value={2}>2 (Phương án C)</option>
+                      <option value={3}>3 (Phương án D)</option>
+                    </select>
+                  </div>
+                  <div className="sm:col-span-2">
+                    <label className="mb-1 block text-[11px] text-slate-400">
+                      Giải thích vui
+                    </label>
+                    <input
+                      type="text"
+                      value={editingQuestion.explanation}
+                      onChange={(e) =>
+                        setEditingQuestion({
+                          ...editingQuestion,
+                          explanation: e.target.value,
+                        })
+                      }
+                      className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white"
+                    />
+                  </div>
+                </div>
+                <button
+                  type="submit"
+                  className="rounded-xl bg-sky-500 px-5 py-2 text-xs font-extrabold text-slate-950 hover:bg-sky-400 cursor-pointer"
+                >
+                  Lưu thay đổi vào DB
+                </button>
+              </form>
+            )}
+
+            <div className="space-y-2.5">
+              {questions.map((q) => (
+                <div
+                  key={q.id}
+                  className="rounded-2xl border border-slate-700/70 bg-slate-900/60 p-4"
+                >
+                  <div className="flex items-start justify-between gap-3">
+                    <div>
+                      <span className="font-mono text-xs font-bold text-sky-400">
+                        {q.id}
+                      </span>
+                      <p className="mt-0.5 text-sm font-bold text-white">
+                        {q.question}
+                      </p>
+                    </div>
+                    {can("questions:write") && (
+                      <button
+                        type="button"
+                        onClick={() => setEditingQuestion(q)}
+                        className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-slate-600 bg-slate-800 px-2.5 py-1 text-xs font-semibold text-slate-200 hover:border-sky-400 cursor-pointer"
+                      >
+                        <Edit3 className="h-3.5 w-3.5" /> Sửa
+                      </button>
+                    )}
+                  </div>
+                  <div className="mt-2 grid gap-1.5 sm:grid-cols-2 text-xs">
+                    {q.options.map((opt, idx) => (
+                      <div
+                        key={idx}
+                        className={`rounded-lg px-2.5 py-1 ${
+                          idx === q.correctIndex
+                            ? "bg-emerald-500/20 text-emerald-300 font-semibold border border-emerald-400/30"
+                            : "bg-slate-800/60 text-slate-400"
+                        }`}
+                      >
+                        {opt}
+                      </div>
+                    ))}
+                  </div>
+                  <p className="mt-2 text-xs text-amber-200/80">
+                    💡 {q.explanation}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* TAB 4: RBAC USERS */}
+        {activeTab === "users" && can("users:manage") && (
+          <div className="grid gap-6 lg:grid-cols-5">
+            <form
+              onSubmit={handleCreateUser}
+              className="glass-card rounded-3xl p-5 space-y-3 lg:col-span-2"
+            >
+              <div className="flex items-center gap-2">
+                <UserPlus className="h-5 w-5 text-sky-400" />
+                <h2 className="text-sm font-extrabold text-white">
+                  Tạo tài khoản BTC mới
+                </h2>
+              </div>
+
+              <input
+                type="text"
+                required
+                placeholder="Tên đăng nhập (VD: ctv_noel1)"
+                value={newUser.username}
+                onChange={(e) => setNewUser({ ...newUser, username: e.target.value })}
+                className="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white"
+              />
+              <input
+                type="text"
+                required
+                placeholder="Tên hiển thị (VD: Cộng tác viên Quầy 1)"
+                value={newUser.displayName}
+                onChange={(e) =>
+                  setNewUser({ ...newUser, displayName: e.target.value })
+                }
+                className="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white"
+              />
+              <select
+                value={newUser.role}
+                onChange={(e) =>
+                  setNewUser({
+                    ...newUser,
+                    role: e.target.value as "admin" | "staff" | "viewer",
+                  })
+                }
+                className="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white"
+              >
+                <option value="staff">Staff (Quét QR phát quà + Sửa tồn kho)</option>
+                <option value="viewer">Viewer (Chỉ xem thống kê)</option>
+                <option value="admin">Admin (Toàn quyền hệ thống)</option>
+              </select>
+              <input
+                type="password"
+                required
+                placeholder="Mật khẩu mạnh (≥8 ký tự, Hoa, thường, số, ký tự đặc biệt)"
+                value={newUser.password}
+                onChange={(e) => setNewUser({ ...newUser, password: e.target.value })}
+                className="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white"
+              />
+
+              {userMsg && (
+                <p
+                  className={`text-xs font-semibold ${
+                    userMsg.ok ? "text-emerald-400" : "text-red-400"
+                  }`}
+                >
+                  {userMsg.text}
+                </p>
+              )}
+
+              <button
+                type="submit"
+                className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-sky-500 py-2.5 text-xs font-extrabold text-slate-950 hover:bg-sky-400 cursor-pointer"
+              >
+                <Plus className="h-4 w-4" /> Tạo tài khoản
+              </button>
+            </form>
+
+            <section className="glass-card rounded-3xl p-5 lg:col-span-3">
+              <h2 className="mb-3 text-sm font-extrabold text-white">
+                Danh sách tài khoản hệ thống ({usersList.length})
+              </h2>
+              <div className="space-y-2.5">
+                {usersList.map((u) => (
+                  <div
+                    key={u.id}
+                    className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-700/70 bg-slate-900/70 px-4 py-3 text-xs"
+                  >
+                    <div>
+                      <div className="flex items-center gap-2">
+                        <span className="font-bold text-white">{u.displayName}</span>
+                        <span className="font-mono text-slate-400">@{u.username}</span>
+                        <span className="rounded-full bg-sky-500/15 px-2 py-0.5 text-[10px] font-bold uppercase text-sky-300">
+                          {u.role}
+                        </span>
+                      </div>
+                      <p className="mt-0.5 text-[11px] text-slate-400">
+                        Đăng nhập gần nhất: {u.lastLoginAt || "Chưa đăng nhập"}
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      disabled={u.id === user.id}
+                      onClick={() => handleToggleUserActive(u)}
+                      className={`rounded-lg px-3 py-1 font-bold disabled:opacity-40 cursor-pointer ${
+                        u.isActive
+                          ? "bg-emerald-500/20 text-emerald-300 border border-emerald-400/40"
+                          : "bg-red-500/20 text-red-300 border border-red-400/40"
+                      }`}
+                    >
+                      {u.isActive ? "Đang hoạt động" : "Đã khóa"}
+                    </button>
+                  </div>
+                ))}
+              </div>
+            </section>
+          </div>
+        )}
+
+        {/* TAB 5: AUDIT LOGS & SYSTEM DIAGNOSTICS */}
+        {activeTab === "system" && can("audit:read") && (
+          <div className="space-y-6">
+            <section className="glass-card rounded-3xl p-5">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex items-center gap-2">
+                  <Database className="h-5 w-5 text-emerald-400" />
+                  <div>
+                    <h2 className="text-sm font-extrabold text-white">
+                      Trạng thái Hệ thống &amp; Cơ sở dữ liệu
+                    </h2>
+                    <p className="text-xs text-slate-400">
+                      {health
+                        ? `${health.database.engine} • Schema v${health.database.schemaVersion} • ${health.database.counts.questions} câu hỏi • ${health.database.counts.submissions} lượt chơi`
+                        : "Đang kiểm tra /api/health/ready..."}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap gap-2">
+                  <a
+                    href="/api/openapi"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800 px-3 py-2 text-xs font-bold text-sky-300 hover:border-sky-400"
+                  >
+                    <FileJson className="h-4 w-4" /> OpenAPI 3.1 JSON
+                  </a>
+                  <a
+                    href="/api/health/ready"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800 px-3 py-2 text-xs font-bold text-emerald-300 hover:border-emerald-400"
+                  >
+                    <Activity className="h-4 w-4" /> Health Ready Probe
+                  </a>
+                  {can("backup:export") && (
+                    <a
+                      href="/api/admin/backup"
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-amber-400 px-3.5 py-2 text-xs font-extrabold text-slate-950 hover:bg-amber-300"
+                    >
+                      <Download className="h-4 w-4" /> Tải Backup DB (JSON)
+                    </a>
+                  )}
+                </div>
+              </div>
+            </section>
+
+            <section className="glass-card rounded-3xl p-5">
+              <h3 className="mb-3 text-sm font-extrabold text-white">
+                Nhật ký Kiểm toán Bảo mật &amp; Vận hành (Audit Logs)
+              </h3>
+              <div className="overflow-x-auto">
+                <table className="w-full min-w-[720px] text-left text-xs">
+                  <thead>
+                    <tr className="border-b border-slate-700 text-slate-400">
+                      <th className="py-2 pr-3">Thời gian</th>
+                      <th className="py-2 pr-3">Tài khoản</th>
+                      <th className="py-2 pr-3">Hành động</th>
+                      <th className="py-2 pr-3">Đối tượng</th>
+                      <th className="py-2 pr-3">IP / Trace ID</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-800">
+                    {auditLogs.map((log) => (
+                      <tr key={log.id} className="hover:bg-slate-800/40">
+                        <td className="py-2.5 pr-3 font-mono text-slate-400">
+                          {log.createdAt}
+                        </td>
+                        <td className="py-2.5 pr-3 font-semibold text-white">
+                          {log.actor}{" "}
+                          <span className="text-[10px] text-sky-400">
+                            ({log.actorRole})
+                          </span>
+                        </td>
+                        <td className="py-2.5 pr-3 font-mono font-bold text-amber-300">
+                          {log.action}
+                        </td>
+                        <td className="py-2.5 pr-3 font-mono text-slate-200">
+                          {log.target}
+                        </td>
+                        <td className="py-2.5 pr-3 font-mono text-slate-400">
+                          {log.ip} {log.requestId ? `• ${log.requestId}` : ""}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+        )}
+      </main>
+    </div>
+  );
+}

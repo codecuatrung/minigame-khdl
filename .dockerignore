@@ -1,0 +1,13 @@
+node_modules
+.next
+.git
+data
+*.db
+*.db-wal
+*.db-shm
+.env
+.env.local
+coverage
+tests
+.github
+run_all.bat
