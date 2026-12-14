@@ -8,7 +8,7 @@ import {
   hashToken,
   validatePasswordStrength,
   verifyPassword,
-} from "../src/server/infrastructure/security.ts";
+} from "../backend/infrastructure/security.ts";
 
 test("PBKDF2-SHA256 password hashing & constant-time verification", () => {
   const encoded = hashPassword("Huph@Noel#2026!", 50_000);

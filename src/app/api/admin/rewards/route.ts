@@ -1,11 +1,11 @@
 import { NextResponse } from "next/server";
-import { requireAuth } from "@/server/application/authService";
-import { updateRewardStock } from "@/server/application/redemptionService";
+import { requireAuth } from "@backend/application/authService";
+import { updateRewardStock } from "@backend/application/redemptionService";
 import {
   AppError,
   adminApiLimiter,
   withApiHandler,
-} from "@/server/infrastructure/http";
+} from "@backend/infrastructure/http";
 
 export const PATCH = withApiHandler(
   async (request, apiCtx) => {

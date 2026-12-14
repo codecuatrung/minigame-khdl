@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
-import { ROLE_PERMISSIONS } from "@/server/application/authService";
-import { APP_CONFIG } from "@/server/infrastructure/config";
-import { getDatabaseHealth } from "@/server/infrastructure/database";
-import { withApiHandler } from "@/server/infrastructure/http";
+import { ROLE_PERMISSIONS } from "@backend/application/authService";
+import { APP_CONFIG } from "@backend/infrastructure/config";
+import { getDatabaseHealth } from "@database/sqlite";
+import { withApiHandler } from "@backend/infrastructure/http";
 
 export const GET = withApiHandler(async () => {
   return NextResponse.json({

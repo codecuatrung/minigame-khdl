@@ -1,11 +1,11 @@
 import { NextResponse } from "next/server";
-import { getMajorBySlug } from "@/data/majors";
+import { getMajorBySlug } from "@database/seeds/majors";
 import {
   QUIZ_ROUND_SIZE,
   getRewards,
   getShuffledQuizQuestions,
-} from "@/server/application/quizService";
-import { AppError, withApiHandler } from "@/server/infrastructure/http";
+} from "@backend/application/quizService";
+import { AppError, withApiHandler } from "@backend/infrastructure/http";
 
 export const dynamic = "force-dynamic";
 
@@ -24,7 +24,7 @@ export const GET = withApiHandler(async (request) => {
     .split(",")
     .map((s) => s.trim())
     .filter(Boolean)
-    .slice(0, 60);
+    .slice(0, 120);
 
   const drawn = getShuffledQuizQuestions(major.slug, { count, excludeIds });
   const rewards = getRewards();

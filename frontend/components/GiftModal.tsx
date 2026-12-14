@@ -2,7 +2,7 @@
 
 import { motion, AnimatePresence } from "framer-motion";
 import { Gift, Sparkles, X } from "lucide-react";
-import type { RewardTier } from "@/data/rewards";
+import type { RewardTier } from "@database/seeds/rewards";
 
 interface GiftModalProps {
   reward: RewardTier | null;

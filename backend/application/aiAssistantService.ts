@@ -5,8 +5,8 @@
  * - Fast zero-dependency Vietnamese intent engine (accent-insensitive)
  * - Optional Gemini API grounding (when GEMINI_API_KEY is set) with automatic local fallback
  */
-import { MAJORS } from "../../data/majors";
-import { REWARD_TIERS } from "../../data/rewards";
+import { MAJORS } from "../../database/seeds/majors";
+import { REWARD_TIERS } from "../../database/seeds/rewards";
 import {
   findSubmissionByCode,
   getMajorCounts,
@@ -82,7 +82,7 @@ function buildLiveContextSummary(): string {
 
   return `
 THỂ LỆ HUPH WINTER QUEST (Trường Đại học Y tế Công cộng - HUPH):
-- Ngân hàng câu hỏi gồm 180 câu vui nhộn (30 câu/ngành × 6 ngành). Mỗi lượt chơi hệ thống tự động rút và đảo ngẫu nhiên 10 câu hỏi đồng thời đảo thứ tự 4 đáp án A/B/C/D để tránh trùng lặp và chống học tủ.
+- Ngân hàng câu hỏi gồm 360 câu vui nhộn (60 câu/ngành × 6 ngành). Mỗi lượt chơi hệ thống tự động rút và đảo ngẫu nhiên 10 câu hỏi đồng thời đảo thứ tự 4 đáp án A/B/C/D để tránh trùng lặp và chống học tủ.
 - 5 bước chơi: (1) Mở web/quét QR -> (2) Nhập Họ tên + Mã sinh viên hoặc SĐT -> (3) Chọn 1 trong 6 ngành học HUPH -> (4) Trả lời 10 câu hỏi vui nhộn (20 giây/câu, mỗi câu chỉ chọn 1 lần, tích Đúng/Sai tức thì kèm giải thích vui và tự động load sáng mốc quà) -> (5) Nhận Mã QR đổi quà duy nhất tại màn hình tổng kết để đưa cho Ban Tổ Chức tại gian hàng.
 - Quy định chống nhận trùng: Mỗi Mã sinh viên / SĐT chỉ ghi nhận 1 lượt nhận quà. Nếu quên Mã QR, chỉ cần nhập lại đúng MSV/SĐT ở Trang chủ để mở lại Mã QR cũ.
 
@@ -221,7 +221,7 @@ function generateLocalReply(rawMessage: string): ChatReply {
         `🎄 **Thể lệ HUPH Winter Quest (5 bước siêu nhanh):**\n` +
         `1️⃣ Nhập **Họ tên + MSV (hoặc SĐT)** ở Trang chủ.\n` +
         `2️⃣ Chọn **1 trong 6 ngành học HUPH** bạn yêu thích.\n` +
-        `3️⃣ Trả lời **10 câu trắc nghiệm siêu dễ & vui** được **đảo ngẫu nhiên từ kho 30 câu/ngành** (tổng 180 câu) kèm **đảo thứ tự đáp án A/B/C/D** (**20 giây/câu**, mỗi câu chọn 1 lần duy nhất).\n` +
+        `3️⃣ Trả lời **10 câu trắc nghiệm siêu dễ & vui** được **đảo ngẫu nhiên từ kho 60 câu/ngành** (tổng 360 câu) kèm **đảo thứ tự đáp án A/B/C/D** (**20 giây/câu**, mỗi câu chọn 1 lần duy nhất).\n` +
         `4️⃣ Hệ thống tích Đúng/Sai tức thì, hiện giải thích vui và **tự động mở khóa 4 mốc quà** (4 – 6 – 8 – 10 điểm).\n` +
         `5️⃣ Nhận **Mã QR đổi quà + Thiệp Noel điện tử** (có thể tải ảnh chia sẻ Story) và đưa Mã QR cho BTC tại gian hàng!`,
       mode: "local",

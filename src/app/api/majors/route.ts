@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
-import { MAJORS } from "@/data/majors";
-import { getMajorCounts, getRewards } from "@/server/application/quizService";
-import { withApiHandler } from "@/server/infrastructure/http";
+import { MAJORS } from "@database/seeds/majors";
+import { getMajorCounts, getRewards } from "@backend/application/quizService";
+import { withApiHandler } from "@backend/infrastructure/http";
 
 export const GET = withApiHandler(async () => {
   const counts = getMajorCounts();

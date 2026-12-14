@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
-import { requireAuth } from "@/server/application/authService";
-import { listAuditLogs } from "@/server/application/redemptionService";
-import { adminApiLimiter, withApiHandler } from "@/server/infrastructure/http";
+import { requireAuth } from "@backend/application/authService";
+import { listAuditLogs } from "@backend/application/redemptionService";
+import { adminApiLimiter, withApiHandler } from "@backend/infrastructure/http";
 
 export const GET = withApiHandler(
   async (request) => {
