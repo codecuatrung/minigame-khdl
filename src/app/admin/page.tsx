@@ -124,7 +124,7 @@ export default function AdminPage() {
   const [user, setUser] = useState<AuthUser | null>(null);
   const [permissions, setPermissions] = useState<string[]>([]);
 
-  const [username, setUsername] = useState("admin");
+  const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [authError, setAuthError] = useState("");
   const [loggingIn, setLoggingIn] = useState(false);
@@ -467,7 +467,7 @@ export default function AdminPage() {
                 type="text"
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
-                placeholder="admin hoặc staff"
+                placeholder="Nhập tên đăng nhập..."
                 className="w-full rounded-xl border border-slate-600 bg-slate-900/90 px-4 py-2.5 text-sm text-white outline-none focus:border-sky-400"
                 required
               />
@@ -501,12 +501,6 @@ export default function AdminPage() {
           >
             {loggingIn ? "Đang xác thực..." : "Đăng nhập Hệ Thống BTC"}
           </button>
-
-          <div className="mt-4 rounded-xl border border-slate-700/70 bg-slate-900/60 p-3 text-[11px] text-slate-400 space-y-1">
-            <p className="font-bold text-slate-300">Tài khoản mặc định (có thể đổi qua .env):</p>
-            <p>• Quản trị (Admin): <code className="text-sky-300">admin</code> / <code className="text-amber-300">Admin@12345</code></p>
-            <p>• Nhân viên phát quà (Staff): <code className="text-sky-300">staff</code> / <code className="text-amber-300">Staff@12345</code></p>
-          </div>
 
           <div className="mt-4 text-center">
             <Link
