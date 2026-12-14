@@ -18,6 +18,10 @@ export const metadata: Metadata = {
   title: "HUPH Winter Quest | Vui Giáng Sinh – Rinh Quà Xinh Cùng 6 Ngành Học",
   description:
     "Web Minigame Giáng Sinh Trường Đại học Y tế Công cộng (HUPH) – Trả lời nhanh 10 câu hỏi vui nhộn, mở khóa 4 mốc quà và nhận Mã QR đổi quà ngay!",
+  icons: {
+    icon: "/images/huph-logo.webp",
+    apple: "/images/huph-logo.webp",
+  },
 };
 
 export default function RootLayout({
