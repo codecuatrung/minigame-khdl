@@ -189,8 +189,8 @@ export default function HomePage() {
       {/* Top Navigation */}
       <header className="relative z-10 border-b border-slate-800/80 bg-slate-950/50 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
-          <div className="flex items-center gap-2.5">
-            <HuphChristmasLogo className="h-10 w-10 shrink-0" />
+          <div className="flex items-center gap-3">
+            <HuphChristmasLogo className="h-11 w-11 shrink-0" />
             <div>
               <p className="text-[11px] font-bold uppercase tracking-wider text-sky-400">
                 Trường ĐH Y tế Công cộng (HUPH)

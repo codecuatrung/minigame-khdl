@@ -263,8 +263,8 @@ export default function ResultPage() {
           >
             <Home className="h-4 w-4" /> Trang chủ
           </Link>
-          <div className="flex items-center gap-2">
-            <HuphChristmasLogo className="h-8 w-8" />
+          <div className="flex items-center gap-2.5">
+            <HuphChristmasLogo className="h-9 w-9 shrink-0" />
             <span className="text-xs font-extrabold text-sky-300">
               HUPH WINTER QUEST
             </span>

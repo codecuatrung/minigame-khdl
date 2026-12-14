@@ -26,6 +26,7 @@ import {
   XCircle,
 } from "lucide-react";
 import { MAJORS } from "@/data/majors";
+import { HuphChristmasLogo } from "@/components/HuphChristmasLogo";
 
 type AdminTab = "overview" | "inventory" | "questions" | "users" | "system";
 
@@ -448,9 +449,7 @@ export default function AdminPage() {
           className="glass-card cyber-glow w-full max-w-md rounded-3xl p-7"
         >
           <div className="text-center">
-            <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-sky-500/15 border border-sky-400/40">
-              <Lock className="h-7 w-7 text-sky-400" />
-            </div>
+            <HuphChristmasLogo className="mx-auto mb-3 h-16 w-16" />
             <h1 className="text-xl font-black text-white">
               HUPH Winter Quest • Quản Trị BTC
             </h1>
@@ -540,6 +539,7 @@ export default function AdminPage() {
             >
               <Home className="h-4 w-4" />
             </Link>
+            <HuphChristmasLogo className="h-9 w-9 shrink-0" />
             <div>
               <div className="flex items-center gap-2">
                 <h1 className="text-base font-black text-white">
