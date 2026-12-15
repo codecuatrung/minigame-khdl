@@ -590,7 +590,7 @@ export default function AdminPage() {
       "STT",
       "Mã QR",
       "Họ và tên",
-      "MSV / SĐT",
+      "Mã sinh viên",
       "Ngành học",
       "Điểm",
       "Tổng câu",
@@ -859,7 +859,7 @@ export default function AdminPage() {
                     type="text"
                     value={redeemCode}
                     onChange={(e) => setRedeemCode(e.target.value)}
-                    placeholder="Nhập hoặc quét mã QR (VD: HUPH-ABC-123) hoặc MSV/SĐT..."
+                    placeholder="Nhập hoặc quét mã QR (VD: HUPH-ABC-123) hoặc Mã sinh viên..."
                     className="flex-1 rounded-xl border border-slate-600 bg-slate-900/90 px-4 py-3 font-mono text-sm text-white outline-none focus:border-sky-400"
                   />
                   <button
@@ -1084,7 +1084,7 @@ export default function AdminPage() {
                         <tr className="border-b border-slate-700 text-slate-400">
                           <th className="py-2.5 pr-3">Mã QR</th>
                           <th className="py-2.5 pr-3">Người chơi</th>
-                          <th className="py-2.5 pr-3">MSV / SĐT</th>
+                          <th className="py-2.5 pr-3">Mã sinh viên</th>
                           <th className="py-2.5 pr-3">Ngành</th>
                           <th className="py-2.5 pr-3">Điểm</th>
                           <th className="py-2.5 pr-3">Mốc Quà</th>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { motion } from "framer-motion";
@@ -28,6 +28,15 @@ import {
 } from "@frontend/components/HuphChristmasLogo";
 import { MAJORS, type MajorConfig } from "@database/seeds/majors";
 import { REWARD_TIERS } from "@database/seeds/rewards";
+import {
+  loadPlayHistory,
+  loadPlayerInfo,
+  sanitizePlayerNameInput,
+  sanitizeStudentIdInput,
+  savePlayerInfo,
+  validatePlayerInput,
+  type PlayHistoryItem,
+} from "@frontend/lib/playHistory";
 
 interface MajorWithCount extends MajorConfig {
   playCount?: number;
@@ -76,6 +85,9 @@ export default function HomePage() {
     score: number;
   } | null>(null);
   const [checking, setChecking] = useState(false);
+  const startingRef = useRef(false);
+  const checkAbortRef = useRef<AbortController | null>(null);
+  const [recentHistory, setRecentHistory] = useState<PlayHistoryItem[]>([]);
 
   const [majors, setMajors] = useState<MajorWithCount[]>(MAJORS);
   const [rewards, setRewards] = useState<RewardStock[]>(
@@ -95,19 +107,15 @@ export default function HomePage() {
   const [leaderboard, setLeaderboard] = useState<LeaderboardEntry[]>([]);
 
   useEffect(() => {
-    // Restore saved player info if any
-    try {
-      const saved = sessionStorage.getItem("huph_player");
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (parsed.playerName) setPlayerName(parsed.playerName);
-        if (parsed.studentId) setStudentId(parsed.studentId);
-      }
-    } catch {
-      // ignore
+    // Restore saved player info & local play history
+    const saved = loadPlayerInfo();
+    if (saved) {
+      setPlayerName(saved.playerName);
+      setStudentId(saved.studentId);
     }
+    setRecentHistory(loadPlayHistory());
 
-    fetch("/api/majors")
+    fetch("/api/majors", { cache: "no-store" })
       .then((r) => r.json())
       .then((data) => {
         if (Array.isArray(data.majors)) setMajors(data.majors);
@@ -116,25 +124,35 @@ export default function HomePage() {
       })
       .catch(() => {});
 
-    fetch("/api/leaderboard")
+    fetch("/api/leaderboard", { cache: "no-store" })
       .then((r) => r.json())
       .then((data) => {
         if (Array.isArray(data.entries)) setLeaderboard(data.entries.slice(0, 6));
       })
       .catch(() => {});
+
+    return () => {
+      checkAbortRef.current?.abort();
+    };
   }, []);
 
-  // Check if studentId already played on blur
+  // Check if studentId already played on blur (abortable so it never races with Start click)
   const handleCheckStudent = async () => {
-    const trimmed = studentId.trim();
-    if (trimmed.length < 3) {
+    if (startingRef.current) return;
+    const trimmed = sanitizeStudentIdInput(studentId);
+    if (trimmed.length < 4) {
       setExistingCode(null);
       return;
     }
+    checkAbortRef.current?.abort();
+    const controller = new AbortController();
+    checkAbortRef.current = controller;
     try {
       const res = await fetch(
-        `/api/check-player?studentId=${encodeURIComponent(trimmed)}`
+        `/api/check-player?studentId=${encodeURIComponent(trimmed)}`,
+        { cache: "no-store", signal: controller.signal }
       );
+      if (!res.ok) return;
       const data = await res.json();
       if (data.exists && data.code) {
         setExistingCode({
@@ -146,55 +164,66 @@ export default function HomePage() {
         setExistingCode(null);
       }
     } catch {
-      // ignore
+      // ignore aborted/transient blur check
     }
   };
 
   const handleStartGame = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (startingRef.current || checking) return;
     setError("");
 
-    const cleanName = playerName.trim();
-    const cleanId = studentId.trim();
-
-    if (cleanName.length < 2) {
-      setError("Vui lòng nhập Họ và tên của bạn (ít nhất 2 ký tự).");
-      return;
-    }
-    if (cleanId.length < 3) {
-      setError("Vui lòng nhập Mã sinh viên hoặc Số điện thoại để nhận Mã QR đổi quà.");
+    const validation = validatePlayerInput(playerName, studentId);
+    if (!validation.ok) {
+      setError(validation.error);
       return;
     }
 
+    startingRef.current = true;
     setChecking(true);
+    checkAbortRef.current?.abort();
+
+    const startController = new AbortController();
+    const timeoutId = setTimeout(() => startController.abort(), 5000);
+    let navigating = false;
+
     try {
-      const res = await fetch(
-        `/api/check-player?studentId=${encodeURIComponent(cleanId)}`
-      );
-      const data = await res.json();
-      if (data.exists && data.code) {
-        setExistingCode({
-          code: data.code,
-          playerName: data.playerName,
-          score: data.score,
-        });
-        setChecking(false);
-        return;
+      try {
+        const res = await fetch(
+          `/api/check-player?studentId=${encodeURIComponent(validation.studentId)}`,
+          { cache: "no-store", signal: startController.signal }
+        );
+        if (res.ok) {
+          const data = await res.json();
+          if (data.exists && data.code) {
+            setExistingCode({
+              code: data.code,
+              playerName: data.playerName,
+              score: data.score,
+            });
+            return;
+          }
+        }
+      } catch {
+        // allow proceeding if check-player times out transiently
       }
-    } catch {
-      // allow proceeding even if check fails
-    }
 
-    try {
-      sessionStorage.setItem(
-        "huph_player",
-        JSON.stringify({ playerName: cleanName, studentId: cleanId })
-      );
-    } catch {
-      // ignore
+      savePlayerInfo(validation.playerName, validation.studentId);
+      navigating = true;
+      router.push(`/play/${selectedMajor}`);
+    } finally {
+      clearTimeout(timeoutId);
+      if (!navigating) {
+        startingRef.current = false;
+        setChecking(false);
+      } else {
+        // Safety fallback in case navigation is interrupted
+        setTimeout(() => {
+          startingRef.current = false;
+          setChecking(false);
+        }, 4000);
+      }
     }
-
-    router.push(`/play/${selectedMajor}`);
   };
 
   return (
@@ -318,8 +347,17 @@ export default function HomePage() {
                     id="playerName"
                     type="text"
                     value={playerName}
-                    onChange={(e) => setPlayerName(e.target.value)}
-                    placeholder="VD: Nguyễn Minh Anh"
+                    onChange={(e) => {
+                      const raw = e.target.value;
+                      if (/\d/.test(raw)) {
+                        setError("Họ và tên không được chứa chữ số.");
+                      } else if (error.includes("Họ và tên")) {
+                        setError("");
+                      }
+                      setPlayerName(sanitizePlayerNameInput(raw));
+                    }}
+                    placeholder="VD: Nguyễn Minh Anh (chỉ nhập chữ)"
+                    maxLength={80}
                     className="w-full rounded-xl border border-slate-600/80 bg-slate-900/80 py-3 pl-10 pr-4 text-sm text-white placeholder-slate-400 outline-none transition focus:border-sky-400 focus:ring-2 focus:ring-sky-400/25"
                     required
                   />
@@ -331,22 +369,30 @@ export default function HomePage() {
                   htmlFor="studentId"
                   className="mb-1.5 block text-xs font-semibold text-slate-300"
                 >
-                  Mã sinh viên hoặc Số điện thoại{" "}
-                  <span className="text-red-400">*</span>
+                  Mã sinh viên <span className="text-red-400">*</span>
                 </label>
                 <div className="relative">
                   <IdCard className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-sky-400" />
                   <input
                     id="studentId"
                     type="text"
+                    inputMode="numeric"
+                    pattern="[0-9]{4,20}"
                     value={studentId}
                     onChange={(e) => {
-                      setStudentId(e.target.value);
+                      const raw = e.target.value;
+                      if (/[^0-9\s]/.test(raw)) {
+                        setError("Mã sinh viên chỉ được nhập chữ số, không chứa chữ cái.");
+                      } else if (error.includes("Mã sinh viên")) {
+                        setError("");
+                      }
+                      setStudentId(sanitizeStudentIdInput(raw));
                       setExistingCode(null);
                     }}
                     onBlur={handleCheckStudent}
-                    placeholder="VD: 23010123 hoặc 0912345678"
-                    className="w-full rounded-xl border border-slate-600/80 bg-slate-900/80 py-3 pl-10 pr-4 text-sm text-white placeholder-slate-400 outline-none transition focus:border-sky-400 focus:ring-2 focus:ring-sky-400/25"
+                    placeholder="VD: 23010123 (chỉ nhập chữ số)"
+                    maxLength={20}
+                    className="w-full rounded-xl border border-slate-600/80 bg-slate-900/80 py-3 pl-10 pr-4 font-mono text-sm text-white placeholder-slate-400 outline-none transition focus:border-sky-400 focus:ring-2 focus:ring-sky-400/25"
                     required
                   />
                 </div>
@@ -357,7 +403,7 @@ export default function HomePage() {
               <div className="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border border-amber-400/50 bg-amber-500/15 p-4 text-sm text-amber-100">
                 <div>
                   <p className="font-bold text-amber-300">
-                    MSV / SĐT này đã tham gia chơi trước đó!
+                    Mã sinh viên này đã tham gia chơi trước đó!
                   </p>
                   <p className="text-xs text-amber-100/90 mt-0.5">
                     Người chơi: <strong>{existingCode.playerName}</strong> •
@@ -372,6 +418,32 @@ export default function HomePage() {
                   <QrCode className="h-4 w-4" />
                   Xem lại Mã QR của bạn
                 </Link>
+              </div>
+            )}
+
+            {recentHistory.length > 0 && !existingCode && (
+              <div className="mt-4 rounded-2xl border border-sky-400/30 bg-sky-500/10 p-3.5 text-xs">
+                <p className="mb-2 font-bold text-sky-300">
+                  🕘 Lịch sử lượt chơi gần đây trên thiết bị này:
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {recentHistory.slice(0, 3).map((item) => (
+                    <Link
+                      key={item.code}
+                      href={`/result/${item.code}`}
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-sky-400/35 bg-slate-900/85 px-3 py-1.5 text-slate-200 hover:border-sky-300 hover:text-white"
+                    >
+                      <QrCode className="h-3.5 w-3.5 text-amber-300" />
+                      <span className="font-bold">{item.playerName}</span>
+                      <span className="font-mono text-sky-300">
+                        ({item.score}/{item.totalQuestions})
+                      </span>
+                      <span className="font-mono text-[10px] text-amber-300">
+                        {item.code}
+                      </span>
+                    </Link>
+                  ))}
+                </div>
               </div>
             )}
 

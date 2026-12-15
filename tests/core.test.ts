@@ -173,6 +173,29 @@ test("Quiz grading, duplicate student protection, and leaderboard work accuratel
   assert.equal(duplicate.alreadyPlayed, true);
   assert.equal(duplicate.submission.code, first.submission.code);
 
+  // Validation: playerName cannot contain digits, studentId must be digits-only (no letters)
+  assert.throws(
+    () =>
+      submitQuiz({
+        playerName: "Nguyễn Văn 123",
+        studentId: "23010555",
+        majorSlug: "data-science",
+        answers: [],
+      }),
+    /không chứa chữ số|Họ và tên/i
+  );
+
+  assert.throws(
+    () =>
+      submitQuiz({
+        playerName: "Nguyễn Văn D",
+        studentId: "SV23010555",
+        majorSlug: "data-science",
+        answers: [],
+      }),
+    /chỉ được gồm chữ số/i
+  );
+
   // Leaderboard includes players
   const lb = getLeaderboard(10);
   assert.ok(lb.summary.totalPlayers >= 1);
