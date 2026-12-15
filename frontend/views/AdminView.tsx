@@ -6,6 +6,7 @@ import {
   Activity,
   BarChart3,
   BookOpen,
+  Camera,
   CheckCircle2,
   Database,
   Download,
@@ -21,12 +22,14 @@ import {
   Search,
   Shield,
   Sparkles,
+  Tv,
   UserPlus,
   Users,
   XCircle,
 } from "lucide-react";
 import { MAJORS } from "@database/seeds/majors";
 import { HuphChristmasLogo } from "@frontend/components/HuphChristmasLogo";
+import QrCameraScanner from "@frontend/components/QrCameraScanner";
 
 type AdminTab = "overview" | "inventory" | "questions" | "users" | "system";
 
@@ -138,8 +141,20 @@ export default function AdminPage() {
   const [majorFilter, setMajorFilter] = useState("all");
   const [statusFilter, setStatusFilter] = useState<"all" | "pending" | "redeemed">("all");
 
-  // Quick QR Redemption
+  // Quick QR Redemption + Camera Scanner + Ticket Preview
   const [redeemCode, setRedeemCode] = useState("");
+  const [scannerOpen, setScannerOpen] = useState(false);
+  const [previewTicket, setPreviewTicket] = useState<{
+    code: string;
+    playerName: string;
+    studentId: string;
+    majorName: string;
+    score: number;
+    totalQuestions: number;
+    rewardText: string;
+    redeemed: boolean;
+    redeemedAt: string | null;
+  } | null>(null);
   const [redeemFeedback, setRedeemFeedback] = useState<{
     ok: boolean;
     message: string;
@@ -396,39 +411,115 @@ export default function AdminPage() {
     if (res.ok) fetchUsers();
   };
 
+  const handleLookupTicket = async (rawCode: string) => {
+    const clean = rawCode.trim();
+    if (!clean) return;
+    setRedeemCode(clean);
+    setRedeemFeedback(null);
+    setPreviewTicket(null);
+    try {
+      const res = await fetch(`/api/results/${encodeURIComponent(clean)}`);
+      if (!res.ok) {
+        const localMatch = stats?.submissions.find(
+          (s) =>
+            s.code.toUpperCase() === clean.toUpperCase() ||
+            s.student_id.toUpperCase() === clean.toUpperCase()
+        );
+        if (localMatch) {
+          const mj = MAJORS.find((m) => m.slug === localMatch.major_slug);
+          const rw = stats?.rewards.find((r) => r.id === localMatch.highest_reward_id);
+          setPreviewTicket({
+            code: localMatch.code,
+            playerName: localMatch.player_name,
+            studentId: localMatch.student_id,
+            majorName: mj?.name || localMatch.major_slug,
+            score: localMatch.score,
+            totalQuestions: localMatch.total_questions,
+            rewardText: rw ? `${rw.emoji} ${rw.short_name} — ${rw.name}` : "Chưa đạt mốc quà (cần ≥ 4/10)",
+            redeemed: localMatch.redeemed,
+            redeemedAt: localMatch.redeemed_at,
+          });
+          return;
+        }
+        setRedeemFeedback({ ok: false, message: `Không tìm thấy mã '${clean}'.` });
+        return;
+      }
+      const data = await res.json();
+      setPreviewTicket({
+        code: data.submission.code,
+        playerName: data.submission.player_name,
+        studentId: data.submission.student_id,
+        majorName: data.major?.name || data.submission.major_slug,
+        score: data.submission.score,
+        totalQuestions: data.submission.total_questions,
+        rewardText: data.highestReward
+          ? `${data.highestReward.emoji} ${data.highestReward.short_name} — ${data.highestReward.name}`
+          : "Chưa đạt mốc quà (cần ≥ 4/10)",
+        redeemed: Boolean(data.submission.redeemed),
+        redeemedAt: data.submission.redeemed_at || null,
+      });
+    } catch {
+      setRedeemFeedback({ ok: false, message: "Lỗi tra cứu thông tin mã QR." });
+    }
+  };
+
   const handleExportCsv = () => {
     if (!stats) return;
+    const csvSafe = (raw: string | number | null | undefined) => {
+      const str = String(raw ?? "");
+      const neutralized = /^[=+\-@\t\r]/.test(str) ? `'${str}` : str;
+      return `"${neutralized.replace(/"/g, '""')}"`;
+    };
+    const majorNameMap = new Map(MAJORS.map((m) => [m.slug, m.name]));
+    const rewardNameMap = new Map(
+      stats.rewards.map((r) => [r.id, `${r.short_name} (${r.name})`])
+    );
+
     const headers = [
-      "Ma_QR",
-      "Ho_Ten",
-      "MSV_SDT",
-      "Nganh",
-      "Diem",
-      "Moc_Qua",
-      "Thoi_Gian_Giay",
-      "Trang_Thai_Doi_Qua",
-      "Nguoi_Trao",
-      "Thoi_Gian_Choi",
+      "STT",
+      "Mã QR",
+      "Họ và tên",
+      "MSV / SĐT",
+      "Ngành học",
+      "Điểm",
+      "Tổng câu",
+      "Thời gian (giây)",
+      "Mốc quà cao nhất",
+      "Trạng thái đổi quà",
+      "Thời điểm trao quà",
+      "Người trao quà",
+      "Thời điểm chơi",
     ];
-    const rows = stats.submissions.map((s) => [
-      s.code,
-      `"${s.player_name.replace(/"/g, '""')}"`,
-      `"${s.student_id.replace(/"/g, '""')}"`,
-      s.major_slug,
-      `${s.score}/${s.total_questions}`,
-      s.highest_reward_id || "NONE",
-      s.duration_seconds,
-      s.redeemed ? "Da_nhan" : "Chua_nhan",
-      s.redeemed_by || "",
-      `"${s.created_at}"`,
+    const rows = stats.submissions.map((s, idx) => [
+      csvSafe(idx + 1),
+      csvSafe(s.code),
+      csvSafe(s.player_name),
+      csvSafe(s.student_id),
+      csvSafe(majorNameMap.get(s.major_slug) || s.major_slug),
+      csvSafe(s.score),
+      csvSafe(s.total_questions),
+      csvSafe(s.duration_seconds),
+      csvSafe(
+        s.highest_reward_id
+          ? rewardNameMap.get(s.highest_reward_id) || s.highest_reward_id
+          : "Chưa đạt mốc quà"
+      ),
+      csvSafe(s.redeemed ? "Đã nhận quà" : "Chưa nhận"),
+      csvSafe(s.redeemed_at || ""),
+      csvSafe(s.redeemed_by || ""),
+      csvSafe(s.created_at),
     ]);
     const csv =
-      "\uFEFF" + [headers.join(","), ...rows.map((r) => r.join(","))].join("\n");
+      "\uFEFF" +
+      [headers.map(csvSafe).join(","), ...rows.map((r) => r.join(","))].join(
+        "\r\n"
+      );
     const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
+    const stamp = new Date().toISOString().slice(0, 10);
     a.href = url;
-    a.download = `HUPH-Winter-Quest-Report.csv`;
+    a.download = `HUPH-Winter-Quest-BaoCao-${stamp}.csv`;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -549,7 +640,16 @@ export default function AdminPage() {
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            <Link
+              href="/tv"
+              target="_blank"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-amber-400/40 bg-amber-500/15 px-3 py-1.5 text-xs font-bold text-amber-300 hover:bg-amber-500/25"
+              title="Mở màn hình chiếu LED / TV gian hàng"
+            >
+              <Tv className="h-3.5 w-3.5" />
+              Màn hình TV
+            </Link>
             <button
               type="button"
               onClick={fetchStats}
@@ -564,7 +664,7 @@ export default function AdminPage() {
               className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-500/20 border border-emerald-400/40 px-3 py-1.5 text-xs font-bold text-emerald-300 hover:bg-emerald-500/30 cursor-pointer"
             >
               <Download className="h-3.5 w-3.5" />
-              Xuất CSV
+              Xuất Excel (.csv)
             </button>
             <button
               type="button"
@@ -582,7 +682,7 @@ export default function AdminPage() {
           {[
             { id: "overview" as const, label: "Phát quà QR & Thống kê", icon: QrCode, show: true },
             { id: "inventory" as const, label: "Tồn kho Quà", icon: Gift, show: true },
-            { id: "questions" as const, label: "Ngân hàng 60 Câu hỏi", icon: BookOpen, show: true },
+            { id: "questions" as const, label: "Ngân hàng 360 Câu hỏi", icon: BookOpen, show: true },
             { id: "users" as const, label: "Phân quyền RBAC", icon: Shield, show: can("users:manage") },
             { id: "system" as const, label: "Audit Logs & Hệ thống", icon: Activity, show: can("audit:read") },
           ]
@@ -615,17 +715,32 @@ export default function AdminPage() {
           <>
             {can("redeem:execute") && (
               <section className="glass-card cyber-glow rounded-3xl p-5 sm:p-6">
-                <div className="mb-3 flex items-center gap-2">
-                  <QrCode className="h-5 w-5 text-sky-400" />
-                  <h2 className="text-base font-extrabold text-white">
-                    Quét / Nhập Mã QR hoặc MSV để Xác Nhận Phát Quà
-                  </h2>
+                <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <QrCode className="h-5 w-5 text-sky-400" />
+                    <h2 className="text-base font-extrabold text-white">
+                      Quét Camera QR / Nhập Mã hoặc MSV để Xác Nhận Phát Quà
+                    </h2>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setScannerOpen((v) => !v)}
+                    className={`inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-extrabold transition cursor-pointer ${
+                      scannerOpen
+                        ? "border-red-400/50 bg-red-500/20 text-red-200"
+                        : "border-sky-400/50 bg-sky-500/20 text-sky-200 hover:bg-sky-500/30"
+                    }`}
+                  >
+                    <Camera className="h-4 w-4" />
+                    {scannerOpen ? "Đóng Camera Quét QR" : "Quét QR bằng Camera"}
+                  </button>
                 </div>
 
                 <form
                   onSubmit={(e) => {
                     e.preventDefault();
                     handleRedeem(redeemCode);
+                    setPreviewTicket(null);
                   }}
                   className="flex flex-col gap-3 sm:flex-row"
                 >
@@ -637,6 +752,14 @@ export default function AdminPage() {
                     className="flex-1 rounded-xl border border-slate-600 bg-slate-900/90 px-4 py-3 font-mono text-sm text-white outline-none focus:border-sky-400"
                   />
                   <button
+                    type="button"
+                    onClick={() => handleLookupTicket(redeemCode)}
+                    disabled={!redeemCode.trim()}
+                    className="rounded-xl border border-sky-400/40 bg-sky-500/15 px-4 py-3 text-sm font-bold text-sky-200 hover:bg-sky-500/25 disabled:opacity-40 cursor-pointer"
+                  >
+                    Tra cứu
+                  </button>
+                  <button
                     type="submit"
                     disabled={redeeming}
                     className="rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 px-6 py-3 text-sm font-extrabold text-slate-950 shadow-lg hover:brightness-110 disabled:opacity-60 cursor-pointer"
@@ -644,6 +767,63 @@ export default function AdminPage() {
                     {redeeming ? "Đang xử lý..." : "Xác Nhận Đã Trao Quà"}
                   </button>
                 </form>
+
+                {scannerOpen && (
+                  <QrCameraScanner
+                    onScan={(code) => {
+                      setScannerOpen(false);
+                      handleLookupTicket(code);
+                    }}
+                    onClose={() => setScannerOpen(false)}
+                  />
+                )}
+
+                {previewTicket && (
+                  <div className="mt-4 rounded-2xl border border-amber-400/50 bg-slate-900/90 p-4">
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <div className="space-y-1 text-xs">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="rounded-md bg-sky-500/20 px-2 py-0.5 font-mono font-bold text-sky-300">
+                            {previewTicket.code}
+                          </span>
+                          <span className="text-sm font-extrabold text-white">
+                            {previewTicket.playerName}
+                          </span>
+                          <span className="font-mono text-slate-400">
+                            ({previewTicket.studentId})
+                          </span>
+                        </div>
+                        <p className="text-slate-300">
+                          Ngành: <strong>{previewTicket.majorName}</strong> • Điểm:{" "}
+                          <strong className="text-amber-300">
+                            {previewTicket.score}/{previewTicket.totalQuestions}
+                          </strong>
+                        </p>
+                        <p className="text-emerald-300 font-bold">
+                          Quà cần trao: {previewTicket.rewardText}
+                        </p>
+                      </div>
+
+                      {previewTicket.redeemed ? (
+                        <span className="rounded-xl border border-red-400/50 bg-red-500/20 px-4 py-2 text-xs font-extrabold text-red-200">
+                          ⚠️ Đã đổi quà lúc {previewTicket.redeemedAt}
+                        </span>
+                      ) : (
+                        <button
+                          type="button"
+                          disabled={redeeming}
+                          onClick={async () => {
+                            await handleRedeem(previewTicket.code);
+                            setPreviewTicket(null);
+                          }}
+                          className="rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 px-5 py-2.5 text-xs font-black text-slate-950 shadow-lg hover:brightness-110 cursor-pointer"
+                        >
+                          ✅ Xác nhận trao quà ngay
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                )}
 
                 {redeemFeedback && (
                   <div

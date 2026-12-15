@@ -137,9 +137,71 @@ function stripOptionPrefix(text: string): string {
   return text.replace(/^[A-Da-d]\.\s*/, "").trim();
 }
 
-export function shuffleQuestionOptions(q: QuestionDTO): PlayableQuestionDTO {
+function buildBalancedAnswerSlots(length: number): number[] {
+  const baseCount = Math.floor(length / 4);
+  const remainder = length % 4;
+  const slots: number[] = [];
+  for (let letter = 0; letter < 4; letter++) {
+    for (let k = 0; k < baseCount; k++) slots.push(letter);
+  }
+  const extraLetters = cryptoShuffle([0, 1, 2, 3]).slice(0, remainder);
+  slots.push(...extraLetters);
+
+  const hasTripleRepeat = (arr: number[]): boolean => {
+    for (let i = 2; i < arr.length; i++) {
+      if (arr[i] === arr[i - 1] && arr[i] === arr[i - 2]) return true;
+    }
+    return false;
+  };
+
+  let best = cryptoShuffle(slots);
+  for (let attempt = 0; attempt < 50; attempt++) {
+    if (!hasTripleRepeat(best)) return best;
+    best = cryptoShuffle(slots);
+  }
+
+  // Deterministic repair if random draws somehow still had a triple run
+  for (let i = 2; i < best.length; i++) {
+    if (best[i] === best[i - 1] && best[i] === best[i - 2]) {
+      const swapIdx = best.findIndex((val, idx) => idx !== i && val !== best[i]);
+      if (swapIdx >= 0) {
+        [best[i], best[swapIdx]] = [best[swapIdx], best[i]];
+      }
+    }
+  }
+  return best;
+}
+
+export function shuffleQuestionOptions(
+  q: QuestionDTO,
+  targetCorrectSlot?: number
+): PlayableQuestionDTO {
   const indices = q.options.map((_, idx) => idx);
-  const optionOrder = cryptoShuffle(indices);
+  let optionOrder: number[];
+
+  if (
+    typeof targetCorrectSlot === "number" &&
+    targetCorrectSlot >= 0 &&
+    targetCorrectSlot < indices.length &&
+    q.correctIndex >= 0 &&
+    q.correctIndex < indices.length
+  ) {
+    const distractors = cryptoShuffle(
+      indices.filter((i) => i !== q.correctIndex)
+    );
+    optionOrder = [];
+    let dPtr = 0;
+    for (let slot = 0; slot < indices.length; slot++) {
+      if (slot === targetCorrectSlot) {
+        optionOrder.push(q.correctIndex);
+      } else {
+        optionOrder.push(distractors[dPtr++]);
+      }
+    }
+  } else {
+    optionOrder = cryptoShuffle(indices);
+  }
+
   const shuffledOptions = optionOrder.map((origIdx, displayIdx) => {
     const label = OPTION_LABELS[displayIdx] ?? String(displayIdx + 1);
     return `${label}. ${stripOptionPrefix(q.options[origIdx] ?? "")}`;
@@ -155,9 +217,9 @@ export function shuffleQuestionOptions(q: QuestionDTO): PlayableQuestionDTO {
 }
 
 /**
- * Draw a randomized set of questions (default 10) from a major's full pool (e.g. 30 questions).
- * - Prioritizes questions NOT in `excludeIds` to eliminate repeat questions across plays.
- * - Randomizes both question order AND A/B/C/D answer option order using crypto.randomInt.
+ * Draw a randomized set of questions (default 10) from a major's full pool (60 questions).
+ * - Prioritizes questions NOT in `excludeIds` to eliminate repeat questions across 6 consecutive rounds.
+ * - Randomizes both question order AND balanced A/B/C/D answer slots (each letter 2–3 times, never 3+ in a row).
  */
 export function getShuffledQuizQuestions(
   majorSlug: string,
@@ -191,7 +253,10 @@ export function getShuffledQuizQuestions(
     picked = cryptoShuffle([...unseen, ...filler]);
   }
 
-  const playable = picked.map(shuffleQuestionOptions);
+  const balancedSlots = buildBalancedAnswerSlots(picked.length);
+  const playable = picked.map((q, idx) =>
+    shuffleQuestionOptions(q, balancedSlots[idx])
+  );
   return {
     questions: playable,
     poolSize,
