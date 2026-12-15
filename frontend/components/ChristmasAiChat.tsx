@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Bot, MessageCircle, Send, Sparkles, X } from "lucide-react";
+import { Bot, MessageCircle, RotateCcw, Send, Sparkles, X } from "lucide-react";
 
 interface ChatMsg {
   id: string;
@@ -16,32 +16,41 @@ const INITIAL_MESSAGE: ChatMsg = {
   id: "welcome",
   role: "assistant",
   content:
-    "🎅 Xin chào! Mình là **Trợ lý Noel AI** của **HUPH Winter Quest**.\nBạn cần hỏi nhanh **thể lệ chơi**, **4 mốc quà**, **tồn kho thực tế**, **6 ngành học**, hay **tra trạng thái Mã QR** (`HUPH-XXX-XXX`) cứ bấm gợi ý hoặc nhắn cho mình nhé!",
+    "🎅 Xin chào! Mình là **Trợ lý Noel AI** của **HUPH Winter Quest**.\nBạn cần hỏi nhanh **thể lệ chơi**, **cơ chế đảo 360 câu & đáp án**, **4 mốc quà**, **tồn kho thực tế**, **6 ngành học**, hay **tra Mã QR** (`HUPH-XXX-XXX`) cứ bấm gợi ý hoặc nhắn cho mình nhé!",
   mode: "local",
   suggestions: [
     "Thể lệ chơi thế nào?",
+    "Có đảo câu hỏi & đáp án không?",
     "4 mốc quà gồm những gì?",
     "Quà còn bao nhiêu suất?",
-    "Có những ngành học nào?",
-    "Quên mã QR thì xem lại sao?",
   ],
 };
 
-// Safe inline markdown renderer for **bold** and `code` (no dangerouslySetInnerHTML)
+// Safe inline markdown renderer for **bold**, *italic*, and `code` (no dangerouslySetInnerHTML)
 function renderFormattedText(text: string) {
   return text.split("\n").map((line, lineIdx) => {
-    const tokens = line.split(/(\*\*[^*]+\*\*|`[^`]+`)/g);
+    if (!line.trim()) {
+      return <div key={lineIdx} className="h-1.5" />;
+    }
+    const tokens = line.split(/(\*\*[^*]+\*\*|\*[^*\n]+\*|`[^`]+`)/g);
     return (
       <p key={lineIdx} className={lineIdx > 0 ? "mt-1" : undefined}>
         {tokens.map((tok, i) => {
-          if (tok.startsWith("**") && tok.endsWith("**")) {
+          if (tok.startsWith("**") && tok.endsWith("**") && tok.length > 4) {
             return (
               <strong key={i} className="font-bold text-white">
                 {tok.slice(2, -2)}
               </strong>
             );
           }
-          if (tok.startsWith("`") && tok.endsWith("`")) {
+          if (tok.startsWith("*") && tok.endsWith("*") && tok.length > 2) {
+            return (
+              <em key={i} className="italic text-slate-300">
+                {tok.slice(1, -1)}
+              </em>
+            );
+          }
+          if (tok.startsWith("`") && tok.endsWith("`") && tok.length > 2) {
             return (
               <code
                 key={i}
@@ -81,8 +90,12 @@ export default function ChristmasAiChat() {
       content: clean,
     };
 
-    const nextHistory = [...messages, userMsg];
-    setMessages(nextHistory);
+    const priorHistory = messages.slice(-6).map((m) => ({
+      role: m.role,
+      content: m.content,
+    }));
+
+    setMessages((prev) => [...prev, userMsg]);
     setInput("");
     setSending(true);
 
@@ -92,10 +105,7 @@ export default function ChristmasAiChat() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           message: clean,
-          history: nextHistory.slice(-6).map((m) => ({
-            role: m.role,
-            content: m.content,
-          })),
+          history: priorHistory,
         }),
       });
       const data = await res.json();
@@ -159,14 +169,27 @@ export default function ChristmasAiChat() {
                 </div>
               </div>
 
-              <button
-                type="button"
-                onClick={() => setOpen(false)}
-                aria-label="Đóng khung chat"
-                className="rounded-xl p-1.5 text-slate-400 hover:bg-slate-800 hover:text-white cursor-pointer"
-              >
-                <X className="h-4 w-4" />
-              </button>
+              <div className="flex items-center gap-1">
+                {messages.length > 1 && (
+                  <button
+                    type="button"
+                    onClick={() => setMessages([INITIAL_MESSAGE])}
+                    aria-label="Làm mới cuộc trò chuyện"
+                    title="Làm mới cuộc trò chuyện"
+                    className="rounded-xl p-1.5 text-slate-400 hover:bg-slate-800 hover:text-white cursor-pointer"
+                  >
+                    <RotateCcw className="h-4 w-4" />
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() => setOpen(false)}
+                  aria-label="Đóng khung chat"
+                  className="rounded-xl p-1.5 text-slate-400 hover:bg-slate-800 hover:text-white cursor-pointer"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
             </div>
 
             {/* Messages */}
