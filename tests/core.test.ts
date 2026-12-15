@@ -30,9 +30,12 @@ import {
   updateQuestion,
 } from "../backend/application/quizService.ts";
 import {
+  createReward,
+  deleteReward,
   exportBackupSnapshot,
   listAuditLogs,
   redeemGift,
+  updateReward,
   updateRewardStock,
 } from "../backend/application/redemptionService.ts";
 
@@ -203,10 +206,38 @@ test("RBAC Auth, Atomic Gift Redemption, Inventory Update, Question Edit, Audit 
   const secondRedeem = redeemGift(code, auth.user, meta);
   assert.equal(secondRedeem.ok, false);
 
-  // Inventory update
+  // Inventory update + Full Reward CRUD (Create, Edit, Delete)
   const updatedReward = updateRewardStock("R1", 500, 450, auth.user, meta);
   assert.equal(updatedReward.stock_total, 500);
   assert.equal(updatedReward.stock_remaining, 450);
+
+  const createdReward = createReward(
+    {
+      tierName: "Mốc Khởi Động",
+      minScore: 2,
+      shortName: "Kẹo gậy Noel",
+      name: "Kẹo gậy Giáng sinh HUPH",
+      description: "Món quà ngọt ngào khích lệ tinh thần!",
+      emoji: "🍬",
+      stockTotal: 200,
+    },
+    auth.user,
+    meta
+  );
+  assert.equal(createdReward.id, "R5");
+  assert.equal(getRewards().length, 5);
+
+  const editedReward = updateReward(
+    createdReward.id,
+    { shortName: "Kẹo Noel HUPH", minScore: 3 },
+    auth.user,
+    meta
+  );
+  assert.equal(editedReward.short_name, "Kẹo Noel HUPH");
+  assert.equal(editedReward.min_score, 3);
+
+  deleteReward(createdReward.id, auth.user, meta);
+  assert.equal(getRewards().length, 4);
 
   // Question edit
   const q1 = getQuestionsByMajor("data-science")[0];
@@ -245,7 +276,9 @@ test("RBAC Auth, Atomic Gift Redemption, Inventory Update, Question Edit, Audit 
   const actions = new Set(logs.map((l) => l.action));
   assert.ok(actions.has("AUTH_LOGIN_SUCCESS"));
   assert.ok(actions.has("GIFT_REDEEMED"));
+  assert.ok(actions.has("REWARD_CREATED"));
   assert.ok(actions.has("REWARD_STOCK_UPDATED"));
+  assert.ok(actions.has("REWARD_DELETED"));
   assert.ok(actions.has("QUESTION_UPDATED"));
   assert.ok(actions.has("USER_CREATED"));
 

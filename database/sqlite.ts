@@ -261,14 +261,19 @@ function seedCoreData(db: DatabaseSync): void {
     }
   }
 
-  // 2. Seed 4 reward tiers
+  // 2. Seed default 4 reward tiers ONLY on initial bootstrap (so admin-deleted rewards aren't resurrected)
   const rCount = (
     db.prepare("SELECT COUNT(*) as count FROM rewards").get() as {
       count: number;
     }
   ).count;
+  const uCountInit = (
+    db.prepare("SELECT COUNT(*) as count FROM users").get() as {
+      count: number;
+    }
+  ).count;
 
-  if (rCount === 0) {
+  if (rCount === 0 && uCountInit === 0) {
     const insertR = db.prepare(`
       INSERT OR IGNORE INTO rewards (id, tier_name, min_score, name, short_name, description, emoji, stock_total, stock_remaining)
       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)

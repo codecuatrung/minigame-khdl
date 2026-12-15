@@ -6,7 +6,6 @@
  * - Optional Gemini API grounding (when GEMINI_API_KEY is set) with automatic local fallback
  */
 import { MAJORS } from "../../database/seeds/majors";
-import { REWARD_TIERS } from "../../database/seeds/rewards";
 import {
   QUIZ_ROUND_SIZE,
   findSubmissionByCode,
@@ -159,12 +158,12 @@ function generateLocalReply(rawMessage: string): ChatReply {
       };
     }
     const major = MAJORS.find((m) => m.slug === sub.major_slug);
-    const tier = REWARD_TIERS.find((t) => t.id === sub.highest_reward_id);
+    const tier = getRewards().find((t) => t.id === sub.highest_reward_id);
     const statusText = sub.redeemed
       ? `✅ **Đã nhận quà** lúc ${sub.redeemed_at}`
       : tier
       ? "🎁 **Chưa đổi quà** — hãy đưa mã này cho BTC tại gian hàng!"
-      : "🎄 Chưa đạt mốc quà tối thiểu (cần ≥ 4/10 câu)";
+      : "🎄 Chưa đạt mốc quà tối thiểu";
 
     return {
       reply:
@@ -172,7 +171,7 @@ function generateLocalReply(rawMessage: string): ChatReply {
         `• Người chơi: **${sub.player_name}**\n` +
         `• Ngành: **${major?.name || sub.major_slug}**\n` +
         `• Điểm số: **${sub.score}/${sub.total_questions}** (${sub.duration_seconds}s)\n` +
-        `• Mốc quà cao nhất: **${tier ? `${tier.emoji} ${tier.shortName}` : "Chưa mở khóa"}**\n` +
+        `• Mốc quà cao nhất: **${tier ? `${tier.emoji} ${tier.short_name}` : "Chưa mở khóa"}**\n` +
         `• Trạng thái: ${statusText}`,
       mode: "local",
       suggestions: ["4 mốc quà gồm những gì?", "Đổi quà ở đâu?"],

@@ -35,8 +35,11 @@ interface MajorWithCount extends MajorConfig {
 
 interface RewardStock {
   id: string;
+  tier_name?: string;
   min_score: number;
+  name?: string;
   short_name: string;
+  description?: string;
   emoji: string;
   stock_remaining: number;
   stock_total: number;
@@ -75,7 +78,19 @@ export default function HomePage() {
   const [checking, setChecking] = useState(false);
 
   const [majors, setMajors] = useState<MajorWithCount[]>(MAJORS);
-  const [rewards, setRewards] = useState<RewardStock[]>([]);
+  const [rewards, setRewards] = useState<RewardStock[]>(
+    REWARD_TIERS.map((t) => ({
+      id: t.id,
+      tier_name: t.tierName,
+      min_score: t.minScore,
+      name: t.name,
+      short_name: t.shortName,
+      description: t.description,
+      emoji: t.emoji,
+      stock_total: t.defaultStock,
+      stock_remaining: t.defaultStock,
+    }))
+  );
   const [totalPlays, setTotalPlays] = useState(0);
   const [leaderboard, setLeaderboard] = useState<LeaderboardEntry[]>([]);
 
@@ -242,35 +257,38 @@ export default function HomePage() {
           </p>
         </motion.div>
 
-        {/* 4 Reward Tiers Strip */}
-        <div className="mt-7 grid grid-cols-2 gap-2.5 sm:grid-cols-4 sm:gap-3.5">
-          {REWARD_TIERS.map((tier) => {
-            const live = rewards.find((r) => r.id === tier.id);
-            return (
-              <div
-                key={tier.id}
-                className="glass-card rounded-2xl p-3.5 text-left transition hover:border-amber-400/50"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="text-2xl">{tier.emoji}</span>
-                  <span className="rounded-full bg-amber-400/15 px-2.5 py-0.5 font-mono text-xs font-bold text-amber-300 border border-amber-400/30">
-                    ≥ {tier.minScore}/10
-                  </span>
-                </div>
-                <p className="mt-2 text-xs sm:text-sm font-bold text-white">
-                  {tier.shortName}
-                </p>
-                <p className="mt-0.5 text-[11px] text-slate-400 line-clamp-2">
-                  {tier.tierName}
-                </p>
-                {live && (
-                  <p className="mt-1.5 text-[11px] font-mono text-emerald-400">
-                    Còn {live.stock_remaining}/{live.stock_total} suất
-                  </p>
-                )}
+        {/* Live Reward Tiers Strip (managed directly from BTC Admin) */}
+        <div
+          className={`mt-7 grid gap-2.5 sm:gap-3.5 ${
+            rewards.length <= 2
+              ? "grid-cols-2"
+              : rewards.length === 3
+              ? "grid-cols-1 sm:grid-cols-3"
+              : "grid-cols-2 sm:grid-cols-4"
+          }`}
+        >
+          {rewards.map((tier) => (
+            <div
+              key={tier.id}
+              className="glass-card rounded-2xl p-3.5 text-left transition hover:border-amber-400/50"
+            >
+              <div className="flex items-center justify-between">
+                <span className="text-2xl">{tier.emoji || "🎁"}</span>
+                <span className="rounded-full bg-amber-400/15 px-2.5 py-0.5 font-mono text-xs font-bold text-amber-300 border border-amber-400/30">
+                  ≥ {tier.min_score}/10
+                </span>
               </div>
-            );
-          })}
+              <p className="mt-2 text-xs sm:text-sm font-bold text-white">
+                {tier.short_name}
+              </p>
+              <p className="mt-0.5 text-[11px] text-slate-400 line-clamp-2">
+                {tier.tier_name || tier.name}
+              </p>
+              <p className="mt-1.5 text-[11px] font-mono text-emerald-400">
+                Còn {tier.stock_remaining}/{tier.stock_total} suất
+              </p>
+            </div>
+          ))}
         </div>
 
         {/* Main Form & 6 Majors Selection */}

@@ -2,19 +2,22 @@
 
 import { motion } from "framer-motion";
 import { Check, Lock, Sparkles } from "lucide-react";
-import { REWARD_TIERS } from "@database/seeds/rewards";
+import { REWARD_TIERS, type RewardTier } from "@database/seeds/rewards";
 
 interface RewardProgressBarProps {
   score: number;
   totalQuestions?: number;
   accentColor?: string;
+  rewards?: RewardTier[];
 }
 
 export default function RewardProgressBar({
   score,
   totalQuestions = 10,
   accentColor = "#38BDF8",
+  rewards,
 }: RewardProgressBarProps) {
+  const tiers = rewards && rewards.length > 0 ? rewards : REWARD_TIERS;
   const isGoldMode = score >= 8;
   const percent = Math.min(100, Math.round((score / totalQuestions) * 100));
 
@@ -64,9 +67,17 @@ export default function RewardProgressBar({
           />
         </div>
 
-        {/* 4 Milestone badges */}
-        <div className="mt-2.5 grid grid-cols-4 gap-1.5 sm:gap-2.5">
-          {REWARD_TIERS.map((tier) => {
+        {/* Dynamic Milestone badges */}
+        <div
+          className={`mt-2.5 grid gap-1.5 sm:gap-2.5 ${
+            tiers.length <= 2
+              ? "grid-cols-2"
+              : tiers.length === 3
+              ? "grid-cols-3"
+              : "grid-cols-2 sm:grid-cols-4"
+          }`}
+        >
+          {tiers.map((tier) => {
             const unlocked = score >= tier.minScore;
             return (
               <motion.div

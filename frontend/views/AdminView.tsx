@@ -22,6 +22,7 @@ import {
   Search,
   Shield,
   Sparkles,
+  Trash2,
   Tv,
   UserPlus,
   Users,
@@ -49,6 +50,7 @@ interface RewardRow {
   min_score: number;
   name: string;
   short_name: string;
+  description?: string;
   emoji: string;
   stock_total: number;
   stock_remaining: number;
@@ -165,6 +167,19 @@ export default function AdminPage() {
   const [stockDrafts, setStockDrafts] = useState<
     Record<string, { total: string; remaining: string }>
   >({});
+  const [rewardFormMode, setRewardFormMode] = useState<null | "create" | "edit">(null);
+  const [rewardDraft, setRewardDraft] = useState({
+    id: "",
+    emoji: "🎁",
+    tierName: "",
+    minScore: "5",
+    shortName: "",
+    name: "",
+    description: "",
+    stockTotal: "50",
+    stockRemaining: "50",
+  });
+  const [rewardStatusMsg, setRewardStatusMsg] = useState("");
 
   // Questions management
   const [questions, setQuestions] = useState<QuestionItem[]>([]);
@@ -339,6 +354,7 @@ export default function AdminPage() {
   const handleSaveStock = async (rewardId: string) => {
     const draft = stockDrafts[rewardId];
     if (!draft) return;
+    setRewardStatusMsg("");
     const res = await fetch("/api/admin/rewards", {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
@@ -348,7 +364,102 @@ export default function AdminPage() {
         stockRemaining: Number(draft.remaining),
       }),
     });
-    if (res.ok) fetchStats();
+    if (res.ok) {
+      setRewardStatusMsg(`Đã lưu tồn kho mốc quà ${rewardId}.`);
+      fetchStats();
+    }
+  };
+
+  const openCreateReward = () => {
+    setRewardStatusMsg("");
+    setRewardDraft({
+      id: "",
+      emoji: "🎁",
+      tierName: "",
+      minScore: "5",
+      shortName: "",
+      name: "",
+      description: "",
+      stockTotal: "50",
+      stockRemaining: "50",
+    });
+    setRewardFormMode("create");
+  };
+
+  const openEditReward = (r: RewardRow) => {
+    setRewardStatusMsg("");
+    setRewardDraft({
+      id: r.id,
+      emoji: r.emoji || "🎁",
+      tierName: r.tier_name,
+      minScore: String(r.min_score),
+      shortName: r.short_name,
+      name: r.name,
+      description: r.description || r.name,
+      stockTotal: String(r.stock_total),
+      stockRemaining: String(r.stock_remaining),
+    });
+    setRewardFormMode("edit");
+  };
+
+  const handleSubmitReward = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setRewardStatusMsg("");
+    const isCreate = rewardFormMode === "create";
+    const url = isCreate
+      ? "/api/admin/rewards"
+      : `/api/admin/rewards/${encodeURIComponent(rewardDraft.id)}`;
+    const res = await fetch(url, {
+      method: isCreate ? "POST" : "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        id: rewardDraft.id || undefined,
+        emoji: rewardDraft.emoji,
+        tierName: rewardDraft.tierName,
+        minScore: Number(rewardDraft.minScore),
+        shortName: rewardDraft.shortName,
+        name: rewardDraft.name,
+        description: rewardDraft.description,
+        stockTotal: Number(rewardDraft.stockTotal),
+        stockRemaining: Number(rewardDraft.stockRemaining),
+      }),
+    });
+    const data = await res.json();
+    if (res.ok) {
+      setRewardStatusMsg(
+        isCreate
+          ? `Đã thêm phần quà mới (${data.reward?.id}) thành công!`
+          : `Đã cập nhật phần quà ${rewardDraft.id} thành công!`
+      );
+      setRewardFormMode(null);
+      fetchStats();
+    } else {
+      setRewardStatusMsg(data.detail || data.title || "Không thể lưu phần quà.");
+    }
+  };
+
+  const handleDeleteReward = async (r: RewardRow) => {
+    if (
+      !window.confirm(
+        `Bạn có chắc muốn xoá phần quà "${r.short_name}" (${r.id}) khỏi danh sách hiển thị không?`
+      )
+    ) {
+      return;
+    }
+    setRewardStatusMsg("");
+    const res = await fetch(`/api/admin/rewards/${encodeURIComponent(r.id)}`, {
+      method: "DELETE",
+    });
+    const data = await res.json();
+    if (res.ok) {
+      setRewardStatusMsg(`Đã xoá phần quà ${r.id} (${r.short_name}).`);
+      if (rewardFormMode === "edit" && rewardDraft.id === r.id) {
+        setRewardFormMode(null);
+      }
+      fetchStats();
+    } else {
+      setRewardStatusMsg(data.detail || "Không thể xoá phần quà.");
+    }
   };
 
   const handleSaveQuestion = async (e: React.FormEvent) => {
@@ -1056,73 +1167,289 @@ export default function AdminPage() {
           </>
         )}
 
-        {/* TAB 2: INVENTORY */}
+        {/* TAB 2: REWARDS & INVENTORY CRUD */}
         {activeTab === "inventory" && stats && (
-          <section className="glass-card rounded-3xl p-6">
-            <h2 className="mb-4 text-base font-extrabold text-white">
-              Quản lý Tồn Kho 4 Mốc Quà (SQLite WAL Transaction)
-            </h2>
-            <div className="space-y-3">
-              {stats.rewards.map((r) => {
-                const draft = stockDrafts[r.id] || {
-                  total: String(r.stock_total),
-                  remaining: String(r.stock_remaining),
-                };
-                return (
-                  <div
-                    key={r.id}
-                    className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-700/80 bg-slate-900/70 p-4"
-                  >
-                    <div className="min-w-0 flex-1">
-                      <p className="text-sm font-bold text-white">
-                        {r.emoji} {r.tier_name}{" "}
-                        <span className="text-amber-300">(≥{r.min_score}/10)</span>
-                      </p>
-                      <p className="text-xs text-slate-300 mt-0.5">{r.name}</p>
-                    </div>
+          <section className="glass-card rounded-3xl p-6 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 className="text-base font-extrabold text-white">
+                  Quản lý Phần Quà &amp; Tồn Kho ({stats.rewards.length} mốc quà đang hiển thị)
+                </h2>
+                <p className="text-xs text-slate-400">
+                  Thêm, sửa hoặc xoá phần quà — tự động đồng bộ ngay lên Trang chủ, màn hình chơi, TV và Trợ lý AI
+                </p>
+              </div>
+              {can("rewards:write") && (
+                <button
+                  type="button"
+                  onClick={openCreateReward}
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 px-4 py-2 text-xs font-black text-slate-950 shadow hover:brightness-110 cursor-pointer"
+                >
+                  <Plus className="h-4 w-4" /> Thêm phần quà mới
+                </button>
+              )}
+            </div>
 
-                    <div className="flex items-center gap-2 text-xs">
-                      <label className="text-slate-400">Còn lại:</label>
-                      <input
-                        type="number"
-                        min={0}
-                        disabled={!can("rewards:write")}
-                        value={draft.remaining}
-                        onChange={(e) =>
-                          setStockDrafts((prev) => ({
-                            ...prev,
-                            [r.id]: { ...draft, remaining: e.target.value },
-                          }))
-                        }
-                        className="w-20 rounded-lg border border-slate-600 bg-slate-950 px-2 py-1.5 text-center font-mono text-emerald-300"
-                      />
-                      <span className="text-slate-500">/</span>
-                      <input
-                        type="number"
-                        min={0}
-                        disabled={!can("rewards:write")}
-                        value={draft.total}
-                        onChange={(e) =>
-                          setStockDrafts((prev) => ({
-                            ...prev,
-                            [r.id]: { ...draft, total: e.target.value },
-                          }))
-                        }
-                        className="w-20 rounded-lg border border-slate-600 bg-slate-950 px-2 py-1.5 text-center font-mono text-slate-200"
-                      />
-                      {can("rewards:write") && (
-                        <button
-                          type="button"
-                          onClick={() => handleSaveStock(r.id)}
-                          className="rounded-lg bg-sky-500 px-3 py-1.5 font-bold text-slate-950 hover:bg-sky-400 cursor-pointer"
-                        >
-                          Lưu
-                        </button>
-                      )}
-                    </div>
+            {rewardStatusMsg && (
+              <div className="rounded-xl border border-emerald-400/40 bg-emerald-500/15 px-4 py-2 text-xs font-semibold text-emerald-200">
+                {rewardStatusMsg}
+              </div>
+            )}
+
+            {rewardFormMode && can("rewards:write") && (
+              <form
+                onSubmit={handleSubmitReward}
+                className="rounded-2xl border border-amber-400/50 bg-slate-900/90 p-5 space-y-3"
+              >
+                <div className="flex items-center justify-between">
+                  <h3 className="text-sm font-extrabold text-amber-300">
+                    {rewardFormMode === "create"
+                      ? "✨ Thêm mốc phần quà mới"
+                      : `✏️ Chỉnh sửa phần quà (${rewardDraft.id})`}
+                  </h3>
+                  <button
+                    type="button"
+                    onClick={() => setRewardFormMode(null)}
+                    className="text-xs text-slate-400 hover:text-white cursor-pointer"
+                  >
+                    Hủy
+                  </button>
+                </div>
+
+                <div className="grid gap-3 sm:grid-cols-4">
+                  <div>
+                    <label className="mb-1 block text-[11px] font-semibold text-slate-300">
+                      Biểu tượng (Emoji)
+                    </label>
+                    <input
+                      type="text"
+                      value={rewardDraft.emoji}
+                      onChange={(e) =>
+                        setRewardDraft({ ...rewardDraft, emoji: e.target.value })
+                      }
+                      placeholder="🎁"
+                      className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-center text-base text-white"
+                      required
+                    />
                   </div>
-                );
-              })}
+                  <div>
+                    <label className="mb-1 block text-[11px] font-semibold text-slate-300">
+                      Điểm tối thiểu (1–10)
+                    </label>
+                    <input
+                      type="number"
+                      min={1}
+                      max={10}
+                      value={rewardDraft.minScore}
+                      onChange={(e) =>
+                        setRewardDraft({ ...rewardDraft, minScore: e.target.value })
+                      }
+                      className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 font-mono text-xs text-amber-300"
+                      required
+                    />
+                  </div>
+                  <div>
+                    <label className="mb-1 block text-[11px] font-semibold text-slate-300">
+                      Tổng suất quà
+                    </label>
+                    <input
+                      type="number"
+                      min={0}
+                      value={rewardDraft.stockTotal}
+                      onChange={(e) =>
+                        setRewardDraft({ ...rewardDraft, stockTotal: e.target.value })
+                      }
+                      className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 font-mono text-xs text-white"
+                      required
+                    />
+                  </div>
+                  <div>
+                    <label className="mb-1 block text-[11px] font-semibold text-slate-300">
+                      Còn lại
+                    </label>
+                    <input
+                      type="number"
+                      min={0}
+                      value={rewardDraft.stockRemaining}
+                      onChange={(e) =>
+                        setRewardDraft({
+                          ...rewardDraft,
+                          stockRemaining: e.target.value,
+                        })
+                      }
+                      className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 font-mono text-xs text-emerald-300"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <div>
+                    <label className="mb-1 block text-[11px] font-semibold text-slate-300">
+                      Tên mốc quà (VD: Mốc Quà Đột Phá)
+                    </label>
+                    <input
+                      type="text"
+                      value={rewardDraft.tierName}
+                      onChange={(e) =>
+                        setRewardDraft({ ...rewardDraft, tierName: e.target.value })
+                      }
+                      placeholder="Mốc Quà Khởi Động / Quà Đặc Biệt..."
+                      className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white"
+                      required
+                    />
+                  </div>
+                  <div>
+                    <label className="mb-1 block text-[11px] font-semibold text-slate-300">
+                      Tên ngắn hiển thị trên thẻ (VD: Kẹo gậy Noel)
+                    </label>
+                    <input
+                      type="text"
+                      value={rewardDraft.shortName}
+                      onChange={(e) =>
+                        setRewardDraft({ ...rewardDraft, shortName: e.target.value })
+                      }
+                      placeholder="Bình giữ nhiệt HUPH..."
+                      className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="mb-1 block text-[11px] font-semibold text-slate-300">
+                    Tên đầy đủ phần quà
+                  </label>
+                  <input
+                    type="text"
+                    value={rewardDraft.name}
+                    onChange={(e) =>
+                      setRewardDraft({ ...rewardDraft, name: e.target.value })
+                    }
+                    placeholder="Bình giữ nhiệt inox khắc logo Trường ĐH Y tế Công cộng"
+                    className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white"
+                    required
+                  />
+                </div>
+
+                <div>
+                  <label className="mb-1 block text-[11px] font-semibold text-slate-300">
+                    Mô tả ngắn (hiển thị trong popup chúc mừng)
+                  </label>
+                  <textarea
+                    rows={2}
+                    value={rewardDraft.description}
+                    onChange={(e) =>
+                      setRewardDraft({ ...rewardDraft, description: e.target.value })
+                    }
+                    placeholder="Lời chúc mừng / mô tả quà tặng..."
+                    className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-slate-200"
+                  />
+                </div>
+
+                <button
+                  type="submit"
+                  className="rounded-xl bg-emerald-500 px-5 py-2 text-xs font-extrabold text-slate-950 hover:bg-emerald-400 cursor-pointer"
+                >
+                  {rewardFormMode === "create"
+                    ? "Thêm phần quà vào hệ thống"
+                    : "Lưu thay đổi phần quà"}
+                </button>
+              </form>
+            )}
+
+            <div className="space-y-3">
+              {stats.rewards.length === 0 ? (
+                <p className="rounded-2xl border border-slate-800 bg-slate-900/50 p-6 text-center text-xs text-slate-400">
+                  Chưa có mốc quà nào. Hãy bấm &ldquo;Thêm phần quà mới&rdquo; ở góc trên!
+                </p>
+              ) : (
+                stats.rewards.map((r) => {
+                  const draft = stockDrafts[r.id] || {
+                    total: String(r.stock_total),
+                    remaining: String(r.stock_remaining),
+                  };
+                  return (
+                    <div
+                      key={r.id}
+                      className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-700/80 bg-slate-900/70 p-4"
+                    >
+                      <div className="min-w-0 flex-1">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="rounded bg-slate-800 px-1.5 py-0.5 font-mono text-[10px] font-bold text-sky-300">
+                            {r.id}
+                          </span>
+                          <p className="text-sm font-bold text-white">
+                            {r.emoji} {r.tier_name}{" "}
+                            <span className="text-amber-300">(≥{r.min_score}/10)</span>
+                          </p>
+                        </div>
+                        <p className="text-xs font-semibold text-emerald-300 mt-0.5">
+                          {r.short_name} — <span className="font-normal text-slate-300">{r.name}</span>
+                        </p>
+                      </div>
+
+                      <div className="flex flex-wrap items-center gap-2 text-xs">
+                        <label className="text-slate-400">Còn lại:</label>
+                        <input
+                          type="number"
+                          min={0}
+                          disabled={!can("rewards:write")}
+                          value={draft.remaining}
+                          onChange={(e) =>
+                            setStockDrafts((prev) => ({
+                              ...prev,
+                              [r.id]: { ...draft, remaining: e.target.value },
+                            }))
+                          }
+                          className="w-16 rounded-lg border border-slate-600 bg-slate-950 px-2 py-1.5 text-center font-mono text-emerald-300"
+                        />
+                        <span className="text-slate-500">/</span>
+                        <input
+                          type="number"
+                          min={0}
+                          disabled={!can("rewards:write")}
+                          value={draft.total}
+                          onChange={(e) =>
+                            setStockDrafts((prev) => ({
+                              ...prev,
+                              [r.id]: { ...draft, total: e.target.value },
+                            }))
+                          }
+                          className="w-16 rounded-lg border border-slate-600 bg-slate-950 px-2 py-1.5 text-center font-mono text-slate-200"
+                        />
+                        {can("rewards:write") && (
+                          <>
+                            <button
+                              type="button"
+                              onClick={() => handleSaveStock(r.id)}
+                              className="rounded-lg bg-sky-500 px-3 py-1.5 font-bold text-slate-950 hover:bg-sky-400 cursor-pointer"
+                            >
+                              Lưu kho
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => openEditReward(r)}
+                              className="inline-flex items-center gap-1 rounded-lg border border-amber-400/40 bg-amber-500/15 px-2.5 py-1.5 font-bold text-amber-200 hover:bg-amber-500/25 cursor-pointer"
+                              title="Sửa thông tin phần quà"
+                            >
+                              <Edit3 className="h-3.5 w-3.5" /> Sửa
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => handleDeleteReward(r)}
+                              className="inline-flex items-center gap-1 rounded-lg border border-red-400/40 bg-red-500/15 px-2.5 py-1.5 font-bold text-red-200 hover:bg-red-500/25 cursor-pointer"
+                              title="Xoá phần quà"
+                            >
+                              <Trash2 className="h-3.5 w-3.5" /> Xoá
+                            </button>
+                          </>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })
+              )}
             </div>
           </section>
         )}
