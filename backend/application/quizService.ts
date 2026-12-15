@@ -61,7 +61,42 @@ export interface SubmissionDTO {
 }
 
 export function normalizeStudentId(raw: string): string {
-  return raw.trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+  return raw.trim().replace(/\D/g, "");
+}
+
+const VALID_PLAYER_NAME_RE = /^[\p{L}\s'.-]+$/u;
+const VALID_STUDENT_ID_RE = /^\d{4,20}$/;
+
+export function validatePlayerIdentity(playerNameRaw: string, studentIdRaw: string): {
+  playerName: string;
+  studentId: string;
+} {
+  const playerName = playerNameRaw.trim().replace(/\s+/g, " ");
+  const studentId = studentIdRaw.trim().replace(/\s+/g, "");
+
+  if (playerName.length < 2 || playerName.length > 80) {
+    throw new AppError(
+      400,
+      "Họ và tên không hợp lệ",
+      "Vui lòng nhập Họ và tên từ 2 đến 80 ký tự."
+    );
+  }
+  if (/\d/.test(playerName) || !VALID_PLAYER_NAME_RE.test(playerName)) {
+    throw new AppError(
+      400,
+      "Họ và tên không được chứa số",
+      "Họ và tên chỉ được chứa chữ cái và khoảng trắng, không chứa chữ số hoặc ký tự đặc biệt."
+    );
+  }
+  if (!VALID_STUDENT_ID_RE.test(studentId)) {
+    throw new AppError(
+      400,
+      "Mã sinh viên không hợp lệ",
+      "Mã sinh viên chỉ được gồm chữ số (từ 4 đến 20 số), không chứa chữ cái."
+    );
+  }
+
+  return { playerName, studentId };
 }
 
 export function mapSubmissionRow(row: Record<string, unknown>): SubmissionDTO {
@@ -394,31 +429,14 @@ export function submitQuiz(input: {
   alreadyPlayed: boolean;
   rewardStockWarning?: string;
 } {
-  const playerName = input.playerName.trim();
-  const studentId = input.studentId.trim();
+  const { playerName, studentId } = validatePlayerIdentity(
+    input.playerName,
+    input.studentId
+  );
   const majorSlug = input.majorSlug.trim();
 
-  if (playerName.length < 2 || playerName.length > 80) {
-    throw new AppError(
-      400,
-      "Họ tên không hợp lệ",
-      "Vui lòng nhập Họ và tên từ 2 đến 80 ký tự."
-    );
-  }
-  if (studentId.length < 3 || studentId.length > 40) {
-    throw new AppError(
-      400,
-      "MSV / SĐT không hợp lệ",
-      "Vui lòng nhập Mã sinh viên hoặc Số điện thoại hợp lệ."
-    );
-  }
   if (!getMajorBySlug(majorSlug)) {
     throw new AppError(400, "Ngành học không tồn tại", "Vui lòng chọn 1 trong 6 ngành học HUPH.");
-  }
-
-  const existing = findSubmissionByStudentId(studentId);
-  if (existing) {
-    return { submission: existing, alreadyPlayed: true };
   }
 
   const allMajorQuestions = getQuestionsByMajor(majorSlug);
@@ -478,28 +496,53 @@ export function submitQuiz(input: {
     rewardStockWarning = `Quà ${highest.short_name} tạm hết tồn kho, vui lòng liên hệ BTC để nhận quà tương đương.`;
   }
 
-  const code = generateUniqueCode();
   const db = getDatabase();
+  const normId = normalizeStudentId(studentId);
+  let code = "";
 
-  db.prepare(
-    `INSERT INTO submissions (
-      code, player_name, student_id, student_id_norm, major_slug,
-      score, total_questions, highest_reward_id, unlocked_rewards_json,
-      answers_json, duration_seconds
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
-  ).run(
-    code,
-    playerName,
-    studentId,
-    normalizeStudentId(studentId),
-    majorSlug,
-    score,
-    roundSize,
-    highest ? highest.id : null,
-    JSON.stringify(unlocked.map((r) => r.id)),
-    JSON.stringify(gradedAnswers),
-    Math.max(0, Math.min(3600, Math.round(input.durationSeconds ?? 0)))
-  );
+  // Atomic check-and-insert prevents duplicate/lost submissions on rapid double-clicks
+  db.exec("BEGIN IMMEDIATE");
+  try {
+    const existingRow = db
+      .prepare(
+        "SELECT * FROM submissions WHERE student_id_norm = ? ORDER BY created_at DESC LIMIT 1"
+      )
+      .get(normId) as Record<string, unknown> | undefined;
+
+    if (existingRow) {
+      db.exec("COMMIT");
+      return { submission: mapSubmissionRow(existingRow), alreadyPlayed: true };
+    }
+
+    code = generateUniqueCode();
+    db.prepare(
+      `INSERT INTO submissions (
+        code, player_name, student_id, student_id_norm, major_slug,
+        score, total_questions, highest_reward_id, unlocked_rewards_json,
+        answers_json, duration_seconds
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+    ).run(
+      code,
+      playerName,
+      studentId,
+      normId,
+      majorSlug,
+      score,
+      roundSize,
+      highest ? highest.id : null,
+      JSON.stringify(unlocked.map((r) => r.id)),
+      JSON.stringify(gradedAnswers),
+      Math.max(0, Math.min(3600, Math.round(input.durationSeconds ?? 0)))
+    );
+    db.exec("COMMIT");
+  } catch (err) {
+    try {
+      db.exec("ROLLBACK");
+    } catch {
+      // ignore rollback error
+    }
+    throw err;
+  }
 
   const created = findSubmissionByCode(code);
   if (!created) {

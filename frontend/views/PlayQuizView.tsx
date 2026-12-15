@@ -25,6 +25,14 @@ import {
   playUnlockSound,
   playWrongSound,
 } from "@frontend/lib/sound";
+import {
+  loadPlayerInfo,
+  sanitizePlayerNameInput,
+  sanitizeStudentIdInput,
+  savePlayHistoryItem,
+  savePlayerInfo,
+  validatePlayerInput,
+} from "@frontend/lib/playHistory";
 
 const QUESTION_TIME_LIMIT = 20;
 
@@ -44,6 +52,7 @@ export default function PlayQuizPage() {
   const [playerName, setPlayerName] = useState("");
   const [studentId, setStudentId] = useState("");
   const [needPlayerInfo, setNeedPlayerInfo] = useState(false);
+  const [inlineError, setInlineError] = useState("");
 
   const [currentIndex, setCurrentIndex] = useState(0);
   const [selectedOption, setSelectedOption] = useState<number | null>(null);
@@ -55,36 +64,78 @@ export default function PlayQuizPage() {
   const [answers, setAnswers] = useState<
     Array<{ questionId: string; selectedIndex: number }>
   >([]);
+  const answersRef = useRef<Array<{ questionId: string; selectedIndex: number }>>([]);
+  const answeredLockRef = useRef(false);
+  const nextLockRef = useRef(false);
   const [soundEnabled, setSoundEnabled] = useState(true);
   const [activeRewardModal, setActiveRewardModal] = useState<RewardTier | null>(
     null
   );
   const [toastText, setToastText] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState("");
   const startTimeRef = useRef<number>(Date.now());
 
-  // Load player info from sessionStorage
+  // Load player info from sessionStorage or localStorage fallback
   useEffect(() => {
-    try {
-      const saved = sessionStorage.getItem("huph_player");
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (parsed.playerName && parsed.studentId) {
-          setPlayerName(parsed.playerName);
-          setStudentId(parsed.studentId);
-          setNeedPlayerInfo(false);
-          return;
-        }
+    const saved = loadPlayerInfo();
+    if (saved) {
+      const check = validatePlayerInput(saved.playerName, saved.studentId);
+      if (check.ok) {
+        setPlayerName(check.playerName);
+        setStudentId(check.studentId);
+        setNeedPlayerInfo(false);
+        return;
       }
-      setNeedPlayerInfo(true);
-    } catch {
-      setNeedPlayerInfo(true);
     }
+    setNeedPlayerInfo(true);
   }, []);
 
-  // Load shuffled questions from backend API (SQLite DB) with anti-repeat memory per device
+  // Load shuffled questions from backend API (SQLite DB) with AbortController & session recovery
   useEffect(() => {
+    let cancelled = false;
+    const controller = new AbortController();
     setLoading(true);
+    setLoadError("");
+
+    const activeQuizKey = `huph_active_quiz_${majorSlug}`;
+    // Restore in-progress quiz if user refreshed mid-game so no progress is lost
+    try {
+      const savedActive = sessionStorage.getItem(activeQuizKey);
+      if (savedActive) {
+        const parsed = JSON.parse(savedActive);
+        if (
+          parsed &&
+          Array.isArray(parsed.questions) &&
+          parsed.questions.length > 0 &&
+          typeof parsed.currentIndex === "number" &&
+          parsed.currentIndex < parsed.questions.length
+        ) {
+          setMajor(parsed.major || fallbackMajor);
+          setQuestions(parsed.questions);
+          if (Array.isArray(parsed.liveRewards) && parsed.liveRewards.length > 0) {
+            setLiveRewards(parsed.liveRewards);
+          }
+          setPoolSize(Number(parsed.poolSize || 60));
+          setCurrentIndex(parsed.currentIndex);
+          setScore(Number(parsed.score || 0));
+          const restoredAnswers = Array.isArray(parsed.answers) ? parsed.answers : [];
+          setAnswers(restoredAnswers);
+          answersRef.current = restoredAnswers;
+          startTimeRef.current = Number(parsed.startedAt || Date.now());
+          answeredLockRef.current = false;
+          nextLockRef.current = false;
+          setLoading(false);
+          return () => {
+            cancelled = true;
+            controller.abort();
+          };
+        }
+      }
+    } catch {
+      // ignore corrupted session snapshot
+    }
+
     const storageKey = `huph_seen_q_${majorSlug}`;
     let seenIds: string[] = [];
     try {
@@ -104,47 +155,73 @@ export default function PlayQuizPage() {
       params.set("exclude", seenIds.join(","));
     }
 
-    fetch(`/api/questions?${params.toString()}`, { cache: "no-store" })
+    fetch(`/api/questions?${params.toString()}`, {
+      cache: "no-store",
+      signal: controller.signal,
+    })
       .then(async (res) => {
         if (!res.ok) {
           const data = await res.json().catch(() => ({}));
-          throw new Error(data.error || "Không tìm thấy ngành học này.");
+          throw new Error(data.detail || data.error || "Không tìm thấy ngành học này.");
         }
         return res.json();
       })
       .then((data) => {
+        if (cancelled) return;
         const drawn: QuizQuestion[] = data.questions || [];
-        const totalPool = Number(data.poolSize || drawn.length || 30);
+        const totalPool = Number(data.poolSize || drawn.length || 60);
+        let mappedRewards = REWARD_TIERS;
+        if (Array.isArray(data.rewards) && data.rewards.length > 0) {
+          mappedRewards = data.rewards.map(
+            (r: {
+              id: string;
+              tier_name: string;
+              min_score: number;
+              name: string;
+              short_name: string;
+              description: string;
+              emoji: string;
+              stock_total: number;
+            }) => ({
+              id: r.id,
+              tierName: r.tier_name,
+              minScore: r.min_score,
+              name: r.name,
+              shortName: r.short_name,
+              description: r.description,
+              emoji: r.emoji,
+              defaultStock: r.stock_total,
+            })
+          );
+          setLiveRewards(mappedRewards);
+        }
         setMajor(data.major);
         setQuestions(drawn);
-        if (Array.isArray(data.rewards) && data.rewards.length > 0) {
-          setLiveRewards(
-            data.rewards.map(
-              (r: {
-                id: string;
-                tier_name: string;
-                min_score: number;
-                name: string;
-                short_name: string;
-                description: string;
-                emoji: string;
-                stock_total: number;
-              }) => ({
-                id: r.id,
-                tierName: r.tier_name,
-                minScore: r.min_score,
-                name: r.name,
-                shortName: r.short_name,
-                description: r.description,
-                emoji: r.emoji,
-                defaultStock: r.stock_total,
-              })
-            )
-          );
-        }
         setPoolSize(totalPool);
+        answersRef.current = [];
+        setAnswers([]);
+        answeredLockRef.current = false;
+        nextLockRef.current = false;
         startTimeRef.current = Date.now();
         setLoading(false);
+
+        try {
+          sessionStorage.setItem(
+            activeQuizKey,
+            JSON.stringify({
+              major: data.major,
+              questions: drawn,
+              liveRewards: mappedRewards,
+              poolSize: totalPool,
+              currentIndex: 0,
+              score: 0,
+              answers: [],
+              startedAt: startTimeRef.current,
+            })
+          );
+        } catch {
+          // ignore
+        }
 
         // Remember recently drawn IDs so subsequent plays on this device get fresh non-repeating questions
         try {
@@ -159,10 +236,16 @@ export default function PlayQuizPage() {
         }
       })
       .catch((err) => {
+        if (cancelled || (err instanceof Error && err.name === "AbortError")) return;
         setLoadError(err.message || "Lỗi tải bộ câu hỏi.");
         setLoading(false);
       });
-  }, [majorSlug]);
+
+    return () => {
+      cancelled = true;
+      controller.abort();
+    };
+  }, [majorSlug, fallbackMajor]);
 
   const triggerConfetti = useCallback((tierIndex: number) => {
     if (tierIndex >= 3) {
@@ -210,14 +293,18 @@ export default function PlayQuizPage() {
     if (loading || needPlayerInfo || !currentQuestion || isAnswered) return;
 
     if (timeLeft <= 0) {
+      if (answeredLockRef.current) return;
+      answeredLockRef.current = true;
       setIsAnswered(true);
       setTimedOut(true);
       setSelectedOption(-1);
       playWrongSound(soundEnabled);
-      setAnswers((prev) => [
-        ...prev,
+      const nextAnswers = [
+        ...answersRef.current.filter((a) => a.questionId !== currentQuestion.id),
         { questionId: currentQuestion.id, selectedIndex: -1 },
-      ]);
+      ];
+      answersRef.current = nextAnswers;
+      setAnswers(nextAnswers);
       return;
     }
 
@@ -229,7 +316,8 @@ export default function PlayQuizPage() {
   }, [loading, needPlayerInfo, currentQuestion, isAnswered, timeLeft, soundEnabled]);
 
   const handleSelectOption = (optionIndex: number) => {
-    if (isAnswered || !currentQuestion) return;
+    if (answeredLockRef.current || isAnswered || !currentQuestion) return;
+    answeredLockRef.current = true;
 
     setSelectedOption(optionIndex);
     setIsAnswered(true);
@@ -241,19 +329,21 @@ export default function PlayQuizPage() {
         ? currentQuestion.optionOrder[optionIndex]
         : optionIndex;
 
-    setAnswers((prev) => [
-      ...prev,
+    const nextAnswers = [
+      ...answersRef.current.filter((a) => a.questionId !== currentQuestion.id),
       { questionId: currentQuestion.id, selectedIndex: canonicalOptionIndex },
-    ]);
+    ];
+    answersRef.current = nextAnswers;
+    setAnswers(nextAnswers);
 
     const isCorrect = optionIndex === currentQuestion.correctIndex;
+    const nextScore = isCorrect ? score + 1 : score;
     if (isCorrect) {
-      const newScore = score + 1;
-      setScore(newScore);
+      setScore(nextScore);
       playCorrectSound(soundEnabled);
 
       const newlyUnlockedIndex = liveRewards.findIndex(
-        (r) => r.minScore === newScore
+        (r) => r.minScore === nextScore
       );
       if (newlyUnlockedIndex !== -1) {
         const tier = liveRewards[newlyUnlockedIndex];
@@ -268,65 +358,149 @@ export default function PlayQuizPage() {
     } else {
       playWrongSound(soundEnabled);
     }
+
+    // Persist in-progress snapshot after each answered question
+    try {
+      sessionStorage.setItem(
+        `huph_active_quiz_${majorSlug}`,
+        JSON.stringify({
+          major,
+          questions,
+          liveRewards,
+          poolSize,
+          currentIndex: Math.min(currentIndex + 1, questions.length - 1),
+          score: nextScore,
+          answers: nextAnswers,
+          startedAt: startTimeRef.current,
+        })
+      );
+    } catch {
+      // ignore
+    }
   };
 
   const handleNext = async () => {
+    if (nextLockRef.current || submitting || !isAnswered) return;
+
     if (currentIndex + 1 < questions.length) {
+      nextLockRef.current = true;
+      answeredLockRef.current = false;
       setCurrentIndex((i) => i + 1);
       setSelectedOption(null);
       setIsAnswered(false);
       setTimedOut(false);
       setTimeLeft(QUESTION_TIME_LIMIT);
+      setTimeout(() => {
+        nextLockRef.current = false;
+      }, 150);
       return;
     }
 
-    // Submit to backend API for authoritative grading & QR code creation
+    // Submit to backend API for authoritative grading & QR code creation (with automatic retry)
+    nextLockRef.current = true;
     setSubmitting(true);
+    setSubmitError("");
+    const finalAnswers =
+      answersRef.current.length >= answers.length ? answersRef.current : answers;
+
     try {
       const durationSeconds = Math.max(
         1,
         Math.round((Date.now() - startTimeRef.current) / 1000)
       );
-      const res = await fetch("/api/submit", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          playerName,
-          studentId,
-          majorSlug,
-          answers,
-          durationSeconds,
-        }),
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data.error || "Không thể gửi kết quả.");
+
+      let lastErr: Error | null = null;
+      let data: {
+        code?: string;
+        submission?: {
+          code: string;
+          player_name: string;
+          student_id: string;
+          major_slug: string;
+          score: number;
+          total_questions: number;
+          created_at: string;
+        };
+        detail?: string;
+        error?: string;
+      } | null = null;
+
+      for (let attempt = 0; attempt < 2; attempt++) {
+        try {
+          const res = await fetch("/api/submit", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            cache: "no-store",
+            body: JSON.stringify({
+              playerName,
+              studentId,
+              majorSlug,
+              answers: finalAnswers,
+              durationSeconds,
+            }),
+          });
+          data = await res.json();
+          if (!res.ok) {
+            throw new Error(
+              data?.detail || data?.error || "Không thể gửi kết quả."
+            );
+          }
+          lastErr = null;
+          break;
+        } catch (err) {
+          lastErr =
+            err instanceof Error ? err : new Error("Lỗi kết nối máy chủ.");
+          if (attempt === 0) {
+            await new Promise((r) => setTimeout(r, 400));
+          }
+        }
       }
+
+      if (lastErr || !data?.code) {
+        throw lastErr || new Error("Không nhận được Mã QR kết quả.");
+      }
+
+      // Save completed play to persistent device history & clear active mid-quiz snapshot
+      if (data.submission) {
+        savePlayHistoryItem({
+          code: data.submission.code,
+          playerName: data.submission.player_name,
+          studentId: data.submission.student_id,
+          majorSlug: data.submission.major_slug,
+          score: data.submission.score,
+          totalQuestions: data.submission.total_questions,
+          createdAt: data.submission.created_at,
+        });
+      }
+      try {
+        sessionStorage.removeItem(`huph_active_quiz_${majorSlug}`);
+      } catch {
+        // ignore
+      }
+
       router.push(`/result/${data.code}`);
     } catch (err) {
+      nextLockRef.current = false;
       setSubmitting(false);
-      alert(
+      setSubmitError(
         err instanceof Error
           ? err.message
-          : "Có lỗi xảy ra khi lưu kết quả. Vui lòng thử lại!"
+          : "Có lỗi xảy ra khi lưu kết quả. Hãy bấm lại nút nhận Mã QR!"
       );
     }
   };
 
   const handleInlinePlayerSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (playerName.trim().length < 2 || studentId.trim().length < 3) return;
-    try {
-      sessionStorage.setItem(
-        "huph_player",
-        JSON.stringify({
-          playerName: playerName.trim(),
-          studentId: studentId.trim(),
-        })
-      );
-    } catch {
-      // ignore
+    setInlineError("");
+    const check = validatePlayerInput(playerName, studentId);
+    if (!check.ok) {
+      setInlineError(check.error);
+      return;
     }
+    setPlayerName(check.playerName);
+    setStudentId(check.studentId);
+    savePlayerInfo(check.playerName, check.studentId);
     startTimeRef.current = Date.now();
     setNeedPlayerInfo(false);
   };
@@ -476,21 +650,44 @@ export default function PlayQuizPage() {
                 type="text"
                 required
                 minLength={2}
+                maxLength={80}
                 value={playerName}
-                onChange={(e) => setPlayerName(e.target.value)}
-                placeholder="Họ và tên của bạn"
+                onChange={(e) => {
+                  const raw = e.target.value;
+                  if (/\d/.test(raw)) {
+                    setInlineError("Họ và tên không được chứa chữ số.");
+                  } else {
+                    setInlineError("");
+                  }
+                  setPlayerName(sanitizePlayerNameInput(raw));
+                }}
+                placeholder="Họ và tên của bạn (chỉ nhập chữ)"
                 className="w-full rounded-xl border border-slate-600 bg-slate-900/80 px-4 py-3 text-sm text-white outline-none focus:border-sky-400"
               />
               <input
                 type="text"
+                inputMode="numeric"
+                pattern="[0-9]{4,20}"
                 required
-                minLength={3}
+                minLength={4}
+                maxLength={20}
                 value={studentId}
-                onChange={(e) => setStudentId(e.target.value)}
-                placeholder="Mã sinh viên hoặc SĐT"
-                className="w-full rounded-xl border border-slate-600 bg-slate-900/80 px-4 py-3 text-sm text-white outline-none focus:border-sky-400"
+                onChange={(e) => {
+                  const raw = e.target.value;
+                  if (/[^0-9\s]/.test(raw)) {
+                    setInlineError("Mã sinh viên chỉ được nhập chữ số.");
+                  } else {
+                    setInlineError("");
+                  }
+                  setStudentId(sanitizeStudentIdInput(raw));
+                }}
+                placeholder="Mã sinh viên (chỉ nhập chữ số)"
+                className="w-full rounded-xl border border-slate-600 bg-slate-900/80 px-4 py-3 font-mono text-sm text-white outline-none focus:border-sky-400"
               />
             </div>
+            {inlineError && (
+              <p className="text-xs font-semibold text-red-400">{inlineError}</p>
+            )}
             <button
               type="submit"
               className="w-full rounded-xl bg-red-600 py-3 text-sm font-extrabold text-white hover:bg-red-500 cursor-pointer"
@@ -501,6 +698,11 @@ export default function PlayQuizPage() {
         ) : (
           currentQuestion && (
             <>
+              {submitError && (
+                <div className="mb-3 rounded-xl border border-red-400/50 bg-red-500/15 px-4 py-2.5 text-xs font-semibold text-red-200">
+                  ⚠️ {submitError}
+                </div>
+              )}
               {/* Visual 20s Timer Bar */}
               <div className="mb-4 h-1.5 w-full overflow-hidden rounded-full bg-slate-800/80">
                 <div

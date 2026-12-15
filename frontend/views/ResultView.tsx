@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import SnowfallCanvas from "@frontend/components/SnowfallCanvas";
 import ChristmasAiChat from "@frontend/components/ChristmasAiChat";
+import { savePlayHistoryItem } from "@frontend/lib/playHistory";
 import { HuphChristmasLogo } from "@frontend/components/HuphChristmasLogo";
 import type { MajorConfig } from "@database/seeds/majors";
 
@@ -63,17 +64,29 @@ export default function ResultPage() {
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
-    fetch(`/api/results/${encodeURIComponent(code)}`)
+    fetch(`/api/results/${encodeURIComponent(code)}`, { cache: "no-store" })
       .then(async (res) => {
         if (!res.ok) {
           const errData = await res.json().catch(() => ({}));
-          throw new Error(errData.error || "Không tìm thấy Mã QR kết quả.");
+          throw new Error(
+            errData.detail || errData.error || "Không tìm thấy Mã QR kết quả."
+          );
         }
         return res.json();
       })
       .then((payload: ResultPayload) => {
         setData(payload);
         setLoading(false);
+        // Ensure result is also persisted in local device play history
+        savePlayHistoryItem({
+          code: payload.submission.code,
+          playerName: payload.submission.player_name,
+          studentId: payload.submission.student_id,
+          majorSlug: payload.submission.major_slug,
+          score: payload.submission.score,
+          totalQuestions: payload.submission.total_questions,
+          createdAt: payload.submission.created_at,
+        });
         if (payload.submission.score >= 4) {
           confetti({
             particleCount: payload.submission.score === 10 ? 140 : 75,
@@ -295,7 +308,7 @@ export default function ResultPage() {
             <strong style={{ color: major?.theme.primary || "#38BDF8" }}>
               {major?.name || submission.major_slug}
             </strong>{" "}
-            • MSV/SĐT:{" "}
+            • Mã sinh viên:{" "}
             <strong className="font-mono text-slate-100">
               {submission.student_id}
             </strong>{" "}

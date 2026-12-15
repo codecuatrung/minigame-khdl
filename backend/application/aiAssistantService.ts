@@ -124,11 +124,11 @@ THỂ LỆ HUPH WINTER QUEST (Trường Đại học Y tế Công cộng - HUPH)
 - Cơ chế đảo ngẫu nhiên chống học tủ: Mỗi lượt chơi, hệ thống rút ngẫu nhiên **${pool.roundSize} câu hỏi** từ kho của ngành đã chọn, đồng thời **đảo ngẫu nhiên thứ tự 4 phương án A/B/C/D** ở từng câu và ghi nhớ câu đã gặp để **${pool.nonRepeatRounds} lượt liên tiếp không trùng lặp câu hỏi**.
 - 5 bước chơi:
   (1) Mở web/quét QR ->
-  (2) Nhập Họ tên + Mã sinh viên hoặc SĐT ->
+  (2) Nhập Họ tên (chỉ chữ, không số) + Mã sinh viên (chỉ chữ số) ->
   (3) Chọn 1 trong 6 ngành học HUPH ->
   (4) Trả lời ${pool.roundSize} câu hỏi trắc nghiệm vui nhộn (20 giây/câu, mỗi câu chỉ chọn 1 lần, báo Đúng/Sai tức thì kèm giải thích vui và tự động mở sáng 4 mốc quà) ->
   (5) Nhận Mã QR đổi quà duy nhất tại màn hình tổng kết (có thể tải ảnh chia sẻ Story) để đưa cho Ban Tổ Chức tại gian hàng.
-- Quy định chống nhận trùng quà: Mỗi Mã sinh viên / SĐT chỉ ghi nhận 1 lượt nhận quà duy nhất. Nếu quên Mã QR, chỉ cần nhập lại đúng MSV/SĐT ở Trang chủ để mở lại Mã QR cũ, hoặc nhắn mã HUPH-XXX-XXX trực tiếp tại đây.
+- Quy định chống nhận trùng quà: Mỗi Mã sinh viên chỉ ghi nhận 1 lượt nhận quà duy nhất. Nếu quên Mã QR, chỉ cần nhập lại đúng Mã sinh viên ở Trang chủ để mở lại Mã QR cũ, hoặc nhắn mã HUPH-XXX-XXX trực tiếp tại đây.
 
 TỒN KHO 4 MỐC QUÀ HIỆN TẠI (DỮ LIỆU REAL-TIME):
 ${stockLines}
@@ -152,7 +152,7 @@ function generateLocalReply(rawMessage: string): ChatReply {
     const sub = findSubmissionByCode(code);
     if (!sub) {
       return {
-        reply: `🔍 Không tìm thấy mã **${code}** trong hệ thống. Bạn kiểm tra lại ký tự mã QR hoặc nhập đúng MSV/SĐT ở Trang chủ để mở lại kết quả nhé!`,
+        reply: `🔍 Không tìm thấy mã **${code}** trong hệ thống. Bạn kiểm tra lại ký tự mã QR hoặc nhập đúng Mã sinh viên ở Trang chủ để mở lại kết quả nhé!`,
         mode: "local",
         suggestions: ["Quên mã QR thì xem lại sao?", "Thể lệ chơi thế nào?"],
       };
@@ -208,7 +208,7 @@ function generateLocalReply(rawMessage: string): ChatReply {
     return {
       reply:
         `🎄 **Thể lệ HUPH Winter Quest (5 bước siêu nhanh):**\n` +
-        `1️⃣ Nhập **Họ tên + MSV (hoặc SĐT)** ở Trang chủ.\n` +
+        `1️⃣ Nhập **Họ tên** (không chứa số) + **Mã sinh viên** (chỉ gồm chữ số) ở Trang chủ.\n` +
         `2️⃣ Chọn **1 trong 6 ngành học HUPH** bạn yêu thích.\n` +
         `3️⃣ Trả lời **${pool.roundSize} câu trắc nghiệm vui nhộn** được **đảo ngẫu nhiên từ kho ${pool.minPerMajor} câu/ngành** (tổng **${pool.totalQuestions} câu**) kèm **đảo thứ tự đáp án A/B/C/D** (**20 giây/câu**, mỗi câu chọn 1 lần duy nhất).\n` +
         `4️⃣ Hệ thống báo Đúng/Sai tức thì, hiện giải thích vui và **tự động mở khóa 4 mốc quà** (4 – 6 – 8 – 10 điểm).\n` +
@@ -293,8 +293,8 @@ function generateLocalReply(rawMessage: string): ChatReply {
     return {
       reply:
         `🎫 **Quy định lượt nhận quà & cách xem lại Mã QR:**\n` +
-        `• Mỗi **Mã sinh viên hoặc Số điện thoại** được ghi nhận **1 lượt nhận quà duy nhất** để đảm bảo công bằng cho tất cả người chơi.\n` +
-        `• Nếu bạn đã chơi xong và muốn **xem lại Mã QR**: chỉ cần nhập lại đúng MSV/SĐT tại Trang chủ, hệ thống sẽ hiện ngay nút **"Xem lại Mã QR của bạn"**!\n` +
+        `• Mỗi **Mã sinh viên** được ghi nhận **1 lượt nhận quà duy nhất** để đảm bảo công bằng cho tất cả người chơi.\n` +
+        `• Nếu bạn đã chơi xong và muốn **xem lại Mã QR**: chỉ cần nhập lại đúng Mã sinh viên tại Trang chủ, hệ thống sẽ hiện ngay nút **"Xem lại Mã QR của bạn"**!\n` +
         `• Bạn cũng có thể dán trực tiếp mã \`HUPH-XXX-XXX\` vào khung chat này để mình tra cứu trạng thái giúp bạn.`,
       mode: "local",
       suggestions: ["Đổi quà ở đâu?", "Quà còn bao nhiêu suất?"],
@@ -307,7 +307,7 @@ function generateLocalReply(rawMessage: string): ChatReply {
       reply:
         `📍 **Cách nhận quà tại sự kiện HUPH:**\n` +
         `• Sau khi hoàn thành ${pool.roundSize} câu hỏi, màn hình sẽ tạo **Mã QR đổi quà duy nhất** (dạng \`HUPH-XXX-XXX\`).\n` +
-        `• Bạn chỉ cần mang điện thoại có Mã QR đó (hoặc đọc MSV/SĐT) tới **bàn Ban Tổ Chức tại gian hàng sự kiện HUPH**.\n` +
+        `• Bạn chỉ cần mang điện thoại có Mã QR đó (hoặc đọc Mã sinh viên) tới **bàn Ban Tổ Chức tại gian hàng sự kiện HUPH**.\n` +
         `• BTC sẽ quét/nhập mã trên hệ thống quản trị để xác nhận và trao quà tận tay cho bạn!`,
       mode: "local",
       suggestions: ["Quà còn bao nhiêu suất?", "Quên mã QR thì xem lại sao?"],
