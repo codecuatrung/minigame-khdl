@@ -36,6 +36,7 @@ export default function PlayQuizPage() {
 
   const [major, setMajor] = useState<MajorConfig | undefined>(fallbackMajor);
   const [questions, setQuestions] = useState<QuizQuestion[]>([]);
+  const [liveRewards, setLiveRewards] = useState<RewardTier[]>(REWARD_TIERS);
   const [poolSize, setPoolSize] = useState<number>(60);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState("");
@@ -116,6 +117,31 @@ export default function PlayQuizPage() {
         const totalPool = Number(data.poolSize || drawn.length || 30);
         setMajor(data.major);
         setQuestions(drawn);
+        if (Array.isArray(data.rewards) && data.rewards.length > 0) {
+          setLiveRewards(
+            data.rewards.map(
+              (r: {
+                id: string;
+                tier_name: string;
+                min_score: number;
+                name: string;
+                short_name: string;
+                description: string;
+                emoji: string;
+                stock_total: number;
+              }) => ({
+                id: r.id,
+                tierName: r.tier_name,
+                minScore: r.min_score,
+                name: r.name,
+                shortName: r.short_name,
+                description: r.description,
+                emoji: r.emoji,
+                defaultStock: r.stock_total,
+              })
+            )
+          );
+        }
         setPoolSize(totalPool);
         startTimeRef.current = Date.now();
         setLoading(false);
@@ -226,11 +252,11 @@ export default function PlayQuizPage() {
       setScore(newScore);
       playCorrectSound(soundEnabled);
 
-      const newlyUnlockedIndex = REWARD_TIERS.findIndex(
+      const newlyUnlockedIndex = liveRewards.findIndex(
         (r) => r.minScore === newScore
       );
       if (newlyUnlockedIndex !== -1) {
-        const tier = REWARD_TIERS[newlyUnlockedIndex];
+        const tier = liveRewards[newlyUnlockedIndex];
         setTimeout(() => {
           triggerConfetti(newlyUnlockedIndex);
           playUnlockSound(newlyUnlockedIndex, soundEnabled);
@@ -361,6 +387,7 @@ export default function PlayQuizPage() {
         score={score}
         totalQuestions={questions.length}
         accentColor={major.theme.primary}
+        rewards={liveRewards}
       />
 
       {/* Toast Notification */}

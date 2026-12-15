@@ -120,10 +120,108 @@ export function redeemGift(
   };
 }
 
-export function updateRewardStock(
+export function createReward(
+  input: {
+    id?: string;
+    tierName: string;
+    minScore: number;
+    name: string;
+    shortName: string;
+    description?: string;
+    emoji?: string;
+    stockTotal: number;
+    stockRemaining?: number;
+  },
+  actor: AuthUser,
+  meta: { ip: string; requestId: string }
+): RewardDTO {
+  const db = getDatabase();
+  const tierName = input.tierName.trim();
+  const name = input.name.trim();
+  const shortName = input.shortName.trim() || name.slice(0, 32);
+  const description = (input.description || "").trim() || name;
+  const emoji = (input.emoji || "🎁").trim().slice(0, 8) || "🎁";
+  const minScore = Math.max(1, Math.min(10, Math.floor(Number(input.minScore))));
+  const stockTotal = Math.max(0, Math.floor(Number(input.stockTotal)));
+  const stockRemaining = Math.max(
+    0,
+    Math.min(
+      stockTotal,
+      Math.floor(
+        input.stockRemaining !== undefined ? Number(input.stockRemaining) : stockTotal
+      )
+    )
+  );
+
+  if (tierName.length < 2 || name.length < 2) {
+    throw new AppError(
+      400,
+      "Thông tin phần quà chưa đầy đủ",
+      "Vui lòng nhập Tên mốc quà và Tên phần quà (tối thiểu 2 ký tự)."
+    );
+  }
+
+  let rewardId = (input.id || "").trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "");
+  if (!rewardId) {
+    const existingIds = new Set(
+      (
+        db.prepare("SELECT id FROM rewards").all() as Array<{ id: string }>
+      ).map((r) => r.id.toUpperCase())
+    );
+    let n = 1;
+    while (existingIds.has(`R${n}`)) n++;
+    rewardId = `R${n}`;
+  } else {
+    const exists = db.prepare("SELECT 1 FROM rewards WHERE id = ?").get(rewardId);
+    if (exists) {
+      throw new AppError(
+        409,
+        "Mã phần quà đã tồn tại",
+        `Mã '${rewardId}' đã có trong hệ thống. Hãy chọn mã khác hoặc để trống để tự sinh.`
+      );
+    }
+  }
+
+  db.prepare(
+    `INSERT INTO rewards (id, tier_name, min_score, name, short_name, description, emoji, stock_total, stock_remaining)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`
+  ).run(
+    rewardId,
+    tierName,
+    minScore,
+    name,
+    shortName,
+    description,
+    emoji,
+    stockTotal,
+    stockRemaining
+  );
+
+  writeAuditLog({
+    actor: actor.username,
+    actorRole: actor.role,
+    action: "REWARD_CREATED",
+    target: rewardId,
+    detail: { tierName, minScore, shortName, stockTotal, stockRemaining },
+    ip: meta.ip,
+    requestId: meta.requestId,
+  });
+
+  return db.prepare("SELECT * FROM rewards WHERE id = ?").get(rewardId) as unknown as RewardDTO;
+}
+
+export function updateReward(
   id: string,
-  stockTotal: number,
-  stockRemaining: number,
+  patch: {
+    tierName?: string;
+    minScore?: number;
+    name?: string;
+    shortName?: string;
+    description?: string;
+    emoji?: string;
+    stockTotal?: number;
+    stockRemaining?: number;
+  },
   actor: AuthUser,
   meta: { ip: string; requestId: string }
 ): RewardDTO {
@@ -135,12 +233,52 @@ export function updateRewardStock(
     throw new AppError(404, "Không tìm thấy mốc quà", `Mốc quà '${id}' không tồn tại.`);
   }
 
-  const safeTotal = Math.max(0, Math.floor(stockTotal));
-  const safeRemaining = Math.max(0, Math.min(safeTotal, Math.floor(stockRemaining)));
+  const nextTierName =
+    patch.tierName !== undefined ? patch.tierName.trim() : existing.tier_name;
+  const nextName = patch.name !== undefined ? patch.name.trim() : existing.name;
+  const nextShortName =
+    patch.shortName !== undefined ? patch.shortName.trim() : existing.short_name;
+  const nextDesc =
+    patch.description !== undefined ? patch.description.trim() : existing.description;
+  const nextEmoji =
+    patch.emoji !== undefined ? patch.emoji.trim().slice(0, 8) || "🎁" : existing.emoji;
+  const nextMinScore =
+    patch.minScore !== undefined
+      ? Math.max(1, Math.min(10, Math.floor(Number(patch.minScore))))
+      : existing.min_score;
+  const safeTotal =
+    patch.stockTotal !== undefined
+      ? Math.max(0, Math.floor(Number(patch.stockTotal)))
+      : existing.stock_total;
+  const rawRemaining =
+    patch.stockRemaining !== undefined
+      ? Math.floor(Number(patch.stockRemaining))
+      : existing.stock_remaining;
+  const safeRemaining = Math.max(0, Math.min(safeTotal, rawRemaining));
+
+  if (nextTierName.length < 2 || nextName.length < 2 || nextShortName.length < 1) {
+    throw new AppError(
+      400,
+      "Dữ liệu phần quà không hợp lệ",
+      "Tên mốc quà, tên ngắn và tên phần quà không được để trống."
+    );
+  }
 
   db.prepare(
-    "UPDATE rewards SET stock_total = ?, stock_remaining = ? WHERE id = ?"
-  ).run(safeTotal, safeRemaining, id);
+    `UPDATE rewards
+     SET tier_name = ?, min_score = ?, name = ?, short_name = ?, description = ?, emoji = ?, stock_total = ?, stock_remaining = ?
+     WHERE id = ?`
+  ).run(
+    nextTierName,
+    nextMinScore,
+    nextName,
+    nextShortName,
+    nextDesc,
+    nextEmoji,
+    safeTotal,
+    safeRemaining,
+    id
+  );
 
   writeAuditLog({
     actor: actor.username,
@@ -148,14 +286,68 @@ export function updateRewardStock(
     action: "REWARD_STOCK_UPDATED",
     target: id,
     detail: {
-      before: { total: existing.stock_total, remaining: existing.stock_remaining },
-      after: { total: safeTotal, remaining: safeRemaining },
+      before: {
+        tierName: existing.tier_name,
+        minScore: existing.min_score,
+        shortName: existing.short_name,
+        total: existing.stock_total,
+        remaining: existing.stock_remaining,
+      },
+      after: {
+        tierName: nextTierName,
+        minScore: nextMinScore,
+        shortName: nextShortName,
+        total: safeTotal,
+        remaining: safeRemaining,
+      },
     },
     ip: meta.ip,
     requestId: meta.requestId,
   });
 
   return db.prepare("SELECT * FROM rewards WHERE id = ?").get(id) as unknown as RewardDTO;
+}
+
+export function updateRewardStock(
+  id: string,
+  stockTotal: number,
+  stockRemaining: number,
+  actor: AuthUser,
+  meta: { ip: string; requestId: string }
+): RewardDTO {
+  return updateReward(id, { stockTotal, stockRemaining }, actor, meta);
+}
+
+export function deleteReward(
+  id: string,
+  actor: AuthUser,
+  meta: { ip: string; requestId: string }
+): { deletedId: string } {
+  const db = getDatabase();
+  const existing = db
+    .prepare("SELECT * FROM rewards WHERE id = ?")
+    .get(id) as RewardDTO | undefined;
+  if (!existing) {
+    throw new AppError(404, "Không tìm thấy mốc quà", `Mốc quà '${id}' không tồn tại.`);
+  }
+
+  db.prepare("DELETE FROM rewards WHERE id = ?").run(id);
+
+  writeAuditLog({
+    actor: actor.username,
+    actorRole: actor.role,
+    action: "REWARD_DELETED",
+    target: id,
+    detail: {
+      tierName: existing.tier_name,
+      shortName: existing.short_name,
+      minScore: existing.min_score,
+    },
+    ip: meta.ip,
+    requestId: meta.requestId,
+  });
+
+  return { deletedId: id };
 }
 
 export function getAdminStats(filters?: {
