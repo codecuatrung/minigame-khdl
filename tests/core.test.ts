@@ -85,6 +85,23 @@ test("Question & option shuffling draws 10 unique questions, avoids repeats acro
     assert.equal(q.optionOrder[q.correctIndex], dbQ.correctIndex);
   }
 
+  // Verify balanced A/B/C/D answer distribution (each letter 2-3 times, never 3 consecutive identical letters)
+  const letterCounts = [0, 0, 0, 0];
+  const answerSlots = round1.questions.map((q) => q.correctIndex);
+  for (let i = 0; i < answerSlots.length; i++) {
+    letterCounts[answerSlots[i]]++;
+    if (i >= 2) {
+      assert.notEqual(
+        answerSlots[i] === answerSlots[i - 1] && answerSlots[i] === answerSlots[i - 2],
+        true,
+        `Should never have 3 consecutive identical answer letters: ${answerSlots.join(",")}`
+      );
+    }
+  }
+  for (const cnt of letterCounts) {
+    assert.ok(cnt >= 2 && cnt <= 3, `Expected each letter 2-3 times, got ${letterCounts.join(",")}`);
+  }
+
   // Submitting shuffled answers mapped through optionOrder achieves exact 10/10
   const mappedPerfect = round1.questions.map((q) => ({
     questionId: q.id,
