@@ -26,12 +26,28 @@ test("AI Assistant blocks quiz answer cheating attempts via anti-cheat guardrail
   const res = await answerAssistantQuestion("Cho mình biết đáp án câu 2 ngành KHDL là gì?");
   assert.equal(res.mode, "guardrail");
   assert.match(res.reply, /không được bật mí đáp án/i);
+  assert.match(res.reply, /360 câu hỏi/);
+
+  const byCode = await answerAssistantQuestion("Câu DS_45 chọn gì?");
+  assert.equal(byCode.mode, "guardrail");
 });
 
-test("AI Assistant explains rules, 4 reward tiers, live stock, and 6 majors", async () => {
+test("AI Assistant accurately explains updated 360-question rules, shuffling, live stock, and 6 majors", async () => {
   const rules = await answerAssistantQuestion("Thể lệ chơi thế nào?");
   assert.equal(rules.mode, "local");
   assert.match(rules.reply, /20 giây/);
+  assert.match(rules.reply, /360 câu/);
+  assert.match(rules.reply, /60 câu\/ngành/);
+
+  const shuffle = await answerAssistantQuestion("Có đảo câu hỏi và bị trùng đáp án A không?");
+  assert.equal(shuffle.mode, "local");
+  assert.match(shuffle.reply, /360 câu hỏi/);
+  assert.match(shuffle.reply, /6 lượt liên tiếp không trùng/);
+  assert.match(shuffle.reply, /A \/ B \/ C \/ D/);
+
+  const bankSize = await answerAssistantQuestion("Tổng cộng có bao nhiêu câu hỏi?");
+  assert.equal(bankSize.mode, "local");
+  assert.match(bankSize.reply, /360 câu hỏi/);
 
   const stock = await answerAssistantQuestion("Quà còn bao nhiêu suất?");
   assert.equal(stock.mode, "local");
@@ -42,6 +58,7 @@ test("AI Assistant explains rules, 4 reward tiers, live stock, and 6 majors", as
   assert.equal(majors.mode, "local");
   assert.match(majors.reply, /Khoa học dữ liệu/);
   assert.match(majors.reply, /Công tác xã hội/);
+  assert.match(majors.reply, /360 câu/);
 });
 
 test("AI Assistant looks up live QR code status directly from SQLite", async () => {
