@@ -6,7 +6,6 @@ import Link from "next/link";
 import { QRCodeSVG } from "qrcode.react";
 import confetti from "canvas-confetti";
 import {
-  CheckCircle2,
   Clock,
   Copy,
   Download,
@@ -51,7 +50,7 @@ interface ResultPayload {
     created_at: string;
   };
   major: MajorConfig | null;
-  unlockedRewards: RewardInfo[];
+  tierCount: number;
   highestReward: RewardInfo | null;
 }
 
@@ -87,8 +86,9 @@ export default function ResultPage() {
           totalQuestions: payload.submission.total_questions,
           createdAt: payload.submission.created_at,
         });
-        if (payload.submission.score >= 4) {
+        if (payload.highestReward) {
           confetti({
+            zIndex: 5,
             particleCount: payload.submission.score === 10 ? 140 : 75,
             spread: 85,
             origin: { y: 0.6 },
@@ -213,7 +213,7 @@ export default function ResultPage() {
     // QR Code Text Footer
     ctx.fillStyle = "#94A3B8";
     ctx.font = "600 26px monospace";
-    ctx.fillText(`MÃ ĐỔI QUÀ: ${submission.code}`, 540, 1170);
+    ctx.fillText(`MÃ KẾT QUẢ: ${submission.code}`, 540, 1170);
 
     ctx.fillStyle = "#CBD5E1";
     ctx.font = "500 24px sans-serif";
@@ -257,7 +257,8 @@ export default function ResultPage() {
     );
   }
 
-  const { submission, major, unlockedRewards, highestReward } = data;
+  const { submission, major, highestReward } = data;
+  const soldOut = highestReward && !submission.redeemed && highestReward.stock_remaining <= 0;
   const isVip = submission.score === 10;
 
   return (
@@ -321,7 +322,7 @@ export default function ResultPage() {
               className={`flex h-36 w-36 flex-col items-center justify-center rounded-full border-4 bg-slate-950/80 shadow-2xl ${
                 submission.score >= 8
                   ? "border-amber-400 shadow-amber-500/30"
-                  : submission.score >= 4
+                  : highestReward
                   ? "border-emerald-400 shadow-emerald-500/25"
                   : "border-slate-500"
               }`}
@@ -338,11 +339,33 @@ export default function ResultPage() {
             </div>
           </div>
 
+          {highestReward ? (
+            <div className="mx-auto mb-5 max-w-sm rounded-2xl border border-amber-400/40 bg-amber-500/10 p-4">
+              <p className="flex items-center justify-center gap-1.5 text-xs font-bold text-amber-200">
+                <Gift className="h-4 w-4" />
+                {submission.redeemed ? "Quà đã nhận" : "Quà ở mốc cao nhất"}
+                {" · "}{submission.unlocked_rewards.length}/{data.tierCount} mốc
+              </p>
+              <h2 className="mt-1 text-xl font-extrabold text-white">
+                {highestReward.emoji} {highestReward.name}
+              </h2>
+              {soldOut && (
+                <p className="mt-2 text-sm text-amber-200">
+                  Quà ở mốc này đã hết. Vui lòng liên hệ BTC tại gian hàng.
+                </p>
+              )}
+            </div>
+          ) : (
+            <p className="mb-5 text-sm text-slate-300">
+              Bạn chưa mở được mốc quà nào. Cảm ơn bạn đã tham gia cùng HUPH!
+            </p>
+          )}
+
           {/* QR Code Box for BTC Redemption */}
           <div className="mx-auto max-w-sm rounded-2xl border border-slate-700/80 bg-slate-900/85 p-5">
             <div className="mb-3 flex items-center justify-between text-xs">
               <span className="inline-flex items-center gap-1 font-bold text-sky-300">
-                <QrCode className="h-4 w-4" /> Mã QR Đổi Quà Tại Gian Hàng
+                <QrCode className="h-4 w-4" /> {highestReward ? "Mã QR đổi quà" : "Mã kết quả"}
               </span>
               <span
                 className={`rounded-full px-2.5 py-0.5 font-bold ${
@@ -351,21 +374,22 @@ export default function ResultPage() {
                     : "bg-amber-500/20 text-amber-300 border border-amber-400/40"
                 }`}
               >
-                {submission.redeemed ? "✓ Đã nhận quà" : "Chưa đổi quà"}
+                {submission.redeemed ? "✓ Đã nhận quà" : !highestReward ? "Chưa đạt mốc" : soldOut ? "Hết quà" : "Chưa đổi quà"}
               </span>
             </div>
 
-            <div className="mx-auto inline-block rounded-2xl bg-white p-3.5 shadow-inner">
+            <div className="mx-auto inline-block max-w-full rounded-2xl bg-white p-3.5 shadow-inner">
               <QRCodeSVG
                 value={submission.code}
                 size={180}
+                className="h-auto max-w-full"
                 level="M"
                 includeMargin={false}
               />
             </div>
 
-            <div className="mt-3 flex items-center justify-center gap-2">
-              <span className="font-mono text-lg font-black tracking-wider text-amber-300">
+            <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
+              <span className="font-mono text-base sm:text-lg font-black tracking-wider text-amber-300">
                 {submission.code}
               </span>
               <button
@@ -383,7 +407,9 @@ export default function ResultPage() {
               </p>
             )}
             <p className="mt-2 text-[11px] text-slate-400">
-              Đưa Mã QR này cho Ban Tổ Chức tại gian hàng HUPH để nhận quà tận tay.
+              {highestReward && !submission.redeemed && !soldOut
+                ? "Đưa mã QR cho BTC tại gian hàng HUPH. Quà được phát theo thứ tự đổi mã, đến khi hết kho."
+                : "Bạn có thể dùng mã này để xem lại kết quả."}
             </p>
           </div>
 
@@ -399,64 +425,6 @@ export default function ResultPage() {
             </button>
           </div>
         </div>
-
-        {/* Unlocked Rewards List */}
-        <section className="mt-6 glass-card rounded-3xl p-6">
-          <div className="mb-4 flex items-center gap-2">
-            <Gift className="h-5 w-5 text-amber-400" />
-            <h2 className="text-base sm:text-lg font-extrabold text-white">
-              Quà tặng đã mở khóa ({unlockedRewards.length}/4 mốc)
-            </h2>
-          </div>
-
-          {unlockedRewards.length === 0 ? (
-            <div className="rounded-2xl border border-slate-700/80 bg-slate-900/60 p-5 text-center text-sm text-slate-300">
-              Bạn đạt {submission.score}/10 câu (cần từ 4/10 câu để mở khóa Mốc
-              1). Chúc bạn một mùa Giáng sinh thật ấm áp cùng HUPH nhé! 🎄
-            </div>
-          ) : (
-            <div className="space-y-3">
-              {unlockedRewards.map((reward) => {
-                const isHighest = highestReward?.id === reward.id;
-                return (
-                  <div
-                    key={reward.id}
-                    className={`rounded-2xl border p-4 transition ${
-                      isHighest
-                        ? "border-amber-400/70 bg-amber-500/10"
-                        : "border-emerald-400/40 bg-emerald-500/10"
-                    }`}
-                  >
-                    <div className="flex items-start gap-3">
-                      <span className="text-2xl">{reward.emoji}</span>
-                      <div className="flex-1">
-                        <div className="flex flex-wrap items-center justify-between gap-2">
-                          <h3 className="text-sm sm:text-base font-extrabold text-white">
-                            {reward.tier_name}
-                          </h3>
-                          <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/20 px-2.5 py-0.5 text-[11px] font-bold text-emerald-300">
-                            <CheckCircle2 className="h-3 w-3" /> Đã mở khóa
-                          </span>
-                        </div>
-                        <p className="mt-1 text-xs sm:text-sm font-semibold text-amber-200">
-                          {reward.name}
-                        </p>
-                        <p className="mt-1 text-xs text-slate-300">
-                          {reward.description}
-                        </p>
-                        {reward.min_score >= 6 && major?.keychainDesc && (
-                          <p className="mt-1.5 text-xs font-semibold text-sky-300">
-                            ✨ Riêng ngành {major.shortName}: {major.keychainDesc}
-                          </p>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          )}
-        </section>
 
         {/* Electronic Christmas Greeting Card */}
         <section className="mt-6 rounded-3xl border border-red-500/40 bg-gradient-to-br from-red-950/60 via-slate-900/90 to-emerald-950/60 p-6 text-center shadow-xl">

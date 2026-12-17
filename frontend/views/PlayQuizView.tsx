@@ -14,12 +14,12 @@ import {
   Shuffle,
 } from "lucide-react";
 import SnowfallCanvas from "@frontend/components/SnowfallCanvas";
-import RewardProgressBar from "@frontend/components/RewardProgressBar";
+import RewardProgressBar, { type Milestone } from "@frontend/components/RewardProgressBar";
 import QuestionCard, { type QuizQuestion } from "@frontend/components/QuestionCard";
 import GiftModal from "@frontend/components/GiftModal";
 import { DataChristmasTreeIcon } from "@frontend/components/HuphChristmasLogo";
 import { getMajorBySlug, type MajorConfig } from "@database/seeds/majors";
-import { REWARD_TIERS, type RewardTier } from "@database/seeds/rewards";
+import type { RewardDTO } from "@backend/application/quizService";
 import {
   playCorrectSound,
   playUnlockSound,
@@ -41,11 +41,14 @@ export default function PlayQuizPage() {
   const router = useRouter();
   const majorSlug = String(params.major || "data-science");
   const fallbackMajor = getMajorBySlug(majorSlug);
+  const activeQuizKey = `huph_active_quiz_v3_${majorSlug}`;
 
   const [major, setMajor] = useState<MajorConfig | undefined>(fallbackMajor);
   const [questions, setQuestions] = useState<QuizQuestion[]>([]);
-  const [liveRewards, setLiveRewards] = useState<RewardTier[]>(REWARD_TIERS);
-  const [poolSize, setPoolSize] = useState<number>(60);
+  const [liveRewards, setLiveRewards] = useState<Milestone[]>([]);
+  const [revealed, setRevealed] = useState<RewardDTO[]>([]);
+  const [revealing, setRevealing] = useState(false);
+  const [poolSize, setPoolSize] = useState(0);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState("");
 
@@ -68,7 +71,7 @@ export default function PlayQuizPage() {
   const answeredLockRef = useRef(false);
   const nextLockRef = useRef(false);
   const [soundEnabled, setSoundEnabled] = useState(true);
-  const [activeRewardModal, setActiveRewardModal] = useState<RewardTier | null>(
+  const [activeRewardModal, setActiveRewardModal] = useState<RewardDTO | null>(
     null
   );
   const [toastText, setToastText] = useState<string | null>(null);
@@ -98,7 +101,6 @@ export default function PlayQuizPage() {
     setLoading(true);
     setLoadError("");
 
-    const activeQuizKey = `huph_active_quiz_${majorSlug}`;
     // Restore in-progress quiz if user refreshed mid-game so no progress is lost
     try {
       const savedActive = sessionStorage.getItem(activeQuizKey);
@@ -106,6 +108,7 @@ export default function PlayQuizPage() {
         const parsed = JSON.parse(savedActive);
         if (
           parsed &&
+          parsed.studentId === loadPlayerInfo()?.studentId &&
           Array.isArray(parsed.questions) &&
           parsed.questions.length > 0 &&
           typeof parsed.currentIndex === "number" &&
@@ -116,14 +119,22 @@ export default function PlayQuizPage() {
           if (Array.isArray(parsed.liveRewards) && parsed.liveRewards.length > 0) {
             setLiveRewards(parsed.liveRewards);
           }
-          setPoolSize(Number(parsed.poolSize || 60));
+          setRevealed(parsed.revealed || []);
+          setPoolSize(Number(parsed.poolSize));
           setCurrentIndex(parsed.currentIndex);
           setScore(Number(parsed.score || 0));
           const restoredAnswers = Array.isArray(parsed.answers) ? parsed.answers : [];
           setAnswers(restoredAnswers);
           answersRef.current = restoredAnswers;
           startTimeRef.current = Number(parsed.startedAt || Date.now());
-          answeredLockRef.current = false;
+          const last = restoredAnswers[parsed.currentIndex];
+          answeredLockRef.current = Boolean(last);
+          if (last) {
+            const order = parsed.questions[parsed.currentIndex].optionOrder;
+            setIsAnswered(true);
+            setTimedOut(last.selectedIndex === -1);
+            setSelectedOption(order.indexOf(last.selectedIndex));
+          }
           nextLockRef.current = false;
           setLoading(false);
           return () => {
@@ -169,32 +180,9 @@ export default function PlayQuizPage() {
       .then((data) => {
         if (cancelled) return;
         const drawn: QuizQuestion[] = data.questions || [];
-        const totalPool = Number(data.poolSize || drawn.length || 60);
-        let mappedRewards = REWARD_TIERS;
-        if (Array.isArray(data.rewards) && data.rewards.length > 0) {
-          mappedRewards = data.rewards.map(
-            (r: {
-              id: string;
-              tier_name: string;
-              min_score: number;
-              name: string;
-              short_name: string;
-              description: string;
-              emoji: string;
-              stock_total: number;
-            }) => ({
-              id: r.id,
-              tierName: r.tier_name,
-              minScore: r.min_score,
-              name: r.name,
-              shortName: r.short_name,
-              description: r.description,
-              emoji: r.emoji,
-              defaultStock: r.stock_total,
-            })
-          );
-          setLiveRewards(mappedRewards);
-        }
+        const totalPool = Number(data.poolSize || drawn.length);
+        setLiveRewards(data.rewards);
+        setRevealed([]);
         setMajor(data.major);
         setQuestions(drawn);
         setPoolSize(totalPool);
@@ -204,24 +192,6 @@ export default function PlayQuizPage() {
         nextLockRef.current = false;
         startTimeRef.current = Date.now();
         setLoading(false);
-
-        try {
-          sessionStorage.setItem(
-            activeQuizKey,
-            JSON.stringify({
-              major: data.major,
-              questions: drawn,
-              liveRewards: mappedRewards,
-              poolSize: totalPool,
-              currentIndex: 0,
-              score: 0,
-              answers: [],
-              startedAt: startTimeRef.current,
-            })
-          );
-        } catch {
-          // ignore
-        }
 
         // Remember recently drawn IDs so subsequent plays on this device get fresh non-repeating questions
         try {
@@ -245,14 +215,14 @@ export default function PlayQuizPage() {
       cancelled = true;
       controller.abort();
     };
-  }, [majorSlug, fallbackMajor]);
+  }, [majorSlug, fallbackMajor, activeQuizKey]);
 
   const triggerConfetti = useCallback((tierIndex: number) => {
-    if (tierIndex >= 3) {
-      // VIP 10/10 full fireworks!
+    if (tierIndex >= 2) {
       const end = Date.now() + 1800;
       const frame = () => {
         confetti({
+          zIndex: 40,
           particleCount: 5,
           angle: 60,
           spread: 65,
@@ -260,6 +230,7 @@ export default function PlayQuizPage() {
           colors: ["#FBBF24", "#38BDF8", "#DC2626", "#10B981"],
         });
         confetti({
+          zIndex: 40,
           particleCount: 5,
           angle: 120,
           spread: 65,
@@ -269,8 +240,9 @@ export default function PlayQuizPage() {
         if (Date.now() < end) requestAnimationFrame(frame);
       };
       frame();
-    } else if (tierIndex === 2) {
+    } else if (tierIndex === 1) {
       confetti({
+        zIndex: 40,
         particleCount: 95,
         spread: 80,
         origin: { y: 0.6 },
@@ -278,6 +250,7 @@ export default function PlayQuizPage() {
       });
     } else {
       confetti({
+        zIndex: 40,
         particleCount: 55,
         spread: 65,
         origin: { y: 0.65 },
@@ -287,6 +260,64 @@ export default function PlayQuizPage() {
   }, []);
 
   const currentQuestion = questions[currentIndex];
+
+  // Persist the current answer as well as the unlocked gifts, including on the last question.
+  useEffect(() => {
+    if (loading || needPlayerInfo || !studentId || !questions.length || submitting) return;
+    try {
+      sessionStorage.setItem(activeQuizKey, JSON.stringify({
+        studentId, major, questions, liveRewards, revealed, poolSize,
+        currentIndex, score, answers, startedAt: startTimeRef.current,
+      }));
+    } catch {
+      // Storage is optional on shared devices.
+    }
+  }, [activeQuizKey, loading, needPlayerInfo, studentId, major, questions, liveRewards,
+      revealed, poolSize, currentIndex, score, answers, submitting]);
+
+  // Locked rewards are absent from the initial response and the browser's saved game.
+  useEffect(() => {
+    if (loading || !score || needPlayerInfo) return;
+    const index = liveRewards.findLastIndex((r) => score >= r.min_score);
+    if (index < 0 || revealed.some((r) => r.id === liveRewards[index].id)) return;
+
+    const controller = new AbortController();
+    let cancelled = false;
+    const timer = setTimeout(() => controller.abort(), 4000);
+    setRevealing(true);
+    fetch("/api/rewards/reveal", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ majorSlug, answers }),
+      signal: controller.signal,
+    })
+      .then(async (res) => {
+        if (!res.ok) throw new Error();
+        const { unlocked }: { unlocked: RewardDTO[] } = await res.json();
+        if (cancelled) return;
+        const gift = unlocked.find((r) => r.id === liveRewards[index].id);
+        if (!gift) throw new Error();
+        setRevealing(false);
+        setRevealed(unlocked);
+        setActiveRewardModal(gift);
+        triggerConfetti(index);
+        playUnlockSound(index, soundEnabled);
+      })
+      .catch(() => {
+        if (cancelled) return;
+        setToastText("Chưa tải được quà. Bạn có thể xem lại ở trang kết quả.");
+        setTimeout(() => setToastText(null), 3500);
+      })
+      .finally(() => {
+        clearTimeout(timer);
+        if (!cancelled) setRevealing(false);
+      });
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, [majorSlug, score, answers, liveRewards, revealed, loading, needPlayerInfo, soundEnabled, triggerConfetti]);
 
   // Countdown timer per question (20s)
   useEffect(() => {
@@ -341,46 +372,13 @@ export default function PlayQuizPage() {
     if (isCorrect) {
       setScore(nextScore);
       playCorrectSound(soundEnabled);
-
-      const newlyUnlockedIndex = liveRewards.findIndex(
-        (r) => r.minScore === nextScore
-      );
-      if (newlyUnlockedIndex !== -1) {
-        const tier = liveRewards[newlyUnlockedIndex];
-        setTimeout(() => {
-          triggerConfetti(newlyUnlockedIndex);
-          playUnlockSound(newlyUnlockedIndex, soundEnabled);
-          setActiveRewardModal(tier);
-          setToastText(`🎉 Chúc mừng! Bạn vừa mở khóa: ${tier.shortName}`);
-          setTimeout(() => setToastText(null), 3500);
-        }, 300);
-      }
     } else {
       playWrongSound(soundEnabled);
-    }
-
-    // Persist in-progress snapshot after each answered question
-    try {
-      sessionStorage.setItem(
-        `huph_active_quiz_${majorSlug}`,
-        JSON.stringify({
-          major,
-          questions,
-          liveRewards,
-          poolSize,
-          currentIndex: Math.min(currentIndex + 1, questions.length - 1),
-          score: nextScore,
-          answers: nextAnswers,
-          startedAt: startTimeRef.current,
-        })
-      );
-    } catch {
-      // ignore
     }
   };
 
   const handleNext = async () => {
-    if (nextLockRef.current || submitting || !isAnswered) return;
+    if (nextLockRef.current || submitting || !isAnswered || revealing || activeRewardModal) return;
 
     if (currentIndex + 1 < questions.length) {
       nextLockRef.current = true;
@@ -473,7 +471,7 @@ export default function PlayQuizPage() {
         });
       }
       try {
-        sessionStorage.removeItem(`huph_active_quiz_${majorSlug}`);
+        sessionStorage.removeItem(activeQuizKey);
       } catch {
         // ignore
       }
@@ -557,12 +555,15 @@ export default function PlayQuizPage() {
       <SnowfallCanvas mode={snowMode} density={score >= 8 ? 90 : 65} />
 
       {/* Sticky Top Reward Progress Bar */}
-      <RewardProgressBar
-        score={score}
-        totalQuestions={questions.length}
-        accentColor={major.theme.primary}
-        rewards={liveRewards}
-      />
+      {!needPlayerInfo && (
+        <RewardProgressBar
+          score={score}
+          totalQuestions={questions.length}
+          accentColor={major.theme.primary}
+          rewards={liveRewards}
+          revealed={revealed}
+        />
+      )}
 
       {/* Toast Notification */}
       {toastText && (
@@ -605,7 +606,7 @@ export default function PlayQuizPage() {
               title="Đảo ngẫu nhiên câu hỏi từ kho và đảo thứ tự đáp án A/B/C/D chống trùng lặp"
             >
               <Shuffle className="h-3.5 w-3.5" />
-              Đảo {questions.length}/{poolSize} câu
+              {questions.length}/{poolSize} câu · Độ khó tăng dần
             </span>
             {/* 20s Countdown Pill */}
             {!needPlayerInfo && (
@@ -725,6 +726,7 @@ export default function PlayQuizPage() {
                 accentColor={major.theme.primary}
                 isLastQuestion={currentIndex + 1 === questions.length}
                 submitting={submitting}
+                revealing={revealing}
                 onSelectOption={handleSelectOption}
                 onNext={handleNext}
               />
@@ -736,7 +738,6 @@ export default function PlayQuizPage() {
       {/* Milestone Unlocked Celebration Modal */}
       <GiftModal
         reward={activeRewardModal}
-        keychainDesc={major.keychainDesc}
         onClose={() => setActiveRewardModal(null)}
       />
     </div>

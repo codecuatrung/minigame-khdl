@@ -4,7 +4,6 @@ import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { QRCodeCanvas } from "qrcode.react";
 import {
-  Gift,
   Home,
   Maximize2,
   Pause,
@@ -21,20 +20,8 @@ interface MajorWithCount extends MajorConfig {
   playCount?: number;
 }
 
-interface RewardStock {
-  id: string;
-  tier_name: string;
-  min_score: number;
-  name: string;
-  short_name: string;
-  emoji: string;
-  stock_total: number;
-  stock_remaining: number;
-}
-
 interface LeaderboardEntry {
   id: number;
-  code: string;
   player_name: string;
   major_slug: string;
   score: number;
@@ -44,7 +31,6 @@ interface LeaderboardEntry {
 
 export default function LiveTvView() {
   const [majors, setMajors] = useState<MajorWithCount[]>(MAJORS);
-  const [rewards, setRewards] = useState<RewardStock[]>([]);
   const [leaderboard, setLeaderboard] = useState<LeaderboardEntry[]>([]);
   const [totalPlays, setTotalPlays] = useState(0);
   const [avgScore, setAvgScore] = useState(0);
@@ -68,7 +54,6 @@ export default function LiveTvView() {
       if (mRes.ok) {
         const mData = await mRes.json();
         if (Array.isArray(mData.majors)) setMajors(mData.majors);
-        if (Array.isArray(mData.rewards)) setRewards(mData.rewards);
         if (typeof mData.totalPlays === "number") setTotalPlays(mData.totalPlays);
       }
       if (lRes.ok) {
@@ -173,7 +158,7 @@ export default function LiveTvView() {
 
       {/* Main TV Grid */}
       <main className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 gap-6 px-6 py-6 lg:grid-cols-12">
-        {/* Left: Huge QR Code + Live KPIs + Gift Stocks */}
+        {/* Left: Huge QR Code + Live KPIs */}
         <section className="space-y-5 lg:col-span-5">
           <div className="glass-card cyber-glow rounded-3xl p-6 text-center">
             <div className="mb-2 inline-flex items-center gap-1.5 rounded-full border border-amber-400/40 bg-amber-400/15 px-3.5 py-1 text-xs font-extrabold text-amber-300">
@@ -181,7 +166,7 @@ export default function LiveTvView() {
               QUÉT MÃ QR CHƠI NGAY TRÊN ĐIỆN THOẠI!
             </div>
             <p className="text-xs text-slate-300">
-              360 câu hỏi đảo ngẫu nhiên • 10 câu vui (20s/câu) • 4 mốc quà tặng tức thì
+              10 câu từ dễ đến khó • 20 giây mỗi câu • 3 mốc quà bí mật
             </p>
 
             <div className="my-5 inline-flex flex-col items-center rounded-3xl bg-white p-4 shadow-[0_0_36px_rgba(56,189,248,0.35)]">
@@ -217,32 +202,6 @@ export default function LiveTvView() {
                   {perfectCount}
                 </p>
               </div>
-            </div>
-          </div>
-
-          {/* 4 Reward Stocks Live */}
-          <div className="glass-card rounded-3xl p-5">
-            <h2 className="mb-3 flex items-center gap-2 text-sm font-extrabold uppercase tracking-wider text-amber-300">
-              <Gift className="h-4 w-4" /> Quà Tặng Còn Lại Tại Gian Hàng
-            </h2>
-            <div className="grid grid-cols-2 gap-2.5">
-              {rewards.map((r) => (
-                <div
-                  key={r.id}
-                  className="rounded-2xl border border-slate-700/70 bg-slate-900/75 p-3"
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="text-lg">{r.emoji}</span>
-                    <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 font-mono text-[11px] font-bold text-emerald-300">
-                      {r.stock_remaining}/{r.stock_total}
-                    </span>
-                  </div>
-                  <p className="mt-1 text-xs font-extrabold text-white truncate">
-                    {r.short_name}
-                  </p>
-                  <p className="text-[11px] text-amber-300">Đạt ≥ {r.min_score}/10 câu</p>
-                </div>
-              ))}
             </div>
           </div>
         </section>

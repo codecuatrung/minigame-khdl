@@ -2,7 +2,7 @@
  * Production SQLite Infrastructure with:
  * - Versioned schema migrations (`schema_migrations`)
  * - WAL mode, foreign keys, busy_timeout
- * - Automatic idempotent seeding of 60 HUPH questions, 4 reward tiers, and default RBAC accounts
+ * - Automatic idempotent seeding of HUPH questions, 3 reward tiers, and default RBAC accounts
  * - Health probe helper and full JSON backup export
  */
 import fs from "node:fs";
@@ -17,6 +17,7 @@ export interface Migration {
   version: number;
   name: string;
   sql: string;
+  apply?: (db: DatabaseSync) => void;
 }
 
 const MIGRATIONS: Migration[] = [
@@ -117,6 +118,16 @@ const MIGRATIONS: Migration[] = [
       CREATE INDEX IF NOT EXISTS idx_audit_logs_action ON audit_logs(action);
     `,
   },
+  {
+    version: 3,
+    name: "difficulty_and_three_mystery_rewards",
+    sql: `
+      ALTER TABLE questions ADD COLUMN difficulty TEXT NOT NULL DEFAULT 'easy'
+        CHECK (difficulty IN ('easy', 'medium', 'hard'));
+      CREATE TABLE rewards_before_v3 AS SELECT * FROM rewards;
+    `,
+    apply: migrateQuiz,
+  },
 ];
 
 declare global {
@@ -188,9 +199,14 @@ function runMigrations(db: DatabaseSync): void {
 
   for (const m of MIGRATIONS) {
     if (applied.has(m.version)) continue;
-    db.exec("BEGIN");
+    db.exec("BEGIN IMMEDIATE");
     try {
+      if (db.prepare("SELECT 1 FROM schema_migrations WHERE version = ?").get(m.version)) {
+        db.exec("COMMIT");
+        continue;
+      }
       db.exec(m.sql);
+      m.apply?.(db);
       db.prepare(
         "INSERT INTO schema_migrations (version, name) VALUES (?, ?)"
       ).run(m.version, m.name);
@@ -212,95 +228,70 @@ function runMigrations(db: DatabaseSync): void {
   }
 }
 
-function seedCoreData(db: DatabaseSync): void {
-  // 1. Idempotently seed all questions from questions.json (supports seamless upgrade from 60 -> 180+)
-  const allMajors = questionsData as Record<
-    string,
-    Array<{
-      id: string;
-      question: string;
-      options: string[];
-      correctIndex: number;
-      explanation: string;
-    }>
-  >;
-  const expectedQuestionCount = Object.values(allMajors).reduce(
-    (sum, list) => sum + list.length,
-    0
+// Run once for both new databases and installations with an existing question bank.
+// Keep edited questions and inventory adjustments made by the event organizers.
+function migrateQuiz(db: DatabaseSync): void {
+  const setDifficulty = db.prepare("UPDATE questions SET difficulty = ? WHERE id = ?");
+  for (const list of Object.values(questionsData)) {
+    for (const item of list) setDifficulty.run(item.difficulty, item.id);
+  }
+  db.prepare(`
+    UPDATE questions SET question = ?
+    WHERE id = 'DS_08' AND question = ?
+  `).run(
+    questionsData["data-science"].find((q) => q.id === "DS_08")!.question,
+    "Để xem biểu đồ thống kê xem năm nay sinh viên HUPH thích nhận Móc khóa hay Túi Tote nhiều hơn, biểu đồ nào dễ nhìn nhất?"
   );
-  const qCount = (
-    db.prepare("SELECT COUNT(*) as count FROM questions").get() as {
-      count: number;
-    }
-  ).count;
 
-  if (qCount < expectedQuestionCount) {
-    const insertQ = db.prepare(`
-      INSERT OR IGNORE INTO questions (id, major_slug, sort_order, question, options_json, correct_index, explanation)
-      VALUES (?, ?, ?, ?, ?, ?, ?)
-    `);
-    db.exec("BEGIN");
-    try {
-      for (const [majorSlug, list] of Object.entries(allMajors)) {
-        list.forEach((item, idx) => {
-          insertQ.run(
-            item.id,
-            majorSlug,
-            idx + 1,
-            item.question,
-            JSON.stringify(item.options),
-            item.correctIndex,
-            item.explanation
-          );
-        });
-      }
-      db.exec("COMMIT");
-    } catch (err) {
-      db.exec("ROLLBACK");
-      throw err;
-    }
+  const oldDefaults: Record<string, number> = { R1: 300, R2: 180, R3: 80 };
+  const previous = db.prepare("SELECT stock_total, stock_remaining FROM rewards_before_v3 WHERE id = ?");
+  const insert = db.prepare(`
+    INSERT INTO rewards (id, tier_name, min_score, name, short_name, description, emoji, stock_total, stock_remaining)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+  `);
+  db.exec("DELETE FROM rewards");
+  for (const tier of REWARD_TIERS) {
+    const old = previous.get(tier.id);
+    const wasDefault = old && old.stock_total === oldDefaults[tier.id]
+      && old.stock_remaining === old.stock_total;
+    const keepStock = old && !wasDefault && tier.id !== "R3";
+    insert.run(
+      tier.id, tier.tierName, tier.minScore, tier.name, tier.shortName,
+      tier.description, tier.emoji,
+      keepStock ? old.stock_total : tier.defaultStock,
+      keepStock ? old.stock_remaining : tier.defaultStock
+    );
   }
+  // Old perfect scores still qualify for the highest tier. Keep their original code and redemption state.
+  db.exec(`
+    UPDATE submissions SET highest_reward_id = 'R3', unlocked_rewards_json = '["R1","R2","R3"]'
+    WHERE highest_reward_id = 'R4';
+  `);
+}
 
-  // 2. Seed default 4 reward tiers ONLY on initial bootstrap (so admin-deleted rewards aren't resurrected)
-  const rCount = (
-    db.prepare("SELECT COUNT(*) as count FROM rewards").get() as {
-      count: number;
-    }
-  ).count;
-  const uCountInit = (
-    db.prepare("SELECT COUNT(*) as count FROM users").get() as {
-      count: number;
-    }
-  ).count;
-
-  if (rCount === 0 && uCountInit === 0) {
-    const insertR = db.prepare(`
-      INSERT OR IGNORE INTO rewards (id, tier_name, min_score, name, short_name, description, emoji, stock_total, stock_remaining)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
-    `);
-    db.exec("BEGIN");
-    try {
-      for (const tier of REWARD_TIERS) {
-        insertR.run(
-          tier.id,
-          tier.tierName,
-          tier.minScore,
-          tier.name,
-          tier.shortName,
-          tier.description,
-          tier.emoji,
-          tier.defaultStock,
-          tier.defaultStock
+function seedCoreData(db: DatabaseSync): void {
+  const insertQ = db.prepare(`
+    INSERT OR IGNORE INTO questions
+      (id, major_slug, sort_order, question, options_json, correct_index, explanation, difficulty)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+  `);
+  db.exec("BEGIN");
+  try {
+    for (const [majorSlug, list] of Object.entries(questionsData)) {
+      list.forEach((item, idx) => {
+        insertQ.run(
+          item.id, majorSlug, idx + 1, item.question, JSON.stringify(item.options),
+          item.correctIndex, item.explanation, item.difficulty
         );
-      }
-      db.exec("COMMIT");
-    } catch (err) {
-      db.exec("ROLLBACK");
-      throw err;
+      });
     }
+    db.exec("COMMIT");
+  } catch (err) {
+    db.exec("ROLLBACK");
+    throw err;
   }
 
-  // 3. Seed default RBAC admin & staff accounts if users table is empty
+  // Seed default RBAC admin & staff accounts if users table is empty
   const uCount = (
     db.prepare("SELECT COUNT(*) as count FROM users").get() as {
       count: number;

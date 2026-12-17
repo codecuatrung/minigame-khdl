@@ -6,13 +6,15 @@ import { MAJORS, getMajorBySlug } from "../../database/seeds/majors";
 import { getDatabase, writeAuditLog } from "../../database/sqlite";
 import { AppError } from "../infrastructure/http";
 import type { AuthUser } from "./authService";
+import { QUIZ_ROUND_SIZE, QUIZ_STAGES, type Difficulty } from "../../database/seeds/quiz";
 
-export const QUIZ_ROUND_SIZE = 10;
+export { QUIZ_ROUND_SIZE };
 
 export interface QuestionDTO {
   id: string;
   major_slug: string;
   sort_order: number;
+  difficulty: Difficulty;
   question: string;
   options: string[];
   correctIndex: number;
@@ -126,13 +128,13 @@ export function getQuestionsByMajor(majorSlug?: string): QuestionDTO[] {
     majorSlug && majorSlug !== "all"
       ? db
           .prepare(
-            `SELECT id, major_slug, sort_order, question, options_json, correct_index, explanation
+            `SELECT id, major_slug, sort_order, difficulty, question, options_json, correct_index, explanation
              FROM questions WHERE major_slug = ? ORDER BY sort_order ASC`
           )
           .all(majorSlug)
       : db
           .prepare(
-            `SELECT id, major_slug, sort_order, question, options_json, correct_index, explanation
+            `SELECT id, major_slug, sort_order, difficulty, question, options_json, correct_index, explanation
              FROM questions ORDER BY major_slug ASC, sort_order ASC`
           )
           .all()
@@ -140,6 +142,7 @@ export function getQuestionsByMajor(majorSlug?: string): QuestionDTO[] {
     id: string;
     major_slug: string;
     sort_order: number;
+    difficulty: Difficulty;
     question: string;
     options_json: string;
     correct_index: number;
@@ -150,6 +153,7 @@ export function getQuestionsByMajor(majorSlug?: string): QuestionDTO[] {
     id: row.id,
     major_slug: row.major_slug,
     sort_order: row.sort_order,
+    difficulty: row.difficulty,
     question: row.question,
     options: JSON.parse(row.options_json) as string[],
     correctIndex: row.correct_index,
@@ -251,11 +255,7 @@ export function shuffleQuestionOptions(
   };
 }
 
-/**
- * Draw a randomized set of questions (default 10) from a major's full pool (60 questions).
- * - Prioritizes questions NOT in `excludeIds` to eliminate repeat questions across 6 consecutive rounds.
- * - Randomizes both question order AND balanced A/B/C/D answer slots (each letter 2–3 times, never 3+ in a row).
- */
+// Shuffle within each stage so exclusions never change the difficulty curve.
 export function getShuffledQuizQuestions(
   majorSlug: string,
   opts?: { count?: number; excludeIds?: string[] }
@@ -269,23 +269,31 @@ export function getShuffledQuizQuestions(
   const poolSize = all.length;
   const targetCount = Math.min(
     poolSize,
-    Math.max(1, Math.min(20, opts?.count ?? QUIZ_ROUND_SIZE))
+    Math.max(1, Math.min(20, Math.floor(opts?.count ?? QUIZ_ROUND_SIZE)))
   );
 
   const excludeSet = new Set(
     (opts?.excludeIds || []).map((id) => id.trim()).filter(Boolean)
   );
 
-  const unseen = all.filter((q) => !excludeSet.has(q.id));
-  const seen = all.filter((q) => excludeSet.has(q.id));
-
-  let picked: QuestionDTO[];
-  if (unseen.length >= targetCount) {
-    picked = cryptoShuffle(unseen).slice(0, targetCount);
-  } else {
-    const needed = targetCount - unseen.length;
-    const filler = cryptoShuffle(seen).slice(0, needed);
-    picked = cryptoShuffle([...unseen, ...filler]);
+  const picked: QuestionDTO[] = [];
+  const buckets = QUIZ_STAGES.map((stage) => {
+    const pool = all.filter((q) => q.difficulty === stage.difficulty);
+    return {
+      count: stage.count,
+      candidates: [
+        ...cryptoShuffle(pool.filter((q) => !excludeSet.has(q.id))),
+        ...cryptoShuffle(pool.filter((q) => excludeSet.has(q.id))),
+      ],
+    };
+  });
+  // Custom draws of up to 20 questions can span two rounds.
+  while (picked.length < targetCount) {
+    const before = picked.length;
+    for (const { count, candidates } of buckets) {
+      picked.push(...candidates.splice(0, Math.min(count, targetCount - picked.length)));
+    }
+    if (picked.length === before) break;
   }
 
   const balancedSlots = buildBalancedAnswerSlots(picked.length);
@@ -349,12 +357,13 @@ export function updateQuestion(
 
   const updated = db
     .prepare(
-      `SELECT id, major_slug, sort_order, question, options_json, correct_index, explanation FROM questions WHERE id = ?`
+      `SELECT id, major_slug, sort_order, difficulty, question, options_json, correct_index, explanation FROM questions WHERE id = ?`
     )
     .get(id) as {
     id: string;
     major_slug: string;
     sort_order: number;
+    difficulty: Difficulty;
     question: string;
     options_json: string;
     correct_index: number;
@@ -365,6 +374,7 @@ export function updateQuestion(
     id: updated.id,
     major_slug: updated.major_slug,
     sort_order: updated.sort_order,
+    difficulty: updated.difficulty,
     question: updated.question,
     options: JSON.parse(updated.options_json),
     correctIndex: updated.correct_index,
@@ -418,11 +428,38 @@ function generateUniqueCode(): string {
   return `HUPH-${Date.now().toString(36).toUpperCase()}`;
 }
 
+type QuizAnswer = { questionId: string; selectedIndex: number };
+
+// The preview and final submission both use the saved answers and the live thresholds.
+export function gradeQuizAnswers(majorSlug: string, answers: QuizAnswer[]) {
+  const questions = getQuestionsByMajor(majorSlug);
+  if (!questions.length) {
+    throw new AppError(400, "Chưa có câu hỏi", "Không tìm thấy bộ câu hỏi của ngành này.");
+  }
+  const roundSize = Math.min(QUIZ_ROUND_SIZE, questions.length);
+  const byId = new Map(questions.map((q) => [q.id, q]));
+  const selected = new Map<string, number>();
+  for (const answer of answers) {
+    if (!answer || !byId.has(answer.questionId) || selected.has(answer.questionId)) continue;
+    const index = Number(answer.selectedIndex);
+    selected.set(answer.questionId, Number.isInteger(index) ? index : -1);
+    if (selected.size >= roundSize) break;
+  }
+
+  const gradedAnswers = Array.from(selected, ([questionId, selectedIndex]) => {
+    const correctIndex = byId.get(questionId)!.correctIndex;
+    return { questionId, selectedIndex, correctIndex, isCorrect: selectedIndex === correctIndex };
+  });
+  const score = gradedAnswers.filter((a) => a.isCorrect).length;
+  const unlocked = getRewards().filter((r) => score >= r.min_score);
+  return { score, roundSize, gradedAnswers, unlocked };
+}
+
 export function submitQuiz(input: {
   playerName: string;
   studentId: string;
   majorSlug: string;
-  answers: Array<{ questionId: string; selectedIndex: number }>;
+  answers: QuizAnswer[];
   durationSeconds?: number;
 }): {
   submission: SubmissionDTO;
@@ -439,61 +476,21 @@ export function submitQuiz(input: {
     throw new AppError(400, "Ngành học không tồn tại", "Vui lòng chọn 1 trong 6 ngành học HUPH.");
   }
 
-  const allMajorQuestions = getQuestionsByMajor(majorSlug);
-  if (allMajorQuestions.length === 0) {
-    throw new AppError(500, "Chưa có câu hỏi", "Bộ câu hỏi của ngành này chưa được khởi tạo.");
-  }
-
-  const roundSize = Math.min(QUIZ_ROUND_SIZE, allMajorQuestions.length);
-  const questionById = new Map<string, QuestionDTO>();
-  for (const q of allMajorQuestions) {
-    questionById.set(q.id, q);
-  }
-
-  // Deduplicate submitted question IDs & cap to roundSize (anti-cheat: cannot submit >10 or repeat same ID)
-  const seenSubmitted = new Set<string>();
-  const validSubmitted: Array<{ question: QuestionDTO; selectedIndex: number }> = [];
-  for (const a of input.answers || []) {
-    if (!a || typeof a.questionId !== "string") continue;
-    const q = questionById.get(a.questionId);
-    if (!q || seenSubmitted.has(q.id)) continue;
-    seenSubmitted.add(q.id);
-    validSubmitted.push({
-      question: q,
-      selectedIndex: Number.isInteger(Number(a.selectedIndex)) ? Number(a.selectedIndex) : -1,
-    });
-    if (validSubmitted.length >= roundSize) break;
-  }
-
-  // If fewer than roundSize answers were submitted (e.g. incomplete payload), pad unanswered slots
-  if (validSubmitted.length < roundSize) {
-    for (const q of allMajorQuestions) {
-      if (seenSubmitted.has(q.id)) continue;
-      seenSubmitted.add(q.id);
-      validSubmitted.push({ question: q, selectedIndex: -1 });
-      if (validSubmitted.length >= roundSize) break;
+  const { score, roundSize, gradedAnswers, unlocked } = gradeQuizAnswers(majorSlug, input.answers);
+  // Save a complete record for incomplete submissions as well.
+  if (gradedAnswers.length < roundSize) {
+    const submitted = new Set(gradedAnswers.map((a) => a.questionId));
+    for (const q of getQuestionsByMajor(majorSlug)) {
+      if (submitted.has(q.id)) continue;
+      gradedAnswers.push({ questionId: q.id, selectedIndex: -1, correctIndex: q.correctIndex, isCorrect: false });
+      if (gradedAnswers.length === roundSize) break;
     }
   }
-
-  let score = 0;
-  const gradedAnswers = validSubmitted.map(({ question: q, selectedIndex }) => {
-    const isCorrect = selectedIndex === q.correctIndex;
-    if (isCorrect) score += 1;
-    return {
-      questionId: q.id,
-      selectedIndex,
-      correctIndex: q.correctIndex,
-      isCorrect,
-    };
-  });
-
-  const rewards = getRewards();
-  const unlocked = rewards.filter((r) => score >= r.min_score);
   const highest = unlocked.length > 0 ? unlocked[unlocked.length - 1] : null;
 
   let rewardStockWarning: string | undefined;
   if (highest && highest.stock_remaining <= 0) {
-    rewardStockWarning = `Quà ${highest.short_name} tạm hết tồn kho, vui lòng liên hệ BTC để nhận quà tương đương.`;
+    rewardStockWarning = `Quà ${highest.short_name} đã hết. Vui lòng liên hệ BTC tại gian hàng.`;
   }
 
   const db = getDatabase();

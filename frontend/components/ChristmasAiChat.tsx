@@ -16,12 +16,12 @@ const INITIAL_MESSAGE: ChatMsg = {
   id: "welcome",
   role: "assistant",
   content:
-    "🎅 Xin chào! Mình là **Trợ lý Noel AI** của **HUPH Winter Quest**.\nBạn cần hỏi nhanh **thể lệ chơi**, **cơ chế đảo 360 câu & đáp án**, **4 mốc quà**, **tồn kho thực tế**, **6 ngành học**, hay **tra Mã QR** (`HUPH-XXX-XXX`) cứ bấm gợi ý hoặc nhắn cho mình nhé!",
+    "🎅 Mình là **Trợ lý Noel** của **HUPH Winter Quest**. Mình có thể giải thích thể lệ, giới thiệu 6 ngành học hoặc tra mã QR của bạn. Quà ở mỗi mốc sẽ được bật mí khi bạn đạt đủ điểm!",
   mode: "local",
   suggestions: [
     "Thể lệ chơi thế nào?",
     "Có đảo câu hỏi & đáp án không?",
-    "4 mốc quà gồm những gì?",
+    "Bao nhiêu điểm thì mở quà?",
     "Quà còn bao nhiêu suất?",
   ],
 };
@@ -297,7 +297,9 @@ export default function ChristmasAiChat() {
         whileHover={{ scale: 1.04 }}
         whileTap={{ scale: 0.96 }}
         onClick={() => setOpen((o) => !o)}
-        className="ml-auto flex items-center gap-2 rounded-full border border-sky-400/60 bg-gradient-to-r from-[#0F172A] via-[#13294B] to-[#1E3A5F] px-4 py-3 text-xs sm:text-sm font-extrabold text-white shadow-[0_0_24px_rgba(56,189,248,0.45)] cursor-pointer"
+        aria-label={open ? "Đóng trợ lý" : "Hỏi Trợ lý Noel AI"}
+        aria-expanded={open}
+        className="ml-auto flex items-center gap-2 rounded-full border border-sky-400/60 bg-gradient-to-r from-[#0F172A] via-[#13294B] to-[#1E3A5F] p-3 sm:px-4 text-xs sm:text-sm font-extrabold text-white shadow-[0_0_24px_rgba(56,189,248,0.45)] cursor-pointer"
       >
         {open ? (
           <>
@@ -306,8 +308,8 @@ export default function ChristmasAiChat() {
           </>
         ) : (
           <>
-            <span className="text-base leading-none">🎅</span>
-            <span>Hỏi Trợ lý Noel AI</span>
+            <span className="hidden text-base leading-none sm:inline">🎅</span>
+            <span className="hidden sm:inline">Hỏi Trợ lý Noel AI</span>
             <MessageCircle className="h-4 w-4 text-sky-300" />
           </>
         )}

@@ -67,29 +67,31 @@ export function redeemGift(
   if (!submission.highest_reward_id) {
     return {
       ok: false,
-      message: `Người chơi đạt ${submission.score}/${submission.total_questions} điểm (chưa đạt mốc quà tối thiểu 4/10).`,
+      message: `Người chơi đạt ${submission.score}/${submission.total_questions} điểm, chưa đạt mốc quà.`,
       submission,
     };
   }
 
   const db = getDatabase();
-  db.exec("BEGIN");
+  db.exec("BEGIN IMMEDIATE");
   try {
-    const reward = db
-      .prepare("SELECT * FROM rewards WHERE id = ?")
-      .get(submission.highest_reward_id) as RewardDTO | undefined;
-
-    if (reward && reward.stock_remaining > 0) {
-      db.prepare(
-        "UPDATE rewards SET stock_remaining = stock_remaining - 1 WHERE id = ? AND stock_remaining > 0"
-      ).run(reward.id);
-    }
-
-    db.prepare(
+    const claimed = db.prepare(
       `UPDATE submissions
        SET redeemed = 1, redeemed_at = datetime('now', 'localtime'), redeemed_by = ?
-       WHERE id = ?`
+       WHERE id = ? AND redeemed = 0`
     ).run(actor.username, submission.id);
+    if (!claimed.changes) {
+      db.exec("ROLLBACK");
+      return { ok: false, message: "Mã này đã được đổi quà.", submission: findSubmissionByCode(submission.code)! };
+    }
+
+    const deducted = db.prepare(
+      "UPDATE rewards SET stock_remaining = stock_remaining - 1 WHERE id = ? AND stock_remaining > 0"
+    ).run(submission.highest_reward_id);
+    if (!deducted.changes) {
+      db.exec("ROLLBACK");
+      return { ok: false, message: "Quà ở mốc này đã hết. Mã vẫn chưa được đổi.", submission };
+    }
 
     db.exec("COMMIT");
   } catch (err) {
