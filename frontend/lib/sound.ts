@@ -66,7 +66,7 @@ export function playWrongSound(enabled = true) {
 export function playUnlockSound(tierIndex: number, enabled = true) {
   if (!enabled) return;
   if (tierIndex >= 2) {
-    // Festive Jingle Bells motif for tier 3 & 4!
+    // Festive Jingle Bells motif for the final tier
     const notes = [
       { f: 659.25, t: 0.0, d: 0.14 }, // E5
       { f: 659.25, t: 0.15, d: 0.14 }, // E5

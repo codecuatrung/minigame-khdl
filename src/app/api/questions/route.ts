@@ -27,7 +27,7 @@ export const GET = withApiHandler(async (request) => {
     .slice(0, 120);
 
   const drawn = getShuffledQuizQuestions(major.slug, { count, excludeIds });
-  const rewards = getRewards();
+  const rewards = getRewards().map(({ id, min_score }) => ({ id, min_score }));
 
   return NextResponse.json(
     {

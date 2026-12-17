@@ -27,7 +27,6 @@ import {
   HuphChristmasLogo,
 } from "@frontend/components/HuphChristmasLogo";
 import { MAJORS, type MajorConfig } from "@database/seeds/majors";
-import { REWARD_TIERS } from "@database/seeds/rewards";
 import {
   loadPlayHistory,
   loadPlayerInfo,
@@ -42,21 +41,8 @@ interface MajorWithCount extends MajorConfig {
   playCount?: number;
 }
 
-interface RewardStock {
-  id: string;
-  tier_name?: string;
-  min_score: number;
-  name?: string;
-  short_name: string;
-  description?: string;
-  emoji: string;
-  stock_remaining: number;
-  stock_total: number;
-}
-
 interface LeaderboardEntry {
   id: number;
-  code: string;
   player_name: string;
   major_slug: string;
   score: number;
@@ -90,19 +76,6 @@ export default function HomePage() {
   const [recentHistory, setRecentHistory] = useState<PlayHistoryItem[]>([]);
 
   const [majors, setMajors] = useState<MajorWithCount[]>(MAJORS);
-  const [rewards, setRewards] = useState<RewardStock[]>(
-    REWARD_TIERS.map((t) => ({
-      id: t.id,
-      tier_name: t.tierName,
-      min_score: t.minScore,
-      name: t.name,
-      short_name: t.shortName,
-      description: t.description,
-      emoji: t.emoji,
-      stock_total: t.defaultStock,
-      stock_remaining: t.defaultStock,
-    }))
-  );
   const [totalPlays, setTotalPlays] = useState(0);
   const [leaderboard, setLeaderboard] = useState<LeaderboardEntry[]>([]);
 
@@ -119,7 +92,6 @@ export default function HomePage() {
       .then((r) => r.json())
       .then((data) => {
         if (Array.isArray(data.majors)) setMajors(data.majors);
-        if (Array.isArray(data.rewards)) setRewards(data.rewards);
         if (typeof data.totalPlays === "number") setTotalPlays(data.totalPlays);
       })
       .catch(() => {});
@@ -270,7 +242,7 @@ export default function HomePage() {
         >
           <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-red-500/40 bg-red-500/15 px-4 py-1.5 text-xs sm:text-sm font-bold text-red-200">
             <span>🎄</span>
-            <span>MINIGAME GIÁNG SINH • 360 CÂU HỎI ĐẢO NGẪU NHIÊN • 4 MỐC QUÀ</span>
+            <span>MINIGAME GIÁNG SINH • 3 MỐC QUÀ BÍ MẬT</span>
             <span>🎁</span>
           </div>
 
@@ -279,53 +251,18 @@ export default function HomePage() {
           </h1>
 
           <p className="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed">
-            Chọn 1 ngành yêu thích, trả lời nhanh 10 câu hỏi siêu dễ &amp; đời
-            thường, tự động mở khóa 4 mốc quà tặng và nhận ngay{" "}
-            <span className="font-bold text-amber-300">Mã QR đổi quà</span> tại
-            gian hàng!
+            Chọn một ngành và thử sức với 10 câu hỏi từ dễ đến khó. Quà sẽ được
+            bật mí khi bạn đạt mốc. Dùng <span className="font-bold text-amber-300">mã QR</span>{" "}
+            để nhận một phần quà ở mốc cao nhất bạn đạt được.
           </p>
         </motion.div>
-
-        {/* Live Reward Tiers Strip (managed directly from BTC Admin) */}
-        <div
-          className={`mt-7 grid gap-2.5 sm:gap-3.5 ${
-            rewards.length <= 2
-              ? "grid-cols-2"
-              : rewards.length === 3
-              ? "grid-cols-1 sm:grid-cols-3"
-              : "grid-cols-2 sm:grid-cols-4"
-          }`}
-        >
-          {rewards.map((tier) => (
-            <div
-              key={tier.id}
-              className="glass-card rounded-2xl p-3.5 text-left transition hover:border-amber-400/50"
-            >
-              <div className="flex items-center justify-between">
-                <span className="text-2xl">{tier.emoji || "🎁"}</span>
-                <span className="rounded-full bg-amber-400/15 px-2.5 py-0.5 font-mono text-xs font-bold text-amber-300 border border-amber-400/30">
-                  ≥ {tier.min_score}/10
-                </span>
-              </div>
-              <p className="mt-2 text-xs sm:text-sm font-bold text-white">
-                {tier.short_name}
-              </p>
-              <p className="mt-0.5 text-[11px] text-slate-400 line-clamp-2">
-                {tier.tier_name || tier.name}
-              </p>
-              <p className="mt-1.5 text-[11px] font-mono text-emerald-400">
-                Còn {tier.stock_remaining}/{tier.stock_total} suất
-              </p>
-            </div>
-          ))}
-        </div>
 
         {/* Main Form & 6 Majors Selection */}
         <form onSubmit={handleStartGame} className="mt-8 space-y-6">
           {/* Step 1: Player Info */}
           <div className="glass-card cyber-glow rounded-3xl p-5 sm:p-7">
             <div className="mb-4 flex items-center gap-2">
-              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-sky-500 text-xs font-black text-slate-950">
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-sky-500 text-xs font-black text-slate-950">
                 1
               </span>
               <h2 className="text-base sm:text-lg font-extrabold text-white">
@@ -458,7 +395,7 @@ export default function HomePage() {
           <div>
             <div className="mb-4 flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-red-500 text-xs font-black text-white">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-red-500 text-xs font-black text-white">
                   2
                 </span>
                 <h2 className="text-base sm:text-lg font-extrabold text-white">
@@ -501,7 +438,7 @@ export default function HomePage() {
                     }}
                   >
                     {major.featured && (
-                      <span className="absolute right-3.5 top-3.5 inline-flex items-center gap-1 rounded-full bg-sky-400/20 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-sky-300 border border-sky-400/40">
+                      <span className="mb-3 inline-flex self-start items-center gap-1 rounded-full bg-sky-400/20 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-sky-300 border border-sky-400/40">
                         <Sparkles className="h-3 w-3" /> Cyber-Christmas
                       </span>
                     )}
@@ -509,7 +446,7 @@ export default function HomePage() {
                     <div>
                       <div className="mb-3 flex items-center gap-3">
                         <div
-                          className="flex h-12 w-12 items-center justify-center rounded-xl border"
+                          className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border"
                           style={{
                             backgroundColor: major.theme.badgeBg,
                             borderColor: major.theme.border,

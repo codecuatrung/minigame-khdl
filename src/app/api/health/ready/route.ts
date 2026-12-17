@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { APP_CONFIG } from "@backend/infrastructure/config";
+import { REWARD_TIERS } from "@database/seeds/rewards";
 import { getDatabaseHealth } from "@database/sqlite";
 import { withApiHandler } from "@backend/infrastructure/http";
 
@@ -9,7 +10,7 @@ export const GET = withApiHandler(
     const ready =
       db.status === "ok" &&
       db.counts.questions >= 60 &&
-      db.counts.rewards >= 4;
+      db.counts.rewards >= REWARD_TIERS.length;
 
     return NextResponse.json(
       {

@@ -10,7 +10,12 @@ export const GET = withApiHandler(
     const limit = Number.isFinite(limitParam)
       ? Math.max(1, Math.min(50, Math.floor(limitParam)))
       : 20;
-    return NextResponse.json(getLeaderboard(limit));
+    const { entries, summary } = getLeaderboard(limit);
+    return NextResponse.json({
+      entries: entries.map(({ id, player_name, major_slug, score, total_questions, duration_seconds }) =>
+        ({ id, player_name, major_slug, score, total_questions, duration_seconds })),
+      summary,
+    });
   },
   { noStore: true }
 );

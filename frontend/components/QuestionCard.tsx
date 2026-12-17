@@ -2,8 +2,10 @@
 
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, CheckCircle2, XCircle, Sparkles } from "lucide-react";
+import { difficultyLabel, type Difficulty } from "@database/seeds/quiz";
 
 export interface QuizQuestion {
+  difficulty: Difficulty;
   id: string;
   question: string;
   options: string[];
@@ -22,6 +24,7 @@ interface QuestionCardProps {
   accentColor: string;
   isLastQuestion: boolean;
   submitting: boolean;
+  revealing: boolean;
   onSelectOption: (index: number) => void;
   onNext: () => void;
 }
@@ -36,6 +39,7 @@ export default function QuestionCard({
   accentColor,
   isLastQuestion,
   submitting,
+  revealing,
   onSelectOption,
   onNext,
 }: QuestionCardProps) {
@@ -55,7 +59,7 @@ export default function QuestionCard({
       }}
     >
       {/* Question Header */}
-      <div className="mb-3 flex items-center justify-between gap-2">
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <span
           className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold tracking-wide"
           style={{
@@ -63,7 +67,7 @@ export default function QuestionCard({
             color: accentColor,
           }}
         >
-          Câu {questionNumber} / {totalQuestions}
+          Câu {questionNumber} / {totalQuestions} · {difficultyLabel(question.difficulty)}
         </span>
         {isAnswered && (
           <motion.span
@@ -157,22 +161,22 @@ export default function QuestionCard({
             >
               <div className="mb-1 flex items-center gap-1.5 font-bold text-amber-300">
                 <Sparkles className="h-4 w-4" />
-                <span>Giải thích vui:</span>
+                <span>Giải thích</span>
               </div>
               <p>{question.explanation}</p>
             </div>
 
             <button
               type="button"
-              disabled={submitting}
+              disabled={submitting || revealing}
               onClick={onNext}
               className="mt-4 w-full rounded-xl bg-gradient-to-r from-[#DC2626] via-red-600 to-rose-600 px-5 py-3.5 text-base font-bold text-white shadow-lg shadow-red-600/30 transition hover:brightness-110 active:scale-[0.99] disabled:opacity-60 flex items-center justify-center gap-2 cursor-pointer"
             >
-              {submitting ? (
+              {revealing ? "Đang mở quà…" : submitting ? (
                 "Đang chấm điểm & tạo Mã QR..."
               ) : isLastQuestion ? (
                 <>
-                  Hoàn Thành & Nhận Mã QR Đổi Quà
+                  Hoàn thành và xem kết quả
                   <ArrowRight className="h-5 w-5" />
                 </>
               ) : (

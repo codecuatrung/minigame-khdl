@@ -1,5 +1,5 @@
 -- PostgreSQL / Supabase Full Schema for HUPH Winter Quest v2.1
--- Mirrors SQLite migrations v1 & v2 (Quiz, Rewards, Submissions, RBAC Users, Refresh Tokens, Audit Logs).
+-- Mirrors SQLite migrations v1–v3 (Quiz, Rewards, Submissions, RBAC Users, Refresh Tokens, Audit Logs).
 
 CREATE TABLE IF NOT EXISTS questions (
   id TEXT PRIMARY KEY,
@@ -11,6 +11,9 @@ CREATE TABLE IF NOT EXISTS questions (
   explanation TEXT NOT NULL,
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+
+ALTER TABLE questions ADD COLUMN IF NOT EXISTS difficulty TEXT NOT NULL DEFAULT 'easy'
+  CHECK (difficulty IN ('easy', 'medium', 'hard'));
 
 CREATE INDEX IF NOT EXISTS idx_questions_major ON questions(major_slug, sort_order);
 

@@ -6,7 +6,6 @@ export interface MajorConfig {
   tagline: string;
   description: string;
   icon: string;
-  keychainDesc: string;
   featured?: boolean;
   theme: {
     bgFrom: string;
@@ -32,7 +31,6 @@ export const MAJORS: MajorConfig[] = [
     description:
       "Giải mã dữ liệu đêm Giáng sinh cùng AI, Big Data và cây thông biểu đồ phát sáng!",
     icon: "BarChart3",
-    keychainDesc: "Móc khóa Cây thông biểu đồ dữ liệu phát sáng Cyan",
     featured: true,
     theme: {
       bgFrom: "#0F172A",
@@ -56,7 +54,6 @@ export const MAJORS: MajorConfig[] = [
     description:
       "Khám phá bàn tiệc Giáng sinh thơm lừng bánh quy gừng, gà tây nướng và bí kíp ăn khỏe!",
     icon: "Apple",
-    keychainDesc: "Móc khóa Bánh quy gừng & Trà ấm Giáng sinh",
     theme: {
       bgFrom: "#1C120C",
       bgVia: "#2E190F",
@@ -79,7 +76,6 @@ export const MAJORS: MajorConfig[] = [
     description:
       "Bước vào phòng xét nghiệm mùa đông cùng kính hiển vi, áo blouse trắng và ống nghiệm tuyết!",
     icon: "Microscope",
-    keychainDesc: "Móc khóa Ống nghiệm bông tuyết lấp lánh",
     theme: {
       bgFrom: "#071B21",
       bgVia: "#0B2C34",
@@ -102,7 +98,6 @@ export const MAJORS: MajorConfig[] = [
     description:
       "Chăm sóc cột sống, giữ dáng dẻo dai để dạo phố Giáng sinh cả tối vẫn nhẹ tênh!",
     icon: "Activity",
-    keychainDesc: "Móc khóa Tuần lộc năng động HUPH",
     theme: {
       bgFrom: "#0E1D1B",
       bgVia: "#132E28",
@@ -125,7 +120,6 @@ export const MAJORS: MajorConfig[] = [
     description:
       "Lan tỏa thông điệp phòng bệnh, giữ gìn sức khỏe và môi trường xanh sạch mùa lễ hội!",
     icon: "ShieldCheck",
-    keychainDesc: "Móc khóa Khiên xanh & Chuông vàng HUPH",
     theme: {
       bgFrom: "#1E0E14",
       bgVia: "#2E1019",
@@ -148,7 +142,6 @@ export const MAJORS: MajorConfig[] = [
     description:
       "Cùng lan tỏa yêu thương, lắng nghe thấu cảm và mang hơi ấm Noel đến mọi người!",
     icon: "HeartHandshake",
-    keychainDesc: "Móc khóa Trái tim ấm áp & Mũ Noel",
     theme: {
       bgFrom: "#1C1026",
       bgVia: "#2C1438",

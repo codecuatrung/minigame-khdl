@@ -1,24 +1,27 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Check, Lock, Sparkles } from "lucide-react";
-import { REWARD_TIERS, type RewardTier } from "@database/seeds/rewards";
+import { Check, Gift, Lock, Sparkles } from "lucide-react";
+import type { RewardDTO } from "@backend/application/quizService";
+
+export type Milestone = Pick<RewardDTO, "id" | "min_score">;
 
 interface RewardProgressBarProps {
   score: number;
   totalQuestions?: number;
   accentColor?: string;
-  rewards?: RewardTier[];
+  rewards: Milestone[];
+  revealed: RewardDTO[];
 }
 
 export default function RewardProgressBar({
   score,
   totalQuestions = 10,
   accentColor = "#38BDF8",
-  rewards,
+  rewards: tiers,
+  revealed,
 }: RewardProgressBarProps) {
-  const tiers = rewards && rewards.length > 0 ? rewards : REWARD_TIERS;
-  const isGoldMode = score >= 8;
+  const isGoldMode = tiers.length > 0 && score >= tiers[tiers.length - 1].min_score;
   const percent = Math.min(100, Math.round((score / totalQuestions) * 100));
 
   return (
@@ -38,14 +41,14 @@ export default function RewardProgressBar({
               }`}
             />
             <span className={isGoldMode ? "text-amber-300" : "text-slate-200"}>
-              Thanh Mở Khóa Mốc Quà
+              Quà bí mật
             </span>
           </div>
           <div className="font-mono font-bold">
             <span className={isGoldMode ? "text-amber-400" : "text-emerald-400"}>
               {score}
             </span>
-            <span className="text-slate-400"> / {totalQuestions} điểm đúng</span>
+            <span className="text-slate-400"> / {totalQuestions} câu đúng</span>
           </div>
         </div>
 
@@ -77,8 +80,9 @@ export default function RewardProgressBar({
               : "grid-cols-2 sm:grid-cols-4"
           }`}
         >
-          {tiers.map((tier) => {
-            const unlocked = score >= tier.minScore;
+          {tiers.map((tier, index) => {
+            const unlocked = score >= tier.min_score;
+            const gift = unlocked && revealed.find((r) => r.id === tier.id);
             return (
               <motion.div
                 key={tier.id}
@@ -90,16 +94,20 @@ export default function RewardProgressBar({
                 transition={{ duration: 0.45 }}
                 className={`relative flex items-center gap-1.5 rounded-xl border px-2 py-1.5 text-[11px] sm:text-xs transition-all ${
                   unlocked
-                    ? tier.minScore >= 8
+                    ? index === tiers.length - 1
                       ? "border-amber-400/70 bg-amber-500/15 text-amber-200 shadow-[0_0_15px_rgba(251,191,36,0.28)]"
                       : "border-emerald-400/70 bg-emerald-500/15 text-emerald-200 shadow-[0_0_12px_rgba(16,185,129,0.25)]"
                     : "border-slate-700/70 bg-slate-900/60 text-slate-400"
                 }`}
               >
-                <span className="text-sm sm:text-base leading-none">{tier.emoji}</span>
+                {gift ? (
+                  <span className="text-sm sm:text-base leading-none">{gift.emoji}</span>
+                ) : (
+                  <Gift className="h-4 w-4 shrink-0" aria-hidden />
+                )}
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-1 font-bold leading-tight">
-                    <span>{tier.minScore}/10</span>
+                    <span>{tier.min_score}/{totalQuestions}</span>
                     {unlocked ? (
                       <Check className="h-3 w-3 shrink-0 text-emerald-400" />
                     ) : (
@@ -107,7 +115,7 @@ export default function RewardProgressBar({
                     )}
                   </div>
                   <p className="truncate text-[10px] opacity-85">
-                    {tier.shortName}
+                    {gift ? gift.short_name : `Mốc ${index + 1}`}
                   </p>
                 </div>
               </motion.div>

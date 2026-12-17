@@ -9,7 +9,7 @@ export const GET = withApiHandler(async () => {
       title: "HUPH Winter Quest API",
       version: APP_CONFIG.version,
       description:
-        "Full-stack REST API for HUPH Winter Quest (6 majors, 60 questions, 4 reward tiers, QR redemption, RBAC, Audit Logs, and Health Probes). Error responses conform to RFC 9457 (ProblemDetails).",
+        "Full-stack REST API for HUPH Winter Quest (6 majors, 480 questions, 3 mystery reward tiers, QR redemption, RBAC, Audit Logs, and Health Probes). Error responses conform to RFC 9457 (ProblemDetails).",
     },
     paths: {
       "/api/health/live": {
@@ -22,13 +22,16 @@ export const GET = withApiHandler(async () => {
         get: { summary: "System architecture & metadata", tags: ["System"] },
       },
       "/api/majors": {
-        get: { summary: "List 6 HUPH majors with play counts & reward stock", tags: ["Quiz"] },
+        get: { summary: "List 6 HUPH majors with play counts", tags: ["Quiz"] },
       },
       "/api/questions": {
         get: { summary: "Get 10 questions for a major", tags: ["Quiz"] },
       },
       "/api/check-player": {
         get: { summary: "Check if student ID / phone already participated", tags: ["Quiz"] },
+      },
+      "/api/rewards/reveal": {
+        post: { summary: "Reveal milestones earned by answers so far", tags: ["Quiz"] },
       },
       "/api/submit": {
         post: { summary: "Submit quiz answers for server-side grading & QR generation", tags: ["Quiz"] },
@@ -42,7 +45,7 @@ export const GET = withApiHandler(async () => {
       "/api/chat": {
         post: {
           summary:
-            "Hybrid Christmas AI Assistant (rules, 4 reward tiers, live stock, QR status lookup, anti-cheat guardrail, optional Gemini grounding)",
+            "Hybrid Christmas AI Assistant (rules, 3 mystery reward tiers, live stock, QR status lookup, anti-cheat guardrail, optional Gemini grounding)",
           tags: ["AI Assistant"],
         },
       },
@@ -61,7 +64,7 @@ export const GET = withApiHandler(async () => {
         patch: { summary: "Update gift tier inventory stock", tags: ["Admin"] },
       },
       "/api/admin/questions": {
-        get: { summary: "List all 60 questions across 6 majors", tags: ["Admin"] },
+        get: { summary: "List all 480 questions across 6 majors", tags: ["Admin"] },
       },
       "/api/admin/questions/{id}": {
         patch: { summary: "Edit question text, options, correct answer & explanation", tags: ["Admin"] },

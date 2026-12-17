@@ -28,6 +28,7 @@ import {
   Users,
   XCircle,
 } from "lucide-react";
+import { difficultyLabel, type Difficulty } from "@database/seeds/quiz";
 import { MAJORS } from "@database/seeds/majors";
 import { HuphChristmasLogo } from "@frontend/components/HuphChristmasLogo";
 import QrCameraScanner from "@frontend/components/QrCameraScanner";
@@ -86,6 +87,7 @@ interface AdminStatsPayload {
 }
 
 interface QuestionItem {
+  difficulty: Difficulty;
   id: string;
   major_slug: string;
   sort_order: number;
@@ -546,7 +548,7 @@ export default function AdminPage() {
             majorName: mj?.name || localMatch.major_slug,
             score: localMatch.score,
             totalQuestions: localMatch.total_questions,
-            rewardText: rw ? `${rw.emoji} ${rw.short_name} — ${rw.name}` : "Chưa đạt mốc quà (cần ≥ 4/10)",
+            rewardText: rw ? `${rw.emoji} ${rw.name}` : "Chưa đạt mốc quà",
             redeemed: localMatch.redeemed,
             redeemedAt: localMatch.redeemed_at,
           });
@@ -564,8 +566,8 @@ export default function AdminPage() {
         score: data.submission.score,
         totalQuestions: data.submission.total_questions,
         rewardText: data.highestReward
-          ? `${data.highestReward.emoji} ${data.highestReward.short_name} — ${data.highestReward.name}`
-          : "Chưa đạt mốc quà (cần ≥ 4/10)",
+          ? `${data.highestReward.emoji} ${data.highestReward.name}`
+          : "Chưa đạt mốc quà",
         redeemed: Boolean(data.submission.redeemed),
         redeemedAt: data.submission.redeemed_at || null,
       });
@@ -793,7 +795,7 @@ export default function AdminPage() {
           {[
             { id: "overview" as const, label: "Phát quà QR & Thống kê", icon: QrCode, show: true },
             { id: "inventory" as const, label: "Tồn kho Quà", icon: Gift, show: true },
-            { id: "questions" as const, label: "Ngân hàng 360 Câu hỏi", icon: BookOpen, show: true },
+            { id: "questions" as const, label: "Ngân hàng câu hỏi", icon: BookOpen, show: true },
             { id: "users" as const, label: "Phân quyền RBAC", icon: Shield, show: can("users:manage") },
             { id: "system" as const, label: "Audit Logs & Hệ thống", icon: Activity, show: can("audit:read") },
           ]
@@ -988,7 +990,7 @@ export default function AdminPage() {
                   </div>
                   <div className="glass-card rounded-2xl p-4">
                     <p className="text-xs text-slate-400 flex items-center gap-1.5">
-                      <Sparkles className="h-3.5 w-3.5 text-pink-400" /> Đạt 10/10 VIP
+                      <Sparkles className="h-3.5 w-3.5 text-pink-400" /> Đạt 10/10
                     </p>
                     <p className="mt-1 text-2xl font-black text-pink-300">
                       {stats.summary.perfectCount}
@@ -1124,7 +1126,7 @@ export default function AdminPage() {
                                 <td className="py-3 pr-3">
                                   {s.highest_reward_id ? (
                                     <span className="rounded-md bg-sky-500/15 px-2 py-0.5 font-mono font-bold text-sky-300">
-                                      {s.highest_reward_id}
+                                      {stats.rewards.find((r) => r.id === s.highest_reward_id)?.short_name ?? s.highest_reward_id}
                                     </span>
                                   ) : (
                                     <span className="text-slate-500">—</span>
@@ -1173,7 +1175,7 @@ export default function AdminPage() {
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h2 className="text-base font-extrabold text-white">
-                  Quản lý Phần Quà &amp; Tồn Kho ({stats.rewards.length} mốc quà đang hiển thị)
+                  Quản lý Phần Quà &amp; Tồn Kho ({stats.rewards.length} mốc quà)
                 </h2>
                 <p className="text-xs text-slate-400">
                   Thêm, sửa hoặc xoá phần quà — tự động đồng bộ ngay lên Trang chủ, màn hình chơi, TV và Trợ lý AI
@@ -1460,7 +1462,7 @@ export default function AdminPage() {
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h2 className="text-base font-extrabold text-white">
-                  Ngân Hàng 360 Câu Hỏi (60 câu/ngành • Đảo 10 câu/lượt)
+                  Ngân hàng câu hỏi · {questions.length} câu
                 </h2>
                 <p className="text-xs text-slate-400">
                   Mọi thay đổi được ghi Audit Log và áp dụng ngay cho người chơi mới
@@ -1473,7 +1475,7 @@ export default function AdminPage() {
               >
                 {MAJORS.map((m) => (
                   <option key={m.slug} value={m.slug}>
-                    {m.name} (60 câu)
+                    {m.name}
                   </option>
                 ))}
               </select>
@@ -1581,7 +1583,7 @@ export default function AdminPage() {
                   <div className="flex items-start justify-between gap-3">
                     <div>
                       <span className="font-mono text-xs font-bold text-sky-400">
-                        {q.id}
+                        {q.id} · {difficultyLabel(q.difficulty)}
                       </span>
                       <p className="mt-0.5 text-sm font-bold text-white">
                         {q.question}

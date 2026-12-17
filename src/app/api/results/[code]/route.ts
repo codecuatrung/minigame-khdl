@@ -26,7 +26,7 @@ export const GET = withApiHandler<{ params: Promise<{ code: string }> }>(
       major,
       unlockedRewards,
       highestReward,
-      allRewards,
+      tierCount: allRewards.length,
     });
   },
   { noStore: true }

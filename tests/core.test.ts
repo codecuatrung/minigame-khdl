@@ -1,4 +1,5 @@
 import test from "node:test";
+import { MAJORS } from "../database/seeds/majors.ts";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
@@ -21,6 +22,7 @@ import {
 } from "../backend/application/authService.ts";
 import {
   QUIZ_ROUND_SIZE,
+  gradeQuizAnswers,
   findSubmissionByCode,
   getLeaderboard,
   getQuestionsByMajor,
@@ -48,33 +50,33 @@ test.after(() => {
   }
 });
 
-test("Database migrations seed 360 questions (60 per major), 4 rewards, and default RBAC accounts", () => {
+test("Database migrations seed 480 questions (80 per major), 3 rewards, and default RBAC accounts", () => {
   const health = getDatabaseHealth();
   assert.equal(health.status, "ok");
-  assert.equal(health.schemaVersion, 2);
-  assert.equal(health.counts.questions, 360);
-  assert.equal(health.counts.rewards, 4);
+  assert.equal(health.schemaVersion, 3);
+  assert.equal(health.counts.questions, 480);
+  assert.equal(health.counts.rewards, 3);
   assert.equal(health.counts.users, 2);
 });
 
-test("Question & option shuffling draws 10 unique questions, avoids repeats across 6 rounds (60 questions), and grades shuffled answers accurately", () => {
+test("Question & option shuffling draws 10 unique questions, avoids repeats across 8 rounds (80 questions), and grades shuffled answers accurately", () => {
   const allDs = getQuestionsByMajor("data-science");
-  assert.equal(allDs.length, 60);
+  assert.equal(allDs.length, 80);
 
-  // 6 consecutive rounds with excludeIds cover all 60 unique questions with ZERO overlap
+  // 8 consecutive rounds with excludeIds cover all 80 unique questions with ZERO overlap
   const seenSoFar: string[] = [];
   let round1!: ReturnType<typeof getShuffledQuizQuestions>;
-  for (let r = 0; r < 6; r++) {
+  for (let r = 0; r < 8; r++) {
     const draw = getShuffledQuizQuestions("data-science", { count: 10, excludeIds: seenSoFar });
     if (r === 0) round1 = draw;
     assert.equal(draw.questions.length, 10);
-    assert.equal(draw.poolSize, 60);
+    assert.equal(draw.poolSize, 80);
     assert.equal(draw.shuffled, true);
     const ids = draw.questions.map((q) => q.id);
     assert.equal(ids.filter((id) => seenSoFar.includes(id)).length, 0);
     seenSoFar.push(...ids);
   }
-  assert.equal(new Set(seenSoFar).size, 60);
+  assert.equal(new Set(seenSoFar).size, 80);
 
   // Every shuffled question has clean A./B./C./D. labels and valid optionOrder mapping back to canonical DB index
   for (const q of round1.questions) {
@@ -120,7 +122,7 @@ test("Question & option shuffling draws 10 unique questions, avoids repeats acro
   });
   assert.equal(shuffledSubmit.submission.score, 10);
   assert.equal(shuffledSubmit.submission.total_questions, QUIZ_ROUND_SIZE);
-  assert.equal(shuffledSubmit.submission.highest_reward_id, "R4");
+  assert.equal(shuffledSubmit.submission.highest_reward_id, "R3");
 
   // Anti-cheat: repeating the same question 15 times cannot exceed 1 point for that question
   const cheatAnswers = Array.from({ length: 15 }, () => ({
@@ -138,9 +140,52 @@ test("Question & option shuffling draws 10 unique questions, avoids repeats acro
   assert.equal(cheatAttempt.submission.total_questions, 10);
 });
 
+test("All six majors draw 4 easy, 3 medium and 3 hard questions without repeats", () => {
+  for (const major of MAJORS) {
+    const seen: string[] = [];
+    for (let i = 0; i < 8; i++) {
+      const { questions } = getShuffledQuizQuestions(major.slug, { excludeIds: seen });
+      assert.deepEqual(questions.map((q) => q.difficulty), [
+        "easy", "easy", "easy", "easy", "medium", "medium", "medium", "hard", "hard", "hard",
+      ], major.slug);
+      for (const q of questions) {
+        assert.equal(new Set(q.options.map((s) => s.slice(3))).size, 4, q.id);
+        assert.ok(!seen.includes(q.id), q.id);
+        seen.push(q.id);
+      }
+    }
+    assert.equal(seen.length, 80);
+    const fallback = getShuffledQuizQuestions(major.slug, { excludeIds: seen });
+    assert.equal(new Set(fallback.questions.map((q) => q.id)).size, 10);
+  }
+});
+
+test("Only earned rewards are shown, and grading consistently selects one top prize", () => {
+  assert.deepEqual(getRewards().map((r) => [r.id, r.min_score, r.short_name, r.stock_remaining]), [
+    ["R1", 1, "Sticker", 180], ["R2", 5, "Móc khoá", 300], ["R3", 8, "Bờm", 30],
+  ]);
+  const { questions } = getShuffledQuizQuestions("nutrition");
+  for (let score = 0; score <= 10; score++) {
+    const answers = questions.map((q, i) => ({
+      questionId: q.id,
+      selectedIndex: i < score ? q.optionOrder[q.correctIndex] : -1,
+    }));
+    const expected = ["R1", "R2", "R3"].slice(0, score >= 8 ? 3 : score >= 5 ? 2 : score >= 1 ? 1 : 0);
+    const preview = gradeQuizAnswers("nutrition", answers.slice(0, score));
+    assert.deepEqual(preview.unlocked.map((r) => r.id), expected);
+    const { submission } = submitQuiz({
+      playerName: "Minh Anh", studentId: String(80000 + score), majorSlug: "nutrition", answers,
+      durationSeconds: 100,
+    });
+    assert.equal(submission.score, score);
+    assert.deepEqual(submission.unlocked_rewards, expected);
+    assert.equal(submission.highest_reward_id, expected.at(-1) ?? null);
+  }
+});
+
 test("Quiz grading, duplicate student protection, and leaderboard work accurately", () => {
   const dsQuestions = getQuestionsByMajor("data-science");
-  assert.equal(dsQuestions.length, 60);
+  assert.equal(dsQuestions.length, 80);
 
   // Submit 10/10 perfect answers from the first 10 questions
   const perfectAnswers = dsQuestions.slice(0, 10).map((q) => ({
@@ -158,8 +203,8 @@ test("Quiz grading, duplicate student protection, and leaderboard work accuratel
 
   assert.equal(first.alreadyPlayed, false);
   assert.equal(first.submission.score, 10);
-  assert.equal(first.submission.highest_reward_id, "R4");
-  assert.deepEqual(first.submission.unlocked_rewards, ["R1", "R2", "R3", "R4"]);
+  assert.equal(first.submission.highest_reward_id, "R3");
+  assert.deepEqual(first.submission.unlocked_rewards, ["R1", "R2", "R3"]);
   assert.ok(first.submission.code.startsWith("HUPH-"));
 
   // Duplicate attempt with normalized MSV returns existing record without creating a duplicate
@@ -216,18 +261,28 @@ test("RBAC Auth, Atomic Gift Redemption, Inventory Update, Question Edit, Audit 
   const lb = getLeaderboard(1);
   const code = lb.entries[0].code;
 
-  const beforeStock = getRewards().find((r) => r.id === "R4")!.stock_remaining;
+  const beforeStock = getRewards().find((r) => r.id === "R3")!.stock_remaining;
   const redeemRes = redeemGift(code, auth.user, meta);
   assert.equal(redeemRes.ok, true);
   assert.equal(redeemRes.submission?.redeemed, true);
 
   // Stock decremented atomically
-  const afterStock = getRewards().find((r) => r.id === "R4")!.stock_remaining;
+  const afterStock = getRewards().find((r) => r.id === "R3")!.stock_remaining;
   assert.equal(afterStock, beforeStock - 1);
 
   // Double redemption blocked
   const secondRedeem = redeemGift(code, auth.user, meta);
   assert.equal(secondRedeem.ok, false);
+
+  // Another QR cannot consume an exhausted limited prize or be marked as redeemed.
+  const pending = getLeaderboard(20).entries.find((entry) => entry.score === 8)!;
+  updateRewardStock("R3", 30, 0, auth.user, meta);
+  assert.equal(redeemGift(pending.code, auth.user, meta).ok, false);
+  assert.equal(findSubmissionByCode(pending.code)?.redeemed, false);
+  assert.equal(getRewards().find((r) => r.id === "R3")!.stock_remaining, 0);
+  updateRewardStock("R3", 30, 1, auth.user, meta);
+  assert.equal(redeemGift(pending.code, auth.user, meta).ok, true);
+  assert.equal(getRewards().find((r) => r.id === "R3")!.stock_remaining, 0);
 
   // Inventory update + Full Reward CRUD (Create, Edit, Delete)
   const updatedReward = updateRewardStock("R1", 500, 450, auth.user, meta);
@@ -247,8 +302,8 @@ test("RBAC Auth, Atomic Gift Redemption, Inventory Update, Question Edit, Audit 
     auth.user,
     meta
   );
-  assert.equal(createdReward.id, "R5");
-  assert.equal(getRewards().length, 5);
+  assert.equal(createdReward.id, "R4");
+  assert.equal(getRewards().length, 4);
 
   const editedReward = updateReward(
     createdReward.id,
@@ -260,7 +315,7 @@ test("RBAC Auth, Atomic Gift Redemption, Inventory Update, Question Edit, Audit 
   assert.equal(editedReward.min_score, 3);
 
   deleteReward(createdReward.id, auth.user, meta);
-  assert.equal(getRewards().length, 4);
+  assert.equal(getRewards().length, 3);
 
   // Question edit
   const q1 = getQuestionsByMajor("data-science")[0];
@@ -307,7 +362,7 @@ test("RBAC Auth, Atomic Gift Redemption, Inventory Update, Question Edit, Audit 
 
   // Backup snapshot
   const snapshot = exportBackupSnapshot(auth.user, meta);
-  assert.equal(snapshot.questions.length, 360);
-  assert.equal(snapshot.rewards.length, 4);
+  assert.equal(snapshot.questions.length, 480);
+  assert.equal(snapshot.rewards.length, 3);
   assert.ok(findSubmissionByCode(code));
 });
