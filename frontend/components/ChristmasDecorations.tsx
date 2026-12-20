@@ -171,9 +171,9 @@ export function DataPineTreeSticker({
 
 const MAJOR_ICON_META: Record<string, { src: string; alt: string; glow: string }> = {
   "data-science": {
-    src: "/images/christmas-tree-data.webp",
-    alt: "Biểu tượng 3D Khoa học dữ liệu Giáng sinh",
-    glow: "rgba(56,189,248,0.45)",
+    src: "/images/major-data-science.webp",
+    alt: "Biểu tượng 3D Laptop và biểu đồ dữ liệu Khoa học dữ liệu Giáng sinh",
+    glow: "rgba(56,189,248,0.48)",
   },
   nutrition: {
     src: "/images/major-nutrition.webp",
