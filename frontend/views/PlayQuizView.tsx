@@ -46,6 +46,50 @@ import {
 
 const QUESTION_TIME_LIMIT = 20;
 
+const MAJOR_COMBO_QUOTES: Record<string, Record<number, string>> = {
+  "data-science": {
+    3: "🔥 Combo ×3 · Chuẩn dân Data, chạy không một lỗi!",
+    5: "⚡ Combo ×5 · Não xử lý nhanh hơn cả GPU!",
+    7: "🚀 Combo ×7 · Thần đồng AI đêm Giáng sinh!",
+    10: "👑 PERFECT 10/10 · Huyền thoại KHDL HUPH!",
+  },
+  nutrition: {
+    3: "🔥 Combo ×3 · Chuẩn gu ăn khỏe mùa Noel!",
+    5: "⚡ Combo ×5 · Bậc thầy thực đơn Giáng sinh!",
+    7: "🚀 Combo ×7 · Chuyên gia Dinh dưỡng siêu cấp!",
+    10: "👑 PERFECT 10/10 · Vua Dinh dưỡng HUPH!",
+  },
+  "medical-lab": {
+    3: "🔥 Combo ×3 · Soi chuẩn từng tế bào!",
+    5: "⚡ Combo ×5 · Phản ứng dương tính với điểm 10!",
+    7: "🚀 Combo ×7 · Cao thủ phòng Lab mùa đông!",
+    10: "👑 PERFECT 10/10 · Chuẩn xác 100% không sai số!",
+  },
+  rehab: {
+    3: "🔥 Combo ×3 · Phản xạ dẻo dai cực mượt!",
+    5: "⚡ Combo ×5 · Năng lượng vận động đỉnh cao!",
+    7: "🚀 Combo ×7 · Bậc thầy Phục hồi đêm Noel!",
+    10: "👑 PERFECT 10/10 · Siêu sao PHCN HUPH!",
+  },
+  "public-health": {
+    3: "🔥 Combo ×3 · Chuẩn tinh thần Y tế Công cộng!",
+    5: "⚡ Combo ×5 · Lan tỏa năng lượng xanh cực đỉnh!",
+    7: "🚀 Combo ×7 · Thủ lĩnh sức khỏe cộng đồng!",
+    10: "👑 PERFECT 10/10 · Biểu tượng YTCC HUPH!",
+  },
+  "social-work": {
+    3: "🔥 Combo ×3 · Ấm áp chuẩn Công tác xã hội!",
+    5: "⚡ Combo ×5 · Lan tỏa yêu thương cực mạnh!",
+    7: "🚀 Combo ×7 · Sứ giả Giáng sinh HUPH!",
+    10: "👑 PERFECT 10/10 · Trái tim vàng HUPH!",
+  },
+};
+
+function getComboBannerText(majorSlug: string, streakCount: number): string | null {
+  const map = MAJOR_COMBO_QUOTES[majorSlug] || MAJOR_COMBO_QUOTES["data-science"];
+  return map[streakCount] || null;
+}
+
 export default function PlayQuizPage() {
   const params = useParams();
   const router = useRouter();
@@ -382,9 +426,25 @@ export default function PlayQuizPage() {
     const isCorrect = optionIndex === currentQuestion.correctIndex;
     const nextScore = isCorrect ? score + 1 : score;
     if (isCorrect) {
+      const nextStreak = streak + 1;
       setScore(nextScore);
-      setStreak((s) => s + 1);
+      setStreak(nextStreak);
       playCorrectSound(soundEnabled);
+
+      const banner = getComboBannerText(majorSlug, nextStreak);
+      if (banner) {
+        setToastText(banner);
+        setTimeout(() => {
+          setToastText((prev) => (prev === banner ? null : prev));
+        }, 2800);
+        confetti({
+          zIndex: 60,
+          particleCount: nextStreak >= 7 ? 60 : 30,
+          spread: 62,
+          origin: { y: 0.7 },
+          colors: ["#FDE047", "#38BDF8", "#FB923C", "#FFFFFF"],
+        });
+      }
     } else {
       setStreak(0);
       playWrongSound(soundEnabled);

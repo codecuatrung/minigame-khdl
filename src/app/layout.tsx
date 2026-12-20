@@ -22,12 +22,37 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "HUPH Winter Quest | Vui Giáng Sinh – Rinh Quà Xinh Cùng 6 Ngành Học",
+  metadataBase: new URL("https://huphminigame.vercel.app"),
+  title: "HUPH Winter Quest 2026 | Vui Giáng Sinh – Rinh Quà Xinh Cùng 6 Ngành Học",
   description:
-    "Web Minigame Giáng Sinh Trường Đại học Y tế Công cộng (HUPH) – Trả lời nhanh 10 câu hỏi vui theo ngành, mở khóa 3 mốc quà bí mật và nhận Mã QR đổi quà ngay!",
+    "Minigame Giáng Sinh Trường Đại học Y tế Công cộng (HUPH) – Trả lời nhanh 10 câu hỏi vui theo ngành, mở khóa 3 mốc quà bí mật và xuất thiệp Giáng Sinh nhận Mã QR đổi quà ngay!",
   icons: {
     icon: "/images/huph-logo.webp",
     apple: "/images/huph-logo.webp",
+  },
+  openGraph: {
+    type: "website",
+    locale: "vi_VN",
+    url: "https://huphminigame.vercel.app",
+    siteName: "HUPH Winter Quest 2026",
+    title: "🎄 HUPH Winter Quest 2026 | Vui Giáng Sinh – Rinh Quà Xinh",
+    description:
+      "Thử thách 10 câu hỏi Giáng sinh theo 6 ngành học HUPH, mở 3 mốc quà bí mật (Sticker, Móc khóa, Bờm Noel Limit) và tải thiệp khoe thành tích!",
+    images: [
+      {
+        url: "/images/og-cover.jpg",
+        width: 1200,
+        height: 630,
+        alt: "HUPH Winter Quest 2026 – Vui Giáng Sinh Rinh Quà Xinh Cùng 6 Ngành Học HUPH",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "🎄 HUPH Winter Quest 2026 | Vui Giáng Sinh – Rinh Quà Xinh",
+    description:
+      "Thử thách 10 câu hỏi Giáng sinh cùng 6 ngành học Trường ĐH Y tế Công cộng (HUPH) & rinh quà Noel!",
+    images: ["/images/og-cover.jpg"],
   },
 };
 
