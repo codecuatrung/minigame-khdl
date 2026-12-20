@@ -17,7 +17,10 @@ import SnowfallCanvas from "@frontend/components/SnowfallCanvas";
 import RewardProgressBar, { type Milestone } from "@frontend/components/RewardProgressBar";
 import QuestionCard, { type QuizQuestion } from "@frontend/components/QuestionCard";
 import GiftModal from "@frontend/components/GiftModal";
-import { DataChristmasTreeIcon } from "@frontend/components/HuphChristmasLogo";
+import {
+  ChristmasFairyLights,
+  MajorChristmasSticker,
+} from "@frontend/components/ChristmasDecorations";
 import { getMajorBySlug, type MajorConfig } from "@database/seeds/majors";
 import type { RewardDTO } from "@backend/application/quizService";
 import {
@@ -552,7 +555,7 @@ export default function PlayQuizPage() {
 
   return (
     <div className="relative min-h-screen" style={{ background: bgGradient }}>
-      <SnowfallCanvas mode={snowMode} density={score >= 8 ? 90 : 65} />
+      <SnowfallCanvas mode={snowMode} density={score >= 9 ? 90 : 65} />
 
       {/* Sticky Top Reward Progress Bar */}
       {!needPlayerInfo && (
@@ -564,6 +567,8 @@ export default function PlayQuizPage() {
           revealed={revealed}
         />
       )}
+
+      <ChristmasFairyLights />
 
       {/* Toast Notification */}
       {toastText && (
@@ -583,12 +588,13 @@ export default function PlayQuizPage() {
             >
               <ArrowLeft className="h-4 w-4" />
             </Link>
-            {major.slug === "data-science" && (
-              <DataChristmasTreeIcon className="h-8 w-8 shrink-0" />
-            )}
+            <MajorChristmasSticker
+              majorSlug={major.slug}
+              className="h-9 w-9 shrink-0 animate-float-slow"
+            />
             <div>
               <p
-                className="text-xs font-extrabold uppercase tracking-wider"
+                className="font-serif text-sm font-bold tracking-wide"
                 style={{ color: major.theme.primary }}
               >
                 {major.name}

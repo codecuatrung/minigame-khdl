@@ -5,15 +5,9 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import {
-  Activity,
-  Apple,
   ArrowRight,
-  BarChart3,
   Gift,
-  HeartHandshake,
-  Microscope,
   QrCode,
-  ShieldCheck,
   Sparkles,
   Trophy,
   User,
@@ -23,9 +17,13 @@ import {
 import SnowfallCanvas from "@frontend/components/SnowfallCanvas";
 import ChristmasAiChat from "@frontend/components/ChristmasAiChat";
 import {
-  DataChristmasTreeIcon,
   HuphChristmasLogo,
 } from "@frontend/components/HuphChristmasLogo";
+import {
+  ChristmasFairyLights,
+  CozyHolidayStrip,
+  MajorChristmasSticker,
+} from "@frontend/components/ChristmasDecorations";
 import { MAJORS, type MajorConfig } from "@database/seeds/majors";
 import {
   loadPlayHistory,
@@ -49,15 +47,6 @@ interface LeaderboardEntry {
   total_questions: number;
   duration_seconds: number;
 }
-
-const ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
-  BarChart3,
-  Apple,
-  Microscope,
-  Activity,
-  ShieldCheck,
-  HeartHandshake,
-};
 
 export default function HomePage() {
   const router = useRouter();
@@ -203,7 +192,7 @@ export default function HomePage() {
       <SnowfallCanvas mode="cyber" density={75} />
 
       {/* Top Navigation */}
-      <header className="relative z-10 border-b border-slate-800/80 bg-slate-950/50 backdrop-blur-md">
+      <header className="relative z-20 border-b border-slate-800/80 bg-slate-950/60 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
           <div className="flex items-center gap-3">
             <HuphChristmasLogo className="h-11 w-11 shrink-0" />
@@ -211,7 +200,7 @@ export default function HomePage() {
               <p className="text-[11px] font-bold uppercase tracking-wider text-sky-400">
                 Trường ĐH Y tế Công cộng (HUPH)
               </p>
-              <p className="text-sm font-extrabold text-white">
+              <p className="font-serif text-base font-bold text-white">
                 HUPH Winter Quest 2026
               </p>
             </div>
@@ -233,11 +222,14 @@ export default function HomePage() {
         </div>
       </header>
 
-      <main className="relative z-10 mx-auto max-w-6xl px-4 pb-16 pt-8 sm:pt-12">
+      <ChristmasFairyLights />
+
+      <main className="relative z-10 mx-auto max-w-6xl px-4 pb-16 pt-6 sm:pt-10">
         {/* Hero Section */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45, ease: "easeOut" }}
           className="mx-auto max-w-3xl text-center"
         >
           <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-red-500/40 bg-red-500/15 px-4 py-1.5 text-xs sm:text-sm font-bold text-red-200">
@@ -246,7 +238,7 @@ export default function HomePage() {
             <span>🎁</span>
           </div>
 
-          <h1 className="bg-gradient-to-r from-white via-sky-200 to-amber-200 bg-clip-text text-3xl sm:text-5xl font-black tracking-tight text-transparent leading-tight">
+          <h1 className="font-serif bg-gradient-to-r from-amber-100 via-white to-sky-200 bg-clip-text text-3xl sm:text-5xl font-bold tracking-tight text-transparent leading-tight">
             Vui Giáng Sinh – Rinh Quà Xinh Cùng 6 Ngành Học HUPH
           </h1>
 
@@ -255,6 +247,8 @@ export default function HomePage() {
             Quà sẽ được bật mí khi bạn đạt mốc. Dùng <span className="font-bold text-amber-300">mã QR</span>{" "}
             để nhận một phần quà ở mốc cao nhất bạn đạt được.
           </p>
+
+          <CozyHolidayStrip />
         </motion.div>
 
         {/* Main Form & 6 Majors Selection */}
@@ -265,7 +259,7 @@ export default function HomePage() {
               <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-sky-500 text-xs font-black text-slate-950">
                 1
               </span>
-              <h2 className="text-base sm:text-lg font-extrabold text-white">
+              <h2 className="font-serif text-base sm:text-lg font-bold text-white">
                 Nhập thông tin để lưu điểm &amp; nhận Mã QR đổi quà
               </h2>
             </div>
@@ -398,7 +392,7 @@ export default function HomePage() {
                 <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-red-500 text-xs font-black text-white">
                   2
                 </span>
-                <h2 className="text-base sm:text-lg font-extrabold text-white">
+                <h2 className="font-serif text-base sm:text-lg font-bold text-white">
                   Chọn 1 trong 6 ngành học HUPH để bắt đầu
                 </h2>
               </div>
@@ -408,15 +402,17 @@ export default function HomePage() {
             </div>
 
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {majors.map((major) => {
+              {majors.map((major, idx) => {
                 const isSelected = selectedMajor === major.slug;
-                const IconComp = ICON_MAP[major.icon] || Sparkles;
 
                 return (
                   <motion.button
                     key={major.slug}
                     type="button"
-                    whileHover={{ y: -3 }}
+                    initial={{ opacity: 0, y: 12 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.3, delay: idx * 0.05 }}
+                    whileHover={{ y: -4 }}
                     whileTap={{ scale: 0.985 }}
                     onClick={() => setSelectedMajor(major.slug)}
                     className={`group relative flex flex-col justify-between rounded-2xl border-2 p-5 text-left transition-all cursor-pointer ${
@@ -446,21 +442,20 @@ export default function HomePage() {
                     <div>
                       <div className="mb-3 flex items-center gap-3">
                         <div
-                          className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border"
+                          className="flex h-13 w-13 shrink-0 items-center justify-center rounded-xl border transition-transform duration-300 group-hover:scale-105"
                           style={{
                             backgroundColor: major.theme.badgeBg,
                             borderColor: major.theme.border,
                             color: major.theme.primary,
                           }}
                         >
-                          {major.slug === "data-science" ? (
-                            <DataChristmasTreeIcon className="h-9 w-9" />
-                          ) : (
-                            <IconComp className="h-6 w-6" />
-                          )}
+                          <MajorChristmasSticker
+                            majorSlug={major.slug}
+                            className="h-10 w-10"
+                          />
                         </div>
                         <div className="min-w-0">
-                          <h3 className="text-base font-extrabold text-white leading-snug">
+                          <h3 className="font-serif text-base font-bold text-white leading-snug">
                             {major.name}
                           </h3>
                           <p
@@ -504,7 +499,7 @@ export default function HomePage() {
             <button
               type="submit"
               disabled={checking}
-              className="group relative inline-flex w-full sm:w-auto min-w-[290px] items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-r from-[#DC2626] via-red-600 to-rose-600 px-8 py-4 text-base sm:text-lg font-extrabold text-white shadow-[0_0_32px_rgba(220,38,38,0.45)] transition hover:brightness-110 active:scale-[0.99] disabled:opacity-60 cursor-pointer"
+              className="cta-shimmer group relative inline-flex w-full sm:w-auto min-w-[290px] items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-r from-[#DC2626] via-red-600 to-rose-600 px-8 py-4 text-base sm:text-lg font-extrabold text-white shadow-[0_0_32px_rgba(220,38,38,0.45)] transition hover:brightness-110 active:scale-[0.99] disabled:opacity-60 cursor-pointer"
             >
               <span>
                 {checking
@@ -522,7 +517,7 @@ export default function HomePage() {
             <div className="mb-4 flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Trophy className="h-5 w-5 text-amber-400" />
-                <h2 className="text-base sm:text-lg font-extrabold text-white">
+                <h2 className="font-serif text-base sm:text-lg font-bold text-white">
                   Bảng Vàng Siêu Sao Giáng Sinh HUPH
                 </h2>
               </div>

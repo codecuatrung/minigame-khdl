@@ -20,6 +20,11 @@ import SnowfallCanvas from "@frontend/components/SnowfallCanvas";
 import ChristmasAiChat from "@frontend/components/ChristmasAiChat";
 import { savePlayHistoryItem } from "@frontend/lib/playHistory";
 import { HuphChristmasLogo } from "@frontend/components/HuphChristmasLogo";
+import {
+  ChristmasFairyLights,
+  CozyFireplaceSticker,
+  MajorChristmasSticker,
+} from "@frontend/components/ChristmasDecorations";
 import type { MajorConfig } from "@database/seeds/majors";
 
 interface RewardInfo {
@@ -264,11 +269,13 @@ export default function ResultPage() {
   return (
     <div className="relative min-h-screen bg-gradient-to-b from-[#0F172A] via-[#0B1B36] to-[#090F1E] pb-16">
       <SnowfallCanvas
-        mode={submission.score >= 8 ? "gold" : "cyber"}
+        mode={submission.score >= 9 ? "gold" : "cyber"}
         density={80}
       />
 
-      <main className="relative z-10 mx-auto max-w-3xl px-4 pt-8">
+      <ChristmasFairyLights />
+
+      <main className="relative z-10 mx-auto max-w-3xl px-4 pt-6">
         {/* Top bar */}
         <div className="mb-6 flex items-center justify-between">
           <Link
@@ -291,16 +298,23 @@ export default function ResultPage() {
             isVip ? "gold-glow border-amber-400/60" : "cyber-glow"
           }`}
         >
-          <div className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-amber-400/15 px-3.5 py-1 text-xs font-extrabold text-amber-300 border border-amber-400/40">
-            <Trophy className="h-3.5 w-3.5" />
-            {isVip
-              ? "DANH HIỆU: SIÊU SAO GIÁNG SINH HUPH 🌟"
-              : highestReward
-              ? highestReward.tier_name.toUpperCase()
-              : "CẢM ƠN BẠN ĐÃ THAM GIA 🎄"}
+          <div className="mb-3 flex items-center justify-center gap-3">
+            <CozyFireplaceSticker className="h-11 w-11 shrink-0" />
+            <div className="inline-flex items-center gap-1.5 rounded-full bg-amber-400/15 px-3.5 py-1 text-xs font-extrabold text-amber-300 border border-amber-400/40">
+              <Trophy className="h-3.5 w-3.5" />
+              {isVip
+                ? "DANH HIỆU: SIÊU SAO GIÁNG SINH HUPH 🌟"
+                : highestReward
+                ? highestReward.tier_name.toUpperCase()
+                : "CẢM ƠN BẠN ĐÃ THAM GIA 🎄"}
+            </div>
+            <MajorChristmasSticker
+              majorSlug={submission.major_slug}
+              className="h-11 w-11 shrink-0 animate-float-slow"
+            />
           </div>
 
-          <h1 className="mt-2 text-2xl sm:text-3xl font-black text-white">
+          <h1 className="font-serif mt-2 text-2xl sm:text-3xl font-bold text-white">
             Chúc mừng {submission.player_name}!
           </h1>
 

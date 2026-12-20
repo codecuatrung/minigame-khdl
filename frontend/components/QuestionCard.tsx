@@ -97,7 +97,7 @@ export default function QuestionCard({
       </div>
 
       {/* Question Text */}
-      <h2 className="mb-5 text-lg sm:text-xl font-bold leading-relaxed text-[#F8FAFC]">
+      <h2 className="font-serif mb-5 text-lg sm:text-xl font-bold leading-relaxed text-[#F8FAFC]">
         {question.question}
       </h2>
 
