@@ -167,58 +167,157 @@ export function ChristmasCursorSparkle() {
       size: number;
       alpha: number;
       color: string;
+      kind: "star" | "gift";
+      rot: number;
+      vrot: number;
+    }
+
+    interface Ripple {
+      x: number;
+      y: number;
+      radius: number;
+      alpha: number;
     }
 
     const sparks: Spark[] = [];
+    const ripples: Ripple[] = [];
     const palette = ["#FEF08A", "#BAE6FD", "#FFFFFF", "#38BDF8", "#FDE047"];
     let lastSpawn = 0;
+    let moveCount = 0;
+    let pointerX = -999;
+    let pointerY = -999;
 
     const onMove = (e: MouseEvent) => {
+      pointerX = e.clientX;
+      pointerY = e.clientY;
       const now = performance.now();
       if (now - lastSpawn < 28) return;
       lastSpawn = now;
-      if (sparks.length > 48) sparks.shift();
+      moveCount++;
+      if (sparks.length > 52) sparks.shift();
+      const isMiniGift = moveCount % 7 === 0;
       sparks.push({
-        x: e.clientX + (Math.random() - 0.5) * 6,
-        y: e.clientY + (Math.random() - 0.5) * 6,
-        vx: (Math.random() - 0.5) * 0.7,
-        vy: 0.4 + Math.random() * 0.9,
-        size: 1.6 + Math.random() * 2.2,
-        alpha: 0.85,
+        x: e.clientX + (Math.random() - 0.5) * 8,
+        y: e.clientY + (Math.random() - 0.5) * 8,
+        vx: (Math.random() - 0.5) * 0.85,
+        vy: isMiniGift ? 0.7 + Math.random() * 0.9 : 0.4 + Math.random() * 0.9,
+        size: isMiniGift ? 5.2 : 1.7 + Math.random() * 2.2,
+        alpha: 0.9,
         color: palette[Math.floor(Math.random() * palette.length)],
+        kind: isMiniGift ? "gift" : "star",
+        rot: (Math.random() - 0.5) * 0.6,
+        vrot: (Math.random() - 0.5) * 0.06,
       });
     };
+
+    const onMouseDown = (e: MouseEvent) => {
+      ripples.push({ x: e.clientX, y: e.clientY, radius: 5, alpha: 0.85 });
+      for (let i = 0; i < 5; i++) {
+        const angle = (i / 5) * Math.PI * 2;
+        sparks.push({
+          x: e.clientX,
+          y: e.clientY,
+          vx: Math.cos(angle) * (1.4 + Math.random() * 1.1),
+          vy: Math.sin(angle) * (1.4 + Math.random() * 1.1),
+          size: i === 0 ? 5.5 : 2.3,
+          alpha: 0.95,
+          color: i % 2 === 0 ? "#FEF08A" : "#7DD3FC",
+          kind: i === 0 ? "gift" : "star",
+          rot: 0,
+          vrot: 0.08,
+        });
+      }
+    };
+
+    const onLeave = () => {
+      pointerX = -999;
+      pointerY = -999;
+    };
+
     window.addEventListener("mousemove", onMove, { passive: true });
+    window.addEventListener("mousedown", onMouseDown, { passive: true });
+    document.addEventListener("mouseleave", onLeave, { passive: true });
 
     let raf = 0;
     const draw = () => {
       ctx.clearRect(0, 0, width, height);
+
+      // Soft warm gold/ice holiday halo around cursor
+      if (pointerX > -100 && pointerY > -100) {
+        const halo = ctx.createRadialGradient(
+          pointerX + 10,
+          pointerY + 10,
+          2,
+          pointerX + 10,
+          pointerY + 10,
+          36
+        );
+        halo.addColorStop(0, "rgba(254, 240, 138, 0.22)");
+        halo.addColorStop(0.5, "rgba(56, 189, 248, 0.1)");
+        halo.addColorStop(1, "rgba(56, 189, 248, 0)");
+        ctx.fillStyle = halo;
+        ctx.beginPath();
+        ctx.arc(pointerX + 10, pointerY + 10, 36, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Expanding click ripple rings
+      for (let i = ripples.length - 1; i >= 0; i--) {
+        const rp = ripples[i];
+        rp.radius += 2.2;
+        rp.alpha -= 0.04;
+        if (rp.alpha <= 0) {
+          ripples.splice(i, 1);
+          continue;
+        }
+        ctx.save();
+        ctx.globalAlpha = rp.alpha;
+        ctx.strokeStyle = "#FDE047";
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.arc(rp.x, rp.y, rp.radius, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Trailing stars & mini red-gold gift boxes
       for (let i = sparks.length - 1; i >= 0; i--) {
         const s = sparks[i];
         s.x += s.vx;
         s.y += s.vy;
-        s.alpha -= 0.025;
+        s.rot += s.vrot;
+        s.alpha -= s.kind === "gift" ? 0.02 : 0.026;
         if (s.alpha <= 0) {
           sparks.splice(i, 1);
           continue;
         }
         ctx.save();
         ctx.globalAlpha = s.alpha;
-        ctx.fillStyle = s.color;
-        // 4-point star sparkle
         ctx.translate(s.x, s.y);
-        ctx.beginPath();
-        const r = s.size;
-        ctx.moveTo(0, -r * 1.6);
-        ctx.lineTo(r * 0.45, -r * 0.45);
-        ctx.lineTo(r * 1.6, 0);
-        ctx.lineTo(r * 0.45, r * 0.45);
-        ctx.lineTo(0, r * 1.6);
-        ctx.lineTo(-r * 0.45, r * 0.45);
-        ctx.lineTo(-r * 1.6, 0);
-        ctx.lineTo(-r * 0.45, -r * 0.45);
-        ctx.closePath();
-        ctx.fill();
+        ctx.rotate(s.rot);
+
+        if (s.kind === "gift") {
+          const half = s.size;
+          ctx.fillStyle = "#DC2626";
+          ctx.fillRect(-half, -half, half * 2, half * 2);
+          ctx.fillStyle = "#FDE047";
+          ctx.fillRect(-half * 0.22, -half, half * 0.44, half * 2);
+          ctx.fillRect(-half, -half * 0.22, half * 2, half * 0.44);
+        } else {
+          ctx.fillStyle = s.color;
+          ctx.beginPath();
+          const r = s.size;
+          ctx.moveTo(0, -r * 1.6);
+          ctx.lineTo(r * 0.45, -r * 0.45);
+          ctx.lineTo(r * 1.6, 0);
+          ctx.lineTo(r * 0.45, r * 0.45);
+          ctx.lineTo(0, r * 1.6);
+          ctx.lineTo(-r * 0.45, r * 0.45);
+          ctx.lineTo(-r * 1.6, 0);
+          ctx.lineTo(-r * 0.45, -r * 0.45);
+          ctx.closePath();
+          ctx.fill();
+        }
         ctx.restore();
       }
       raf = requestAnimationFrame(draw);
@@ -228,6 +327,8 @@ export function ChristmasCursorSparkle() {
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener("mousemove", onMove);
+      window.removeEventListener("mousedown", onMouseDown);
+      document.removeEventListener("mouseleave", onLeave);
       window.removeEventListener("resize", onResize);
     };
   }, [fxEnabled]);

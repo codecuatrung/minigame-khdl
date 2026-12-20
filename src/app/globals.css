@@ -24,7 +24,7 @@ body {
 @media (pointer: fine) {
   html,
   body {
-    cursor: url("/cursors/snow-arrow.svg") 3 2, auto;
+    cursor: url("/cursors/snow-arrow.svg?v=2") 3 2, auto;
   }
 
   a,
@@ -34,7 +34,14 @@ body {
   label[for],
   [role="button"],
   .cursor-pointer {
-    cursor: url("/cursors/gold-pointer.svg") 3 2, pointer !important;
+    cursor: url("/cursors/gold-pointer.svg?v=2") 4 5, pointer !important;
+  }
+
+  a:active,
+  button:not(:disabled):active,
+  [role="button"]:active,
+  .cursor-pointer:active {
+    cursor: url("/cursors/gift-open.svg") 4 5, pointer !important;
   }
 
   input:not([type="checkbox"]):not([type="radio"]),
