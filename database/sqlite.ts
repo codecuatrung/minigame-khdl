@@ -216,6 +216,33 @@ const MIGRATIONS: Migration[] = [
       }
     },
   },
+  {
+    version: 8,
+    name: "tier3_threshold_9_and_polished_distractors",
+    apply(db) {
+      // Raise R3 threshold to 9/10 for 10 limited headbands unless BTC manually edited R3.
+      const r3Edited = db
+        .prepare("SELECT 1 FROM audit_logs WHERE action = 'REWARD_UPDATED' AND target = 'R3' LIMIT 1")
+        .get();
+      if (!r3Edited) {
+        db.prepare("UPDATE rewards SET min_score = 9 WHERE id = 'R3'").run();
+      }
+      // Refresh hard questions with polished distractors. Respect BTC edits.
+      const update = db.prepare(`
+        UPDATE questions
+           SET question = ?, options_json = ?, correct_index = ?, explanation = ?
+         WHERE id = ? AND difficulty = 'hard'
+           AND id NOT IN (SELECT target FROM audit_logs WHERE action = 'QUESTION_UPDATED')
+      `);
+      for (const list of Object.values(questionsData)) {
+        for (const q of list) {
+          if (q.difficulty === "hard") {
+            update.run(q.question, JSON.stringify(q.options), q.correctIndex, q.explanation, q.id);
+          }
+        }
+      }
+    },
+  },
 ];
 
 declare global {

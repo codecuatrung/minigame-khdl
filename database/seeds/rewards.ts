@@ -33,7 +33,7 @@ export const REWARD_TIERS: RewardTier[] = [
   {
     id: "R3",
     tierName: "Mốc 3",
-    minScore: 8,
+    minScore: 9,
     name: "Bờm Giáng sinh phiên bản giới hạn",
     shortName: "Bờm",
     description: "Bạn đã chinh phục mốc cao nhất! Hãy mang mã QR tới gian hàng khi chơi xong.",

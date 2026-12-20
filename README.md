@@ -10,8 +10,8 @@ Mỗi lượt chơi có 10 câu, mỗi câu 20 giây. Câu 1–4 dễ, câu 5–
 |---|---|---|
 | 0 | Chưa có quà | — |
 | 1–4 | Sticker | 60 |
-| 5–7 | Móc khoá | 30 |
-| 8–10 | Bờm Giáng sinh phiên bản giới hạn | 10 |
+| 5–8 | Móc khoá | 30 |
+| 9–10 | Bờm Giáng sinh phiên bản giới hạn | 10 |
 
 Tên quà chỉ hiện khi người chơi đạt mốc. Mỗi mã được đổi một lần cho phần quà ở mốc cao nhất. Số lượng giảm khi BTC xác nhận đổi mã tại gian hàng. Mã QR không giữ chỗ. Khi hết kho, hệ thống từ chối phát quà và giữ trạng thái chưa đổi. BTC có thể chỉnh tổng số và số còn lại tại trang quản trị.
 

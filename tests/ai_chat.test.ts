@@ -55,7 +55,7 @@ test("AI Assistant accurately explains updated 480-question rules, shuffling, li
   assert.match(stock.reply, /30\/30/);
   assert.match(stock.reply, /10\/10/);
   const gifts = await answerAssistantQuestion("3 mốc quà gồm những gì?");
-  assert.match(gifts.reply, /1 · 5 · 8/);
+  assert.match(gifts.reply, /1 · 5 · 9/);
   assert.match(gifts.reply, /1–4 dễ.+5–7 trung bình.+8–10.+Giáng sinh/);
   assert.doesNotMatch(stock.reply + gifts.reply + rules.reply, /sticker|móc khoá|móc khóa|bờm/i);
 

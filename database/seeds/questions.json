@@ -953,10 +953,10 @@
       "id": "DS_84",
       "question": "Biểu đồ cột điểm Noel cắt trục tung từ 7 thay vì 0 dễ gây hiệu ứng thị giác nào?",
       "options": [
-        "A. Không ảnh hưởng gì",
+        "A. Thu nhỏ sự chênh lệch",
         "B. Phóng đại sự chênh lệch",
-        "C. Giúp đọc chính xác hơn",
-        "D. Giảm dung lượng ảnh"
+        "C. Đổi chiều xu hướng dữ liệu",
+        "D. Làm mất tên các cột"
       ],
       "correctIndex": 1,
       "explanation": "Cắt trục tung của biểu đồ cột khiến cột 8 trông cao gấp đôi cột 7.5, gây hiểu nhầm về mức độ chênh lệch.",
@@ -1956,10 +1956,10 @@
       "id": "NU_81",
       "question": "Nhóm món nào trong tiệc Noel thường chứa nhiều 'đường ẩn' nhất dù vị không quá gắt?",
       "options": [
-        "A. Rau xà lách tươi",
-        "B. Trứng luộc chín",
+        "A. Gạo lứt và khoai lang luộc",
+        "B. Các loại hạt rang không ướp",
         "C. Trà sữa, sốt đóng chai, nước ngọt",
-        "D. Ức gà luộc không da"
+        "D. Sữa chua không đường nguyên vị"
       ],
       "correctIndex": 2,
       "explanation": "Đồ uống pha sẵn và nhiều loại sốt công nghiệp chứa lượng đường bổ sung rất cao.",
@@ -2492,9 +2492,9 @@
       "question": "Sau khi lấy máu vào ống chống đông dịp khám Noel, kỹ thuật viên cần làm gì thay vì lắc mạnh?",
       "options": [
         "A. Đảo nhẹ tránh vỡ hồng cầu",
-        "B. Lắc mạnh như pha trà sữa",
-        "C. Để nguyên không trộn",
-        "D. Hơ ấm ống trên lửa"
+        "B. Để yên 15 phút rồi mới lắc",
+        "C. Lắc mạnh giúp tan chất chống đông",
+        "D. Đặt ngay vào tủ ấm 37°C"
       ],
       "correctIndex": 0,
       "explanation": "Lắc mạnh gây vỡ hồng cầu (tán huyết) làm sai lệch nghiêm trọng nhiều kết quả xét nghiệm máu.",
@@ -2946,10 +2946,10 @@
       "id": "ML_77",
       "question": "Tại sao KHÔNG được ăn uống hay mang đồ tiệc Noel vào khu vực làm việc của phòng xét nghiệm?",
       "options": [
-        "A. Vì phòng không có bàn",
-        "B. Sợ đồ ăn bị nguội",
+        "A. Mùi thức ăn làm sai máy đo quang",
+        "B. Hơi ẩm làm hỏng tủ lạnh mẫu",
         "C. Nguy cơ nhiễm hóa chất, vi sinh",
-        "D. Sợ làm ồn máy xét nghiệm"
+        "D. Tăng nhiệt độ phòng xét nghiệm"
       ],
       "correctIndex": 2,
       "explanation": "Phòng xét nghiệm có hóa chất độc hại và bệnh phẩm sinh học có thể xâm nhập qua đường tiêu hóa nếu ăn uống tại chỗ.",
@@ -2973,9 +2973,9 @@
       "question": "Buộc dây garô lấy máu quá chặt và lâu trong buổi khám Noel có thể ảnh hưởng mẫu thế nào?",
       "options": [
         "A. Cô đặc máu gây sai chỉ số",
-        "B. Làm máu đổi màu xanh",
-        "C. Giúp kết quả chuẩn hơn",
-        "D. Không ảnh hưởng gì"
+        "B. Pha loãng huyết tương bất thường",
+        "C. Làm chậm quá trình đông máu",
+        "D. Giảm số lượng hồng cầu trong ống"
       ],
       "correctIndex": 0,
       "explanation": "Garô quá 1–2 phút gây ứ trệ tuần hoàn tĩnh mạch, làm tăng giả tạo nồng độ protein, canxi và tế bào máu.",
@@ -3050,10 +3050,10 @@
       "id": "ML_85",
       "question": "Người bệnh sốt cao đêm Noel cần cấy máu tìm vi khuẩn, thời điểm lấy mẫu tốt nhất là lúc nào?",
       "options": [
-        "A. Ngay sau ăn tiệc no",
-        "B. Chờ hết sốt 1 tuần sau",
+        "A. Ngay sau liều kháng sinh đầu tiên",
+        "B. Khi nhiệt độ đã hạ về 36.5°C",
         "C. Trước khi dùng kháng sinh",
-        "D. Sau uống kháng sinh 2 ngày"
+        "D. Sau khi ăn no 2 giờ"
       ],
       "correctIndex": 2,
       "explanation": "Kháng sinh có thể ức chế vi khuẩn mọc trong chai cấy, nên cần lấy máu trước khi bắt đầu dùng kháng sinh.",
@@ -3923,10 +3923,10 @@
       "id": "RH_72",
       "question": "Người ngồi xe lăn dự sự kiện Noel nhiều giờ nên thỉnh thoảng nhấc nhẹ người hoặc đổi tư thế để làm gì?",
       "options": [
-        "A. Không có tác dụng",
+        "A. Tăng nhịp tim khi ngồi lâu",
         "B. Phòng loét da do tì đè",
-        "C. Tăng mỏi cánh tay",
-        "D. Giảm giữ thăng bằng"
+        "C. Kéo giãn cơ cổ vai gáy",
+        "D. Giảm tiết mồ hôi vùng lưng"
       ],
       "correctIndex": 1,
       "explanation": "Giảm tì đè định kỳ giúp máu lưu thông trở lại vùng da bị ép, ngăn ngừa loét tì đè rất hiệu quả.",
@@ -3975,10 +3975,10 @@
       "id": "RH_76",
       "question": "Kỹ thuật thở chúm môi (hít mũi, thở chậm qua môi chúm) giúp ích nhiều nhất cho ai mùa đông Noel?",
       "options": [
-        "A. Người bị sâu răng",
+        "A. Người đau lưng do ngồi nhiều",
         "B. Người bệnh phổi mạn hay khó thở",
-        "C. Người cận thị nặng",
-        "D. Người gãy ngón tay út"
+        "C. Người vừa bong gân cổ chân",
+        "D. Người bị cứng khớp vai sau bó bột"
       ],
       "correctIndex": 1,
       "explanation": "Thở chúm môi giúp giữ đường thở nhỏ mở lâu hơn khi thở ra, đẩy khí ứ đọng ra ngoài và giảm cảm giác hụt hơi.",
@@ -4027,10 +4027,10 @@
       "id": "RH_80",
       "question": "Sau khi diễn văn nghệ Noel, bài tập kéo giãn cơ tĩnh nên thực hiện thế nào để an toàn?",
       "options": [
-        "A. Chỉ kéo 1 giây rồi thả",
+        "A. Nhún bật liên tục tăng biên độ",
         "B. Kéo êm dịu và giữ 20–30 giây",
-        "C. Giật nảy mạnh cho đau",
-        "D. Nín thở suốt lúc tập"
+        "C. Giữ căng tối đa suốt 5 phút",
+        "D. Nín thở sâu khi kéo để tăng lực"
       ],
       "correctIndex": 1,
       "explanation": "Kéo giãn êm dịu, thở đều và giữ 20–30 giây giúp cơ thư giãn, tăng độ linh hoạt mà không gây tổn thương sợi cơ.",
@@ -4105,9 +4105,9 @@
       "id": "RH_86",
       "question": "Mục tiêu lớn nhất của ngành Phục hồi chức năng khi đồng hành cùng người bệnh dịp Giáng sinh là gì?",
       "options": [
-        "A. Khuyên nằm yên một chỗ",
-        "B. Chỉ làm đẹp ngoại hình",
-        "C. Thay vai trò gia đình",
+        "A. Thay thế điều trị nội khoa",
+        "B. Hạn chế mọi vận động mạnh",
+        "C. Chỉ tăng khối lượng cơ",
         "D. Tối đa tự lập và hòa nhập xã hội"
       ],
       "correctIndex": 3,
@@ -4144,10 +4144,10 @@
       "id": "RH_89",
       "question": "Phòng té ngã cho người lớn tuổi tại tiệc Giáng sinh trong nhà, yếu tố nào cần kiểm tra trước?",
       "options": [
-        "A. Thể loại nhạc nền",
-        "B. Số lượng quà trong kho",
+        "A. Chiều cao bàn tiệc và ghế ngồi",
+        "B. Nhiệt độ điều hòa trong phòng",
         "C. Dây điện, sàn trơn, ánh sáng đủ",
-        "D. Màu dây kim tuyến trần"
+        "D. Khoảng cách từ cửa đến sân khấu"
       ],
       "correctIndex": 2,
       "explanation": "Loại bỏ vật cản dưới sàn, giữ sàn khô ráo và đủ ánh sáng là biện pháp trực tiếp nhất để phòng ngừa té ngã.",
@@ -4679,9 +4679,9 @@
       "id": "PH_50",
       "question": "Phòng lây bệnh hô hấp tại đêm hội Noel đông người, người đang ho sốt nên ưu tiên làm gì?",
       "options": [
-        "A. Uống kháng sinh dự phòng ngay",
-        "B. Đứng gần loa cho thoáng",
-        "C. Không cần làm gì",
+        "A. Uống kháng sinh dự phòng trước",
+        "B. Chỉ rửa tay sau khi ăn xong",
+        "C. Uống vitamin C liều cao",
         "D. Đeo khẩu trang, che miệng, giữ khoảng cách"
       ],
       "correctIndex": 3,
@@ -4965,10 +4965,10 @@
       "id": "PH_72",
       "question": "Rửa tay bằng xà phòng đúng 6 bước trước khi ăn tiệc Noel nên kéo dài tối thiểu bao lâu?",
       "options": [
-        "A. 1 giây là đủ sạch",
+        "A. Khoảng 5–10 giây là đủ",
         "B. Ít nhất 20–30 giây",
-        "C. Chỉ 3–5 giây tráng nước",
-        "D. Phải đủ 5 phút liên tục"
+        "C. Ít nhất 2–3 phút liên tục",
+        "D. Chỉ cần 10 giây với nước lạnh"
       ],
       "correctIndex": 1,
       "explanation": "Rửa tay với xà phòng tối thiểu 20–30 giây đủ để chà sạch lòng bàn tay, kẽ ngón và đầu ngón tay.",
@@ -5109,9 +5109,9 @@
       "question": "Chiến dịch 'Noel xanh' đặt thùng phân loại rác tái chế và hữu cơ nhằm mục tiêu y tế môi trường nào?",
       "options": [
         "A. Giảm rác chôn lấp và ô nhiễm",
-        "B. Tăng rác nhựa dùng 1 lần",
-        "C. Tăng chi phí thu gom",
-        "D. Chỉ để chụp ảnh"
+        "B. Tăng phân hủy rác nhựa",
+        "C. Loại bỏ hoàn toàn khí CO2",
+        "D. Thay xử lý nước thải"
       ],
       "correctIndex": 0,
       "explanation": "Phân loại rác tại nguồn giúp tăng tỷ lệ tái chế, giảm ô nhiễm đất, nước và khí nhà kính.",
@@ -5121,10 +5121,10 @@
       "id": "PH_84",
       "question": "Điều tra ngộ độc tập thể sau tiệc Noel, bước đầu tiên giúp khoanh vùng món ăn nghi ngờ là gì?",
       "options": [
-        "A. Đóng hết quán trong quận",
+        "A. Chỉ xét nghiệm ca nặng nhất",
         "B. So tỷ lệ bệnh giữa người ăn/không ăn",
-        "C. Xem món nào đẹp nhất",
-        "D. Chỉ kiểm tra món rẻ nhất"
+        "C. Kiểm tra hóa đơn mua hàng",
+        "D. Hỏi mùi vị món ăn"
       ],
       "correctIndex": 1,
       "explanation": "So sánh tỷ lệ mắc giữa nhóm có ăn và không ăn từng món giúp xác định nhanh món ăn liên quan mạnh nhất đến vụ ngộ độc.",
@@ -5147,9 +5147,9 @@
       "id": "PH_86",
       "question": "Vì sao tự ý uống kháng sinh khi mới cảm lạnh thông thường do virus mùa Noel là sai lầm nguy hiểm?",
       "options": [
-        "A. Làm cảm lạnh khỏi sau 1 giờ",
-        "B. Thay thế vắc-xin cúm",
-        "C. Không có tác dụng phụ",
+        "A. Giảm hấp thu vitamin C",
+        "B. Mất tác dụng vắc-xin cúm",
+        "C. Chỉ hiệu quả sau 14 ngày",
         "D. Không diệt virus, gây kháng thuốc"
       ],
       "correctIndex": 3,
@@ -5161,9 +5161,9 @@
       "question": "Yếu tố xã hội nào ảnh hưởng mạnh đến sức khỏe cộng đồng dịp mùa đông Giáng sinh?",
       "options": [
         "A. Nhà ở, thu nhập, tiếp cận y tế",
-        "B. Màu tóc tự nhiên",
-        "C. Sở thích nghe nhạc Noel",
-        "D. Chữ ký cá nhân"
+        "B. Tần suất tiêm vắc-xin định kỳ",
+        "C. Chỉ số BMI và huyết áp cá nhân",
+        "D. Tiền sử bệnh di truyền gia đình"
       ],
       "correctIndex": 0,
       "explanation": "Các yếu tố xã hội quyết định sức khỏe (nhà ở ấm áp, thu nhập, giáo dục, bảo hiểm y tế) tác động sâu rộng đến sức khỏe.",
@@ -5173,10 +5173,10 @@
       "id": "PH_88",
       "question": "Phòng sốt xuất huyết quanh khu vực sự kiện Noel ở nơi ấm áp, biện pháp bền vững nhất là gì?",
       "options": [
-        "A. Bật nhạc lớn đuổi muỗi",
+        "A. Phun cồn 70° quanh bàn tiệc",
         "B. Dọn nước đọng, diệt loăng quăng",
-        "C. Đóng cửa sổ buổi trưa",
-        "D. Uống nhiều nước đá"
+        "C. Mở quạt gió mạnh cả ngày",
+        "D. Uống nước ấm phòng cảm lạnh"
       ],
       "correctIndex": 1,
       "explanation": "Loại bỏ nơi sinh sản của muỗi vằn (nước đọng trong chậu cây, chai lọ) là biện pháp phòng bệnh gốc rễ và hiệu quả nhất.",
@@ -6007,10 +6007,10 @@
       "id": "SW_72",
       "question": "Hành động nào thể hiện 'Trao quyền' (giúp tự đứng vững) trong dự án thiện nguyện Noel?",
       "options": [
-        "A. Giữ họ luôn phụ thuộc",
+        "A. Hỗ trợ tiền mặt dài hạn",
         "B. Kết nối học nghề, để họ tự chọn",
-        "C. Quyết định thay mọi việc",
-        "D. Chỉ phát quà chụp ảnh 1 lần"
+        "C. Xếp sẵn việc không cần hỏi",
+        "D. Quản lý toàn bộ chi tiêu hộ"
       ],
       "correctIndex": 1,
       "explanation": "Trao quyền hướng tới nâng cao năng lực tự chủ và quyền quyết định của chính người trong cuộc, thay vì chỉ cứu trợ ngắn hạn.",
@@ -6085,9 +6085,9 @@
       "id": "SW_78",
       "question": "Trong dự án Noel cộng đồng, vì sao nên mời chính người dân địa phương góp ý thiết kế hoạt động?",
       "options": [
-        "A. Để nhóm đỡ phải làm việc",
-        "B. Chỉ để đủ người chụp ảnh",
-        "C. Không có ai biết làm",
+        "A. Giảm toàn bộ kinh phí",
+        "B. Thay vai trò điều phối",
+        "C. Rút ngắn còn 1 ngày chuẩn bị",
         "D. Sát nhu cầu và bền vững hơn"
       ],
       "correctIndex": 3,
@@ -6124,10 +6124,10 @@
       "id": "SW_81",
       "question": "Công cụ 'Bản đồ sinh thái' (Ecomap) khi tìm hiểu một gia đình dịp Noel giúp nhìn rõ điều gì?",
       "options": [
-        "A. Món ăn yêu thích của nhà",
-        "B. Dự báo thời tiết Noel",
+        "A. Thu nhập chi tiêu hàng tháng",
+        "B. Bệnh sử 3 thế hệ gia đình",
         "C. Liên hệ gia đình với trường, y tế",
-        "D. Vị trí các khu rừng gần đó"
+        "D. Lịch sử học tập từng người"
       ],
       "correctIndex": 2,
       "explanation": "Ecomap trực quan hóa các nguồn lực hỗ trợ hoặc căng thẳng xung quanh gia đình (trường học, hàng xóm, cơ quan y tế...).",
@@ -6228,10 +6228,10 @@
       "id": "SW_89",
       "question": "Công cụ 'Phả hệ gia đình' khi tìm hiểu ca dịp Noel giúp nhân viên CTXH hiểu rõ nhất điều gì?",
       "options": [
-        "A. Lịch học các môn ở trường",
-        "B. Số lượng quà trong kho",
+        "A. Mạng lưới hỗ trợ từ cộng đồng",
+        "B. Mức độ hài lòng với dịch vụ y tế",
         "C. Quan hệ gắn kết nhiều thế hệ",
-        "D. Địa chỉ quán ăn gần nhà"
+        "D. Kế hoạch tài chính của gia đình"
       ],
       "correctIndex": 2,
       "explanation": "Sơ đồ phả hệ (Genogram) cho thấy bức tranh tổng quan về các thế hệ, mối quan hệ thân thiết hay căng thẳng trong gia đình.",
