@@ -32,6 +32,20 @@ import { difficultyLabel, type Difficulty } from "@database/seeds/quiz";
 import { MAJORS } from "@database/seeds/majors";
 import { HuphChristmasLogo } from "@frontend/components/HuphChristmasLogo";
 import QrCameraScanner from "@frontend/components/QrCameraScanner";
+import {
+  ChristmasBackgroundScene,
+  ChristmasFairyLights,
+  FestiveButtonOrnaments,
+  FestiveCardTrim,
+  PythonSantaMascot,
+} from "@frontend/components/ChristmasDecorations";
+import {
+  ChristmasClickSnowburst,
+  ChristmasCursorSparkle,
+  ChristmasViewportFrame,
+  triggerSnowburstFromEvent,
+} from "@frontend/components/ChristmasInteractiveEffects";
+import { playBellChime, playClickSparkle } from "@frontend/lib/sound";
 
 type AdminTab = "overview" | "inventory" | "questions" | "users" | "system";
 
@@ -647,14 +661,19 @@ export default function AdminPage() {
 
   if (!user) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-gradient-to-b from-[#0F172A] to-[#090F1E] p-4">
+      <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#060D1C] p-4">
+        <ChristmasViewportFrame />
+        <ChristmasCursorSparkle />
+        <ChristmasClickSnowburst />
+        <ChristmasBackgroundScene subtle />
         <form
           onSubmit={handleLogin}
-          className="glass-card cyber-glow w-full max-w-md rounded-3xl p-7"
+          className="glass-card cyber-glow relative z-10 w-full max-w-md rounded-3xl p-7"
         >
-          <div className="text-center">
+          <FestiveCardTrim variant="panel" accentColor="#38BDF8" />
+          <div className="relative z-10 text-center">
             <HuphChristmasLogo className="mx-auto mb-3 h-16 w-16" />
-            <h1 className="text-xl font-black text-white">
+            <h1 className="font-serif text-xl font-black text-white">
               HUPH Winter Quest • Quản Trị BTC
             </h1>
             <p className="mt-1 text-xs text-slate-400">
@@ -662,7 +681,7 @@ export default function AdminPage() {
             </p>
           </div>
 
-          <div className="mt-5 space-y-3">
+          <div className="relative z-10 mt-5 space-y-3">
             <div>
               <label className="mb-1 block text-xs font-semibold text-slate-300">
                 Tên đăng nhập
@@ -693,7 +712,7 @@ export default function AdminPage() {
           </div>
 
           {authError && (
-            <div className="mt-3 rounded-xl border border-red-400/40 bg-red-500/15 px-3 py-2 text-xs font-semibold text-red-200">
+            <div className="relative z-10 mt-3 rounded-xl border border-red-400/40 bg-red-500/15 px-3 py-2 text-xs font-semibold text-red-200">
               {authError}
             </div>
           )}
@@ -701,17 +720,25 @@ export default function AdminPage() {
           <button
             type="submit"
             disabled={loggingIn}
-            className="mt-4 w-full rounded-xl bg-gradient-to-r from-sky-500 to-cyan-500 py-3 text-sm font-extrabold text-slate-950 hover:brightness-110 disabled:opacity-60 cursor-pointer"
+            onClick={(e) => {
+              triggerSnowburstFromEvent(e);
+              playBellChime(true);
+            }}
+            className="cta-shimmer festive-cta relative z-10 mt-5 inline-flex w-full items-center justify-center gap-2 rounded-2xl px-8 py-3.5 text-sm font-extrabold text-white transition hover:brightness-110 disabled:opacity-60 cursor-pointer"
           >
-            {loggingIn ? "Đang xác thực..." : "Đăng nhập Hệ Thống BTC"}
+            <FestiveButtonOrnaments />
+            <Lock className="relative z-10 h-4 w-4 text-amber-200" />
+            <span className="relative z-10">
+              {loggingIn ? "Đang xác thực..." : "Đăng nhập Hệ Thống BTC"}
+            </span>
           </button>
 
-          <div className="mt-4 text-center">
+          <div className="relative z-10 mt-4 text-center">
             <Link
               href="/"
-              className="inline-flex items-center gap-1.5 text-xs text-slate-400 hover:text-white"
+              className="festive-nav-btn inline-flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-semibold text-slate-300 hover:text-white"
             >
-              <Home className="h-3.5 w-3.5" /> Quay lại trang minigame
+              <Home className="h-3.5 w-3.5 text-sky-400" /> Quay lại trang minigame
             </Link>
           </div>
         </form>
@@ -725,30 +752,36 @@ export default function AdminPage() {
   );
 
   return (
-    <div className="min-h-screen bg-[#0F172A] pb-16">
+    <div className="relative min-h-screen overflow-hidden bg-[#060D1C] pb-16">
+      <ChristmasViewportFrame />
+      <ChristmasCursorSparkle />
+      <ChristmasClickSnowburst />
+      <ChristmasBackgroundScene subtle />
+
       {/* Header */}
-      <header className="sticky top-0 z-20 border-b border-slate-800 bg-slate-950/90 backdrop-blur-md">
+      <header className="sticky top-0 z-20 border-b border-slate-800/90 bg-slate-950/80 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
           <div className="flex items-center gap-3">
             <Link
               href="/"
-              className="rounded-xl border border-slate-700 bg-slate-900 p-2 text-slate-300 hover:text-white"
+              className="festive-nav-btn rounded-xl p-2 text-slate-200 hover:text-white"
               title="Trang chủ"
             >
-              <Home className="h-4 w-4" />
+              <Home className="h-4 w-4 text-sky-400" />
             </Link>
             <HuphChristmasLogo className="h-9 w-9 shrink-0" />
             <div>
               <div className="flex items-center gap-2">
-                <h1 className="text-base font-black text-white">
+                <h1 className="font-serif text-base font-black text-white">
                   BTC Control Center • HUPH Winter Quest
                 </h1>
-                <span className="rounded-full bg-sky-500/20 border border-sky-400/40 px-2 py-0.5 text-[10px] font-extrabold uppercase text-sky-300">
+                <PythonSantaMascot className="h-5 w-5 shrink-0" />
+                <span className="rounded-full bg-amber-500/20 border border-amber-400/50 px-2.5 py-0.5 text-[10px] font-extrabold uppercase text-amber-300">
                   {user.role}
                 </span>
               </div>
               <p className="text-xs text-slate-400">
-                Xin chào <strong>{user.displayName}</strong> ({user.username})
+                Xin chào <strong className="text-slate-200">{user.displayName}</strong> ({user.username})
               </p>
             </div>
           </div>
@@ -757,7 +790,7 @@ export default function AdminPage() {
             <Link
               href="/tv"
               target="_blank"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-amber-400/40 bg-amber-500/15 px-3 py-1.5 text-xs font-bold text-amber-300 hover:bg-amber-500/25"
+              className="festive-nav-btn inline-flex items-center gap-1.5 rounded-xl border-amber-400/45 px-3 py-1.5 text-xs font-bold text-amber-300 hover:text-amber-100"
               title="Mở màn hình chiếu LED / TV gian hàng"
             >
               <Tv className="h-3.5 w-3.5" />
@@ -765,16 +798,23 @@ export default function AdminPage() {
             </Link>
             <button
               type="button"
-              onClick={fetchStats}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs font-bold text-slate-200 hover:border-sky-400 cursor-pointer"
+              onClick={(e) => {
+                triggerSnowburstFromEvent(e);
+                fetchStats();
+              }}
+              className="festive-nav-btn inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold text-slate-200 hover:text-white cursor-pointer"
             >
-              <RefreshCw className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`} />
+              <RefreshCw className={`h-3.5 w-3.5 text-sky-400 ${loading ? "animate-spin" : ""}`} />
               Làm mới
             </button>
             <button
               type="button"
-              onClick={handleExportCsv}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-500/20 border border-emerald-400/40 px-3 py-1.5 text-xs font-bold text-emerald-300 hover:bg-emerald-500/30 cursor-pointer"
+              onClick={(e) => {
+                triggerSnowburstFromEvent(e);
+                playClickSparkle(true);
+                handleExportCsv();
+              }}
+              className="festive-nav-btn inline-flex items-center gap-1.5 rounded-xl border-emerald-400/45 px-3 py-1.5 text-xs font-bold text-emerald-300 hover:text-emerald-100 cursor-pointer"
             >
               <Download className="h-3.5 w-3.5" />
               Xuất Excel (.csv)
@@ -782,7 +822,7 @@ export default function AdminPage() {
             <button
               type="button"
               onClick={handleLogout}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-red-500/15 border border-red-400/40 px-3 py-1.5 text-xs font-bold text-red-300 hover:bg-red-500/25 cursor-pointer"
+              className="festive-nav-btn inline-flex items-center gap-1.5 rounded-xl border-red-400/45 px-3 py-1.5 text-xs font-bold text-red-300 hover:text-red-100 cursor-pointer"
             >
               <LogOut className="h-3.5 w-3.5" />
               Đăng xuất
@@ -791,7 +831,7 @@ export default function AdminPage() {
         </div>
 
         {/* Navigation Tabs */}
-        <div className="mx-auto flex max-w-6xl gap-1 overflow-x-auto px-4 pb-2">
+        <div className="mx-auto flex max-w-6xl gap-1.5 overflow-x-auto px-4 pb-2.5">
           {[
             { id: "overview" as const, label: "Phát quà QR & Thống kê", icon: QrCode, show: true },
             { id: "inventory" as const, label: "Tồn kho Quà", icon: Gift, show: true },
@@ -807,11 +847,15 @@ export default function AdminPage() {
                 <button
                   key={tab.id}
                   type="button"
-                  onClick={() => setActiveTab(tab.id)}
+                  onClick={(e) => {
+                    triggerSnowburstFromEvent(e);
+                    playClickSparkle(true);
+                    setActiveTab(tab.id);
+                  }}
                   className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition cursor-pointer ${
                     isActive
-                      ? "bg-sky-500 text-slate-950"
-                      : "text-slate-300 hover:bg-slate-800 hover:text-white"
+                      ? "border border-amber-300/75 bg-gradient-to-r from-sky-500 to-cyan-400 text-slate-950 shadow-[0_0_18px_rgba(56,189,248,0.42)]"
+                      : "festive-nav-btn text-slate-300 hover:text-white"
                   }`}
                 >
                   <Icon className="h-3.5 w-3.5" />
@@ -822,29 +866,35 @@ export default function AdminPage() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-6xl space-y-6 px-4 pt-6">
+      <ChristmasFairyLights />
+
+      <main className="relative z-10 mx-auto max-w-6xl space-y-6 px-4 pt-6">
         {/* TAB 1: OVERVIEW & QR REDEMPTION */}
         {activeTab === "overview" && (
           <>
             {can("redeem:execute") && (
-              <section className="glass-card cyber-glow rounded-3xl p-5 sm:p-6">
-                <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+              <section className="glass-card cyber-glow relative rounded-3xl p-5 sm:p-6">
+                <FestiveCardTrim variant="panel" accentColor="#38BDF8" />
+                <div className="relative z-10 mb-3 flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
                     <QrCode className="h-5 w-5 text-sky-400" />
-                    <h2 className="text-base font-extrabold text-white">
+                    <h2 className="font-serif text-base font-extrabold text-white">
                       Quét Camera QR / Nhập Mã hoặc MSV để Xác Nhận Phát Quà
                     </h2>
                   </div>
                   <button
                     type="button"
-                    onClick={() => setScannerOpen((v) => !v)}
-                    className={`inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-extrabold transition cursor-pointer ${
+                    onClick={(e) => {
+                      triggerSnowburstFromEvent(e);
+                      setScannerOpen((v) => !v);
+                    }}
+                    className={`festive-nav-btn inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-extrabold transition cursor-pointer ${
                       scannerOpen
-                        ? "border-red-400/50 bg-red-500/20 text-red-200"
-                        : "border-sky-400/50 bg-sky-500/20 text-sky-200 hover:bg-sky-500/30"
+                        ? "border-red-400/60 text-red-200"
+                        : "border-sky-400/55 text-sky-200 hover:text-white"
                     }`}
                   >
-                    <Camera className="h-4 w-4" />
+                    <Camera className="h-4 w-4 text-amber-300" />
                     {scannerOpen ? "Đóng Camera Quét QR" : "Quét QR bằng Camera"}
                   </button>
                 </div>
@@ -855,7 +905,7 @@ export default function AdminPage() {
                     handleRedeem(redeemCode);
                     setPreviewTicket(null);
                   }}
-                  className="flex flex-col gap-3 sm:flex-row"
+                  className="relative z-10 flex flex-col gap-3 sm:flex-row"
                 >
                   <input
                     type="text"
@@ -866,18 +916,29 @@ export default function AdminPage() {
                   />
                   <button
                     type="button"
-                    onClick={() => handleLookupTicket(redeemCode)}
+                    onClick={(e) => {
+                      triggerSnowburstFromEvent(e);
+                      handleLookupTicket(redeemCode);
+                    }}
                     disabled={!redeemCode.trim()}
-                    className="rounded-xl border border-sky-400/40 bg-sky-500/15 px-4 py-3 text-sm font-bold text-sky-200 hover:bg-sky-500/25 disabled:opacity-40 cursor-pointer"
+                    className="festive-nav-btn rounded-xl border-sky-400/45 px-4 py-3 text-sm font-bold text-sky-200 hover:text-white disabled:opacity-40 cursor-pointer"
                   >
                     Tra cứu
                   </button>
                   <button
                     type="submit"
                     disabled={redeeming}
-                    className="rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 px-6 py-3 text-sm font-extrabold text-slate-950 shadow-lg hover:brightness-110 disabled:opacity-60 cursor-pointer"
+                    onClick={(e) => {
+                      triggerSnowburstFromEvent(e);
+                      playBellChime(true);
+                    }}
+                    className="cta-shimmer festive-cta relative inline-flex items-center justify-center gap-2 rounded-2xl px-9 py-3 text-sm font-extrabold text-white transition hover:brightness-110 disabled:opacity-60 cursor-pointer"
                   >
-                    {redeeming ? "Đang xử lý..." : "Xác Nhận Đã Trao Quà"}
+                    <FestiveButtonOrnaments />
+                    <Gift className="relative z-10 h-4 w-4 text-amber-200" />
+                    <span className="relative z-10">
+                      {redeeming ? "Đang xử lý..." : "Xác Nhận Đã Trao Quà"}
+                    </span>
                   </button>
                 </form>
 
@@ -1171,10 +1232,11 @@ export default function AdminPage() {
 
         {/* TAB 2: REWARDS & INVENTORY CRUD */}
         {activeTab === "inventory" && stats && (
-          <section className="glass-card rounded-3xl p-6 space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-3">
+          <section className="glass-card relative rounded-3xl p-6 space-y-4">
+            <FestiveCardTrim variant="panel" accentColor="#FBBF24" />
+            <div className="relative z-10 flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h2 className="text-base font-extrabold text-white">
+                <h2 className="font-serif text-base font-extrabold text-white">
                   Quản lý Phần Quà &amp; Tồn Kho ({stats.rewards.length} mốc quà)
                 </h2>
                 <p className="text-xs text-slate-400">
@@ -1184,10 +1246,15 @@ export default function AdminPage() {
               {can("rewards:write") && (
                 <button
                   type="button"
-                  onClick={openCreateReward}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 px-4 py-2 text-xs font-black text-slate-950 shadow hover:brightness-110 cursor-pointer"
+                  onClick={(e) => {
+                    triggerSnowburstFromEvent(e);
+                    openCreateReward();
+                  }}
+                  className="cta-shimmer festive-cta relative inline-flex items-center gap-1.5 rounded-2xl px-8 py-2.5 text-xs font-extrabold text-white transition hover:brightness-110 cursor-pointer"
                 >
-                  <Plus className="h-4 w-4" /> Thêm phần quà mới
+                  <FestiveButtonOrnaments />
+                  <Plus className="relative z-10 h-4 w-4 text-amber-200" />
+                  <span className="relative z-10">Thêm phần quà mới</span>
                 </button>
               )}
             </div>
@@ -1458,10 +1525,11 @@ export default function AdminPage() {
 
         {/* TAB 3: QUESTION BANK */}
         {activeTab === "questions" && (
-          <section className="glass-card rounded-3xl p-6 space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-3">
+          <section className="glass-card relative rounded-3xl p-6 space-y-4">
+            <FestiveCardTrim variant="panel" accentColor="#38BDF8" />
+            <div className="relative z-10 flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h2 className="text-base font-extrabold text-white">
+                <h2 className="font-serif text-base font-extrabold text-white">
                   Ngân hàng câu hỏi · {questions.length} câu
                 </h2>
                 <p className="text-xs text-slate-400">
