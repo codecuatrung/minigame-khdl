@@ -106,11 +106,32 @@ export function loadPlayHistory(): PlayHistoryItem[] {
   }
 }
 
+export function clearPlayerInfo(): void {
+  try {
+    sessionStorage.removeItem(PLAYER_STORAGE_KEY);
+  } catch {
+    // ignore
+  }
+  try {
+    localStorage.removeItem(PLAYER_STORAGE_KEY);
+  } catch {
+    // ignore
+  }
+}
+
+export function clearPlayHistory(): void {
+  try {
+    localStorage.removeItem(HISTORY_STORAGE_KEY);
+  } catch {
+    // ignore
+  }
+}
+
 export function savePlayHistoryItem(item: PlayHistoryItem): PlayHistoryItem[] {
   const existing = loadPlayHistory().filter(
     (x) => x.code.toUpperCase() !== item.code.toUpperCase()
   );
-  const next = [item, ...existing].slice(0, 15);
+  const next = [item, ...existing].slice(0, 100);
   try {
     localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(next));
   } catch {

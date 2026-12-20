@@ -7,10 +7,15 @@ import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowRight,
   BookOpen,
+  ChevronDown,
+  ChevronUp,
   Gift,
   QrCode,
+  RotateCcw,
+  Search,
   Sparkles,
   Store,
+  Trash2,
   Trophy,
   Tv,
   User,
@@ -46,6 +51,8 @@ import {
 import { playBellChime, playClickSparkle } from "@frontend/lib/sound";
 import { MAJORS, type MajorConfig } from "@database/seeds/majors";
 import {
+  clearPlayHistory,
+  clearPlayerInfo,
   loadPlayHistory,
   loadPlayerInfo,
   sanitizePlayerNameInput,
@@ -83,6 +90,8 @@ export default function HomePage() {
   const startingRef = useRef(false);
   const checkAbortRef = useRef<AbortController | null>(null);
   const [recentHistory, setRecentHistory] = useState<PlayHistoryItem[]>([]);
+  const [showAllHistory, setShowAllHistory] = useState(false);
+  const [historySearch, setHistorySearch] = useState("");
 
   const [majors, setMajors] = useState<MajorWithCount[]>(MAJORS);
   const [totalPlays, setTotalPlays] = useState(0);
@@ -345,13 +354,32 @@ export default function HomePage() {
           {/* Step 1: Player Info */}
           <div className="glass-card cyber-glow relative rounded-3xl p-5 sm:p-7">
             <FestiveCardTrim variant="panel" accentColor="#38BDF8" />
-            <div className="mb-4 flex items-center gap-2">
-              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-sky-500 text-xs font-black text-slate-950">
-                1
-              </span>
-              <h2 className="font-serif text-base sm:text-lg font-bold text-white">
-                Nhập thông tin để lưu điểm &amp; nhận Mã QR đổi quà
-              </h2>
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-sky-500 text-xs font-black text-slate-950">
+                  1
+                </span>
+                <h2 className="font-serif text-base sm:text-lg font-bold text-white">
+                  Nhập thông tin để lưu điểm &amp; nhận Mã QR đổi quà
+                </h2>
+              </div>
+              {(playerName || studentId) && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    clearPlayerInfo();
+                    setPlayerName("");
+                    setStudentId("");
+                    setExistingCode(null);
+                    setError("");
+                  }}
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-sky-400/40 bg-sky-500/15 px-3 py-1.5 text-xs font-bold text-sky-200 transition hover:border-sky-300 hover:bg-sky-500/25 hover:text-white"
+                  title="Xóa nhanh ô nhập để khách tiếp theo chơi ngay"
+                >
+                  <RotateCcw className="h-3.5 w-3.5" />
+                  Khách mới
+                </button>
+              )}
             </div>
 
             <div className="grid gap-4 sm:grid-cols-2">
@@ -442,31 +470,122 @@ export default function HomePage() {
               </div>
             )}
 
-            {recentHistory.length > 0 && !existingCode && (
-              <div className="mt-4 rounded-2xl border border-sky-400/30 bg-sky-500/10 p-3.5 text-xs">
-                <p className="mb-2 font-bold text-sky-300">
-                  🕘 Lịch sử lượt chơi gần đây trên thiết bị này:
-                </p>
-                <div className="flex flex-wrap gap-2">
-                  {recentHistory.slice(0, 3).map((item) => (
-                    <Link
-                      key={item.code}
-                      href={`/result/${item.code}`}
-                      className="inline-flex items-center gap-1.5 rounded-xl border border-sky-400/35 bg-slate-900/85 px-3 py-1.5 text-slate-200 hover:border-sky-300 hover:text-white"
+            {recentHistory.length > 0 && !existingCode && (() => {
+              const q = historySearch.trim().toLowerCase();
+              const filteredHistory = q
+                ? recentHistory.filter(
+                    (item) =>
+                      item.playerName.toLowerCase().includes(q) ||
+                      item.studentId.toLowerCase().includes(q) ||
+                      item.code.toLowerCase().includes(q)
+                  )
+                : recentHistory;
+              const visibleHistory = showAllHistory
+                ? filteredHistory
+                : filteredHistory.slice(0, 4);
+
+              return (
+                <div className="mt-4 rounded-2xl border border-sky-400/30 bg-sky-500/10 p-3.5 text-xs">
+                  <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
+                    <p className="font-bold text-sky-300">
+                      🕘 Lịch sử lượt chơi trên thiết bị này ({recentHistory.length} lượt):
+                    </p>
+                    <div className="flex items-center gap-2">
+                      {recentHistory.length > 4 && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setShowAllHistory((prev) => !prev);
+                            if (showAllHistory) setHistorySearch("");
+                          }}
+                          className="inline-flex items-center gap-1 rounded-lg border border-sky-400/40 bg-slate-900/70 px-2.5 py-1 text-[11px] font-bold text-sky-200 hover:border-sky-300 hover:text-white"
+                        >
+                          {showAllHistory ? (
+                            <>
+                              <ChevronUp className="h-3.5 w-3.5" /> Thu gọn
+                            </>
+                          ) : (
+                            <>
+                              <ChevronDown className="h-3.5 w-3.5" /> Xem tất cả ({recentHistory.length})
+                            </>
+                          )}
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => {
+                          if (
+                            window.confirm(
+                              "Xóa toàn bộ lịch sử lượt chơi hiển thị trên máy này? (Dữ liệu điểm và Mã QR trên hệ thống vẫn được giữ nguyên)"
+                            )
+                          ) {
+                            clearPlayHistory();
+                            setRecentHistory([]);
+                            setShowAllHistory(false);
+                            setHistorySearch("");
+                          }
+                        }}
+                        className="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-900/70 px-2 py-1 text-[11px] font-semibold text-slate-400 hover:border-rose-400/50 hover:text-rose-300"
+                        title="Dọn lịch sử hiển thị trên máy quầy"
+                      >
+                        <Trash2 className="h-3 w-3" />
+                        Dọn máy
+                      </button>
+                    </div>
+                  </div>
+
+                  {showAllHistory && (
+                    <div className="relative mb-2.5">
+                      <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
+                      <input
+                        type="text"
+                        value={historySearch}
+                        onChange={(e) => setHistorySearch(e.target.value)}
+                        placeholder="Tìm nhanh theo tên, MSSV hoặc Mã QR..."
+                        className="w-full rounded-xl border border-slate-700 bg-slate-950/80 py-1.5 pl-8 pr-3 text-xs text-white placeholder-slate-400 outline-none focus:border-sky-400"
+                      />
+                    </div>
+                  )}
+
+                  {visibleHistory.length === 0 ? (
+                    <p className="text-[11px] text-slate-400">
+                      Không tìm thấy lượt chơi nào khớp với &ldquo;{historySearch}&rdquo;.
+                    </p>
+                  ) : (
+                    <div
+                      className={`flex flex-wrap gap-2 ${
+                        showAllHistory ? "max-h-56 overflow-y-auto pr-1" : ""
+                      }`}
                     >
-                      <QrCode className="h-3.5 w-3.5 text-amber-300" />
-                      <span className="font-bold">{item.playerName}</span>
-                      <span className="font-mono text-sky-300">
-                        ({item.score}/{item.totalQuestions})
-                      </span>
-                      <span className="font-mono text-[10px] text-amber-300">
-                        {item.code}
-                      </span>
-                    </Link>
-                  ))}
+                      {visibleHistory.map((item) => {
+                        const majorLabel =
+                          majors.find((m) => m.slug === item.majorSlug)?.shortName ||
+                          item.majorSlug;
+                        return (
+                          <Link
+                            key={item.code}
+                            href={`/result/${item.code}`}
+                            className="inline-flex items-center gap-1.5 rounded-xl border border-sky-400/35 bg-slate-900/85 px-3 py-1.5 text-slate-200 hover:border-sky-300 hover:text-white"
+                          >
+                            <QrCode className="h-3.5 w-3.5 text-amber-300 shrink-0" />
+                            <span className="font-bold">{item.playerName}</span>
+                            <span className="rounded bg-slate-800 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-300">
+                              {majorLabel}
+                            </span>
+                            <span className="font-mono text-sky-300">
+                              ({item.score}/{item.totalQuestions})
+                            </span>
+                            <span className="font-mono text-[10px] text-amber-300">
+                              {item.code}
+                            </span>
+                          </Link>
+                        );
+                      })}
+                    </div>
+                  )}
                 </div>
-              </div>
-            )}
+              );
+            })()}
 
             {error && (
               <p className="mt-3 text-xs sm:text-sm font-semibold text-red-400">

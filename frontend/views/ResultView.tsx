@@ -315,9 +315,9 @@ export default function ResultPage() {
         <div className="mb-6 flex items-center justify-between">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900/75 px-3.5 py-2 text-xs font-bold text-slate-200 hover:border-sky-400 hover:text-white"
+            className="inline-flex items-center gap-2 rounded-xl border border-emerald-400/45 bg-emerald-500/15 px-3.5 py-2 text-xs font-extrabold text-emerald-200 hover:border-emerald-300 hover:bg-emerald-500/25 hover:text-white"
           >
-            <Home className="h-4 w-4" /> Trang chủ
+            <Home className="h-4 w-4" /> Người chơi tiếp theo
           </Link>
           <div className="flex items-center gap-2.5">
             <HuphChristmasLogo className="h-9 w-9 shrink-0" />

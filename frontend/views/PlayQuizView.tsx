@@ -36,6 +36,7 @@ import {
   playWrongSound,
 } from "@frontend/lib/sound";
 import {
+  clearPlayerInfo,
   loadPlayerInfo,
   sanitizePlayerNameInput,
   sanitizeStudentIdInput,
@@ -558,6 +559,8 @@ export default function PlayQuizPage() {
       } catch {
         // ignore
       }
+      // Clear active player form info so the next booth player starts with a clean form
+      clearPlayerInfo();
 
       router.push(`/result/${data.code}`);
     } catch (err) {
