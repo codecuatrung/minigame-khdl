@@ -270,21 +270,29 @@ export default function HomePage() {
 
       <ChristmasFairyLights />
 
-      <main className="relative z-10 mx-auto max-w-6xl px-4 pb-16 pt-6 sm:pt-10">
+      <main className="relative z-10 mx-auto max-w-6xl px-4 pb-16 pt-4 sm:pt-6">
         {/* Hero Section */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, ease: "easeOut" }}
-          className="mx-auto max-w-3xl text-center"
+          className="mx-auto max-w-4xl text-center"
         >
           <HeroCyberChristmasBadge />
 
-          <h1 className="font-serif bg-gradient-to-r from-amber-100 via-white to-sky-200 bg-clip-text text-3xl sm:text-5xl font-bold tracking-tight text-transparent leading-tight">
+          <h1 className="sr-only">
             Vui Giáng Sinh – Rinh Quà Xinh Cùng 6 Ngành Học HUPH
           </h1>
+          <div className="relative mx-auto my-1 max-w-[740px]">
+            <img
+              src="/images/hero-title-python.webp"
+              alt="Vui Giáng Sinh – Rinh Quà Xinh Cùng 6 Ngành Học HUPH"
+              className="animate-float-slow mx-auto h-auto w-full object-contain drop-shadow-[0_12px_32px_rgba(251,191,36,0.28)]"
+              loading="eager"
+            />
+          </div>
 
-          <p className="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed">
+          <p className="mx-auto mt-1 max-w-2xl text-sm sm:text-base text-slate-300 leading-relaxed">
             Chọn một ngành, trả lời 10 câu và thử xử lý những tình huống vui mùa Noel.
             Quà sẽ được bật mí khi bạn đạt mốc. Dùng <span className="font-bold text-amber-300">mã QR</span>{" "}
             để nhận một phần quà ở mốc cao nhất bạn đạt được.
