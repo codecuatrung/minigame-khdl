@@ -3,16 +3,19 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowRight,
+  BookOpen,
   Gift,
   QrCode,
   Sparkles,
   Trophy,
+  Tv,
   User,
   IdCard,
   Lock,
+  X,
 } from "lucide-react";
 import SnowfallCanvas from "@frontend/components/SnowfallCanvas";
 import ChristmasAiChat from "@frontend/components/ChristmasAiChat";
@@ -24,7 +27,9 @@ import {
   ChristmasFairyLights,
   ChristmasFxToggle,
   CozyHolidayStrip,
+  HeroCyberChristmasBadge,
   MajorChristmasSticker,
+  PythonSantaMascot,
 } from "@frontend/components/ChristmasDecorations";
 import { MAJORS, type MajorConfig } from "@database/seeds/majors";
 import {
@@ -69,6 +74,7 @@ export default function HomePage() {
   const [majors, setMajors] = useState<MajorWithCount[]>(MAJORS);
   const [totalPlays, setTotalPlays] = useState(0);
   const [leaderboard, setLeaderboard] = useState<LeaderboardEntry[]>([]);
+  const [showRulesModal, setShowRulesModal] = useState(false);
 
   useEffect(() => {
     // Restore saved player info & local play history
@@ -195,34 +201,70 @@ export default function HomePage() {
       <SnowfallCanvas mode="cyber" density={75} />
 
       {/* Top Navigation */}
-      <header className="relative z-20 border-b border-slate-800/80 bg-slate-950/60 backdrop-blur-md">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
-          <div className="flex items-center gap-3">
-            <HuphChristmasLogo className="h-11 w-11 shrink-0" />
-            <div>
-              <p className="text-[11px] font-bold uppercase tracking-wider text-sky-400">
+      <header className="relative z-20 border-b border-slate-800/80 bg-slate-950/65 backdrop-blur-md">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-3 sm:px-4 py-2.5 sm:py-3">
+          <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+            <HuphChristmasLogo className="h-10 w-10 sm:h-11 sm:w-11 shrink-0" />
+            <div className="min-w-0">
+              <p className="truncate text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-sky-400">
                 Trường ĐH Y tế Công cộng (HUPH)
               </p>
-              <p className="font-serif text-base font-bold text-white">
-                HUPH Winter Quest 2026
-              </p>
+              <div className="flex items-center gap-1.5">
+                <p className="font-serif truncate text-sm sm:text-base font-bold text-white">
+                  HUPH Winter Quest 2026
+                </p>
+                <PythonSantaMascot className="h-6 w-6 shrink-0" />
+              </div>
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
-            <span className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-sky-400/30 bg-sky-500/10 px-3 py-1 text-xs font-semibold text-sky-300">
+          <nav
+            aria-label="Điều hướng chính"
+            className="flex items-center gap-1.5 sm:gap-2 shrink-0"
+          >
+            <button
+              type="button"
+              onClick={() => setShowRulesModal(true)}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700/90 bg-slate-900/80 px-2.5 py-1.5 text-xs font-semibold text-slate-200 transition hover:border-sky-400/60 hover:text-white cursor-pointer"
+              title="Xem nhanh thể lệ & 3 mốc quà"
+            >
+              <BookOpen className="h-3.5 w-3.5 text-sky-400" />
+              <span className="hidden md:inline">Thể lệ</span>
+            </button>
+
+            <a
+              href="#leaderboard"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700/90 bg-slate-900/80 px-2.5 py-1.5 text-xs font-semibold text-slate-200 transition hover:border-amber-400/60 hover:text-white"
+              title="Xem Bảng Vàng Siêu Sao"
+            >
+              <Trophy className="h-3.5 w-3.5 text-amber-400" />
+              <span className="hidden md:inline">Bảng vàng</span>
+            </a>
+
+            <Link
+              href="/tv"
+              className="hidden sm:inline-flex items-center gap-1.5 rounded-xl border border-slate-700/90 bg-slate-900/80 px-2.5 py-1.5 text-xs font-semibold text-slate-200 transition hover:border-emerald-400/60 hover:text-white"
+              title="Mở màn hình TV trực tiếp cho gian hàng"
+            >
+              <Tv className="h-3.5 w-3.5 text-emerald-400" />
+              <span className="hidden lg:inline">TV Live</span>
+            </Link>
+
+            <span className="hidden xl:inline-flex items-center gap-1.5 rounded-full border border-sky-400/30 bg-sky-500/10 px-3 py-1 text-xs font-semibold text-sky-300">
               <Sparkles className="h-3.5 w-3.5" />
-              {totalPlays} lượt đã tham gia
+              {totalPlays} lượt
             </span>
+
             <ChristmasFxToggle />
+
             <Link
               href="/admin"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800/80 px-3 py-1.5 text-xs font-semibold text-slate-200 transition hover:border-sky-400/60 hover:text-white"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800/80 px-2.5 sm:px-3 py-1.5 text-xs font-semibold text-slate-200 transition hover:border-sky-400/60 hover:text-white"
             >
               <Lock className="h-3.5 w-3.5 text-amber-400" />
-              Trang BTC
+              <span className="hidden sm:inline">Trang BTC</span>
             </Link>
-          </div>
+          </nav>
         </div>
       </header>
 
@@ -236,11 +278,7 @@ export default function HomePage() {
           transition={{ duration: 0.45, ease: "easeOut" }}
           className="mx-auto max-w-3xl text-center"
         >
-          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-red-500/40 bg-red-500/15 px-4 py-1.5 text-xs sm:text-sm font-bold text-red-200">
-            <span>🎄</span>
-            <span>MINIGAME GIÁNG SINH • 3 MỐC QUÀ BÍ MẬT</span>
-            <span>🎁</span>
-          </div>
+          <HeroCyberChristmasBadge />
 
           <h1 className="font-serif bg-gradient-to-r from-amber-100 via-white to-sky-200 bg-clip-text text-3xl sm:text-5xl font-bold tracking-tight text-transparent leading-tight">
             Vui Giáng Sinh – Rinh Quà Xinh Cùng 6 Ngành Học HUPH
@@ -516,18 +554,27 @@ export default function HomePage() {
         </form>
 
         {/* Mini Live Leaderboard */}
-        {leaderboard.length > 0 && (
-          <section className="mt-12 glass-card rounded-3xl p-5 sm:p-6">
-            <div className="mb-4 flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <Trophy className="h-5 w-5 text-amber-400" />
-                <h2 className="font-serif text-base sm:text-lg font-bold text-white">
-                  Bảng Vàng Siêu Sao Giáng Sinh HUPH
-                </h2>
-              </div>
-              <span className="text-xs text-slate-400">Cập nhật trực tiếp</span>
+        <section
+          id="leaderboard"
+          className="mt-12 scroll-mt-20 glass-card rounded-3xl p-5 sm:p-6"
+        >
+          <div className="mb-4 flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <Trophy className="h-5 w-5 text-amber-400" />
+              <h2 className="font-serif text-base sm:text-lg font-bold text-white">
+                Bảng Vàng Siêu Sao Giáng Sinh HUPH
+              </h2>
             </div>
+            <span className="text-xs text-slate-400">
+              {totalPlays} lượt • Cập nhật trực tiếp
+            </span>
+          </div>
 
+          {leaderboard.length === 0 ? (
+            <p className="py-5 text-center text-sm text-slate-400">
+              Chưa có lượt chơi nào — hãy trở thành người đầu tiên ghi danh lên Bảng Vàng!
+            </p>
+          ) : (
             <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
               {leaderboard.map((entry, i) => {
                 const m = MAJORS.find((x) => x.slug === entry.major_slug);
@@ -566,9 +613,94 @@ export default function HomePage() {
                 );
               })}
             </div>
-          </section>
-        )}
+          )}
+        </section>
       </main>
+
+      {/* Quick Rules Modal */}
+      <AnimatePresence>
+        {showRulesModal && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setShowRulesModal(false)}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/75 p-4 backdrop-blur-sm"
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.94, y: 12 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 10 }}
+              onClick={(e) => e.stopPropagation()}
+              className="glass-card cyber-glow relative w-full max-w-lg rounded-3xl p-6 text-left"
+            >
+              <button
+                type="button"
+                onClick={() => setShowRulesModal(false)}
+                aria-label="Đóng thể lệ"
+                className="absolute right-4 top-4 rounded-xl border border-slate-700 bg-slate-900/80 p-1.5 text-slate-300 hover:text-white cursor-pointer"
+              >
+                <X className="h-4 w-4" />
+              </button>
+
+              <div className="mb-3 flex items-center gap-2.5">
+                <PythonSantaMascot className="h-10 w-10 shrink-0" />
+                <div>
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-sky-400">
+                    HUPH Winter Quest 2026
+                  </p>
+                  <h3 className="font-serif text-xl font-bold text-white">
+                    Thể Lệ &amp; 3 Mốc Quà Bí Mật
+                  </h3>
+                </div>
+              </div>
+
+              <ul className="space-y-2.5 text-sm text-slate-200 leading-relaxed">
+                <li>
+                  • <strong>10 câu hỏi / lượt</strong> (20 giây mỗi câu): câu 1–4{" "}
+                  <span className="text-emerald-300 font-semibold">Dễ</span>, câu 5–7{" "}
+                  <span className="text-sky-300 font-semibold">Trung bình</span>, câu 8–10{" "}
+                  <span className="text-amber-300 font-semibold">Vận dụng Giáng sinh</span> theo ngành.
+                </li>
+                <li>
+                  • <strong>3 mốc quà bí mật</strong> (bật mí ngay khi bạn chạm mốc):
+                  <div className="mt-1.5 grid grid-cols-3 gap-2 text-center text-xs">
+                    <div className="rounded-xl border border-sky-400/35 bg-sky-500/10 p-2">
+                      <p className="font-bold text-sky-300">Mốc 1</p>
+                      <p className="font-mono text-white">3–5 câu đúng</p>
+                    </div>
+                    <div className="rounded-xl border border-emerald-400/35 bg-emerald-500/10 p-2">
+                      <p className="font-bold text-emerald-300">Mốc 2</p>
+                      <p className="font-mono text-white">6–8 câu đúng</p>
+                    </div>
+                    <div className="rounded-xl border border-amber-400/45 bg-amber-500/15 p-2">
+                      <p className="font-bold text-amber-300">Mốc 3 Limit</p>
+                      <p className="font-mono text-white">9–10 câu đúng</p>
+                    </div>
+                  </div>
+                </li>
+                <li>
+                  • Mỗi <strong>Mã sinh viên</strong> nhận <strong>1 Mã QR</strong> đổi 1 phần quà ở mốc cao nhất tại gian hàng BTC.
+                </li>
+                <li>
+                  • Hệ thống tự động <strong>đảo 480 câu hỏi &amp; đáp án A/B/C/D</strong> chống trùng lặp.
+                </li>
+              </ul>
+
+              <div className="mt-5 flex justify-end">
+                <button
+                  type="button"
+                  onClick={() => setShowRulesModal(false)}
+                  className="rounded-xl bg-sky-500 px-5 py-2 text-xs font-extrabold text-slate-950 hover:bg-sky-400 cursor-pointer"
+                >
+                  Đã hiểu, chơi ngay!
+                </button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
       <ChristmasAiChat />
     </div>
   );

@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { getMajorBySlug } from "@database/seeds/majors";
 import {
   findSubmissionByCode,
+  getQuestionsByMajor,
   getRewards,
   restoreSubmissionFromReceipt,
 } from "@backend/application/quizService";
@@ -28,12 +29,34 @@ export const GET = withApiHandler<{ params: Promise<{ code: string }> }>(
     const highestReward =
       allRewards.find((r) => r.id === submission.highest_reward_id) ?? null;
 
+    const questionMap = new Map(
+      getQuestionsByMajor(submission.major_slug).map((q) => [q.id, q])
+    );
+    const reviewItems = submission.answers
+      .map((ans) => {
+        const q = questionMap.get(ans.questionId);
+        if (!q) return null;
+        return {
+          questionId: ans.questionId,
+          question: q.question,
+          selectedOption:
+            ans.selectedIndex >= 0 && ans.selectedIndex < q.options.length
+              ? q.options[ans.selectedIndex]
+              : "Hết giờ / Chưa chọn",
+          correctOption: q.options[q.correctIndex] ?? "",
+          isCorrect: ans.isCorrect,
+          explanation: q.explanation,
+        };
+      })
+      .filter((item): item is NonNullable<typeof item> => item !== null);
+
     return NextResponse.json({
       submission,
       major,
       unlockedRewards,
       highestReward,
       tierCount: allRewards.length,
+      reviewItems,
     });
   },
   { noStore: true }

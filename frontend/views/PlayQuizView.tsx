@@ -69,6 +69,7 @@ export default function PlayQuizPage() {
   const [timeLeft, setTimeLeft] = useState(QUESTION_TIME_LIMIT);
 
   const [score, setScore] = useState(0);
+  const [streak, setStreak] = useState(0);
   const [answers, setAnswers] = useState<
     Array<{ questionId: string; selectedIndex: number }>
   >([]);
@@ -334,6 +335,7 @@ export default function PlayQuizPage() {
       setIsAnswered(true);
       setTimedOut(true);
       setSelectedOption(-1);
+      setStreak(0);
       playWrongSound(soundEnabled);
       const nextAnswers = [
         ...answersRef.current.filter((a) => a.questionId !== currentQuestion.id),
@@ -376,8 +378,10 @@ export default function PlayQuizPage() {
     const nextScore = isCorrect ? score + 1 : score;
     if (isCorrect) {
       setScore(nextScore);
+      setStreak((s) => s + 1);
       playCorrectSound(soundEnabled);
     } else {
+      setStreak(0);
       playWrongSound(soundEnabled);
     }
   };
@@ -724,14 +728,24 @@ export default function PlayQuizPage() {
                   ⚠️ {submitError}
                 </div>
               )}
-              {/* Visual 20s Timer Bar */}
-              <div className="mb-4 h-1.5 w-full overflow-hidden rounded-full bg-slate-800/80">
+              {/* Visual 20s Timer Bar (Green -> Amber -> Red) */}
+              <div className="mb-4 h-2 w-full overflow-hidden rounded-full bg-slate-800/90 border border-slate-700/60">
                 <div
-                  className="h-full transition-all duration-1000 ease-linear"
+                  className="h-full rounded-full transition-all duration-1000 ease-linear"
                   style={{
                     width: `${(timeLeft / QUESTION_TIME_LIMIT) * 100}%`,
-                    backgroundColor:
-                      timeLeft <= 5 ? "#EF4444" : major.theme.primary,
+                    background:
+                      timeLeft <= 5
+                        ? "linear-gradient(90deg, #DC2626, #F87171)"
+                        : timeLeft <= 10
+                        ? "linear-gradient(90deg, #D97706, #FBBF24)"
+                        : `linear-gradient(90deg, #10B981, ${major.theme.primary})`,
+                    boxShadow:
+                      timeLeft <= 5
+                        ? "0 0 12px rgba(239,68,68,0.65)"
+                        : timeLeft <= 10
+                        ? "0 0 10px rgba(251,191,36,0.45)"
+                        : "0 0 10px rgba(16,185,129,0.4)",
                   }}
                 />
               </div>
@@ -747,6 +761,7 @@ export default function PlayQuizPage() {
                 isLastQuestion={currentIndex + 1 === questions.length}
                 submitting={submitting}
                 revealing={revealing}
+                streak={streak}
                 onSelectOption={handleSelectOption}
                 onNext={handleNext}
               />

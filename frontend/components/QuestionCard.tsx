@@ -25,6 +25,7 @@ interface QuestionCardProps {
   isLastQuestion: boolean;
   submitting: boolean;
   revealing: boolean;
+  streak?: number;
   onSelectOption: (index: number) => void;
   onNext: () => void;
 }
@@ -40,6 +41,7 @@ export default function QuestionCard({
   isLastQuestion,
   submitting,
   revealing,
+  streak = 0,
   onSelectOption,
   onNext,
 }: QuestionCardProps) {
@@ -60,15 +62,28 @@ export default function QuestionCard({
     >
       {/* Question Header */}
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <span
-          className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold tracking-wide"
-          style={{
-            backgroundColor: `${accentColor}22`,
-            color: accentColor,
-          }}
-        >
-          Câu {questionNumber} / {totalQuestions} · {difficultyLabel(question.difficulty)}
-        </span>
+        <div className="flex flex-wrap items-center gap-2">
+          <span
+            className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold tracking-wide"
+            style={{
+              backgroundColor: `${accentColor}22`,
+              color: accentColor,
+            }}
+          >
+            Câu {questionNumber} / {totalQuestions} · {difficultyLabel(question.difficulty)}
+          </span>
+          {streak >= 2 && (
+            <motion.span
+              key={streak}
+              initial={{ scale: 0.7, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              transition={{ type: "spring", stiffness: 360, damping: 18 }}
+              className="inline-flex items-center gap-1 rounded-full border border-orange-400/50 bg-gradient-to-r from-orange-500/25 to-amber-500/25 px-2.5 py-1 text-xs font-extrabold text-amber-200 shadow-[0_0_14px_rgba(249,115,22,0.3)]"
+            >
+              🔥 Combo ×{streak}
+            </motion.span>
+          )}
+        </div>
         {isAnswered && (
           <motion.span
             initial={{ scale: 0.8, opacity: 0 }}

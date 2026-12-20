@@ -6,6 +6,10 @@ import Link from "next/link";
 import { QRCodeSVG } from "qrcode.react";
 import confetti from "canvas-confetti";
 import {
+  BookOpen,
+  CheckCircle2,
+  ChevronDown,
+  ChevronUp,
   Clock,
   Copy,
   Download,
@@ -15,6 +19,7 @@ import {
   Sparkles,
   Trophy,
   AlertCircle,
+  XCircle,
 } from "lucide-react";
 import SnowfallCanvas from "@frontend/components/SnowfallCanvas";
 import ChristmasAiChat from "@frontend/components/ChristmasAiChat";
@@ -40,6 +45,15 @@ interface RewardInfo {
   stock_total: number;
 }
 
+interface ReviewItem {
+  questionId: string;
+  question: string;
+  selectedOption: string;
+  correctOption: string;
+  isCorrect: boolean;
+  explanation: string;
+}
+
 interface ResultPayload {
   submission: {
     code: string;
@@ -58,6 +72,7 @@ interface ResultPayload {
   major: MajorConfig | null;
   tierCount: number;
   highestReward: RewardInfo | null;
+  reviewItems?: ReviewItem[];
 }
 
 export default function ResultPage() {
@@ -67,6 +82,7 @@ export default function ResultPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [copied, setCopied] = useState(false);
+  const [showReview, setShowReview] = useState(false);
 
   useEffect(() => {
     let receiptParam = "";
@@ -457,13 +473,91 @@ export default function ResultPage() {
           <p className="text-xs font-bold uppercase tracking-widest text-amber-300">
             💌 Thiệp Chúc Mừng Giáng Sinh Điện Tử HUPH
           </p>
-          <p className="mt-3 text-base sm:text-lg font-bold text-white leading-relaxed">
+          <p className="font-serif mt-3 text-base sm:text-lg font-bold text-white leading-relaxed">
             “Thân gửi <span className="text-amber-300">{submission.player_name}</span>, chúc bạn một mùa Giáng sinh an lành, rực rỡ niềm vui, luôn tràn đầy sức khỏe và thật nhiều kỷ niệm đáng nhớ cùng Trường Đại học Y tế Công cộng!”
           </p>
           <p className="mt-3 inline-flex items-center gap-1.5 text-xs text-slate-400">
             <Clock className="h-3.5 w-3.5" /> Ghi nhận lúc {submission.created_at}
           </p>
         </section>
+
+        {/* Collapsible Answer & Explanation Review */}
+        {Array.isArray(data.reviewItems) && data.reviewItems.length > 0 && (
+          <section className="mt-6 glass-card rounded-3xl p-5 sm:p-6">
+            <button
+              type="button"
+              onClick={() => setShowReview((v) => !v)}
+              className="flex w-full items-center justify-between gap-3 text-left cursor-pointer"
+            >
+              <div className="flex items-center gap-2.5">
+                <BookOpen className="h-5 w-5 text-sky-400 shrink-0" />
+                <div>
+                  <h2 className="font-serif text-base sm:text-lg font-bold text-white">
+                    Xem lại {data.reviewItems.length} câu hỏi &amp; giải thích
+                  </h2>
+                  <p className="text-xs text-slate-400">
+                    Đối chiếu đáp án bạn đã chọn và kiến thức chuyên ngành
+                  </p>
+                </div>
+              </div>
+              <span className="inline-flex items-center gap-1 rounded-xl border border-slate-700 bg-slate-900/80 px-3 py-1.5 text-xs font-bold text-sky-300 shrink-0">
+                {showReview ? (
+                  <>
+                    Thu gọn <ChevronUp className="h-4 w-4" />
+                  </>
+                ) : (
+                  <>
+                    Mở xem <ChevronDown className="h-4 w-4" />
+                  </>
+                )}
+              </span>
+            </button>
+
+            {showReview && (
+              <div className="mt-4 space-y-3 border-t border-slate-700/70 pt-4">
+                {data.reviewItems.map((item, idx) => (
+                  <div
+                    key={item.questionId}
+                    className={`rounded-2xl border p-4 text-left ${
+                      item.isCorrect
+                        ? "border-emerald-500/35 bg-emerald-950/20"
+                        : "border-red-500/35 bg-red-950/20"
+                    }`}
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <p className="font-serif text-sm sm:text-base font-bold text-white leading-snug">
+                        <span className="font-sans text-xs font-extrabold text-sky-400 mr-1.5">
+                          Câu {idx + 1}:
+                        </span>
+                        {item.question}
+                      </p>
+                      {item.isCorrect ? (
+                        <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-400 mt-0.5" />
+                      ) : (
+                        <XCircle className="h-5 w-5 shrink-0 text-red-400 mt-0.5" />
+                      )}
+                    </div>
+                    <div className="mt-2 space-y-1 text-xs">
+                      <p className={item.isCorrect ? "text-emerald-300" : "text-red-300"}>
+                        <strong>Bạn chọn:</strong> {item.selectedOption}
+                      </p>
+                      {!item.isCorrect && (
+                        <p className="text-emerald-300">
+                          <strong>Đáp án đúng:</strong> {item.correctOption}
+                        </p>
+                      )}
+                      {item.explanation && (
+                        <p className="pt-1 text-slate-300 leading-relaxed">
+                          💡 {item.explanation}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </section>
+        )}
       </main>
       <ChristmasAiChat />
     </div>

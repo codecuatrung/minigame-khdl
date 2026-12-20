@@ -336,6 +336,166 @@ export function CozyHolidayStrip() {
   );
 }
 
+/** Animated friendly Python snake (blue & yellow) wearing a festive Santa hat */
+export function PythonSantaMascot({
+  className = "h-12 w-12",
+}: {
+  className?: string;
+}) {
+  return (
+    <svg
+      viewBox="0 0 80 80"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={`animate-snake-wiggle ${className}`}
+      role="img"
+      aria-label="Rắn Python đội mũ Ông già Noel"
+    >
+      {/* Soft cyan-gold aura */}
+      <circle cx="40" cy="46" r="26" fill="#38BDF8" fillOpacity="0.14" />
+
+      {/* Lower yellow coiled Python tail */}
+      <path
+        d="M24 62C18 62 15 56 19 51C23 46 34 48 45 48C56 48 63 53 60 61C57 68 43 69 31 67"
+        stroke="#FACC15"
+        strokeWidth="10"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      {/* Yellow tail highlight */}
+      <path
+        d="M24 62C20 61 19 56 22 53C26 50 36 51 45 51C53 51 58 55 56 60"
+        stroke="#FEF08A"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+        strokeOpacity="0.7"
+      />
+
+      {/* Upper blue coiled Python body + cute head */}
+      <path
+        d="M26 51C22 44 26 35 37 34C48 33 55 39 51 46"
+        stroke="#0284C7"
+        strokeWidth="11"
+        strokeLinecap="round"
+      />
+      {/* Head */}
+      <ellipse cx="40" cy="36" rx="14.5" ry="11.5" fill="#0EA5E9" />
+      <ellipse cx="38" cy="34" rx="10" ry="7" fill="#38BDF8" fillOpacity="0.55" />
+
+      {/* Blinking cute eyes */}
+      <g className="animate-eye-blink" style={{ transformOrigin: "40px 35px" }}>
+        <circle cx="34.5" cy="35" r="2.7" fill="#0F172A" />
+        <circle cx="33.7" cy="34.1" r="1" fill="#FFFFFF" />
+        <circle cx="45.5" cy="35" r="2.7" fill="#0F172A" />
+        <circle cx="44.7" cy="34.1" r="1" fill="#FFFFFF" />
+      </g>
+      {/* Rosy cheeks */}
+      <ellipse cx="30" cy="39" rx="2.3" ry="1.4" fill="#FB7185" fillOpacity="0.65" />
+      <ellipse cx="50" cy="39" rx="2.3" ry="1.4" fill="#FB7185" fillOpacity="0.65" />
+      {/* Happy smile & tiny forked tongue */}
+      <path
+        d="M36 40.5C38 42.5 42 42.5 44 40.5"
+        stroke="#0F172A"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+      />
+      <path
+        d="M40 42.2V46.2M40 46.2L38.3 48M40 46.2L41.7 48"
+        stroke="#F43F5E"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+      />
+
+      {/* Fluffy Santa Hat perched on Python's head */}
+      <path
+        d="M27 26C30 13 43 9 53 16C57 19 59 23 60 25L50 25C45 21 34 22 27 26Z"
+        fill="#DC2626"
+      />
+      <path
+        d="M31 23C34 15 43 12 50 17"
+        stroke="#FCA5A5"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeOpacity="0.55"
+      />
+      {/* White fur trim */}
+      <rect x="25" y="23.5" width="29" height="5.5" rx="2.75" fill="#F8FAFC" />
+      {/* Bouncing pom-pom */}
+      <circle cx="60" cy="25" r="4.2" fill="#F8FAFC" />
+      {/* Tiny sparkling star */}
+      <path d="M17 20V25M14.5 22.5H19.5" stroke="#FBBF24" strokeWidth="1.7" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+/** Mini festive coding laptop badge (Hiệu ứng máy tính + code Noel KHDL) */
+export function CyberLaptopChristmasBadge({
+  className = "h-11 w-14",
+}: {
+  className?: string;
+}) {
+  return (
+    <svg
+      viewBox="0 0 84 64"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={`animate-float-slow ${className}`}
+      role="img"
+      aria-label="Máy tính lập trình Giáng sinh KHDL"
+    >
+      {/* Floating binary sparks above screen */}
+      <text x="12" y="10" fill="#38BDF8" fontSize="8" fontFamily="monospace" fontWeight="bold" className="animate-twinkle">
+        01
+      </text>
+      <text x="62" y="11" fill="#FBBF24" fontSize="8" fontFamily="monospace" fontWeight="bold" className="animate-twinkle" style={{ animationDelay: "0.8s" }}>
+        {"{}"}
+      </text>
+      {/* Laptop Screen Frame */}
+      <rect x="13" y="13" width="58" height="36" rx="5" fill="#0F172A" stroke="#38BDF8" strokeWidth="2.2" />
+      {/* Screen inner glow */}
+      <rect x="16.5" y="16.5" width="51" height="29" rx="2.5" fill="#0B1B36" />
+      {/* Terminal window dots */}
+      <circle cx="21" cy="20.5" r="1.4" fill="#EF4444" />
+      <circle cx="25.5" cy="20.5" r="1.4" fill="#FBBF24" />
+      <circle cx="30" cy="20.5" r="1.4" fill="#10B981" />
+      {/* Code lines on laptop screen */}
+      <rect x="20" y="25.5" width="18" height="2.4" rx="1.2" fill="#38BDF8" />
+      <rect x="41" y="25.5" width="14" height="2.4" rx="1.2" fill="#FACC15" />
+      <rect x="20" y="31" width="11" height="2.4" rx="1.2" fill="#34D399" />
+      <rect x="34" y="31" width="22" height="2.4" rx="1.2" fill="#F472B6" />
+      <rect x="20" y="36.5" width="16" height="2.4" rx="1.2" fill="#BAE6FD" />
+      {/* Blinking terminal cursor */}
+      <rect x="39" y="35.8" width="3.2" height="4.2" rx="0.8" fill="#FBBF24" className="animate-cursor-blink" />
+      {/* Laptop Base */}
+      <path d="M7 50H77L73 56H11L7 50Z" fill="#334155" stroke="#64748B" strokeWidth="1.4" />
+      <rect x="34" y="51.5" width="16" height="2" rx="1" fill="#38BDF8" fillOpacity="0.8" />
+    </svg>
+  );
+}
+
+/** Hero decorative banner right above the main headline: Animated Python Santa + Coding Terminal */
+export function HeroCyberChristmasBadge() {
+  return (
+    <div className="mb-3 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3.5">
+      <CyberLaptopChristmasBadge className="h-11 w-14 sm:h-13 sm:w-16 shrink-0 drop-shadow-[0_0_12px_rgba(56,189,248,0.45)]" />
+
+      <div className="inline-flex items-center gap-2 rounded-full border border-sky-400/40 bg-slate-900/80 px-4 py-1.5 shadow-[0_0_24px_rgba(56,189,248,0.2)] backdrop-blur-md">
+        <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+        <code className="font-mono text-[11px] sm:text-xs font-bold text-sky-300">
+          python huph_noel.py
+        </code>
+        <span className="animate-cursor-blink inline-block h-3.5 w-1.5 rounded-xs bg-amber-300" />
+        <span className="hidden sm:inline text-xs text-slate-400">•</span>
+        <span className="hidden sm:inline text-xs font-bold text-amber-200">
+          3 Mốc Quà Bí Mật 🎁
+        </span>
+      </div>
+
+      <PythonSantaMascot className="h-12 w-12 sm:h-14 sm:w-14 shrink-0 drop-shadow-[0_0_14px_rgba(250,204,21,0.45)]" />
+    </div>
+  );
+}
+
 const SKY_STARS = [
   { top: "8%", left: "12%", size: 3, delay: "0s" },
   { top: "14%", left: "28%", size: 2, delay: "0.7s" },
