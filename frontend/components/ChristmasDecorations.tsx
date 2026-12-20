@@ -82,9 +82,9 @@ const BULB_COLORS = [
   { fill: "#34D399", glow: "rgba(52,211,153,0.75)" },
 ];
 
-/** Subtle glowing Christmas fairy lights garland along the top of pages */
+/** Realistic 3D frosted pine garland with twinkling golden fairy lights along the top edge */
 export function ChristmasFairyLights() {
-  const bulbs = Array.from({ length: 16 }, (_, i) => {
+  const bulbs = Array.from({ length: 12 }, (_, i) => {
     const color = BULB_COLORS[i % BULB_COLORS.length];
     return { id: i, color, delay: `${(i % 4) * 0.55}s` };
   });
@@ -92,28 +92,31 @@ export function ChristmasFairyLights() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none relative z-20 w-full overflow-hidden"
+      className="pointer-events-none relative z-20 -mb-6 sm:-mb-10 w-full overflow-hidden select-none"
     >
-      <div className="mx-auto flex max-w-6xl items-start justify-between px-3 sm:px-8">
-        {bulbs.map((b, idx) => (
-          <div
-            key={b.id}
-            className={`flex flex-col items-center ${
-              idx % 2 === 1 ? "mt-1.5" : "mt-0.5"
-            } ${idx >= 10 ? "hidden sm:flex" : "flex"}`}
-          >
-            <span className="h-2 w-[1.5px] bg-slate-500/70" />
-            <span className="h-1 w-2 rounded-t-sm bg-slate-400/80" />
+      <div className="relative mx-auto max-w-7xl">
+        <img
+          src="/images/pine-garland-top.webp"
+          alt=""
+          className="h-14 sm:h-24 md:h-28 w-full object-cover object-top opacity-95 drop-shadow-[0_6px_18px_rgba(0,0,0,0.65)]"
+          loading="eager"
+        />
+        {/* Gentle twinkling warm light sparkles layered over the pine garland */}
+        <div className="absolute inset-x-4 top-2 sm:top-4 flex items-center justify-between">
+          {bulbs.map((b, idx) => (
             <span
-              className="animate-twinkle h-2.5 w-2 rounded-full"
+              key={b.id}
+              className={`animate-twinkle h-2 w-2 rounded-full ${
+                idx >= 8 ? "hidden sm:inline-block" : "inline-block"
+              }`}
               style={{
                 backgroundColor: b.color.fill,
-                boxShadow: `0 0 10px 2px ${b.color.glow}`,
+                boxShadow: `0 0 12px 3px ${b.color.glow}`,
                 animationDelay: b.delay,
               }}
             />
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
     </div>
   );
@@ -141,49 +144,19 @@ export function CozyFireplaceSticker({
   );
 }
 
-/** Festive Data Science Christmas Tree sticker (Cây thông KHDL) */
+/** Realistic 3D Data Science Christmas Tree sticker (Cây thông KHDL) */
 export function DataPineTreeSticker({
-  className = "h-14 w-14",
+  className = "h-12 w-12",
 }: {
   className?: string;
 }) {
   return (
-    <svg
-      viewBox="0 0 80 80"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className={className}
-      role="img"
-      aria-label="Cây thông dữ liệu Giáng sinh"
-    >
-      {/* Top star */}
-      <path
-        d="M40 7L42.3 12.2L48 12.8L43.6 16.5L44.9 22L40 19L35.1 22L36.4 16.5L32 12.8L37.7 12.2L40 7Z"
-        fill="#FBBF24"
-      />
-      {/* Layered pine tree */}
-      <path d="M40 19L55 37H25L40 19Z" fill="#0EA5E9" fillOpacity="0.9" />
-      <path d="M40 30L61 52H19L40 30Z" fill="#0284C7" fillOpacity="0.92" />
-      <path d="M40 43L66 65H14L40 43Z" fill="#0369A1" />
-      {/* Data network edges */}
-      <path
-        d="M40 27L33 41L47 45L32 57L49 58"
-        stroke="#BAE6FD"
-        strokeWidth="1.4"
-        strokeLinecap="round"
-        strokeDasharray="2 2"
-      />
-      {/* Glowing data nodes */}
-      <circle cx="40" cy="27" r="2.8" fill="#FBBF24" />
-      <circle cx="33" cy="41" r="2.6" fill="#F87171" />
-      <circle cx="47" cy="45" r="2.8" fill="#34D399" />
-      <circle cx="32" cy="57" r="2.6" fill="#FBBF24" />
-      <circle cx="49" cy="58" r="2.8" fill="#38BDF8" />
-      {/* Mini bar-chart trunk */}
-      <rect x="33" y="65" width="4" height="8" rx="1.2" fill="#38BDF8" />
-      <rect x="38.5" y="63" width="4" height="10" rx="1.2" fill="#FBBF24" />
-      <rect x="44" y="66" width="4" height="7" rx="1.2" fill="#34D399" />
-    </svg>
+    <img
+      src="/images/christmas-tree-data.webp"
+      alt="Cây thông dữ liệu Giáng sinh"
+      className={`object-contain drop-shadow-[0_0_12px_rgba(56,189,248,0.45)] ${className}`}
+      loading="lazy"
+    />
   );
 }
 
@@ -529,6 +502,23 @@ export function ChristmasBackgroundScene({
           subtle ? "opacity-55" : "opacity-100"
         }`}
       >
+      {/* 0. Full-Screen Cinematic Winter Wonderland Aurora & Snowy Village Panorama */}
+      <img
+        src="/images/winter-wonderland-bg.webp"
+        alt=""
+        className="absolute inset-0 h-full w-full object-cover object-bottom"
+        loading="eager"
+      />
+      {/* Soft midnight readability scrim so glass cards & serif text pop clearly */}
+      <div
+        className="absolute inset-0"
+        style={{
+          background: subtle
+            ? "linear-gradient(180deg, rgba(6,13,28,0.68) 0%, rgba(7,16,34,0.62) 55%, rgba(6,13,28,0.75) 100%)"
+            : "linear-gradient(180deg, rgba(6,13,28,0.44) 0%, rgba(7,16,34,0.34) 52%, rgba(6,13,28,0.52) 100%)",
+        }}
+      />
+
       {/* 1. Soft Aurora Borealis Ribbons */}
       <div
         className="animate-aurora absolute -left-24 -top-24 h-[420px] w-[62vw] rounded-full blur-[95px]"
@@ -614,38 +604,20 @@ export function ChristmasBackgroundScene({
         </div>
       </div>
 
-      {/* 7. Snow-Dusted Pine Trees & Gifts Silhouette (Bottom-Right) */}
-      <div className="absolute bottom-0 right-2 sm:right-8 hidden sm:block opacity-35">
-        <svg
-          viewBox="0 0 180 160"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          className="h-44 w-48"
-        >
-          {/* Back smaller pine */}
-          <path d="M46 54L74 104H18L46 54Z" fill="#0F766E" />
-          <path d="M46 84L80 144H12L46 84Z" fill="#115E59" />
-          <rect x="41" y="144" width="10" height="16" fill="#78350F" />
-          {/* Main glowing Christmas pine */}
-          <path
-            d="M118 14L121 21L129 22L123 27L125 34L118 30L111 34L113 27L107 22L115 21L118 14Z"
-            fill="#FBBF24"
+      {/* 7. Realistic 3D Snow-Dusted Data Christmas Tree & Gifts (Bottom-Right) */}
+      <div className="absolute bottom-0 right-1 sm:right-5 hidden sm:block opacity-75">
+        <div className="relative h-60 w-48 lg:h-72 lg:w-56">
+          <img
+            src="/images/christmas-tree-data.webp"
+            alt=""
+            className="h-full w-full object-contain object-bottom drop-shadow-[0_0_26px_rgba(56,189,248,0.32)]"
+            loading="eager"
           />
-          <path d="M118 32L148 76H88L118 32Z" fill="#047857" />
-          <path d="M118 58L158 108H78L118 58Z" fill="#065F46" />
-          <path d="M118 86L168 142H68L118 86Z" fill="#064E3B" />
-          <rect x="111" y="142" width="14" height="18" fill="#78350F" />
-          {/* Twinkling ornaments on background tree */}
-          <circle cx="110" cy="66" r="3" fill="#FBBF24" className="animate-twinkle" />
-          <circle cx="128" cy="84" r="3" fill="#F87171" className="animate-twinkle" style={{ animationDelay: "0.7s" }} />
-          <circle cx="102" cy="108" r="3.2" fill="#38BDF8" className="animate-twinkle" style={{ animationDelay: "1.3s" }} />
-          <circle cx="136" cy="122" r="3" fill="#FBBF24" className="animate-twinkle" style={{ animationDelay: "0.4s" }} />
-          {/* Gift boxes under tree */}
-          <rect x="78" y="140" width="22" height="20" rx="2" fill="#DC2626" />
-          <rect x="87" y="140" width="4" height="20" fill="#FDE047" />
-          <rect x="134" y="143" width="20" height="17" rx="2" fill="#0284C7" />
-          <rect x="142" y="143" width="4" height="17" fill="#F8FAFC" />
-        </svg>
+          {/* Twinkling star topper halo */}
+          <span
+            className="animate-twinkle pointer-events-none absolute left-1/2 top-[6%] h-6 w-6 -translate-x-1/2 rounded-full bg-amber-300/45 blur-md"
+          />
+        </div>
       </div>
       </div>
 

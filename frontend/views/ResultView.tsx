@@ -294,7 +294,7 @@ export default function ResultPage() {
   const isVip = submission.score === 10;
 
   return (
-    <div className="relative min-h-screen bg-gradient-to-b from-[#0F172A] via-[#0B1B36] to-[#090F1E] pb-16">
+    <div className="relative min-h-screen bg-[#060D1C] pb-16">
       <ChristmasBackgroundScene />
       <SnowfallCanvas
         mode={submission.score >= 9 ? "gold" : "cyber"}

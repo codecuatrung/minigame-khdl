@@ -107,7 +107,7 @@ export default function LiveTvView() {
   const maxMajorPlays = Math.max(1, ...sortedMajors.map((m) => m.playCount || 0));
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-gradient-to-br from-[#0B1224] via-[#0F1E3A] to-[#090F1E] text-white">
+    <div className="relative min-h-screen overflow-hidden bg-[#060D1C] text-white">
       <ChristmasBackgroundScene />
       <SnowfallCanvas mode="cyber" density={55} />
 

@@ -196,7 +196,7 @@ export default function HomePage() {
   };
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-gradient-to-b from-[#0F172A] via-[#0B1B36] to-[#090F1E]">
+    <div className="relative min-h-screen overflow-hidden bg-[#060D1C]">
       <ChristmasBackgroundScene />
       <SnowfallCanvas mode="cyber" density={75} />
 
@@ -549,7 +549,7 @@ export default function HomePage() {
             <button
               type="submit"
               disabled={checking}
-              className="cta-shimmer group relative inline-flex w-full sm:w-auto min-w-[290px] items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-r from-[#DC2626] via-red-600 to-rose-600 px-8 py-4 text-base sm:text-lg font-extrabold text-white shadow-[0_0_32px_rgba(220,38,38,0.45)] transition hover:brightness-110 active:scale-[0.99] disabled:opacity-60 cursor-pointer"
+              className="cta-shimmer festive-cta group relative inline-flex w-full sm:w-auto min-w-[300px] items-center justify-center gap-2.5 rounded-2xl px-8 py-4 text-base sm:text-lg font-extrabold text-white transition hover:brightness-110 active:scale-[0.99] disabled:opacity-60 cursor-pointer"
             >
               <span>
                 {checking
