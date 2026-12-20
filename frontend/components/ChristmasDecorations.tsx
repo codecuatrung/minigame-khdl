@@ -349,12 +349,13 @@ export function ChristmasBackgroundScene({
   subtle?: boolean;
 }) {
   return (
-    <div
-      aria-hidden="true"
-      className={`pointer-events-none fixed inset-0 z-0 overflow-hidden select-none ${
-        subtle ? "opacity-65" : "opacity-100"
-      }`}
-    >
+    <>
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none fixed inset-0 z-0 overflow-hidden select-none ${
+          subtle ? "opacity-55" : "opacity-100"
+        }`}
+      >
       {/* 1. Soft Aurora Borealis Ribbons */}
       <div
         className="animate-aurora absolute -left-24 -top-24 h-[420px] w-[62vw] rounded-full blur-[95px]"
@@ -398,124 +399,17 @@ export function ChristmasBackgroundScene({
         }}
       />
 
-      {/* 4. Animated Santa Claus Sleigh Soaring Across Entire Background */}
-      <div className="animate-sleigh absolute left-0 top-0">
-        <div className="relative flex items-center">
-          {/* Sparkling gift particles trailing behind sleigh */}
-          <span
-            className="animate-gift-drop absolute left-8 top-12 h-3 w-3 rounded-sm bg-amber-300 shadow-[0_0_10px_#FBBF24]"
-            style={{ animationDelay: "0s" }}
-          />
-          <span
-            className="animate-gift-drop absolute left-16 top-10 h-2.5 w-2.5 rounded-sm bg-rose-400 shadow-[0_0_10px_#FB7185]"
-            style={{ animationDelay: "0.8s" }}
-          />
-          <span
-            className="animate-gift-drop absolute left-3 top-13 h-2.5 w-2.5 rounded-sm bg-emerald-300 shadow-[0_0_10px_#34D399]"
-            style={{ animationDelay: "1.6s" }}
-          />
-
-          <svg
-            viewBox="0 0 260 76"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            className="h-16 w-52 sm:h-20 sm:w-68 drop-shadow-[0_0_18px_rgba(251,191,36,0.45)]"
-          >
-            {/* Golden stardust swoosh behind sleigh */}
-            <path
-              d="M4 50C26 52 44 46 66 44"
-              stroke="url(#sleighTrail)"
-              strokeWidth="2.2"
-              strokeLinecap="round"
-              strokeDasharray="4 4"
-            />
-            <defs>
-              <linearGradient id="sleighTrail" x1="4" y1="50" x2="66" y2="44" gradientUnits="userSpaceOnUse">
-                <stop stopColor="#FBBF24" stopOpacity="0" />
-                <stop offset="1" stopColor="#FDE68A" stopOpacity="0.9" />
-              </linearGradient>
-            </defs>
-
-            {/* Gift sack & colorful presents inside sleigh */}
-            <rect x="64" y="26" width="11" height="11" rx="2" fill="#10B981" />
-            <rect x="68.5" y="26" width="2" height="11" fill="#FDE047" />
-            <rect x="73" y="22" width="12" height="14" rx="2" fill="#38BDF8" />
-            <rect x="78" y="22" width="2" height="14" fill="#F8FAFC" />
-            <circle cx="82" cy="34" r="9" fill="#B45309" />
-
-            {/* Santa Claus */}
-            <circle cx="96" cy="24" r="6" fill="#FDE68A" />
-            {/* Santa beard */}
-            <path d="M92 26C93 32 100 32 101 26H92Z" fill="#F8FAFC" />
-            {/* Santa hat */}
-            <path d="M90 21C92 14 100 13 103 19L90 21Z" fill="#DC2626" />
-            <rect x="89" y="19.5" width="14" height="3" rx="1.5" fill="#F8FAFC" />
-            <circle cx="90" cy="15" r="2.2" fill="#F8FAFC" />
-            {/* Santa body & waving arm */}
-            <path d="M88 30H104V43H88V30Z" fill="#DC2626" />
-            <path d="M101 32L110 24" stroke="#DC2626" strokeWidth="4" strokeLinecap="round" />
-            <circle cx="111" cy="23" r="2.3" fill="#F8FAFC" />
-
-            {/* Ornate Red & Gold Sleigh */}
-            <path
-              d="M58 34C61 44 68 50 82 50H108C115 50 120 45 122 39H106C103 42 98 43 92 43H74C68 43 63 39 61 34H58Z"
-              fill="#DC2626"
-            />
-            <path
-              d="M57 55H118C124 55 128 50 127 45"
-              stroke="#FBBF24"
-              strokeWidth="3"
-              strokeLinecap="round"
-            />
-            <path d="M72 50V55M104 50V55" stroke="#FBBF24" strokeWidth="2.5" strokeLinecap="round" />
-
-            {/* Harness reins connecting sleigh to reindeer */}
-            <path
-              d="M114 38C134 39 156 36 184 34L226 30"
-              stroke="#FDE68A"
-              strokeWidth="1.4"
-              strokeOpacity="0.85"
-            />
-
-            {/* Reindeer 1 (back) */}
-            <g transform="translate(158, 22)">
-              <ellipse cx="18" cy="18" rx="11" ry="6" fill="#92400E" />
-              <path d="M25 14L31 6L35 9L29 18Z" fill="#92400E" />
-              <circle cx="34" cy="7" r="3.5" fill="#B45309" />
-              {/* Antlers */}
-              <path d="M32 4L30 0M32 2L35 0" stroke="#FDE68A" strokeWidth="1.3" strokeLinecap="round" />
-              {/* Galloping legs */}
-              <path d="M11 22L5 31M16 23L14 32M22 23L27 31M26 21L33 27" stroke="#78350F" strokeWidth="2.2" strokeLinecap="round" />
-            </g>
-
-            {/* Reindeer 2 (Rudolph lead with glowing red nose!) */}
-            <g transform="translate(206, 16)">
-              <ellipse cx="18" cy="18" rx="11.5" ry="6.2" fill="#B45309" />
-              <path d="M25 14L32 6L36 9L29 18Z" fill="#B45309" />
-              <circle cx="35" cy="7" r="3.8" fill="#D97706" />
-              {/* Glowing Red Nose */}
-              <circle cx="39.5" cy="7.5" r="2.3" fill="#EF4444" />
-              <circle cx="39.5" cy="7.5" r="5" fill="#EF4444" fillOpacity="0.35" />
-              {/* Antlers */}
-              <path d="M33 4L31 -1M33 2L37 -1" stroke="#FDE68A" strokeWidth="1.4" strokeLinecap="round" />
-              {/* Galloping legs */}
-              <path d="M11 22L4 31M16 23L14 32M22 23L28 31M26 21L34 26" stroke="#92400E" strokeWidth="2.3" strokeLinecap="round" />
-            </g>
-          </svg>
-        </div>
-      </div>
-
       {/* 5. Warm Hearth Radial Glow (Bottom-Left) */}
       <div
         className="absolute -bottom-24 -left-24 h-80 w-80 sm:h-[420px] sm:w-[420px] rounded-full blur-[90px]"
         style={{
           background:
-            "radial-gradient(circle, rgba(249,115,22,0.28) 0%, rgba(251,191,36,0.12) 45%, transparent 72%)",
+            "radial-gradient(circle, rgba(249,115,22,0.34) 0%, rgba(251,191,36,0.16) 45%, transparent 72%)",
         }}
       />
 
       {/* 6. Cozy Background Fireplace with 3 Hanging Stockings (Bottom-Left) */}
-      <div className="absolute bottom-0 left-2 sm:left-6 opacity-35 sm:opacity-45">
+      <div className="absolute bottom-0 left-2 sm:left-6 opacity-55 sm:opacity-75">
         <svg
           viewBox="0 0 220 180"
           fill="none"
@@ -679,6 +573,113 @@ export function ChristmasBackgroundScene({
           <rect x="142" y="143" width="4" height="17" fill="#F8FAFC" />
         </svg>
       </div>
-    </div>
+      </div>
+
+      {/* Dedicated foreground-ambient flying Santa Sleigh layer (always visibly soaring across screen, never blocks clicks) */}
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none fixed inset-0 z-[15] overflow-hidden select-none ${
+          subtle ? "opacity-45" : "opacity-90"
+        }`}
+      >
+        <div className="animate-sleigh absolute left-0 top-0">
+          <div className="relative flex items-center">
+            {/* Sparkling gift particles trailing behind sleigh */}
+            <span
+              className="animate-gift-drop absolute left-8 top-12 h-3 w-3 rounded-sm bg-amber-300 shadow-[0_0_12px_#FBBF24]"
+              style={{ animationDelay: "0s" }}
+            />
+            <span
+              className="animate-gift-drop absolute left-16 top-10 h-2.5 w-2.5 rounded-sm bg-rose-400 shadow-[0_0_12px_#FB7185]"
+              style={{ animationDelay: "0.7s" }}
+            />
+            <span
+              className="animate-gift-drop absolute left-3 top-13 h-2.5 w-2.5 rounded-sm bg-emerald-300 shadow-[0_0_12px_#34D399]"
+              style={{ animationDelay: "1.4s" }}
+            />
+
+            <svg
+              viewBox="0 0 260 76"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              className="h-16 w-52 sm:h-20 sm:w-68 drop-shadow-[0_0_20px_rgba(251,191,36,0.55)]"
+            >
+              {/* Golden stardust swoosh behind sleigh */}
+              <path
+                d="M4 50C26 52 44 46 66 44"
+                stroke="url(#sleighTrailFg)"
+                strokeWidth="2.4"
+                strokeLinecap="round"
+                strokeDasharray="4 4"
+              />
+              <defs>
+                <linearGradient id="sleighTrailFg" x1="4" y1="50" x2="66" y2="44" gradientUnits="userSpaceOnUse">
+                  <stop stopColor="#FBBF24" stopOpacity="0" />
+                  <stop offset="1" stopColor="#FDE68A" stopOpacity="0.95" />
+                </linearGradient>
+              </defs>
+
+              {/* Gift sack & colorful presents inside sleigh */}
+              <rect x="64" y="26" width="11" height="11" rx="2" fill="#10B981" />
+              <rect x="68.5" y="26" width="2" height="11" fill="#FDE047" />
+              <rect x="73" y="22" width="12" height="14" rx="2" fill="#38BDF8" />
+              <rect x="78" y="22" width="2" height="14" fill="#F8FAFC" />
+              <circle cx="82" cy="34" r="9" fill="#B45309" />
+
+              {/* Santa Claus */}
+              <circle cx="96" cy="24" r="6" fill="#FDE68A" />
+              <path d="M92 26C93 32 100 32 101 26H92Z" fill="#F8FAFC" />
+              <path d="M90 21C92 14 100 13 103 19L90 21Z" fill="#DC2626" />
+              <rect x="89" y="19.5" width="14" height="3" rx="1.5" fill="#F8FAFC" />
+              <circle cx="90" cy="15" r="2.2" fill="#F8FAFC" />
+              <path d="M88 30H104V43H88V30Z" fill="#DC2626" />
+              <path d="M101 32L110 24" stroke="#DC2626" strokeWidth="4" strokeLinecap="round" />
+              <circle cx="111" cy="23" r="2.3" fill="#F8FAFC" />
+
+              {/* Ornate Red & Gold Sleigh */}
+              <path
+                d="M58 34C61 44 68 50 82 50H108C115 50 120 45 122 39H106C103 42 98 43 92 43H74C68 43 63 39 61 34H58Z"
+                fill="#DC2626"
+              />
+              <path
+                d="M57 55H118C124 55 128 50 127 45"
+                stroke="#FBBF24"
+                strokeWidth="3"
+                strokeLinecap="round"
+              />
+              <path d="M72 50V55M104 50V55" stroke="#FBBF24" strokeWidth="2.5" strokeLinecap="round" />
+
+              {/* Harness reins connecting sleigh to reindeer */}
+              <path
+                d="M114 38C134 39 156 36 184 34L226 30"
+                stroke="#FDE68A"
+                strokeWidth="1.5"
+                strokeOpacity="0.9"
+              />
+
+              {/* Reindeer 1 (back) */}
+              <g transform="translate(158, 22)">
+                <ellipse cx="18" cy="18" rx="11" ry="6" fill="#92400E" />
+                <path d="M25 14L31 6L35 9L29 18Z" fill="#92400E" />
+                <circle cx="34" cy="7" r="3.5" fill="#B45309" />
+                <path d="M32 4L30 0M32 2L35 0" stroke="#FDE68A" strokeWidth="1.3" strokeLinecap="round" />
+                <path d="M11 22L5 31M16 23L14 32M22 23L27 31M26 21L33 27" stroke="#78350F" strokeWidth="2.2" strokeLinecap="round" />
+              </g>
+
+              {/* Reindeer 2 (Rudolph lead with glowing red nose!) */}
+              <g transform="translate(206, 16)">
+                <ellipse cx="18" cy="18" rx="11.5" ry="6.2" fill="#B45309" />
+                <path d="M25 14L32 6L36 9L29 18Z" fill="#B45309" />
+                <circle cx="35" cy="7" r="3.8" fill="#D97706" />
+                <circle cx="39.5" cy="7.5" r="2.5" fill="#EF4444" />
+                <circle cx="39.5" cy="7.5" r="5.5" fill="#EF4444" fillOpacity="0.4" />
+                <path d="M33 4L31 -1M33 2L37 -1" stroke="#FDE68A" strokeWidth="1.4" strokeLinecap="round" />
+                <path d="M11 22L4 31M16 23L14 32M22 23L28 31M26 21L34 26" stroke="#92400E" strokeWidth="2.3" strokeLinecap="round" />
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </>
   );
 }
