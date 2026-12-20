@@ -285,7 +285,7 @@ export default function HomePage() {
           </h1>
           <div className="relative mx-auto my-1 max-w-[740px]">
             <img
-              src="/images/hero-title-python.webp"
+              src="/images/hero-title-python.webp?v=emerald"
               alt="Vui Giáng Sinh – Rinh Quà Xinh Cùng 6 Ngành Học HUPH"
               className="animate-float-slow mx-auto h-auto w-full object-contain drop-shadow-[0_12px_32px_rgba(251,191,36,0.28)]"
               loading="eager"

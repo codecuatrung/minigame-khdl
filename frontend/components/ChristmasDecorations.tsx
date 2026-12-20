@@ -333,8 +333,8 @@ export function PythonSantaMascot({
       role="img"
       aria-label="Rắn Python đội mũ Ông già Noel"
     >
-      {/* Soft cyan-gold aura */}
-      <circle cx="40" cy="46" r="26" fill="#38BDF8" fillOpacity="0.14" />
+      {/* Soft HUPH emerald-gold aura */}
+      <circle cx="40" cy="46" r="26" fill="#10B981" fillOpacity="0.16" />
 
       {/* Lower yellow coiled Python tail */}
       <path
@@ -353,16 +353,16 @@ export function PythonSantaMascot({
         strokeOpacity="0.7"
       />
 
-      {/* Upper blue coiled Python body + cute head */}
+      {/* Upper HUPH emerald green coiled Python body + cute head */}
       <path
         d="M26 51C22 44 26 35 37 34C48 33 55 39 51 46"
-        stroke="#0284C7"
+        stroke="#059669"
         strokeWidth="11"
         strokeLinecap="round"
       />
       {/* Head */}
-      <ellipse cx="40" cy="36" rx="14.5" ry="11.5" fill="#0EA5E9" />
-      <ellipse cx="38" cy="34" rx="10" ry="7" fill="#38BDF8" fillOpacity="0.55" />
+      <ellipse cx="40" cy="36" rx="14.5" ry="11.5" fill="#10B981" />
+      <ellipse cx="38" cy="34" rx="10" ry="7" fill="#34D399" fillOpacity="0.55" />
 
       {/* Blinking cute eyes */}
       <g className="animate-eye-blink" style={{ transformOrigin: "40px 35px" }}>
