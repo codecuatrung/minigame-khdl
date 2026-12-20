@@ -23,12 +23,14 @@ import {
 } from "../backend/application/authService.ts";
 import {
   QUIZ_ROUND_SIZE,
+  createSignedReceipt,
   gradeQuizAnswers,
   findSubmissionByCode,
   getLeaderboard,
   getQuestionsByMajor,
   getRewards,
   getShuffledQuizQuestions,
+  restoreSubmissionFromReceipt,
   submitQuiz,
   updateQuestion,
 } from "../backend/application/quizService.ts";
@@ -417,4 +419,44 @@ test("Upgrading an existing database refreshes final questions and preserves BTC
   assert.equal(after.find((q) => q.id === edited.id)?.question, "BTC đã sửa");
   assert.deepEqual(getRewards(), inventory);
   assert.equal(getDatabaseHealth().counts.submissions, count);
+});
+
+test("Signed receipt recovers a missing submission after cold start and rejects tampering", () => {
+  const health = getDatabaseHealth();
+  assert.equal(health.persistenceMode, "persistent-disk");
+
+  const qs = getQuestionsByMajor("public-health");
+  const { submission } = submitQuiz({
+    playerName: "Phạm Thị Tuyết",
+    studentId: "23015566",
+    majorSlug: "public-health",
+    answers: qs.slice(0, 10).map((q) => ({ questionId: q.id, selectedIndex: q.correctIndex })),
+    durationSeconds: 31,
+  });
+
+  const receipt = createSignedReceipt(submission);
+  assert.ok(receipt.includes("."));
+
+  // Simulate serverless cold start wiping this submission from /tmp SQLite
+  const db = getDatabase();
+  db.prepare("DELETE FROM submissions WHERE code = ?").run(submission.code);
+  assert.equal(findSubmissionByCode(submission.code), null);
+
+  // Tampered receipt is strictly rejected
+  const [body, sig] = receipt.split(".");
+  const tamperedPayload = JSON.parse(Buffer.from(body, "base64url").toString("utf8"));
+  tamperedPayload.sc = 10;
+  tamperedPayload.n = "Hacker";
+  const forgedBody = Buffer.from(JSON.stringify(tamperedPayload)).toString("base64url");
+  assert.equal(restoreSubmissionFromReceipt(submission.code, `${forgedBody}.${sig}`), null);
+  assert.equal(restoreSubmissionFromReceipt("HUPH-WRONG-999", receipt), null);
+
+  // Authentic signed receipt restores the exact submission cleanly
+  const restored = restoreSubmissionFromReceipt(submission.code, receipt);
+  assert.ok(restored);
+  assert.equal(restored.code, submission.code);
+  assert.equal(restored.player_name, "Phạm Thị Tuyết");
+  assert.equal(restored.score, 10);
+  assert.equal(restored.highest_reward_id, "R3");
+  assert.ok(findSubmissionByCode(submission.code));
 });

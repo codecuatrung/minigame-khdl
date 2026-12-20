@@ -1,6 +1,79 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
+
+const FX_STORAGE_KEY = "huph_christmas_fx";
+const FX_EVENT = "huph-fx-change";
+
+/** Shared toggle state for festive background animations (Santa flyby + embers) */
+export function useChristmasFx(): [boolean, () => void] {
+  const [enabled, setEnabled] = useState(true);
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem(FX_STORAGE_KEY);
+      if (saved === "0") setEnabled(false);
+    } catch {
+      // ignore
+    }
+    const onSync = () => {
+      try {
+        setEnabled(localStorage.getItem(FX_STORAGE_KEY) !== "0");
+      } catch {
+        // ignore
+      }
+    };
+    window.addEventListener(FX_EVENT, onSync);
+    window.addEventListener("storage", onSync);
+    return () => {
+      window.removeEventListener(FX_EVENT, onSync);
+      window.removeEventListener("storage", onSync);
+    };
+  }, []);
+
+  const toggle = () => {
+    setEnabled((prev) => {
+      const next = !prev;
+      try {
+        localStorage.setItem(FX_STORAGE_KEY, next ? "1" : "0");
+      } catch {
+        // ignore
+      }
+      window.dispatchEvent(new Event(FX_EVENT));
+      return next;
+    });
+  };
+
+  return [enabled, toggle];
+}
+
+/** Compact pill button allowing players to toggle Santa & heavy background motion */
+export function ChristmasFxToggle({ compact = false }: { compact?: boolean }) {
+  const [enabled, toggle] = useChristmasFx();
+  return (
+    <button
+      type="button"
+      onClick={toggle}
+      title={
+        enabled
+          ? "Đang bật hiệu ứng ông già Noel bay — nhấn để chuyển chế độ nhẹ"
+          : "Đang ở chế độ nhẹ — nhấn để bật lại hiệu ứng ông già Noel bay"
+      }
+      className={`inline-flex items-center gap-1.5 rounded-xl border px-2.5 py-1.5 text-xs font-semibold transition cursor-pointer ${
+        enabled
+          ? "border-amber-400/40 bg-amber-500/15 text-amber-200 hover:bg-amber-500/25"
+          : "border-slate-700 bg-slate-900/80 text-slate-400 hover:border-slate-500 hover:text-slate-200"
+      }`}
+    >
+      <span>{enabled ? "🛷" : "🌙"}</span>
+      {!compact && (
+        <span className="hidden sm:inline">
+          {enabled ? "Hiệu ứng" : "Chế độ nhẹ"}
+        </span>
+      )}
+    </button>
+  );
+}
 
 const BULB_COLORS = [
   { fill: "#FBBF24", glow: "rgba(251,191,36,0.75)" },
@@ -287,6 +360,7 @@ export function ChristmasBackgroundScene({
 }: {
   subtle?: boolean;
 }) {
+  const [fxEnabled] = useChristmasFx();
   return (
     <>
       <div
@@ -416,6 +490,7 @@ export function ChristmasBackgroundScene({
       </div>
 
       {/* Dedicated realistic flying Santa Sleigh layer (always visibly soaring across screen, never blocks clicks) */}
+      {fxEnabled && (
       <div
         aria-hidden="true"
         className={`pointer-events-none fixed inset-0 z-[15] overflow-hidden select-none ${
@@ -447,6 +522,7 @@ export function ChristmasBackgroundScene({
           </div>
         </div>
       </div>
+      )}
     </>
   );
 }

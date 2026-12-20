@@ -22,6 +22,7 @@ import {
 import {
   ChristmasBackgroundScene,
   ChristmasFairyLights,
+  ChristmasFxToggle,
   CozyHolidayStrip,
   MajorChristmasSticker,
 } from "@frontend/components/ChristmasDecorations";
@@ -213,6 +214,7 @@ export default function HomePage() {
               <Sparkles className="h-3.5 w-3.5" />
               {totalPlays} lượt đã tham gia
             </span>
+            <ChristmasFxToggle />
             <Link
               href="/admin"
               className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800/80 px-3 py-1.5 text-xs font-semibold text-slate-200 transition hover:border-sky-400/60 hover:text-white"

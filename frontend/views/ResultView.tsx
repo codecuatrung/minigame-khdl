@@ -69,7 +69,17 @@ export default function ResultPage() {
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
-    fetch(`/api/results/${encodeURIComponent(code)}`, { cache: "no-store" })
+    let receiptParam = "";
+    try {
+      const savedReceipt = localStorage.getItem(`huph_receipt_${code}`);
+      if (savedReceipt) {
+        receiptParam = `?receipt=${encodeURIComponent(savedReceipt)}`;
+      }
+    } catch {
+      // ignore
+    }
+
+    fetch(`/api/results/${encodeURIComponent(code)}${receiptParam}`, { cache: "no-store" })
       .then(async (res) => {
         if (!res.ok) {
           const errData = await res.json().catch(() => ({}));
@@ -336,7 +346,7 @@ export default function ResultPage() {
           <div className="my-6 flex justify-center">
             <div
               className={`flex h-36 w-36 flex-col items-center justify-center rounded-full border-4 bg-slate-950/80 shadow-2xl ${
-                submission.score >= 8
+                submission.score >= 9
                   ? "border-amber-400 shadow-amber-500/30"
                   : highestReward
                   ? "border-emerald-400 shadow-emerald-500/25"

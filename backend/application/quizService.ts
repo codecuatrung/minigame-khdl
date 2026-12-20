@@ -4,6 +4,7 @@
 import crypto from "node:crypto";
 import { MAJORS, getMajorBySlug } from "../../database/seeds/majors";
 import { getDatabase, writeAuditLog } from "../../database/sqlite";
+import { APP_CONFIG } from "../infrastructure/config";
 import { AppError } from "../infrastructure/http";
 import type { AuthUser } from "./authService";
 import { QUIZ_ROUND_SIZE, QUIZ_STAGES, type Difficulty } from "../../database/seeds/quiz";
@@ -488,6 +489,113 @@ export function findSubmissionByCode(code: string): SubmissionDTO | null {
     .prepare("SELECT * FROM submissions WHERE UPPER(code) = UPPER(?)")
     .get(code.trim()) as Record<string, unknown> | undefined;
   return row ? mapSubmissionRow(row) : null;
+}
+
+/**
+ * Create an HMAC-SHA256 signed stateless receipt for a submission so a player's
+ * result page can recover seamlessly if a serverless cold-start wipes /tmp SQLite.
+ */
+export function createSignedReceipt(sub: SubmissionDTO): string {
+  const payload = {
+    c: sub.code,
+    n: sub.player_name,
+    s: sub.student_id,
+    m: sub.major_slug,
+    sc: sub.score,
+    tq: sub.total_questions,
+    hr: sub.highest_reward_id,
+    ur: sub.unlocked_rewards,
+    d: sub.duration_seconds,
+    ca: sub.created_at,
+  };
+  const body = Buffer.from(JSON.stringify(payload), "utf8").toString("base64url");
+  const sig = crypto
+    .createHmac("sha256", APP_CONFIG.authSecret)
+    .update(body)
+    .digest("base64url");
+  return `${body}.${sig}`;
+}
+
+/**
+ * Verify a signed receipt and restore the submission into SQLite if missing on this instance.
+ * Returns null if the signature is invalid, tampered, or mismatched with expectedCode.
+ */
+export function restoreSubmissionFromReceipt(
+  expectedCode: string,
+  receiptToken: string
+): SubmissionDTO | null {
+  if (!receiptToken || !receiptToken.includes(".")) return null;
+  const parts = receiptToken.split(".");
+  if (parts.length !== 2) return null;
+  const [body, sig] = parts;
+  if (!body || !sig) return null;
+
+  const expectedSig = crypto
+    .createHmac("sha256", APP_CONFIG.authSecret)
+    .update(body)
+    .digest("base64url");
+  const sigBuf = Buffer.from(sig);
+  const expBuf = Buffer.from(expectedSig);
+  if (sigBuf.length !== expBuf.length || !crypto.timingSafeEqual(sigBuf, expBuf)) {
+    return null;
+  }
+
+  let parsed: {
+    c?: string;
+    n?: string;
+    s?: string;
+    m?: string;
+    sc?: number;
+    tq?: number;
+    hr?: string | null;
+    ur?: string[];
+    d?: number;
+    ca?: string;
+  };
+  try {
+    parsed = JSON.parse(Buffer.from(body, "base64url").toString("utf8"));
+  } catch {
+    return null;
+  }
+
+  if (
+    !parsed.c ||
+    parsed.c.toUpperCase() !== expectedCode.trim().toUpperCase() ||
+    !parsed.n ||
+    !parsed.s ||
+    !parsed.m ||
+    typeof parsed.sc !== "number"
+  ) {
+    return null;
+  }
+
+  const existing = findSubmissionByCode(parsed.c);
+  if (existing) return existing;
+
+  const db = getDatabase();
+  const normId = normalizeStudentId(parsed.s);
+  const unlocked = Array.isArray(parsed.ur) ? parsed.ur : [];
+  db.prepare(
+    `INSERT OR IGNORE INTO submissions (
+      code, player_name, student_id, student_id_norm, major_slug,
+      score, total_questions, highest_reward_id, unlocked_rewards_json,
+      answers_json, duration_seconds, created_at
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, '[]', ?, ?)`
+  ).run(
+    parsed.c,
+    parsed.n,
+    parsed.s,
+    normId,
+    parsed.m,
+    Math.max(0, Math.min(20, Math.floor(parsed.sc))),
+    Math.max(1, Math.min(20, Math.floor(parsed.tq || QUIZ_ROUND_SIZE))),
+    parsed.hr ?? null,
+    JSON.stringify(unlocked),
+    Math.max(0, Math.min(3600, Math.floor(parsed.d || 0))),
+    parsed.ca || new Date().toISOString()
+  );
+
+  return findSubmissionByCode(parsed.c);
 }
 
 export function findSubmissionByStudentId(studentId: string): SubmissionDTO | null {

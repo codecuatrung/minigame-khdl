@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { submitQuiz } from "@backend/application/quizService";
+import { createSignedReceipt, submitQuiz } from "@backend/application/quizService";
 import {
   publicSubmitLimiter,
   withApiHandler,
@@ -19,6 +19,7 @@ export const POST = withApiHandler(
     return NextResponse.json(
       {
         code: result.submission.code,
+        receipt: createSignedReceipt(result.submission),
         submission: result.submission,
         alreadyPlayed: result.alreadyPlayed,
         rewardStockWarning: result.rewardStockWarning,

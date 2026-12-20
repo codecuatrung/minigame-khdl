@@ -20,6 +20,7 @@ import GiftModal from "@frontend/components/GiftModal";
 import {
   ChristmasBackgroundScene,
   ChristmasFairyLights,
+  ChristmasFxToggle,
   MajorChristmasSticker,
 } from "@frontend/components/ChristmasDecorations";
 import { getMajorBySlug, type MajorConfig } from "@database/seeds/majors";
@@ -414,6 +415,7 @@ export default function PlayQuizPage() {
       let lastErr: Error | null = null;
       let data: {
         code?: string;
+        receipt?: string;
         submission?: {
           code: string;
           player_name: string;
@@ -462,6 +464,14 @@ export default function PlayQuizPage() {
         throw lastErr || new Error("Không nhận được Mã QR kết quả.");
       }
 
+      // Save signed receipt for Vercel serverless cold-start resilience
+      if (data.receipt && typeof data.receipt === "string") {
+        try {
+          localStorage.setItem(`huph_receipt_${data.code}`, data.receipt);
+        } catch {
+          // ignore
+        }
+      }
       // Save completed play to persistent device history & clear active mid-quiz snapshot
       if (data.submission) {
         savePlayHistoryItem({
@@ -629,6 +639,8 @@ export default function PlayQuizPage() {
                 <span>{timeLeft}s</span>
               </div>
             )}
+
+            <ChristmasFxToggle compact />
 
             <button
               type="button"

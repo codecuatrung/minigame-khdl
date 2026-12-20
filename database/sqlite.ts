@@ -521,9 +521,18 @@ export function getDatabaseHealth() {
     db.prepare("SELECT COUNT(*) as c FROM users").get() as { c: number }
   ).c;
 
+  const targetPath = APP_CONFIG.databasePath;
+  const persistenceMode =
+    targetPath === ":memory:"
+      ? "memory"
+      : process.env.VERCEL === "1" && targetPath.startsWith("/tmp")
+      ? "ephemeral-tmp"
+      : "persistent-disk";
+
   return {
     status: "ok",
     engine: "sqlite3 (node:sqlite WAL)",
+    persistenceMode,
     schemaVersion: Number(migrationRow.version || 0),
     migrationsApplied: Number(migrationRow.count || 0),
     counts: {

@@ -14,6 +14,12 @@ import {
 } from "lucide-react";
 import SnowfallCanvas from "@frontend/components/SnowfallCanvas";
 import { HuphChristmasLogo } from "@frontend/components/HuphChristmasLogo";
+import {
+  ChristmasBackgroundScene,
+  ChristmasFairyLights,
+  ChristmasFxToggle,
+  MajorChristmasSticker,
+} from "@frontend/components/ChristmasDecorations";
 import { MAJORS, type MajorConfig } from "@database/seeds/majors";
 
 interface MajorWithCount extends MajorConfig {
@@ -102,10 +108,11 @@ export default function LiveTvView() {
 
   return (
     <div className="relative min-h-screen overflow-hidden bg-gradient-to-br from-[#0B1224] via-[#0F1E3A] to-[#090F1E] text-white">
+      <ChristmasBackgroundScene />
       <SnowfallCanvas mode="cyber" density={55} />
 
       {/* Top TV Bar */}
-      <header className="relative z-10 border-b border-sky-400/20 bg-slate-950/60 backdrop-blur-md">
+      <header className="relative z-20 border-b border-sky-400/20 bg-slate-950/65 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-6 py-3.5">
           <div className="flex items-center gap-3.5">
             <HuphChristmasLogo className="h-12 w-12 shrink-0" />
@@ -113,8 +120,8 @@ export default function LiveTvView() {
               <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-sky-400">
                 Trường Đại học Y tế Công cộng (HUPH) • Live Event Board
               </p>
-              <h1 className="text-xl sm:text-2xl font-black tracking-tight text-white">
-                🎄 HUPH WINTER QUEST — VUI GIÁNG SINH, RINH QUÀ XINH
+              <h1 className="font-serif text-xl sm:text-2xl font-bold tracking-tight text-white">
+                🎄 HUPH WINTER QUEST — Vui Giáng Sinh, Rinh Quà Xinh
               </h1>
             </div>
           </div>
@@ -124,6 +131,7 @@ export default function LiveTvView() {
               <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
               LIVE {lastUpdated ? `• ${lastUpdated}` : ""}
             </span>
+            <ChristmasFxToggle />
             <button
               type="button"
               onClick={() => setAutoRefresh((v) => !v)}
@@ -155,6 +163,8 @@ export default function LiveTvView() {
           </div>
         </div>
       </header>
+
+      <ChristmasFairyLights />
 
       {/* Main TV Grid */}
       <main className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 gap-6 px-6 py-6 lg:grid-cols-12">
@@ -210,7 +220,7 @@ export default function LiveTvView() {
         <section className="space-y-5 lg:col-span-7">
           {/* Cuộc đua 6 ngành */}
           <div className="glass-card rounded-3xl p-6">
-            <h2 className="mb-4 text-base font-extrabold uppercase tracking-wider text-sky-300">
+            <h2 className="font-serif mb-4 text-lg font-bold text-sky-200">
               🏁 Cuộc Đua Lượt Tham Gia Giữa 6 Ngành Học HUPH
             </h2>
             <div className="space-y-3.5">
@@ -220,8 +230,9 @@ export default function LiveTvView() {
                 return (
                   <div key={m.slug}>
                     <div className="mb-1 flex items-center justify-between text-xs sm:text-sm">
-                      <span className="font-bold text-white">
-                        #{idx + 1} {m.name}
+                      <span className="inline-flex items-center gap-2 font-bold text-white">
+                        <MajorChristmasSticker majorSlug={m.slug} className="h-6 w-6 shrink-0" />
+                        <span>#{idx + 1} {m.name}</span>
                       </span>
                       <span className="font-mono font-extrabold text-sky-300">
                         {cnt} lượt
@@ -244,8 +255,8 @@ export default function LiveTvView() {
 
           {/* Bảng Vàng Top Siêu Sao */}
           <div className="glass-card gold-glow rounded-3xl p-6">
-            <h2 className="mb-4 flex items-center gap-2 text-base font-extrabold uppercase tracking-wider text-amber-300">
-              <Trophy className="h-5 w-5" /> Bảng Vàng Top Siêu Sao HUPH
+            <h2 className="font-serif mb-4 flex items-center gap-2 text-lg font-bold text-amber-200">
+              <Trophy className="h-5 w-5 text-amber-400" /> Bảng Vàng Top Siêu Sao HUPH
             </h2>
             {leaderboard.length === 0 ? (
               <p className="py-6 text-center text-sm text-slate-400">
