@@ -82,9 +82,9 @@ const BULB_COLORS = [
   { fill: "#34D399", glow: "rgba(52,211,153,0.75)" },
 ];
 
-/** Realistic 3D frosted pine garland with twinkling golden fairy lights along the top edge */
+/** Clean, delicate curved fairy-light string along the top edge (zero boxy clipping) */
 export function ChristmasFairyLights() {
-  const bulbs = Array.from({ length: 12 }, (_, i) => {
+  const bulbs = Array.from({ length: 14 }, (_, i) => {
     const color = BULB_COLORS[i % BULB_COLORS.length];
     return { id: i, color, delay: `${(i % 4) * 0.55}s` };
   });
@@ -92,31 +92,40 @@ export function ChristmasFairyLights() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none relative z-20 -mb-6 sm:-mb-10 w-full overflow-hidden select-none"
+      className="pointer-events-none relative z-20 w-full overflow-hidden select-none"
     >
-      <div className="relative mx-auto max-w-7xl">
-        <img
-          src="/images/pine-garland-top.webp"
-          alt=""
-          className="h-14 sm:h-24 md:h-28 w-full object-cover object-top opacity-95 drop-shadow-[0_6px_18px_rgba(0,0,0,0.65)]"
-          loading="eager"
-        />
-        {/* Gentle twinkling warm light sparkles layered over the pine garland */}
-        <div className="absolute inset-x-4 top-2 sm:top-4 flex items-center justify-between">
-          {bulbs.map((b, idx) => (
+      <div className="relative mx-auto flex max-w-6xl items-start justify-between px-4 sm:px-10 pt-0.5 pb-1">
+        {/* Subtle curved wire */}
+        <svg
+          viewBox="0 0 1200 18"
+          preserveAspectRatio="none"
+          className="pointer-events-none absolute inset-x-0 top-0 h-4 w-full opacity-35"
+        >
+          <path
+            d="M0 2 Q 150 16, 300 4 T 600 4 T 900 4 T 1200 2"
+            stroke="#94A3B8"
+            strokeWidth="1.2"
+            fill="none"
+          />
+        </svg>
+        {bulbs.map((b, idx) => (
+          <div
+            key={b.id}
+            className={`relative flex flex-col items-center ${
+              idx % 2 === 1 ? "mt-2" : "mt-0.5"
+            } ${idx >= 9 ? "hidden sm:flex" : "flex"}`}
+          >
+            <span className="h-1.5 w-[1px] bg-slate-400/60" />
             <span
-              key={b.id}
-              className={`animate-twinkle h-2 w-2 rounded-full ${
-                idx >= 8 ? "hidden sm:inline-block" : "inline-block"
-              }`}
+              className="animate-twinkle h-2 w-2 rounded-full"
               style={{
                 backgroundColor: b.color.fill,
-                boxShadow: `0 0 12px 3px ${b.color.glow}`,
+                boxShadow: `0 0 10px 2px ${b.color.glow}`,
                 animationDelay: b.delay,
               }}
             />
-          ))}
-        </div>
+          </div>
+        ))}
       </div>
     </div>
   );
@@ -506,33 +515,33 @@ export function ChristmasBackgroundScene({
       <img
         src="/images/winter-wonderland-bg.webp"
         alt=""
-        className="absolute inset-0 h-full w-full object-cover object-bottom"
+        className="absolute inset-0 h-full w-full object-cover object-bottom saturate-115 contrast-105"
         loading="eager"
       />
-      {/* Soft midnight readability scrim so glass cards & serif text pop clearly */}
+      {/* Balanced cinema vignette: lets Aurora & Moon shine vividly at top, keeps center cards ultra-readable */}
       <div
         className="absolute inset-0"
         style={{
           background: subtle
-            ? "linear-gradient(180deg, rgba(6,13,28,0.68) 0%, rgba(7,16,34,0.62) 55%, rgba(6,13,28,0.75) 100%)"
-            : "linear-gradient(180deg, rgba(6,13,28,0.44) 0%, rgba(7,16,34,0.34) 52%, rgba(6,13,28,0.52) 100%)",
+            ? "linear-gradient(180deg, rgba(5,11,24,0.62) 0%, rgba(6,14,30,0.58) 55%, rgba(5,11,24,0.72) 100%)"
+            : "radial-gradient(ellipse 80% 55% at 50% 42%, rgba(5,11,24,0.46) 0%, rgba(5,11,24,0.18) 65%, rgba(4,9,20,0.52) 100%)",
         }}
       />
 
-      {/* 1. Soft Aurora Borealis Ribbons */}
+      {/* 1. Soft Drifting Aurora Shimmer Enhancement */}
       <div
-        className="animate-aurora absolute -left-24 -top-24 h-[420px] w-[62vw] rounded-full blur-[95px]"
+        className="animate-aurora absolute -left-20 -top-24 h-[380px] w-[60vw] rounded-full blur-[95px]"
         style={{
           background:
-            "radial-gradient(ellipse at center, rgba(56,189,248,0.24), rgba(16,185,129,0.12) 48%, transparent 72%)",
+            "radial-gradient(ellipse at center, rgba(45,212,191,0.22), rgba(56,189,248,0.10) 50%, transparent 72%)",
         }}
       />
       <div
-        className="animate-aurora absolute -right-24 top-10 h-[380px] w-[55vw] rounded-full blur-[100px]"
+        className="animate-aurora absolute -right-16 top-6 h-[340px] w-[50vw] rounded-full blur-[100px]"
         style={{
           animationDelay: "-5.5s",
           background:
-            "radial-gradient(ellipse at center, rgba(251,191,36,0.16), rgba(239,68,68,0.10) 48%, transparent 72%)",
+            "radial-gradient(ellipse at center, rgba(251,191,36,0.14), rgba(52,211,153,0.10) 48%, transparent 72%)",
         }}
       />
 
@@ -552,32 +561,26 @@ export function ChristmasBackgroundScene({
         />
       ))}
 
-      {/* 3. Luminous Winter Moon */}
+      {/* 3. Warm Hearth Radial Glow (Bottom-Left) */}
       <div
-        className="absolute right-8 top-14 sm:right-16 sm:top-16 h-16 w-16 sm:h-24 sm:w-24 rounded-full opacity-35 sm:opacity-45"
+        className="absolute -bottom-24 -left-24 h-80 w-80 sm:h-[420px] sm:w-[420px] rounded-full blur-[95px]"
         style={{
           background:
-            "radial-gradient(circle at 35% 35%, #FEF9C3 0%, #FDE68A 45%, rgba(251,191,36,0.12) 78%, transparent 100%)",
-          boxShadow: "0 0 60px 18px rgba(253, 224, 71, 0.18)",
+            "radial-gradient(circle, rgba(249,115,22,0.38) 0%, rgba(251,191,36,0.16) 45%, transparent 72%)",
         }}
       />
 
-      {/* 5. Warm Hearth Radial Glow (Bottom-Left) */}
-      <div
-        className="absolute -bottom-24 -left-24 h-80 w-80 sm:h-[420px] sm:w-[420px] rounded-full blur-[90px]"
-        style={{
-          background:
-            "radial-gradient(circle, rgba(249,115,22,0.34) 0%, rgba(251,191,36,0.16) 45%, transparent 72%)",
-        }}
-      />
-
-      {/* 6. Realistic Cozy Background Fireplace with 3 Knitted Stockings & Live Ember Glow (Bottom-Left) */}
-      <div className="absolute bottom-0 left-1 sm:left-5 opacity-60 sm:opacity-80">
-        <div className="relative h-40 w-44 sm:h-60 sm:w-68">
+      {/* 4. Cozy Background Fireplace blended naturally at bottom-left */}
+      <div className="absolute -bottom-1 left-1 sm:left-4 opacity-75 sm:opacity-90">
+        <div className="relative h-36 w-40 sm:h-52 sm:w-60">
           <img
             src="/images/cozy-fireplace.webp"
             alt=""
-            className="h-full w-full object-contain object-bottom drop-shadow-[0_0_24px_rgba(249,115,22,0.35)]"
+            className="h-full w-full object-contain object-bottom drop-shadow-[0_10px_28px_rgba(0,0,0,0.75)]"
+            style={{
+              maskImage: "linear-gradient(to top, rgba(0,0,0,0.9) 0%, black 14%, black 100%)",
+              WebkitMaskImage: "linear-gradient(to top, rgba(0,0,0,0.9) 0%, black 14%, black 100%)",
+            }}
             loading="eager"
           />
           {/* Flickering warm firelight overlay over the hearth */}
@@ -585,7 +588,7 @@ export function ChristmasBackgroundScene({
             className="animate-flame pointer-events-none absolute bottom-[18%] left-1/2 h-[32%] w-[34%] -translate-x-1/2 rounded-full blur-md mix-blend-screen"
             style={{
               background:
-                "radial-gradient(circle, rgba(254,240,138,0.65) 0%, rgba(249,115,22,0.45) 55%, transparent 80%)",
+                "radial-gradient(circle, rgba(254,240,138,0.68) 0%, rgba(249,115,22,0.48) 55%, transparent 80%)",
             }}
           />
           {/* Rising golden embers */}
@@ -604,18 +607,26 @@ export function ChristmasBackgroundScene({
         </div>
       </div>
 
-      {/* 7. Realistic 3D Snow-Dusted Data Christmas Tree & Gifts (Bottom-Right) */}
-      <div className="absolute bottom-0 right-1 sm:right-5 hidden sm:block opacity-75">
-        <div className="relative h-60 w-48 lg:h-72 lg:w-56">
+      {/* 5. Realistic 3D Snow-Dusted Data Christmas Tree & Gifts blended at bottom-right */}
+      <div className="absolute -bottom-1 right-1 sm:right-5 hidden sm:block opacity-85">
+        <div className="relative h-56 w-44 lg:h-68 lg:w-54">
+          {/* Soft snowy cyan-gold glow behind tree */}
+          <div
+            className="pointer-events-none absolute inset-x-2 bottom-4 h-36 rounded-full blur-2xl"
+            style={{
+              background:
+                "radial-gradient(circle, rgba(56,189,248,0.22) 0%, rgba(251,191,36,0.12) 55%, transparent 80%)",
+            }}
+          />
           <img
             src="/images/christmas-tree-data.webp"
             alt=""
-            className="h-full w-full object-contain object-bottom drop-shadow-[0_0_26px_rgba(56,189,248,0.32)]"
+            className="relative h-full w-full object-contain object-bottom drop-shadow-[0_10px_28px_rgba(0,0,0,0.75)]"
             loading="eager"
           />
           {/* Twinkling star topper halo */}
           <span
-            className="animate-twinkle pointer-events-none absolute left-1/2 top-[6%] h-6 w-6 -translate-x-1/2 rounded-full bg-amber-300/45 blur-md"
+            className="animate-twinkle pointer-events-none absolute left-1/2 top-[5%] h-7 w-7 -translate-x-1/2 rounded-full bg-amber-300/50 blur-md"
           />
         </div>
       </div>
