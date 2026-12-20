@@ -10,6 +10,7 @@ import {
   Gift,
   QrCode,
   Sparkles,
+  Store,
   Trophy,
   Tv,
   User,
@@ -237,6 +238,15 @@ export default function HomePage() {
             aria-label="Điều hướng chính"
             className="flex items-center gap-1.5 sm:gap-2 shrink-0"
           >
+            <Link
+              href="/gian-hang"
+              className="festive-nav-btn inline-flex items-center gap-1.5 rounded-xl border-amber-400/45 px-2.5 py-1.5 text-xs font-bold text-amber-200 hover:text-white"
+              title="Xem Menu Gian Hàng Bánh Noel HUPH"
+            >
+              <Store className="h-3.5 w-3.5 text-amber-300" />
+              <span className="hidden sm:inline">Gian hàng</span>
+            </Link>
+
             <button
               type="button"
               onClick={() => setShowRulesModal(true)}
