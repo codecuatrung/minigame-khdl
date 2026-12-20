@@ -837,7 +837,7 @@ export function ChristmasBackgroundScene({
     <>
       <div
         aria-hidden="true"
-        className={`pointer-events-none fixed inset-0 z-0 overflow-hidden select-none ${
+        className={`pointer-events-none fixed inset-0 z-0 overflow-hidden select-none [contain:strict] ${
           subtle ? "opacity-55" : "opacity-100"
         }`}
       >
@@ -858,98 +858,43 @@ export function ChristmasBackgroundScene({
         }}
       />
 
-      {/* 0b. Full Sweeping Multi-Layer Milky Way Galaxy Arch spanning the winter night sky */}
-      <svg
-        viewBox="0 0 1440 720"
-        preserveAspectRatio="none"
-        className="animate-milky-way pointer-events-none absolute -left-[8%] -top-[6%] h-[74vh] min-h-[460px] w-[116vw] mix-blend-screen"
+      {/* 0b. Full Sweeping Multi-Layer Milky Way Galaxy Arch (zero-SVG-blur pure GPU radial/linear gradients) */}
+      <div
+        className={`${fxEnabled ? "animate-milky-way" : ""} pointer-events-none absolute -left-[14%] -top-[12%] h-[80vh] min-h-[480px] w-[128vw] -rotate-[14deg] mix-blend-screen`}
       >
-        <defs>
-          <linearGradient id="mwOuterNebula" x1="0%" y1="80%" x2="100%" y2="15%">
-            <stop offset="0%" stopColor="#4F46E5" stopOpacity="0" />
-            <stop offset="14%" stopColor="#7C3AED" stopOpacity="0.45" />
-            <stop offset="35%" stopColor="#38BDF8" stopOpacity="0.52" />
-            <stop offset="56%" stopColor="#A855F7" stopOpacity="0.55" />
-            <stop offset="76%" stopColor="#EC4899" stopOpacity="0.34" />
-            <stop offset="92%" stopColor="#38BDF8" stopOpacity="0.28" />
-            <stop offset="100%" stopColor="#6366F1" stopOpacity="0" />
-          </linearGradient>
-          <linearGradient id="mwMidBand" x1="0%" y1="75%" x2="100%" y2="18%">
-            <stop offset="0%" stopColor="#818CF8" stopOpacity="0" />
-            <stop offset="18%" stopColor="#38BDF8" stopOpacity="0.55" />
-            <stop offset="46%" stopColor="#DDD6FE" stopOpacity="0.65" />
-            <stop offset="70%" stopColor="#F0ABFC" stopOpacity="0.52" />
-            <stop offset="88%" stopColor="#7DD3FC" stopOpacity="0.42" />
-            <stop offset="100%" stopColor="#818CF8" stopOpacity="0" />
-          </linearGradient>
-          <linearGradient id="mwCoreGlow" x1="0%" y1="70%" x2="100%" y2="20%">
-            <stop offset="0%" stopColor="#E0F2FE" stopOpacity="0" />
-            <stop offset="20%" stopColor="#E0F2FE" stopOpacity="0.65" />
-            <stop offset="50%" stopColor="#FEF9C3" stopOpacity="0.72" />
-            <stop offset="75%" stopColor="#DDD6FE" stopOpacity="0.62" />
-            <stop offset="92%" stopColor="#BAE6FD" stopOpacity="0.4" />
-            <stop offset="100%" stopColor="#E0F2FE" stopOpacity="0" />
-          </linearGradient>
-          <filter id="mwHeavyBlur" x="-15%" y="-25%" width="130%" height="150%">
-            <feGaussianBlur stdDeviation="44" />
-          </filter>
-          <filter id="mwMedBlur" x="-12%" y="-20%" width="124%" height="140%">
-            <feGaussianBlur stdDeviation="20" />
-          </filter>
-          <filter id="mwSoftBlur" x="-10%" y="-20%" width="120%" height="140%">
-            <feGaussianBlur stdDeviation="8" />
-          </filter>
-        </defs>
-
-        {/* Layer 1: Wide cosmic cloud arch (bottom-left to top-right) */}
-        <path
-          d="M -100 580 C 180 390, 420 510, 730 310 C 1020 120, 1240 260, 1540 85"
-          fill="none"
-          stroke="url(#mwOuterNebula)"
-          strokeWidth="290"
-          strokeLinecap="round"
-          filter="url(#mwHeavyBlur)"
+        {/* Layer 1: Wide cosmic outer nebula cloud (pre-softened elliptical gradient, zero blur filter) */}
+        <div
+          className="absolute inset-x-[-6%] top-[6%] h-[68%]"
+          style={{
+            background:
+              "radial-gradient(ellipse 56% 42% at 24% 62%, rgba(124,58,237,0.34) 0%, rgba(79,70,229,0.16) 44%, transparent 74%), radial-gradient(ellipse 52% 40% at 54% 48%, rgba(56,189,248,0.38) 0%, rgba(168,85,247,0.2) 45%, transparent 74%), radial-gradient(ellipse 48% 38% at 80% 36%, rgba(236,72,153,0.24) 0%, rgba(56,189,248,0.16) 46%, transparent 74%)",
+          }}
         />
 
-        {/* Layer 2: Upper nebula cloud drift */}
-        <path
-          d="M -80 490 C 210 310, 480 430, 760 240 C 1040 60, 1260 190, 1520 40"
-          fill="none"
-          stroke="url(#mwMidBand)"
-          strokeWidth="155"
-          strokeLinecap="round"
-          opacity="0.78"
-          filter="url(#mwMedBlur)"
+        {/* Layer 2: Upper & lower undulating stardust veils (pure soft gradient bands, zero GPU blur cost) */}
+        <div
+          className="absolute inset-x-[-4%] top-[18%] h-[42%] opacity-80"
+          style={{
+            background:
+              "radial-gradient(ellipse 68% 36% at 38% 54%, rgba(56,189,248,0.34) 0%, rgba(221,214,254,0.22) 38%, transparent 72%), radial-gradient(ellipse 64% 34% at 68% 44%, rgba(240,171,252,0.3) 0%, rgba(125,211,252,0.18) 42%, transparent 72%)",
+          }}
         />
 
-        {/* Layer 3: Lower complementary stardust veil */}
-        <path
-          d="M -60 645 C 220 475, 450 570, 760 385 C 1060 205, 1270 330, 1540 165"
-          fill="none"
-          stroke="url(#mwMidBand)"
-          strokeWidth="125"
-          strokeLinecap="round"
-          opacity="0.58"
-          filter="url(#mwMedBlur)"
+        {/* Layer 3: Luminous galactic core river */}
+        <div
+          className="absolute inset-x-[-2%] top-[30%] h-[22%] opacity-85"
+          style={{
+            background:
+              "radial-gradient(ellipse 72% 38% at 50% 50%, rgba(254,249,195,0.42) 0%, rgba(224,242,254,0.28) 32%, rgba(221,214,254,0.14) 56%, transparent 76%)",
+          }}
         />
+      </div>
 
-        {/* Layer 4: Luminous galactic core river */}
-        <path
-          d="M -80 565 C 190 385, 435 495, 735 305 C 1025 120, 1245 250, 1530 90"
-          fill="none"
-          stroke="url(#mwCoreGlow)"
-          strokeWidth="54"
-          strokeLinecap="round"
-          opacity="0.82"
-          filter="url(#mwSoftBlur)"
-        />
-      </svg>
-
-      {/* Layer 5: Counter-drifting dense Milky Way star cluster & cosmic sparkles */}
+      {/* Layer 4: Crisp counter-drifting Milky Way star cluster & cosmic sparkles (zero filter, pure vector) */}
       <svg
         viewBox="0 0 1440 720"
         preserveAspectRatio="none"
-        className="animate-milky-way-counter pointer-events-none absolute -left-[4%] -top-[4%] h-[72vh] min-h-[450px] w-[108vw] mix-blend-screen"
+        className={`${fxEnabled ? "animate-milky-way-counter" : ""} pointer-events-none absolute -left-[4%] -top-[4%] h-[72vh] min-h-[450px] w-[108vw] mix-blend-screen`}
       >
         <g fill="#FFFFFF">
           {/* Broad river of 55+ multi-scale stars along the sweeping diagonal galaxy band */}
@@ -1010,15 +955,15 @@ export function ChristmasBackgroundScene({
         </g>
       </svg>
 
-      {/* 1. Flowing Multi-Layer Aurora Borealis Ribbons (dynamically tinted by selected major) */}
+      {/* 1. Flowing Multi-Layer Aurora Borealis Ribbons (GPU-friendly soft gradients, no 100px blur passes) */}
       <div
-        className="animate-aurora-ribbon absolute -left-[12%] -top-16 h-[290px] w-[124vw] blur-[42px] mix-blend-screen transition-all duration-700 ease-out"
+        className={`${fxEnabled ? "animate-aurora-ribbon" : ""} absolute -left-[12%] -top-16 h-[290px] w-[124vw] blur-2xl mix-blend-screen transition-opacity duration-700 ease-out`}
         style={{
           background: `linear-gradient(108deg, transparent 6%, ${primaryTint}6e 26%, rgba(45,212,191,0.42) 48%, ${primaryTint}58 68%, rgba(168,85,247,0.26) 82%, transparent 94%)`,
         }}
       />
       <div
-        className="animate-aurora-ribbon absolute -left-[8%] top-4 h-[210px] w-[116vw] blur-[36px] mix-blend-screen transition-all duration-700 ease-out"
+        className={`${fxEnabled ? "animate-aurora-ribbon" : ""} absolute -left-[8%] top-4 h-[210px] w-[116vw] blur-xl mix-blend-screen transition-opacity duration-700 ease-out`}
         style={{
           animationDelay: "-5s",
           animationDuration: "18s",
@@ -1026,16 +971,16 @@ export function ChristmasBackgroundScene({
         }}
       />
       <div
-        className="animate-aurora absolute -left-20 -top-24 h-[380px] w-[60vw] rounded-full blur-[95px] transition-all duration-700 ease-out"
+        className={`${fxEnabled ? "animate-aurora" : ""} absolute -left-24 -top-28 h-[420px] w-[62vw] rounded-full transition-opacity duration-700 ease-out`}
         style={{
-          background: `radial-gradient(ellipse at center, ${primaryTint}48, rgba(16,185,129,0.16) 50%, transparent 72%)`,
+          background: `radial-gradient(ellipse at center, ${primaryTint}42 0%, rgba(16,185,129,0.16) 44%, transparent 70%)`,
         }}
       />
       <div
-        className="animate-aurora absolute -right-16 top-6 h-[340px] w-[50vw] rounded-full blur-[100px] transition-all duration-700 ease-out"
+        className={`${fxEnabled ? "animate-aurora" : ""} absolute -right-20 top-2 h-[380px] w-[52vw] rounded-full transition-opacity duration-700 ease-out`}
         style={{
           animationDelay: "-5.5s",
-          background: `radial-gradient(ellipse at center, ${primaryTint}38, rgba(251,191,36,0.14) 48%, transparent 72%)`,
+          background: `radial-gradient(ellipse at center, ${primaryTint}34 0%, rgba(251,191,36,0.14) 42%, transparent 70%)`,
         }}
       />
 
@@ -1146,12 +1091,12 @@ export function ChristmasBackgroundScene({
         />
       ))}
 
-      {/* 3. Warm Hearth Radial Glow (Bottom-Left) */}
+      {/* 3. Warm Hearth Radial Glow (Bottom-Left, pre-softened radial gradient without redundant 95px blur) */}
       <div
-        className="absolute -bottom-24 -left-24 h-80 w-80 sm:h-[420px] sm:w-[420px] rounded-full blur-[95px]"
+        className="absolute -bottom-28 -left-28 h-96 w-96 sm:h-[480px] sm:w-[480px] rounded-full"
         style={{
           background:
-            "radial-gradient(circle, rgba(249,115,22,0.38) 0%, rgba(251,191,36,0.16) 45%, transparent 72%)",
+            "radial-gradient(circle, rgba(249,115,22,0.34) 0%, rgba(251,191,36,0.14) 42%, transparent 70%)",
         }}
       />
 
