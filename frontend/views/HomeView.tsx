@@ -490,9 +490,9 @@ export default function HomePage() {
                     )}
 
                     <div>
-                      <div className="mb-3 flex items-center gap-3">
+                      <div className="mb-3 flex items-center gap-3.5">
                         <div
-                          className="flex h-13 w-13 shrink-0 items-center justify-center rounded-xl border transition-transform duration-300 group-hover:scale-105"
+                          className="flex h-15 w-15 shrink-0 items-center justify-center rounded-2xl border p-1 transition-transform duration-300 group-hover:scale-110"
                           style={{
                             backgroundColor: major.theme.badgeBg,
                             borderColor: major.theme.border,
@@ -501,7 +501,7 @@ export default function HomePage() {
                         >
                           <MajorChristmasSticker
                             majorSlug={major.slug}
-                            className="h-10 w-10"
+                            className="h-13 w-13"
                           />
                         </div>
                         <div className="min-w-0">

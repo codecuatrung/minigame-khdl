@@ -169,126 +169,57 @@ export function DataPineTreeSticker({
   );
 }
 
-/** Custom Christmas sticker badge tailored to each of the 6 HUPH majors */
+const MAJOR_ICON_META: Record<string, { src: string; alt: string; glow: string }> = {
+  "data-science": {
+    src: "/images/christmas-tree-data.webp",
+    alt: "Biểu tượng 3D Khoa học dữ liệu Giáng sinh",
+    glow: "rgba(56,189,248,0.45)",
+  },
+  nutrition: {
+    src: "/images/major-nutrition.webp",
+    alt: "Biểu tượng 3D Dinh dưỡng Giáng sinh",
+    glow: "rgba(251,191,36,0.42)",
+  },
+  "medical-lab": {
+    src: "/images/major-medical-lab.webp",
+    alt: "Biểu tượng 3D Kỹ thuật xét nghiệm y học Giáng sinh",
+    glow: "rgba(192,132,252,0.45)",
+  },
+  rehab: {
+    src: "/images/major-rehab.webp",
+    alt: "Biểu tượng 3D Kỹ thuật phục hồi chức năng Giáng sinh",
+    glow: "rgba(251,146,60,0.45)",
+  },
+  "public-health": {
+    src: "/images/major-public-health.webp",
+    alt: "Biểu tượng 3D Y tế công cộng Giáng sinh",
+    glow: "rgba(16,185,129,0.45)",
+  },
+  "social-work": {
+    src: "/images/major-social-work.webp",
+    alt: "Biểu tượng 3D Công tác xã hội Giáng sinh",
+    glow: "rgba(244,114,182,0.45)",
+  },
+};
+
+/** Realistic 3D Christmas emblem tailored to each of the 6 HUPH majors */
 export function MajorChristmasSticker({
   majorSlug,
-  className = "h-10 w-10",
+  className = "h-12 w-12",
 }: {
   majorSlug: string;
   className?: string;
 }) {
-  switch (majorSlug) {
-    case "data-science":
-      return <DataPineTreeSticker className={className} />;
-
-    case "nutrition":
-      return (
-        <svg viewBox="0 0 64 64" fill="none" className={className} role="img" aria-label="Nhãn dán Dinh dưỡng Noel">
-          {/* Festive red apple + ginger cookie vibe */}
-          <path d="M32 16C34 10 40 9 43 11C41 15 37 17 32 16Z" fill="#10B981" />
-          <path d="M32 16C31 12 29 10 27 9" stroke="#78350F" strokeWidth="2.4" strokeLinecap="round" />
-          <path
-            d="M32 19C23 16 14 23 15 35C16 46 24 54 32 52C40 54 48 46 49 35C50 23 41 16 32 19Z"
-            fill="#EF4444"
-          />
-          <path d="M22 28C22 25 25 23 27 23" stroke="#FCA5A5" strokeWidth="2.5" strokeLinecap="round" />
-          {/* Cute winter scarf ribbon around apple */}
-          <path d="M16 39C24 43 40 43 48 39" stroke="#FBBF24" strokeWidth="4" strokeLinecap="round" />
-          <circle cx="44" cy="44" r="3" fill="#10B981" />
-          <circle cx="48" cy="41" r="2.2" fill="#FEF3C7" />
-        </svg>
-      );
-
-    case "medical-lab":
-      return (
-        <svg viewBox="0 0 64 64" fill="none" className={className} role="img" aria-label="Nhãn dán Xét nghiệm Noel">
-          {/* Test tube with festive liquid & snowflake */}
-          <rect x="24" y="10" width="16" height="5" rx="2.5" fill="#A855F7" />
-          <path
-            d="M26 15H38V44C38 48.4 35.3 52 32 52C28.7 52 26 48.4 26 44V15Z"
-            fill="#1E293B"
-            stroke="#C084FC"
-            strokeWidth="2.4"
-          />
-          <path
-            d="M27.5 34H36.5V44C36.5 47.4 34.5 50 32 50C29.5 50 27.5 47.4 27.5 44V34Z"
-            fill="#38BDF8"
-            fillOpacity="0.85"
-          />
-          {/* Bubbles */}
-          <circle cx="31" cy="40" r="1.8" fill="#E0F2FE" />
-          <circle cx="34" cy="45" r="1.4" fill="#E0F2FE" />
-          {/* Little Christmas bow */}
-          <circle cx="32" cy="24" r="2.5" fill="#EF4444" />
-          <path d="M29.5 24L25 21.5V26.5L29.5 24Z" fill="#EF4444" />
-          <path d="M34.5 24L39 21.5V26.5L34.5 24Z" fill="#EF4444" />
-          {/* Sparkle */}
-          <path d="M47 18V24M44 21H50" stroke="#FBBF24" strokeWidth="2" strokeLinecap="round" />
-        </svg>
-      );
-
-    case "rehab":
-      return (
-        <svg viewBox="0 0 64 64" fill="none" className={className} role="img" aria-label="Nhãn dán Phục hồi chức năng Noel">
-          {/* Warm winter heart with active pulse line & Santa cap */}
-          <path
-            d="M32 52C32 52 13 40.5 13 27.5C13 21.5 17.5 17 23 17C26.8 17 30 19 32 22C34 19 37.2 17 41 17C46.5 17 51 21.5 51 27.5C51 40.5 32 52 32 52Z"
-            fill="#F97316"
-          />
-          {/* Active recovery pulse line */}
-          <path
-            d="M19 32H25L28.5 25L33 38L36.5 30H45"
-            stroke="#FEF3C7"
-            strokeWidth="2.6"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          {/* Mini Santa hat on top right */}
-          <path d="M36 16L45 8L51 17H36Z" fill="#DC2626" />
-          <rect x="35" y="16" width="17" height="3.2" rx="1.6" fill="#F8FAFC" />
-          <circle cx="45" cy="8" r="2.4" fill="#F8FAFC" />
-        </svg>
-      );
-
-    case "public-health":
-      return (
-        <svg viewBox="0 0 64 64" fill="none" className={className} role="img" aria-label="Nhãn dán Y tế công cộng Noel">
-          {/* Christmas wreath around community shield */}
-          <circle cx="32" cy="33" r="21" stroke="#10B981" strokeWidth="5.5" strokeDasharray="6 3" />
-          <path
-            d="M32 16L46 22V33C46 42.5 39.8 49.5 32 52C24.2 49.5 18 42.5 18 33V22L32 16Z"
-            fill="#0D9488"
-            stroke="#5EEAD4"
-            strokeWidth="2"
-          />
-          <path d="M32 26V40M25 33H39" stroke="#F8FAFC" strokeWidth="3.2" strokeLinecap="round" />
-          {/* Holly berries */}
-          <circle cx="32" cy="12" r="2.6" fill="#EF4444" />
-          <circle cx="28" cy="13.5" r="2" fill="#EF4444" />
-          <circle cx="36" cy="13.5" r="2" fill="#EF4444" />
-        </svg>
-      );
-
-    case "social-work":
-    default:
-      return (
-        <svg viewBox="0 0 64 64" fill="none" className={className} role="img" aria-label="Nhãn dán Công tác xã hội Noel">
-          {/* Cozy Christmas gift box with glowing sharing heart */}
-          <rect x="14" y="27" width="36" height="25" rx="4" fill="#EC4899" />
-          <rect x="11" y="21" width="42" height="8" rx="3" fill="#F472B6" />
-          <rect x="29" y="21" width="6" height="31" fill="#FBBF24" />
-          <rect x="14" y="36" width="36" height="5" fill="#FBBF24" />
-          {/* Bow */}
-          <path d="M32 21C27 14 21 15 22 20C23 22 28 21 32 21Z" fill="#FDE047" />
-          <path d="M32 21C37 14 43 15 42 20C41 22 36 21 32 21Z" fill="#FDE047" />
-          {/* Floating warm heart */}
-          <path
-            d="M32 16C32 16 26 12.5 26 9.5C26 7.8 27.3 6.8 28.8 6.8C30 6.8 31.2 7.5 32 8.6C32.8 7.5 34 6.8 35.2 6.8C36.7 6.8 38 7.8 38 9.5C38 12.5 32 16 32 16Z"
-            fill="#F43F5E"
-          />
-        </svg>
-      );
-  }
+  const item = MAJOR_ICON_META[majorSlug] ?? MAJOR_ICON_META["social-work"];
+  return (
+    <img
+      src={item.src}
+      alt={item.alt}
+      className={`object-contain ${className}`}
+      style={{ filter: `drop-shadow(0 2px 10px ${item.glow})` }}
+      loading="lazy"
+    />
+  );
 }
 
 /** Cozy holiday sticker strip shown in HomeView hero */
