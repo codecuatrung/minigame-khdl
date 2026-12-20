@@ -23,6 +23,11 @@ import {
   ChristmasFxToggle,
   MajorChristmasSticker,
 } from "@frontend/components/ChristmasDecorations";
+import {
+  ChristmasClickSnowburst,
+  ChristmasCursorSparkle,
+  ChristmasViewportFrame,
+} from "@frontend/components/ChristmasInteractiveEffects";
 import { getMajorBySlug, type MajorConfig } from "@database/seeds/majors";
 import type { RewardDTO } from "@backend/application/quizService";
 import {
@@ -570,6 +575,9 @@ export default function PlayQuizPage() {
 
   return (
     <div className="relative min-h-screen" style={{ background: bgGradient }}>
+      <ChristmasViewportFrame />
+      <ChristmasCursorSparkle />
+      <ChristmasClickSnowburst />
       <ChristmasBackgroundScene subtle />
       <SnowfallCanvas mode={snowMode} density={score >= 9 ? 90 : 65} />
 

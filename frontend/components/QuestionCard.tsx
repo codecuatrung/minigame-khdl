@@ -7,6 +7,7 @@ import {
   FestiveButtonOrnaments,
   FestiveCardTrim,
 } from "@frontend/components/ChristmasDecorations";
+import { triggerSnowburstFromEvent } from "@frontend/components/ChristmasInteractiveEffects";
 
 export interface QuizQuestion {
   difficulty: Difficulty;
@@ -152,7 +153,10 @@ export default function QuestionCard({
               type="button"
               disabled={isAnswered}
               whileTap={!isAnswered ? { scale: 0.985 } : undefined}
-              onClick={() => onSelectOption(idx)}
+              onClick={(e) => {
+                triggerSnowburstFromEvent(e);
+                onSelectOption(idx);
+              }}
               className={`festive-option-btn w-full rounded-xl border-2 px-4 py-3.5 text-left text-sm sm:text-base font-medium transition-all duration-200 flex items-center justify-between gap-3 ${btnStyle}`}
             >
               <span className="leading-snug">{opt}</span>
@@ -189,7 +193,10 @@ export default function QuestionCard({
             <button
               type="button"
               disabled={submitting || revealing}
-              onClick={onNext}
+              onClick={(e) => {
+                triggerSnowburstFromEvent(e);
+                onNext();
+              }}
               className="cta-shimmer festive-cta relative mt-4 w-full rounded-2xl px-11 py-3.5 text-base font-bold text-white transition hover:brightness-110 active:scale-[0.99] disabled:opacity-60 flex items-center justify-center gap-2 cursor-pointer"
             >
               <FestiveButtonOrnaments />

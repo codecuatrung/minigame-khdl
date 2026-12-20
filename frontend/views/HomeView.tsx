@@ -33,6 +33,16 @@ import {
   MajorChristmasSticker,
   PythonSantaMascot,
 } from "@frontend/components/ChristmasDecorations";
+import {
+  ChristmasBellButton,
+  ChristmasClickSnowburst,
+  ChristmasCursorSparkle,
+  ChristmasMusicBoxToggle,
+  ChristmasSnowdriftFooter,
+  ChristmasViewportFrame,
+  triggerSnowburstFromEvent,
+} from "@frontend/components/ChristmasInteractiveEffects";
+import { playBellChime, playClickSparkle } from "@frontend/lib/sound";
 import { MAJORS, type MajorConfig } from "@database/seeds/majors";
 import {
   loadPlayHistory,
@@ -199,6 +209,9 @@ export default function HomePage() {
 
   return (
     <div className="relative min-h-screen overflow-hidden bg-[#060D1C]">
+      <ChristmasViewportFrame />
+      <ChristmasCursorSparkle />
+      <ChristmasClickSnowburst />
       <ChristmasBackgroundScene />
       <SnowfallCanvas mode="cyber" density={75} />
 
@@ -257,6 +270,8 @@ export default function HomePage() {
               {totalPlays} lượt
             </span>
 
+            <ChristmasBellButton />
+            <ChristmasMusicBoxToggle />
             <ChristmasFxToggle />
 
             <Link
@@ -467,7 +482,11 @@ export default function HomePage() {
                     transition={{ duration: 0.3, delay: idx * 0.05 }}
                     whileHover={{ y: -4 }}
                     whileTap={{ scale: 0.985 }}
-                    onClick={() => setSelectedMajor(major.slug)}
+                    onClick={(e) => {
+                      setSelectedMajor(major.slug);
+                      triggerSnowburstFromEvent(e);
+                      playClickSparkle(true);
+                    }}
                     className={`festive-major-card group relative flex flex-col justify-between rounded-2xl border-2 p-5 text-left transition-all cursor-pointer ${
                       isSelected
                         ? "bg-slate-900/92 shadow-xl"
@@ -567,6 +586,10 @@ export default function HomePage() {
             <button
               type="submit"
               disabled={checking}
+              onClick={(e) => {
+                triggerSnowburstFromEvent(e);
+                playBellChime(true);
+              }}
               className="cta-shimmer festive-cta group relative inline-flex w-full sm:w-auto min-w-[330px] items-center justify-center gap-2.5 rounded-2xl px-11 sm:px-12 py-4 text-base sm:text-lg font-extrabold text-white transition hover:brightness-110 active:scale-[0.99] disabled:opacity-60 cursor-pointer"
             >
               <FestiveButtonOrnaments />
@@ -645,6 +668,8 @@ export default function HomePage() {
           )}
         </section>
       </main>
+
+      <ChristmasSnowdriftFooter />
 
       {/* Quick Rules Modal */}
       <AnimatePresence>

@@ -87,3 +87,80 @@ export function playUnlockSound(tierIndex: number, enabled = true) {
     chord.forEach((f, idx) => playTone(f, idx * 0.08, 0.28, "triangle", 0.14));
   }
 }
+
+/** Crisp Christmas jingle bell chime for interactive header bell & festive actions */
+export function playBellChime(enabled = true) {
+  if (!enabled) return;
+  // Harmonic bell partials (E6 + B6 + E7 + second ring)
+  playTone(1318.51, 0.0, 0.34, "sine", 0.09);
+  playTone(1975.53, 0.0, 0.22, "triangle", 0.045);
+  playTone(2637.02, 0.01, 0.18, "sine", 0.04);
+  playTone(1567.98, 0.14, 0.36, "sine", 0.085);
+  playTone(2349.32, 0.14, 0.22, "triangle", 0.04);
+}
+
+/** Soft crystalline chime when selecting a major card or clicking a festive button */
+export function playClickSparkle(enabled = true) {
+  if (!enabled) return;
+  playTone(1046.5, 0, 0.11, "sine", 0.055);
+  playTone(1567.98, 0.045, 0.14, "triangle", 0.045);
+}
+
+// Gentle WebAudio Music-Box BGM ("Jingle Bells" chorus, defaults OFF until user clicks)
+const JINGLE_BELLS_MELODY: Array<{ f: number; beat: number; dur: number }> = [
+  { f: 659.25, beat: 0, dur: 0.24 }, // E5
+  { f: 659.25, beat: 1, dur: 0.24 }, // E5
+  { f: 659.25, beat: 2, dur: 0.48 }, // E5
+  { f: 659.25, beat: 4, dur: 0.24 }, // E5
+  { f: 659.25, beat: 5, dur: 0.24 }, // E5
+  { f: 659.25, beat: 6, dur: 0.48 }, // E5
+  { f: 659.25, beat: 8, dur: 0.24 }, // E5
+  { f: 783.99, beat: 9, dur: 0.24 }, // G5
+  { f: 523.25, beat: 10, dur: 0.36 }, // C5
+  { f: 587.33, beat: 11.5, dur: 0.18 }, // D5
+  { f: 659.25, beat: 12, dur: 0.78 }, // E5
+  { f: 698.46, beat: 16, dur: 0.24 }, // F5
+  { f: 698.46, beat: 17, dur: 0.24 }, // F5
+  { f: 698.46, beat: 18, dur: 0.34 }, // F5
+  { f: 698.46, beat: 19.5, dur: 0.18 }, // F5
+  { f: 698.46, beat: 20, dur: 0.24 }, // F5
+  { f: 659.25, beat: 21, dur: 0.24 }, // E5
+  { f: 659.25, beat: 22, dur: 0.24 }, // E5
+  { f: 659.25, beat: 23, dur: 0.24 }, // E5
+  { f: 783.99, beat: 24, dur: 0.24 }, // G5
+  { f: 783.99, beat: 25, dur: 0.24 }, // G5
+  { f: 698.46, beat: 26, dur: 0.24 }, // F5
+  { f: 587.33, beat: 27, dur: 0.24 }, // D5
+  { f: 523.25, beat: 28, dur: 0.85 }, // C5
+];
+
+let musicBoxTimer: ReturnType<typeof setTimeout> | null = null;
+let musicBoxActive = false;
+
+function scheduleMusicBoxPhrase() {
+  if (!musicBoxActive) return;
+  const beatSec = 0.32;
+  JINGLE_BELLS_MELODY.forEach((n) => {
+    playTone(n.f, n.beat * beatSec, n.dur, "sine", 0.045);
+    playTone(n.f * 2, n.beat * beatSec, n.dur * 0.65, "triangle", 0.015);
+  });
+  musicBoxTimer = setTimeout(scheduleMusicBoxPhrase, 32 * beatSec * 1000);
+}
+
+export function startChristmasMusicBox() {
+  if (musicBoxActive) return;
+  musicBoxActive = true;
+  scheduleMusicBoxPhrase();
+}
+
+export function stopChristmasMusicBox() {
+  musicBoxActive = false;
+  if (musicBoxTimer) {
+    clearTimeout(musicBoxTimer);
+    musicBoxTimer = null;
+  }
+}
+
+export function isChristmasMusicBoxPlaying(): boolean {
+  return musicBoxActive;
+}

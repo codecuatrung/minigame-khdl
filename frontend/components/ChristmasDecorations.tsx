@@ -221,6 +221,9 @@ export function FestiveCardTrim({
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 rounded-[inherit]"
     >
+      {/* Animated rotating gold & ice luminous rim on selected major card */}
+      {active && variant === "major" && <div className="festive-running-rim" />}
+
       {/* Clipped inner frame: frost hairline, glowing double-border, and twinkling string beads */}
       <div className="absolute inset-0 overflow-hidden rounded-[inherit]">
         {/* Top snow-frost luminous rim */}
@@ -518,6 +521,8 @@ export function FestiveButtonOrnaments() {
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]"
     >
+      {/* Animated gold & ice running rim */}
+      <span className="festive-running-rim opacity-85" />
       {/* Inner gilded double-rim */}
       <span className="absolute inset-[3px] rounded-[13px] border border-amber-200/40" />
       {/* Top snow-gloss sheen */}
