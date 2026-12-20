@@ -674,19 +674,35 @@ body {
   will-change: transform, opacity;
 }
 
-/* Vivid curving S-wave Milky Way galaxy drifting across the winter night sky */
+/* Full sweeping multi-layer Milky Way galaxy flowing across the winter sky */
 @keyframes milkyWayDrift {
   0%, 100% {
-    transform: translate3d(-3%, 0px, 0) scaleY(1);
-    opacity: 0.78;
+    transform: translate3d(-2.5%, 0px, 0) scale(1);
+    opacity: 0.85;
   }
   50% {
-    transform: translate3d(3%, -14px, 0) scaleY(1.08);
+    transform: translate3d(2.5%, -16px, 0) scale(1.04);
     opacity: 1;
   }
 }
 
+@keyframes milkyWayCounterDrift {
+  0%, 100% {
+    transform: translate3d(2%, -8px, 0) scale(1.02);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(-2.5%, 12px, 0) scale(0.98);
+    opacity: 0.95;
+  }
+}
+
 .animate-milky-way {
-  animation: milkyWayDrift 16s ease-in-out infinite;
+  animation: milkyWayDrift 18s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-milky-way-counter {
+  animation: milkyWayCounterDrift 24s ease-in-out infinite;
   will-change: transform, opacity;
 }
