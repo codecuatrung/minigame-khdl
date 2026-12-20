@@ -314,15 +314,15 @@
     },
     {
       "id": "DS_35",
-      "question": "Tiệc Noel có 99 khách chi bình thường và 1 khách chi 500 triệu. Chỉ số nào đại diện tốt nhất mức chi phổ biến?",
+      "question": "Tiệc Noel có 19 bạn chi 50k và 1 khách chi 10 triệu. Con số nào phản ánh đúng mức chi phổ biến hơn?",
       "options": [
         "A. Trung bình cộng",
         "B. Trung vị (Median)",
-        "C. Phương sai",
-        "D. Khoảng biến thiên"
+        "C. Tổng số tiền",
+        "D. Số tiền lớn nhất"
       ],
       "correctIndex": 1,
-      "explanation": "Trung vị ít bị kéo lệch bởi giá trị ngoại lai cực lớn (outlier) như mức chi 500 triệu.",
+      "explanation": "Trung vị không bị kéo vọt lên bởi một giá trị quá lớn (ngoại lai) như mức chi 10 triệu.",
       "difficulty": "hard"
     },
     {
@@ -561,15 +561,15 @@
     },
     {
       "id": "DS_54",
-      "question": "Mô hình lọc thư rác Noel đạt Accuracy 98% khi thư rác chỉ chiếm 2%. Vì sao chỉ số này gây hiểu lầm?",
+      "question": "Xem lượng khách ghé gian hàng Noel tăng giảm theo từng giờ, biểu đồ nào trực quan nhất?",
       "options": [
-        "A. Lỗi mã hóa UTF-8",
-        "B. Mất cân bằng lớp",
-        "C. Thiếu chuẩn hóa Z-score",
-        "D. Số chiều quá thấp"
+        "A. Bảng chữ thuần",
+        "B. Biểu đồ đường (Line)",
+        "C. Biểu đồ tròn (Pie)",
+        "D. Biểu đồ cây (Tree)"
       ],
       "correctIndex": 1,
-      "explanation": "Với lớp mất cân bằng 98/2, mô hình đoán tất cả là thư thường vẫn đạt 98% Accuracy nhưng Recall = 0.",
+      "explanation": "Biểu đồ đường thể hiện rõ xu hướng tăng giảm liên tục theo trục thời gian.",
       "difficulty": "hard"
     },
     {
@@ -691,28 +691,28 @@
     },
     {
       "id": "DS_64",
-      "question": "Hệ thống phát hiện gian lận mã quà Noel cần tránh bỏ sót mã giả tối đa. Chỉ số nào ưu tiên tối ưu?",
+      "question": "Bảng đăng ký Noel có bạn ghi '24/12/2026', bạn ghi '2026-12-24'. Cần làm gì trước khi phân tích?",
       "options": [
-        "A. Recall (Sensitivity)",
-        "B. R-squared",
-        "C. Specificity",
-        "D. Precision"
+        "A. Đổi tất cả sang chữ",
+        "B. Xếp theo tên lớp",
+        "C. Chuẩn hóa cùng định dạng ngày",
+        "D. Xóa hết dòng khác kiểu"
       ],
-      "correctIndex": 0,
-      "explanation": "Recall đo tỷ lệ bắt đúng các ca dương tính thật, giúp giảm tối đa số mã giả bị bỏ sót (False Negative).",
+      "correctIndex": 2,
+      "explanation": "Chuẩn hóa định dạng (Data Cleaning) giúp phần mềm hiểu và nhóm đúng ngày mà không mất dữ liệu.",
       "difficulty": "hard"
     },
     {
       "id": "DS_65",
-      "question": "Chuẩn hóa dữ liệu khách Noel bằng trung bình của cả Train+Test trước khi chia tập sẽ gây lỗi gì?",
+      "question": "Dự đoán số bánh Noel cần đặt, vì sao chia dữ liệu thành 2 phần Train và Test?",
       "options": [
-        "A. Data Leakage",
-        "B. Multicollinearity",
-        "C. Vanishing Gradient",
-        "D. Underfitting"
+        "A. Giảm dung lượng ổ cứng",
+        "B. Để bảng dữ liệu ngắn hơn",
+        "C. Máy không đọc được hết",
+        "D. Kiểm tra dự đoán dữ liệu mới"
       ],
-      "correctIndex": 0,
-      "explanation": "Dùng thống kê từ tập Test khi tiền xử lý làm rò rỉ thông tin (Data Leakage), khiến điểm đánh giá lạc quan giả.",
+      "correctIndex": 3,
+      "explanation": "Tập Test đóng vai trò đề thi mới để đánh giá khả năng dự đoán thực tế, tránh mô hình chỉ học thuộc.",
       "difficulty": "hard"
     },
     {
@@ -782,262 +782,262 @@
     },
     {
       "id": "DS_71",
-      "question": "Mô hình dự báo quà Noel đạt lỗi 1% trên tập Train nhưng 35% trên tập Test. Đây là hiện tượng gì?",
+      "question": "Mô hình đoán đúng 100% dữ liệu Noel năm ngoái nhưng đoán rất tệ năm nay. Tình huống này gọi là gì?",
       "options": [
-        "A. Underfitting",
-        "B. Overfitting",
-        "C. Homoscedasticity",
-        "D. Stationarity"
+        "A. Học vẹt (Overfitting)",
+        "B. Thiếu bộ nhớ RAM",
+        "C. Mất kết nối mạng",
+        "D. Dữ liệu trùng lặp"
       ],
-      "correctIndex": 1,
-      "explanation": "Sai số rất nhỏ trên Train nhưng rất lớn trên Test là dấu hiệu kinh điển của Overfitting (học thuộc nhiễu).",
+      "correctIndex": 0,
+      "explanation": "Overfitting là khi mô hình học thuộc cả nhiễu của dữ liệu cũ nên không tổng quát hóa được sang dữ liệu mới.",
       "difficulty": "hard"
     },
     {
       "id": "DS_72",
-      "question": "Trong SQL đếm lượt chơi Noel theo ngành và chỉ giữ ngành > 50 lượt, mệnh đề nào lọc sau GROUP BY?",
+      "question": "Cột 'Điểm quiz Noel' xuất hiện giá trị 950 trong khi thang điểm tối đa là 10. Đây là lỗi gì?",
       "options": [
-        "A. DISTINCT",
-        "B. WHERE",
-        "C. ORDER BY",
-        "D. HAVING"
+        "A. Dữ liệu mã hóa",
+        "B. Giá trị bất thường / lỗi nhập",
+        "C. Dữ liệu bị thiếu",
+        "D. Dữ liệu văn bản"
       ],
-      "correctIndex": 3,
-      "explanation": "WHERE lọc dòng trước khi gom nhóm, còn HAVING lọc kết quả sau khi thực hiện GROUP BY.",
+      "correctIndex": 1,
+      "explanation": "Giá trị vượt xa miền hợp lệ (0–10) là lỗi nhập liệu/ngoại lai cần phát hiện và làm sạch trước khi tính toán.",
       "difficulty": "hard"
     },
     {
       "id": "DS_73",
-      "question": "Kiểm định A/B giao diện Noel cho p-value = 0.03 ở mức alpha = 0.05. Kết luận thống kê nào đúng?",
+      "question": "Mùa Noel trời càng lạnh, cả số áo len lẫn số cốc ca cao nóng đều tăng. Kết luận nào hợp lý nhất?",
       "options": [
-        "A. Xác suất H0 đúng là 3%",
-        "B. Mẫu chắc chắn bị lệch",
-        "C. Bác bỏ giả thuyết H0",
-        "D. Chấp nhận chắc chắn H0"
+        "A. Ca cao làm trời lạnh hơn",
+        "B. Hai số liệu vô liên quan",
+        "C. Cùng tăng theo thời tiết lạnh",
+        "D. Mua áo len gây uống ca cao"
       ],
       "correctIndex": 2,
-      "explanation": "Khi p-value < alpha (0.03 < 0.05), ta có đủ bằng chứng thống kê để bác bỏ H0 ở mức ý nghĩa 5%.",
+      "explanation": "Tương quan không đồng nghĩa nhân quả; cả hai cùng tăng vì chịu tác động của yếu tố thứ ba là thời tiết lạnh.",
       "difficulty": "hard"
     },
     {
       "id": "DS_74",
-      "question": "Tỷ lệ nhận quà Noel ở nam cao hơn nữ trong từng ngành, nhưng gộp 6 ngành thì nữ cao hơn. Đây là gì?",
+      "question": "So sánh tỷ lệ % lượt chơi Noel của 6 ngành (tổng 100%), biểu đồ nào nhìn tỷ trọng nhanh nhất?",
       "options": [
-        "A. Giới hạn trung tâm",
-        "B. Luật số lớn",
-        "C. Hiệu ứng Hawthorne",
-        "D. Nghịch lý Simpson"
+        "A. Biểu đồ phân tán",
+        "B. Bản đồ địa lý",
+        "C. Sơ đồ mạng lưới",
+        "D. Biểu đồ tròn hoặc cột chồng"
       ],
       "correctIndex": 3,
-      "explanation": "Nghịch lý Simpson xảy ra khi xu hướng trong từng nhóm đảo ngược lúc gộp chung do biến nhiễu (tỷ trọng ngành).",
+      "explanation": "Biểu đồ tròn hoặc cột chồng 100% giúp so sánh ngay tỷ trọng từng phần trên tổng thể.",
       "difficulty": "hard"
     },
     {
       "id": "DS_75",
-      "question": "Thử nghiệm banner Noel báo sai rằng bản mới tốt hơn dù thực tế hai bản như nhau. Đây là sai lầm gì?",
+      "question": "Khảo sát độ hài lòng hội chợ Noel chỉ hỏi đúng các bạn trong BTC. Kết quả dễ gặp vấn đề gì?",
       "options": [
-        "A. Sai lầm loại I (Alpha)",
-        "B. Sai lầm loại II (Beta)",
-        "C. Sai số đo lường",
-        "D. Sai lệch sống sót"
+        "A. Thiên lệch mẫu, thiếu khách quan",
+        "B. Thiếu cột họ tên",
+        "C. Quá nhiều nhiễu",
+        "D. Không vẽ được biểu đồ"
       ],
       "correctIndex": 0,
-      "explanation": "Sai lầm loại I (False Positive) là bác bỏ H0 khi thực tế H0 đúng.",
+      "explanation": "Mẫu khảo sát không đại diện cho người tham gia (Selection Bias) sẽ làm kết quả đánh giá bị lệch.",
       "difficulty": "hard"
     },
     {
       "id": "DS_76",
-      "question": "Thuật toán nào phù hợp để phân cụm khách dự hội chợ Noel khi chưa có nhãn phân loại sẵn?",
+      "question": "Nhóm muốn chia khách dự tiệc Noel theo sở thích giống nhau mà chưa có nhãn sẵn. Đây là bài toán gì?",
       "options": [
-        "A. Naive Bayes",
-        "B. Logistic Regression",
-        "C. K-Means Clustering",
-        "D. Random Forest"
+        "A. Nén tệp tin",
+        "B. Phân cụm (Clustering)",
+        "C. Hồi quy tuyến tính",
+        "D. Mã hóa mật khẩu"
       ],
-      "correctIndex": 2,
-      "explanation": "K-Means là thuật toán học không giám sát dùng để phân cụm dữ liệu không có nhãn.",
+      "correctIndex": 1,
+      "explanation": "Phân cụm (học không giám sát) tự động gom những đối tượng có hành vi/sở thích tương đồng thành từng nhóm.",
       "difficulty": "hard"
     },
     {
       "id": "DS_77",
-      "question": "Doanh thu bánh Noel và lượng tuyết nhân tạo có hệ số tương quan r = 0.85. Kết luận nào đúng?",
+      "question": "Trước khi công khai bảng kết quả minigame Noel lên web, cần làm gì với số điện thoại và email?",
       "options": [
-        "A. Doanh thu tăng 85%/giờ",
-        "B. Không có biến nhiễu",
-        "C. Tuyết gây tăng doanh thu",
-        "D. Tương quan tuyến tính thuận mạnh"
+        "A. Đổi sang chữ in hoa",
+        "B. Xếp từ nhỏ đến lớn",
+        "C. Ẩn danh hoặc loại bỏ",
+        "D. Hiển thị đầy đủ hết"
       ],
-      "correctIndex": 3,
-      "explanation": "Tương quan mạnh (r = 0.85) chỉ phản ánh liên hệ tuyến tính thuận, không tự suy ra quan hệ nhân quả.",
+      "correctIndex": 2,
+      "explanation": "Bảo vệ dữ liệu cá nhân (Privacy/Anonymization) là nguyên tắc bắt buộc khi chia sẻ dữ liệu công khai.",
       "difficulty": "hard"
     },
     {
       "id": "DS_78",
-      "question": "Trong bảng SQL có 100.000 mã QR Giáng sinh, cách nào tăng tốc tìm kiếm theo cột code nhanh nhất?",
+      "question": "Trong CSDL sự kiện Noel, trường nào phù hợp nhất làm Khóa chính nhận diện từng sinh viên?",
       "options": [
-        "A. Tạo chỉ mục (INDEX)",
-        "B. Xóa khóa chính",
-        "C. Dùng SELECT *",
-        "D. Đổi TEXT sang BLOB"
+        "A. Họ và tên",
+        "B. Ngày sinh",
+        "C. Ngành học",
+        "D. Mã sinh viên"
       ],
-      "correctIndex": 0,
-      "explanation": "INDEX (B-Tree) giúp giảm độ phức tạp tìm kiếm từ O(n) xuống O(log n) thay vì quét toàn bảng.",
+      "correctIndex": 3,
+      "explanation": "Khóa chính phải là giá trị duy nhất và không rỗng; tên, ngày sinh hay ngành học đều có thể trùng giữa nhiều người.",
       "difficulty": "hard"
     },
     {
       "id": "DS_79",
-      "question": "Hồi quy tuyến tính dự báo khách Noel có hai biến đầu vào tương quan 0.99. Vấn đề gặp phải là gì?",
+      "question": "Bảng quà Noel có 1 bạn bị ghi trùng 2 dòng giống hệt nhau. Nếu không lọc trùng, chỉ số nào sai?",
       "options": [
-        "A. Đa cộng tuyến",
-        "B. Tự tương quan phần dư",
-        "C. Phương sai thay đổi",
-        "D. Thiếu dữ liệu bảng"
+        "A. Tổng lượt chơi bị đếm dư",
+        "B. Tên ngành học bị đổi",
+        "C. Thứ tự câu hỏi đảo",
+        "D. Giao diện bị lỗi màu"
       ],
       "correctIndex": 0,
-      "explanation": "Đa cộng tuyến (Multicollinearity) xảy ra khi các biến độc lập tương quan rất mạnh, làm hệ số hồi quy bất ổn.",
+      "explanation": "Dữ liệu trùng lặp (Duplicate) làm sai lệch tổng số lượt, tỷ lệ và các thống kê tổng hợp.",
       "difficulty": "hard"
     },
     {
       "id": "DS_80",
-      "question": "Kỹ thuật nào giúp giảm Overfitting cho mô hình cây quyết định phân loại quà Giáng sinh?",
+      "question": "Thử xem nút 'Chơi ngay' đỏ hay xanh ở trang Noel hút nhiều lượt bấm hơn, cách nào chuẩn nhất?",
       "options": [
-        "A. Nhân bản tập Train",
-        "B. Tăng độ sâu tối đa",
-        "C. Cắt tỉa cây (Pruning)",
-        "D. Bỏ tập kiểm định"
+        "A. Đổi màu mỗi giây",
+        "B. Thử nghiệm A/B (A/B Testing)",
+        "C. Hỏi 1 người thiết kế",
+        "D. Đoán theo sở thích"
       ],
-      "correctIndex": 2,
-      "explanation": "Cắt tỉa (Pruning) hoặc giới hạn max_depth hạn chế cây mọc quá phức tạp theo nhiễu của tập huấn luyện.",
+      "correctIndex": 1,
+      "explanation": "A/B Testing chia người dùng ngẫu nhiên vào 2 phiên bản để so sánh hiệu quả dựa trên dữ liệu thực tế.",
       "difficulty": "hard"
     },
     {
       "id": "DS_81",
-      "question": "Khoảng tin cậy 95% điểm quiz Noel là [6.2; 7.0]. Nếu cỡ mẫu tăng gấp 4, điều nào thay đổi đúng?",
+      "question": "Trong SQL, muốn xếp danh sách các ngành có lượt chơi Noel từ cao xuống thấp, dùng từ khóa nào?",
       "options": [
-        "A. Độ lệch chuẩn bằng 0",
-        "B. Độ tin cậy lên 99%",
-        "C. Độ rộng giảm một nửa",
-        "D. Trung bình tăng gấp đôi"
+        "A. INSERT INTO",
+        "B. ALTER TABLE",
+        "C. ORDER BY ... DESC",
+        "D. DELETE FROM"
       ],
       "correctIndex": 2,
-      "explanation": "Sai số chuẩn tỷ lệ nghịch với căn bậc hai của n, nên tăng n gấp 4 làm biên sai số và độ rộng khoảng giảm 2 lần.",
+      "explanation": "ORDER BY kết hợp DESC sắp xếp kết quả truy vấn theo thứ tự giảm dần.",
       "difficulty": "hard"
     },
     {
       "id": "DS_82",
-      "question": "Phân tích chuỗi thời gian lượt truy cập web Noel theo giờ, cách chia Train/Test nào đúng?",
+      "question": "Hộp quà Noel có 3 phiếu trúng Bờm và 7 phiếu Sticker. Rút ngẫu nhiên 1 phiếu, xác suất trúng Bờm là?",
       "options": [
-        "A. Train quá khứ, Test tương lai",
-        "B. K-Fold xáo trộn hết",
-        "C. Phân tầng theo giờ",
-        "D. Chia ngẫu nhiên 80/20"
+        "A. 70%",
+        "B. 50%",
+        "C. 10%",
+        "D. 30%"
       ],
-      "correctIndex": 0,
-      "explanation": "Dữ liệu chuỗi thời gian phải giữ thứ tự thời gian (Train trước, Test sau) để tránh rò rỉ tương lai.",
+      "correctIndex": 3,
+      "explanation": "Có 3 kết quả thuận lợi trên tổng số 10 phiếu (3 + 7), nên xác suất là 3/10 = 30%.",
       "difficulty": "hard"
     },
     {
       "id": "DS_83",
-      "question": "Dữ liệu tuổi khách tiệc Noel thiếu 5% và lệch phải mạnh. Điền khuyết nào ít làm lệch phân phối nhất?",
+      "question": "Cột 'Thời gian làm bài' quiz Noel bị trống ở vài dòng. Trong khoa học dữ liệu, các ô trống này gọi là gì?",
       "options": [
-        "A. Điền số 0",
-        "B. Điền Trung vị (Median)",
-        "C. Điền Giá trị lớn nhất",
-        "D. Điền Phương sai"
+        "A. Dữ liệu khuyết (Missing)",
+        "B. Dữ liệu ngoại lai",
+        "C. Khóa ngoại",
+        "D. Biến mục tiêu"
       ],
-      "correctIndex": 1,
-      "explanation": "Với phân phối lệch mạnh, trung vị phản ánh tâm phân phối tốt hơn trung bình và tránh bị kéo lệch.",
+      "correctIndex": 0,
+      "explanation": "Các giá trị bị bỏ trống/NULL gọi là Missing Values, cần xử lý (điền giá trị hoặc loại bỏ) trước khi phân tích.",
       "difficulty": "hard"
     },
     {
       "id": "DS_84",
-      "question": "Giảm 50 đặc trưng người chơi Noel xuống 2 chiều mà giữ tối đa phương sai, dùng kỹ thuật nào?",
+      "question": "Biểu đồ cột điểm Noel cắt trục tung từ 7 thay vì 0 dễ gây hiệu ứng thị giác nào?",
       "options": [
-        "A. Min-Max Scaling",
-        "B. One-Hot Encoding",
-        "C. PCA",
-        "D. SMOTE"
+        "A. Không ảnh hưởng gì",
+        "B. Phóng đại sự chênh lệch",
+        "C. Giúp đọc chính xác hơn",
+        "D. Giảm dung lượng ảnh"
       ],
-      "correctIndex": 2,
-      "explanation": "PCA (Principal Component Analysis) chiếu dữ liệu lên các thành phần chính giữ lại phương sai lớn nhất.",
+      "correctIndex": 1,
+      "explanation": "Cắt trục tung của biểu đồ cột khiến cột 8 trông cao gấp đôi cột 7.5, gây hiểu nhầm về mức độ chênh lệch.",
       "difficulty": "hard"
     },
     {
       "id": "DS_85",
-      "question": "Nối bảng `players` và `gifts` sự kiện Noel mà muốn giữ cả người chưa có quà, dùng phép nối nào?",
+      "question": "Làm dashboard theo dõi gian hàng Noel theo thời gian thực, ưu tiên hàng đầu về thiết kế là gì?",
       "options": [
-        "A. CROSS JOIN",
-        "B. RIGHT JOIN từ players",
-        "C. INNER JOIN",
-        "D. LEFT JOIN từ players"
+        "A. Dùng tối thiểu 15 màu",
+        "B. Hiện bảng thô 1.000 dòng",
+        "C. Rõ chỉ số chính, nhìn nhanh",
+        "D. Nhồi nhiều biểu đồ 3D"
       ],
-      "correctIndex": 3,
-      "explanation": "LEFT JOIN từ bảng players giữ toàn bộ người chơi và điền NULL ở cột quà với ai chưa nhận.",
+      "correctIndex": 2,
+      "explanation": "Dashboard hiệu quả giúp người vận hành nắm bắt ngay các KPI cốt lõi (lượt chơi, tồn kho quà) một cách trực quan.",
       "difficulty": "hard"
     },
     {
       "id": "DS_86",
-      "question": "Mô hình dự đoán khách Noel có Precision = 0.8 và Recall = 0.8. Giá trị F1-score là bao nhiêu?",
+      "question": "Xem mối liên hệ giữa 'thời gian làm bài' và 'điểm số' của người chơi Noel, biểu đồ nào phù hợp nhất?",
       "options": [
-        "A. 0.80",
-        "B. 0.40",
-        "C. 1.60",
-        "D. 0.64"
+        "A. Biểu đồ tròn (Pie)",
+        "B. Sơ đồ tổ chức",
+        "C. Biểu đồ Gantt",
+        "D. Biểu đồ phân tán (Scatter)"
       ],
-      "correctIndex": 0,
-      "explanation": "F1 = 2 * (P * R) / (P + R) = 2 * 0.64 / 1.6 = 0.80 (khi P = R thì F1 bằng chính giá trị đó).",
+      "correctIndex": 3,
+      "explanation": "Biểu đồ phân tán (Scatter Plot) biểu diễn từng cặp giá trị của 2 biến số để quan sát xu hướng liên hệ.",
       "difficulty": "hard"
     },
     {
       "id": "DS_87",
-      "question": "Tại sao dùng Regularization L1 (Lasso) trong hồi quy dự báo quà Giáng sinh từ 100 biến?",
+      "question": "Tệp danh sách khách Noel lưu ở định dạng CSV có đặc điểm gì nổi bật?",
       "options": [
-        "A. Ép hệ số biến thừa về 0",
-        "B. Tăng thêm số biến vào",
-        "C. Xóa mọi giá trị ngoại lai",
-        "D. Đổi sang phân cụm"
+        "A. Văn bản thuần, ngăn dấu phẩy",
+        "B. Hình ảnh độ phân giải cao",
+        "C. Tệp âm thanh nhạc Noel",
+        "D. Chỉ mở trên 1 máy"
       ],
       "correctIndex": 0,
-      "explanation": "L1 (Lasso) tạo tính thưa (sparsity), đưa hệ số các biến ít quan trọng về đúng 0 để chọn đặc trưng.",
+      "explanation": "CSV (Comma-Separated Values) là định dạng bảng gọn nhẹ, phổ biến và tương thích hầu hết công cụ phân tích.",
       "difficulty": "hard"
     },
     {
       "id": "DS_88",
-      "question": "Chỉ số AUC-ROC của mô hình phân loại khách quay lại sự kiện Noel bằng 0.50. Ý nghĩa là gì?",
+      "question": "Lọc sinh viên ngành KHDL đạt từ 8 điểm trở lên ở minigame Noel, kết hợp điều kiện bằng phép nào?",
       "options": [
-        "A. Thiếu dữ liệu chuẩn",
-        "B. Dự đoán hoàn hảo",
-        "C. Ngang đoán ngẫu nhiên",
-        "D. Sai lệch ngược hoàn toàn"
+        "A. XOR",
+        "B. AND (Và)",
+        "C. OR (Hoặc)",
+        "D. NOT (Phủ định)"
       ],
-      "correctIndex": 2,
-      "explanation": "AUC = 0.50 nghĩa là khả năng phân tách hai lớp của mô hình không hơn gì tung đồng xu ngẫu nhiên.",
+      "correctIndex": 1,
+      "explanation": "Phép AND yêu cầu đồng thời thỏa mãn cả hai điều kiện: đúng ngành KHDL và điểm >= 8.",
       "difficulty": "hard"
     },
     {
       "id": "DS_89",
-      "question": "Khảo sát hài lòng Noel chỉ hỏi sinh viên ở lại đến cuối buổi. Kết quả dễ mắc sai lệch nào nhất?",
+      "question": "Chatbot AI sự kiện Noel trả lời sai thông tin không có thật nhưng nghe rất thuyết phục. Đây gọi là gì?",
       "options": [
-        "A. Đa cộng tuyến",
-        "B. Quá khớp hồi quy",
-        "C. Selection Bias",
-        "D. Sai số làm tròn"
+        "A. Nén dữ liệu",
+        "B. Chia tập dữ liệu",
+        "C. Ảo giác AI (Hallucination)",
+        "D. Lỗi tràn bộ nhớ"
       ],
       "correctIndex": 2,
-      "explanation": "Những người ở lại đến cuối thường hài lòng hơn nhóm đã về sớm, gây sai lệch chọn mẫu (Selection Bias).",
+      "explanation": "Hallucination xảy ra khi mô hình ngôn ngữ tự suy diễn ra thông tin không có căn cứ thực tế.",
       "difficulty": "hard"
     },
     {
       "id": "DS_90",
-      "question": "Xác suất trúng quà lớn Noel là 10%. Nếu 2 lượt quay độc lập, xác suất trúng ít nhất 1 lần là bao nhiêu?",
+      "question": "Sự kiện Noel có 200 lượt chơi, trong đó 50 lượt đạt mốc cao nhất. Tỷ lệ đạt mốc cao nhất là bao nhiêu?",
       "options": [
-        "A. 20%",
-        "B. 10%",
-        "C. 1%",
-        "D. 19%"
+        "A. 50%",
+        "B. 20%",
+        "C. 40%",
+        "D. 25%"
       ],
       "correctIndex": 3,
-      "explanation": "P(ít nhất 1) = 1 - P(trượt cả 2) = 1 - 0.9 * 0.9 = 1 - 0.81 = 0.19 (19%).",
+      "explanation": "Tỷ lệ = (50 / 200) × 100% = 25%.",
       "difficulty": "hard"
     }
   ],
@@ -1213,15 +1213,15 @@
     },
     {
       "id": "NU_24",
-      "question": "Món tiệc Noel chứa 20g đạm, 30g tinh bột và 10g chất béo. Tổng năng lượng ước tính là bao nhiêu?",
+      "question": "Trong các chất dinh dưỡng ở tiệc Noel, nhóm nào cho nhiều năng lượng nhất mỗi gam (9 kcal/g)?",
       "options": [
-        "A. 240 kcal",
-        "B. 290 kcal",
-        "C. 340 kcal",
-        "D. 390 kcal"
+        "A. Chất béo (Lipid)",
+        "B. Chất đạm (Protein)",
+        "C. Tinh bột",
+        "D. Vitamin và khoáng"
       ],
-      "correctIndex": 1,
-      "explanation": "Đạm và tinh bột cho 4 kcal/g, chất béo cho 9 kcal/g: (20×4) + (30×4) + (10×9) = 80 + 120 + 90 = 290 kcal.",
+      "correctIndex": 0,
+      "explanation": "1g chất béo cho 9 kcal, cao hơn gấp đôi so với 1g chất đạm hoặc tinh bột (đều cho 4 kcal/g).",
       "difficulty": "hard"
     },
     {
@@ -1304,15 +1304,15 @@
     },
     {
       "id": "NU_31",
-      "question": "Uống trà đặc ngay sau món thịt đỏ tiệc Noel. Chất nào trong trà cản trở hấp thu sắt không hem?",
+      "question": "Uống trà đặc ngay sau khi ăn thịt bò nướng tiệc Noel có thể gây bất lợi dinh dưỡng nào?",
       "options": [
-        "A. Beta-carotene",
-        "B. Vitamin C",
-        "C. Tanin (Polyphenol)",
-        "D. Axit folic"
+        "A. Tăng chiều cao ngay",
+        "B. Giảm hấp thu chất sắt",
+        "C. Tăng hấp thu đường",
+        "D. Phá hủy chất béo"
       ],
-      "correctIndex": 2,
-      "explanation": "Tanin trong trà và cà phê tạo phức không tan với sắt, làm giảm hấp thu sắt ở ruột non.",
+      "correctIndex": 1,
+      "explanation": "Tanin trong trà đặc gắn với sắt trong thức ăn, làm cơ thể hấp thu sắt kém hơn.",
       "difficulty": "hard"
     },
     {
@@ -1356,15 +1356,15 @@
     },
     {
       "id": "NU_35",
-      "question": "Để tăng hấp thu sắt từ rau và đậu trong tiệc chay Giáng sinh, nên kết hợp thực phẩm giàu chất nào?",
+      "question": "Ăn rau xanh và đậu trong tiệc chay Giáng sinh nên kèm nước cam/chanh để hấp thu tốt hơn chất nào?",
       "options": [
-        "A. Chất béo bão hòa",
-        "B. Đường tinh luyện",
-        "C. Vitamin C",
-        "D. Canxi liều cao"
+        "A. Đường tinh luyện",
+        "B. Natri (Muối)",
+        "C. Chất sắt",
+        "D. Chất béo bão hòa"
       ],
       "correctIndex": 2,
-      "explanation": "Vitamin C khử sắt Fe3+ thành Fe2+ dễ hòa tan, giúp tăng mạnh hấp thu sắt không hem.",
+      "explanation": "Vitamin C trong cam, chanh giúp chuyển sắt từ thực vật sang dạng dễ hấp thu hơn ở ruột.",
       "difficulty": "hard"
     },
     {
@@ -1460,15 +1460,15 @@
     },
     {
       "id": "NU_43",
-      "question": "Vùng nhiệt độ nguy hiểm khiến vi khuẩn sinh sôi nhanh ở buffet Noel là khoảng nào?",
+      "question": "Thức ăn chín ở buffet Noel để ở nhiệt độ phòng quá lâu (trên 2–4 giờ) dễ gây nguy cơ nào nhất?",
       "options": [
-        "A. 5°C đến 60°C",
-        "B. 65°C đến 80°C",
-        "C. Dưới -18°C",
-        "D. 0°C đến 4°C"
+        "A. Tăng thêm vitamin C",
+        "B. Giảm hết lượng muối",
+        "C. Tăng thêm chất xơ",
+        "D. Vi khuẩn sinh sôi gây ngộ độc"
       ],
-      "correctIndex": 0,
-      "explanation": "Khoảng 5°C–60°C là vùng nhiệt độ tối ưu cho vi khuẩn gây ngộ độc thực phẩm nhân lên nhanh chóng.",
+      "correctIndex": 3,
+      "explanation": "Nhiệt độ phòng nằm trong vùng nhiệt độ nguy hiểm (5–60°C) khiến vi khuẩn gây ngộ độc nhân lên rất nhanh.",
       "difficulty": "hard"
     },
     {
@@ -1824,262 +1824,262 @@
     },
     {
       "id": "NU_71",
-      "question": "Người đái tháo đường dự tiệc Noel nên ưu tiên tiêu chí nào khi chọn món tinh bột?",
+      "question": "Để tránh tăng đường huyết quá nhanh sau bữa tiệc Noel, nên ưu tiên thứ tự ăn nào?",
       "options": [
-        "A. Chỉ số GI và GL thấp",
-        "B. Chỉ số GI trên 85",
-        "C. Xay nhuyễn hoàn toàn",
-        "D. Loại bỏ hết chất xơ"
+        "A. Rau xanh, đạm trước; tinh bột sau",
+        "B. Bánh ngọt trước khi ăn rau",
+        "C. Nước ngọt trước rồi mới ăn",
+        "D. Chỉ ăn tinh bột trắng"
       ],
       "correctIndex": 0,
-      "explanation": "Thực phẩm có chỉ số đường huyết (GI) và tải lượng đường huyết (GL) thấp giúp đường máu tăng chậm, ổn định.",
+      "explanation": "Ăn rau giàu chất xơ và đạm trước giúp làm chậm quá trình tiêu hóa và hấp thu đường từ tinh bột.",
       "difficulty": "hard"
     },
     {
       "id": "NU_72",
-      "question": "Một ly rượu vang nóng Giáng sinh chứa 14g cồn nguyên chất. Riêng lượng cồn cung cấp khoảng bao nhiêu kcal?",
+      "question": "Nhóm vitamin nào cần có một ít chất béo trong bữa ăn Noel để cơ thể hấp thu được?",
       "options": [
-        "A. 14 kcal",
-        "B. 56 kcal",
-        "C. 98 kcal",
-        "D. 126 kcal"
+        "A. Chỉ có Vitamin C",
+        "B. Vitamin A, D, E, K",
+        "C. Vitamin C và B1",
+        "D. Vitamin B6 và B12"
       ],
-      "correctIndex": 2,
-      "explanation": "Mỗi gam cồn (ethanol) cung cấp 7 kcal, nên 14g cồn tương đương 14 × 7 = 98 kcal.",
+      "correctIndex": 1,
+      "explanation": "A, D, E, K là 4 vitamin tan trong dầu, cần chất béo để hòa tan và hấp thu qua đường ruột.",
       "difficulty": "hard"
     },
     {
       "id": "NU_73",
-      "question": "Nhóm vitamin nào cần có chất béo trong bữa tiệc Noel để cơ thể hấp thu hiệu quả?",
+      "question": "Theo khuyến nghị WHO, người trưởng thành dự tiệc Noel nên ăn tối đa bao nhiêu muối mỗi ngày?",
       "options": [
-        "A. C, B9, PP",
-        "B. B2, B5, Biotin",
-        "C. B1, B6, B12, C",
-        "D. A, D, E, K"
+        "A. Tối thiểu 10g/ngày",
+        "B. Càng nhiều càng tốt",
+        "C. Dưới 5g muối/ngày",
+        "D. Khoảng 15g/ngày"
       ],
-      "correctIndex": 3,
-      "explanation": "A, D, E, K là 4 vitamin tan trong dầu, cần chất béo và muối mật để tạo hạt micelle hấp thu.",
+      "correctIndex": 2,
+      "explanation": "WHO khuyến cáo ăn dưới 5g muối (khoảng 1 thìa cà phê gạt) mỗi ngày để giảm nguy cơ tăng huyết áp.",
       "difficulty": "hard"
     },
     {
       "id": "NU_74",
-      "question": "Người tăng huyết áp ăn tiệc Noel cần nhớ khuyến nghị WHO về lượng muối (NaCl) tối đa mỗi ngày là?",
+      "question": "Nhãn bánh quy Noel ghi '1 khẩu phần = 200 kcal, hộp có 4 khẩu phần'. Ăn nửa hộp cung cấp bao nhiêu?",
       "options": [
-        "A. Tối đa 12g/ngày",
-        "B. Khoảng 10g/ngày",
-        "C. Không cần giới hạn",
-        "D. Dưới 5g muối/ngày"
+        "A. 200 kcal",
+        "B. 800 kcal",
+        "C. 100 kcal",
+        "D. 400 kcal"
       ],
       "correctIndex": 3,
-      "explanation": "WHO khuyến cáo người trưởng thành tiêu thụ dưới 5g muối (tương đương < 2.000 mg natri) mỗi ngày.",
+      "explanation": "Nửa hộp tương ứng 2 khẩu phần: 2 × 200 = 400 kcal.",
       "difficulty": "hard"
     },
     {
       "id": "NU_75",
-      "question": "Trong bánh quy bơ công nghiệp mùa Noel, chất béo nào vừa tăng LDL-c vừa giảm HDL-c hại tim nhất?",
+      "question": "Loại chất béo nào trong bánh quy công nghiệp, đồ chiên lại mùa Noel gây hại tim mạch nhất?",
       "options": [
         "A. Chất béo chuyển hóa (Trans)",
-        "B. Axit béo Omega-3",
-        "C. Béo không bão hòa đơn",
-        "D. Phospholipid thực vật"
+        "B. Omega-3 từ cá hồi",
+        "C. Dầu ô-liu ép lạnh",
+        "D. Chất béo từ quả bơ"
       ],
       "correctIndex": 0,
-      "explanation": "Trans fat (từ dầu hydro hóa một phần) vừa tăng cholesterol xấu LDL vừa hạ cholesterol tốt HDL.",
+      "explanation": "Chất béo chuyển hóa (Trans fat) làm tăng cholesterol xấu và giảm cholesterol tốt, tăng nguy cơ bệnh tim mạch.",
       "difficulty": "hard"
     },
     {
       "id": "NU_76",
-      "question": "Sinh viên dự tiệc Noel cao 1.60m, nặng 64kg. BMI và phân loại theo ngưỡng châu Á (WPRO) là gì?",
+      "question": "Phòng lây nhiễm chéo khi làm gà nướng và salad Giáng sinh, nguyên tắc bếp nào bắt buộc?",
       "options": [
-        "A. BMI 20.0 – Thừa cân",
-        "B. BMI 25.0 – Béo phì độ I",
-        "C. BMI 22.0 – Bình thường",
-        "D. BMI 25.0 – Thiếu cân"
+        "A. Rã đông ngoài trời cả ngày",
+        "B. Dùng riêng dao thớt sống – chín",
+        "C. Rửa gà nước ấm 40°C",
+        "D. Để thịt sống cạnh salad"
       ],
       "correctIndex": 1,
-      "explanation": "BMI = 64 / (1.6×1.6) = 25.0. Theo tiêu chuẩn châu Á (WPRO), BMI >= 25.0 được xếp vào béo phì độ I.",
+      "explanation": "Tách riêng dụng cụ sống – chín ngăn vi khuẩn từ thịt sống bám sang món ăn ngay như salad.",
       "difficulty": "hard"
     },
     {
       "id": "NU_77",
-      "question": "Món gỏi tôm sống tại tiệc Noel bảo quản lạnh kém dễ gây ngộ độc do vi khuẩn nào nhất?",
+      "question": "Bạn dự tiệc Noel uống sữa tươi còn hạn nhưng bị đầy bụng, tiêu chảy. Nguyên nhân phổ biến là gì?",
       "options": [
-        "A. Aflatoxin nấm mốc",
-        "B. Solanin khoai tây",
-        "C. Vibrio parahaemolyticus",
-        "D. Clostridium botulinum"
+        "A. Thừa chất xơ trong sữa",
+        "B. Sữa quá nhiều muối",
+        "C. Bất dung nạp Lactose",
+        "D. Thiếu Vitamin D cấp"
       ],
       "correctIndex": 2,
-      "explanation": "Vibrio parahaemolyticus là vi khuẩn thường gặp gây ngộ độc thực phẩm từ hải sản sống hoặc tái.",
+      "explanation": "Bất dung nạp Lactose xảy ra khi cơ thể thiếu enzyme Lactase để tiêu hóa đường tự nhiên trong sữa.",
       "difficulty": "hard"
     },
     {
       "id": "NU_78",
-      "question": "Khách dự tiệc Noel bị bất dung nạp sữa (Lactose) do thiếu enzyme nào ở niêm mạc ruột non?",
+      "question": "Luộc rau củ làm món tiệc Giáng sinh quá lâu trong nhiều nước dễ làm hao hụt nhiều nhất chất nào?",
       "options": [
-        "A. Lactase",
-        "B. Pepsin",
-        "C. Lipase",
-        "D. Amylase"
+        "A. Chất xơ không tan",
+        "B. Canxi và sắt",
+        "C. Tinh bột",
+        "D. Vitamin C và nhóm B"
       ],
-      "correctIndex": 0,
-      "explanation": "Thiếu enzyme Lactase khiến đường sữa Lactose không được phân giải, gây đầy hơi và tiêu chảy.",
+      "correctIndex": 3,
+      "explanation": "Vitamin C và nhóm B tan trong nước và dễ bị phân hủy bởi nhiệt độ cao kéo dài.",
       "difficulty": "hard"
     },
     {
       "id": "NU_79",
-      "question": "Người bệnh Gút dự tiệc Giáng sinh cần hạn chế nhóm thực phẩm nào vì giàu nhân Purin?",
+      "question": "Người ăn chay trường dự tiệc Noel cần chú ý bổ sung vi chất nào vì hầu như chỉ có ở động vật?",
       "options": [
-        "A. Nội tạng, hải sản có vỏ",
-        "B. Trứng gà, sữa ít béo",
-        "C. Rau củ, ngũ cốc nguyên hạt",
-        "D. Nước lọc, trà thảo mộc"
+        "A. Vitamin B12",
+        "B. Vitamin C",
+        "C. Chất xơ",
+        "D. Nước lọc"
       ],
       "correctIndex": 0,
-      "explanation": "Nội tạng động vật, thịt đỏ đậm và hải sản giàu purin làm tăng acid uric máu, dễ khởi phát cơn Gút cấp.",
+      "explanation": "Vitamin B12 gần như chỉ có trong thực phẩm động vật hoặc thực phẩm được tăng cường vi chất.",
       "difficulty": "hard"
     },
     {
       "id": "NU_80",
-      "question": "Chất xơ hòa tan (beta-glucan, pectin) trong món yến mạch Noel giảm cholesterol máu bằng cơ chế nào?",
+      "question": "Vì sao nước ép trái cây đóng hộp ở tiệc Noel thường không tốt bằng ăn trái cây tươi nguyên quả?",
       "options": [
-        "A. Ức chế hấp thu nước",
-        "B. Gắn axit mật và đào thải",
-        "C. Phá hủy tế bào gan",
-        "D. Đổi mỡ thành đường"
+        "A. Hàm lượng muối rất cao",
+        "B. Mất chất xơ, hay thêm đường",
+        "C. Quá nhiều chất đạm",
+        "D. Không chứa nước"
       ],
       "correctIndex": 1,
-      "explanation": "Chất xơ hòa tan tạo gel gắn axit mật thải ra ngoài, buộc gan dùng cholesterol máu để tổng hợp axit mật mới.",
+      "explanation": "Ăn nguyên quả giữ lại chất xơ giúp no lâu và làm đường huyết tăng chậm hơn so với uống nước ép.",
       "difficulty": "hard"
     },
     {
       "id": "NU_81",
-      "question": "Luộc rau củ làm salad Giáng sinh quá lâu với nhiều nước dễ làm thất thoát mạnh nhất nhóm chất nào?",
+      "question": "Nhóm món nào trong tiệc Noel thường chứa nhiều 'đường ẩn' nhất dù vị không quá gắt?",
       "options": [
-        "A. Chất xơ không tan",
-        "B. Vitamin D và K",
-        "C. Vitamin C và nhóm B",
-        "D. Canxi và Phốt pho"
+        "A. Rau xà lách tươi",
+        "B. Trứng luộc chín",
+        "C. Trà sữa, sốt đóng chai, nước ngọt",
+        "D. Ức gà luộc không da"
       ],
       "correctIndex": 2,
-      "explanation": "Vitamin C và nhóm B tan trong nước và nhạy cảm với nhiệt, nên dễ hao hụt khi luộc kỹ.",
+      "explanation": "Đồ uống pha sẵn và nhiều loại sốt công nghiệp chứa lượng đường bổ sung rất cao.",
       "difficulty": "hard"
     },
     {
       "id": "NU_82",
-      "question": "Bánh mì trắng tiệc Noel làm đường huyết tăng nhanh hơn gạo lứt chủ yếu vì đặc điểm nào?",
+      "question": "Người bị bệnh Gút dự tiệc Giáng sinh nên hạn chế nhóm món nào để tránh tăng axit uric máu?",
       "options": [
-        "A. Nhiều đạm thực vật hơn",
-        "B. Giàu Omega-3 hơn",
-        "C. Không có carbohydrate",
-        "D. Tinh bột tinh chế, ít xơ"
+        "A. Rau xanh và trái cây",
+        "B. Nước lọc, trà thảo mộc",
+        "C. Ngũ cốc nguyên hạt",
+        "D. Nội tạng, hải sản, bia rượu"
       ],
       "correctIndex": 3,
-      "explanation": "Tinh bột tinh chế ít chất xơ được enzyme amylase thủy phân nhanh thành glucose, làm đường huyết tăng vọt.",
+      "explanation": "Nội tạng, hải sản giàu purin và rượu bia làm tăng axit uric, dễ kích phát cơn đau Gút cấp.",
       "difficulty": "hard"
     },
     {
       "id": "NU_83",
-      "question": "Phòng lây nhiễm chéo Salmonella khi làm gà quay Giáng sinh, nguyên tắc bếp nào bắt buộc?",
+      "question": "Theo mô hình 'Đĩa dinh dưỡng' cho tiệc Noel lành mạnh, phần diện tích lớn nhất nên dành cho nhóm nào?",
       "options": [
-        "A. Dùng riêng thớt sống – chín",
-        "B. Rửa gà bằng nước 40°C",
-        "C. Rã đông ở nhiệt độ phòng",
-        "D. Để gà sống cạnh salad"
+        "A. Rau củ, trái cây (nửa đĩa)",
+        "B. Bánh ngọt và kem tươi",
+        "C. Thịt mỡ chiên giòn",
+        "D. Nước sốt và bơ"
       ],
       "correctIndex": 0,
-      "explanation": "Tách biệt dụng cụ sống – chín ngăn vi khuẩn từ thịt gia cầm sống nhiễm sang thực phẩm ăn ngay.",
+      "explanation": "Nửa đĩa là rau củ và trái cây, 1/4 là ngũ cốc nguyên hạt và 1/4 là nguồn đạm lành mạnh.",
       "difficulty": "hard"
     },
     {
       "id": "NU_84",
-      "question": "Lạc (đậu phộng) rang mốc trang trí bánh Noel có nguy cơ chứa độc tố vi nấm nào gây độc gan mạnh?",
+      "question": "Hạt lạc trang trí bánh Noel bị mốc xanh không nên rửa đi để ăn tiếp vì lý do gì?",
       "options": [
-        "A. Solanin",
-        "B. Aflatoxin",
-        "C. Tetrodotoxin",
-        "D. Histamin"
+        "A. Chỉ ảnh hưởng màu sắc",
+        "B. Độc tố nấm mốc bền với nhiệt",
+        "C. Hạt mất hết chất béo",
+        "D. Hạt đổi sang vị ngọt"
       ],
       "correctIndex": 1,
-      "explanation": "Aflatoxin do nấm Aspergillus flavus tiết ra trên hạt ngũ cốc/lạc ẩm mốc, bền nhiệt và gây ung thư gan.",
+      "explanation": "Nấm mốc trên lạc/ngũ cốc có thể sinh độc tố Aflatoxin rất bền nhiệt, gây hại mạnh cho gan.",
       "difficulty": "hard"
     },
     {
       "id": "NU_85",
-      "question": "Trong chế độ ăn chay trường mùa Giáng sinh, vi chất nào dễ thiếu hụt nhất vì chủ yếu có ở động vật?",
+      "question": "Cách rã đông thịt gà làm tiệc Giáng sinh an toàn nhất để hạn chế vi khuẩn phát triển là gì?",
       "options": [
-        "A. Kali",
-        "B. Magie",
-        "C. Vitamin B12",
-        "D. Vitamin C"
+        "A. Ngâm nước nóng 60°C",
+        "B. Đặt cạnh bếp lửa lớn",
+        "C. Để ngăn mát tủ lạnh trước",
+        "D. Phơi nắng cho nhanh tan"
       ],
       "correctIndex": 2,
-      "explanation": "Vitamin B12 hầu như chỉ tồn tại trong thực phẩm nguồn gốc động vật hoặc thực phẩm tăng cường vi chất.",
+      "explanation": "Rã đông trong ngăn mát giữ thịt ở mức dưới 5°C, ngăn vi khuẩn sinh sôi trên bề mặt thịt.",
       "difficulty": "hard"
     },
     {
       "id": "NU_86",
-      "question": "Thực đơn tiệc Noel cân đối cho người trưởng thành nên có tỷ lệ năng lượng từ chất béo khoảng bao nhiêu?",
+      "question": "Chỉ số BMI đánh giá cân nặng dịp khám sức khỏe Noel được tính từ hai thông số nào?",
       "options": [
-        "A. Dưới 5%",
-        "B. 55% – 65%",
-        "C. Trên 75%",
-        "D. 20% – 30%"
+        "A. Vòng cổ và nhịp tim",
+        "B. Tuổi và số giờ ngủ",
+        "C. Huyết áp và lượng nước",
+        "D. Cân nặng (kg) và Chiều cao (m)"
       ],
       "correctIndex": 3,
-      "explanation": "Khẩu phần cân đối khuyến nghị lipid chiếm khoảng 20–30% tổng năng lượng, ưu tiên chất béo không bão hòa.",
+      "explanation": "BMI = Cân nặng (kg) / [Chiều cao (m)]², là công cụ sàng lọc nhanh tình trạng gầy, bình thường hay thừa cân.",
       "difficulty": "hard"
     },
     {
       "id": "NU_87",
-      "question": "Vì sao chế độ ăn DASH cho người dự tiệc Noel tăng cường rau quả giàu Kali?",
+      "question": "Vì sao gạo lứt, yến mạch trong thực đơn Noel giúp no lâu hơn bánh mì trắng?",
       "options": [
-        "A. Thải Natri và giãn mạch",
-        "B. Tăng giữ nước lòng mạch",
-        "C. Tăng huyết áp tâm thu",
-        "D. Thay thế hoàn toàn đạm"
+        "A. Giàu chất xơ, tiêu hóa chậm",
+        "B. Nhiều đường tinh luyện",
+        "C. Không chứa tinh bột",
+        "D. Nhiều béo bão hòa"
       ],
       "correctIndex": 0,
-      "explanation": "Kali đối kháng tác dụng giữ muối của Natri, giúp thận bài tiết Natri tốt hơn và hạ huyết áp.",
+      "explanation": "Chất xơ trong ngũ cốc nguyên cám làm chậm quá trình rỗng dạ dày và giữ đường huyết ổn định hơn.",
       "difficulty": "hard"
     },
     {
       "id": "NU_88",
-      "question": "Phô mai từ sữa chưa tiệt trùng ở tiệc Noel đặc biệt nguy hiểm với thai phụ do vi khuẩn nào?",
+      "question": "Một lon nước ngọt 330ml ở tiệc Noel chứa ~35g đường, tương đương khoảng mấy thìa cà phê đường?",
       "options": [
-        "A. S. thermophilus",
-        "B. Listeria monocytogenes",
-        "C. Lactobacillus acidophilus",
-        "D. Bifidobacterium"
+        "A. Chưa tới nửa thìa",
+        "B. Khoảng 7–8 thìa",
+        "C. Khoảng 1 thìa",
+        "D. Khoảng 2 thìa"
       ],
       "correctIndex": 1,
-      "explanation": "Listeria monocytogenes sống được ở nhiệt độ tủ lạnh và có thể qua nhau thai gây sảy thai hoặc nhiễm khuẩn sơ sinh.",
+      "explanation": "Mỗi thìa cà phê đường nặng khoảng 4–5g, nên 35g đường tương đương tới 7–8 thìa cà phê.",
       "difficulty": "hard"
     },
     {
       "id": "NU_89",
-      "question": "Nhãn bánh Noel ghi '1 khẩu phần = 50g (200 kcal), 4 khẩu phần/hộp'. Ăn nửa hộp cung cấp bao nhiêu?",
+      "question": "Trong bữa tiệc Noel, loại chất béo nào có lợi cho tim mạch và não bộ?",
       "options": [
-        "A. 800 kcal",
-        "B. 100 kcal",
-        "C. 200 kcal",
-        "D. 400 kcal"
+        "A. Bơ chứa chất béo chuyển hóa",
+        "B. Dầu chiên ngập dầu cũ",
+        "C. Béo không bão hòa (cá, hạt, ô-liu)",
+        "D. Mỡ chiên lại nhiều lần"
       ],
-      "correctIndex": 3,
-      "explanation": "Cả hộp có 4 khẩu phần = 800 kcal, nên ăn nửa hộp (2 khẩu phần) cung cấp 400 kcal.",
+      "correctIndex": 2,
+      "explanation": "Chất béo không bão hòa (đặc biệt Omega-3) giúp cải thiện mỡ máu và bảo vệ sức khỏe tim mạch.",
       "difficulty": "hard"
     },
     {
       "id": "NU_90",
-      "question": "Axit amin thiết yếu trong thực đơn Noel có đặc điểm sinh học nào sau đây?",
+      "question": "Tại sao ăn quá mặn trong các bữa tiệc cuối năm Noel dễ gây khát nước và phù nhẹ?",
       "options": [
-        "A. Chỉ có ở đường tinh luyện",
-        "B. Không cần lấy từ thức ăn",
-        "C. Chỉ tạo năng lượng rỗng",
-        "D. Cơ thể không tự tổng hợp đủ"
+        "A. Muối làm giảm lượng máu",
+        "B. Muối đổi thành đường",
+        "C. Muối tăng bay hơi mồ hôi",
+        "D. Natri kéo giữ nước trong cơ thể"
       ],
       "correctIndex": 3,
-      "explanation": "9 axit amin thiết yếu không thể tự tổng hợp đủ trong cơ thể mà bắt buộc phải lấy từ thực phẩm.",
+      "explanation": "Natri làm tăng áp suất thẩm thấu, kích thích cảm giác khát và giữ nước làm tăng thể tích tuần hoàn.",
       "difficulty": "hard"
     }
   ],
@@ -2489,15 +2489,15 @@
     },
     {
       "id": "ML_42",
-      "question": "Mẫu máu xét nghiệm điện giải đêm trực Noel bị tán huyết. Chỉ số nào tăng giả tạo rõ rệt nhất?",
+      "question": "Sau khi lấy máu vào ống chống đông dịp khám Noel, kỹ thuật viên cần làm gì thay vì lắc mạnh?",
       "options": [
-        "A. Kali (K+)",
-        "B. Natri (Na+)",
-        "C. Canxi toàn phần",
-        "D. Albumin huyết thanh"
+        "A. Đảo nhẹ tránh vỡ hồng cầu",
+        "B. Lắc mạnh như pha trà sữa",
+        "C. Để nguyên không trộn",
+        "D. Hơ ấm ống trên lửa"
       ],
       "correctIndex": 0,
-      "explanation": "Nồng độ Kali nội bào hồng cầu cao gấp ~20 lần huyết tương, nên tán huyết làm tăng giả tạo K+ rất mạnh.",
+      "explanation": "Lắc mạnh gây vỡ hồng cầu (tán huyết) làm sai lệch nghiêm trọng nhiều kết quả xét nghiệm máu.",
       "difficulty": "hard"
     },
     {
@@ -2658,15 +2658,15 @@
     },
     {
       "id": "ML_55",
-      "question": "Xét nghiệm sàng lọc cúm mùa Giáng sinh có Độ nhạy (Sensitivity) 95%. Con số này có nghĩa gì?",
+      "question": "Vì sao khám sức khỏe cuối năm Noel cần nhịn ăn 8–12 giờ trước khi xét nghiệm đường và mỡ máu?",
       "options": [
-        "A. 5% người khỏe bị sót",
-        "B. 95% người bệnh cho dương tính",
-        "C. 95% người khỏe cho âm tính",
-        "D. 95% ca dương là bệnh thật"
+        "A. Tránh nhầm nhóm máu",
+        "B. Thức ăn làm tăng tạm đường, mỡ",
+        "C. Để lấy được nhiều máu hơn",
+        "D. Giúp kim ít đau hơn"
       ],
       "correctIndex": 1,
-      "explanation": "Độ nhạy = TP / (TP + FN): tỷ lệ xét nghiệm phát hiện đúng dương tính ở nhóm thực sự mắc bệnh.",
+      "explanation": "Sau ăn, Glucose và Triglycerid tăng cao tạm thời, khiến kết quả không phản ánh đúng chỉ số nền lúc đói.",
       "difficulty": "hard"
     },
     {
@@ -2775,15 +2775,15 @@
     },
     {
       "id": "ML_64",
-      "question": "Ống chống đông tiêu chuẩn cho tổng phân tích tế bào máu (CBC) tại buổi khám Noel là ống nào?",
+      "question": "Thời điểm đúng nhất để dán nhãn thông tin bệnh nhân lên ống máu tại buổi khám Noel là khi nào?",
       "options": [
-        "A. Natri Fluoride (xám)",
-        "B. Không chống đông (đỏ)",
-        "C. EDTA (nắp tím)",
-        "D. Natri Citrate (xanh dương)"
+        "A. Nhờ người sau dán hộ",
+        "B. Không cần nếu nhớ mặt",
+        "C. Ngay tại chỗ khi lấy mẫu",
+        "D. Cuối buổi dán một lượt"
       ],
       "correctIndex": 2,
-      "explanation": "EDTA bảo tồn hình thái tế bào máu và ngăn tiểu cầu kết tụ tốt nhất cho xét nghiệm công thức máu (CBC).",
+      "explanation": "Dán nhãn ngay tại chỗ lấy mẫu giúp phòng tránh sai sót nguy hiểm nhất: nhầm lẫn mẫu giữa hai người.",
       "difficulty": "hard"
     },
     {
@@ -2827,15 +2827,15 @@
     },
     {
       "id": "ML_68",
-      "question": "Xét nghiệm đông máu (PT, APTT) trực đêm Noel phải dùng ống nào với tỷ lệ máu/chống đông 9:1?",
+      "question": "Máy ly tâm trong phòng xét nghiệm trực đêm Noel dùng với mục đích chính nào?",
       "options": [
-        "A. EDTA K2",
-        "B. Heparin Lithium",
-        "C. Natri Fluoride",
-        "D. Natri Citrate 3.2%"
+        "A. Đếm trực tiếp vi khuẩn",
+        "B. Khử trùng ống thủy tinh",
+        "C. Đo nhiệt độ bệnh phẩm",
+        "D. Tách huyết tương khỏi tế bào máu"
       ],
       "correctIndex": 3,
-      "explanation": "Natri Citrate 3.2% tạo phức thuận nghịch với ion Ca2+ theo đúng tỷ lệ 1:9 để xét nghiệm đông máu chính xác.",
+      "explanation": "Lực ly tâm quay tốc độ cao giúp các tế bào máu nặng lắng xuống đáy, tách riêng phần huyết thanh/huyết tương phía trên.",
       "difficulty": "hard"
     },
     {
@@ -2866,262 +2866,262 @@
     },
     {
       "id": "ML_71",
-      "question": "Mẫu máu đo Glucose trực Noel không ly tâm sau 3 giờ trong ống thường (không NaF) sẽ sai lệch thế nào?",
+      "question": "Mẫu máu đo đường huyết dịp Noel để quá lâu ở nhiệt độ phòng không xử lý sẽ thay đổi thế nào?",
       "options": [
-        "A. Giảm giả do tế bào tiêu thụ",
-        "B. Tăng giả do bốc hơi",
-        "C. Không đổi trong 24 giờ",
-        "D. Luôn tăng gấp đôi"
+        "A. Giảm dần do tế bào tiêu thụ",
+        "B. Tăng gấp đôi sau 1 giờ",
+        "C. Giữ nguyên suốt cả tuần",
+        "D. Biến mất sau 1 phút"
       ],
       "correctIndex": 0,
-      "explanation": "Tế bào máu tiếp tục đường phân (glycolysis), làm giảm Glucose khoảng 5–7% mỗi giờ nếu không có NaF hoặc ly tâm sớm.",
+      "explanation": "Tế bào máu vẫn sử dụng đường (đường phân) ngoài cơ thể, làm đường huyết giảm dần nếu không tách huyết thanh sớm.",
       "difficulty": "hard"
     },
     {
       "id": "ML_72",
-      "question": "Trong nội kiểm tra chất lượng (IQC) sáng Noel, quy tắc Westgard 1-3s có ý nghĩa gì?",
+      "question": "Lấy mẫu nước tiểu làm tổng phân tích dịp khám Noel, nên lấy phần nào để ít tạp nhiễm nhất?",
       "options": [
-        "A. Chỉ dùng cho nước tiểu",
-        "B. 1 điểm vượt ±3SD – từ chối lô",
-        "C. 3 điểm trong ±1SD",
-        "D. Cảnh báo nhẹ, vẫn trả KQ"
+        "A. Pha thêm nước lọc",
+        "B. Nước tiểu giữa dòng",
+        "C. Vài giọt đầu tiên",
+        "D. Giọt cuối cùng"
       ],
       "correctIndex": 1,
-      "explanation": "Quy tắc 1-3s là quy tắc từ chối (rejection rule) phát hiện sai số ngẫu nhiên lớn khi 1 kết quả QC vượt ±3SD.",
+      "explanation": "Bỏ phần đầu giúp rửa trôi vi khuẩn/tế bào bong quanh lỗ tiểu, lấy phần giữa dòng cho kết quả sạch và chính xác nhất.",
       "difficulty": "hard"
     },
     {
       "id": "ML_73",
-      "question": "Đa số sai sót trong quy trình xét nghiệm (60–70%) mùa cao điểm Noel xảy ra ở giai đoạn nào?",
+      "question": "Trong hệ nhóm máu ABO dự trữ cấp cứu đêm Noel, nhóm máu nào truyền khối hồng cầu được cho nhiều nhóm nhất?",
       "options": [
-        "A. Sau xét nghiệm",
-        "B. Bảo trì định kỳ máy",
-        "C. Trước xét nghiệm",
-        "D. Trong xét nghiệm"
+        "A. Nhóm máu A dương",
+        "B. Nhóm máu B dương",
+        "C. Nhóm máu O (nhất là O âm)",
+        "D. Nhóm máu AB dương"
       ],
       "correctIndex": 2,
-      "explanation": "Giai đoạn tiền phân tích (nhận dạng bệnh nhân, lấy mẫu, bảo quản, vận chuyển) chiếm tỷ lệ sai sót cao nhất.",
+      "explanation": "Hồng cầu nhóm O không có kháng nguyên A và B trên bề mặt nên ít gây phản ứng ngưng kết khi truyền cấp cứu.",
       "difficulty": "hard"
     },
     {
       "id": "ML_74",
-      "question": "Nhuộm Gram mẫu đờm bệnh nhân viêm phổi mùa Giáng sinh, vi khuẩn Gram dương bắt màu gì?",
+      "question": "Kỹ thuật viên trực đêm Noel lỡ làm đổ mẫu bệnh phẩm nghi lây nhiễm lên bàn, việc cần làm là gì?",
       "options": [
-        "A. Màu hồng đỏ (Safranin)",
-        "B. Không bắt màu thuốc nhuộm",
-        "C. Màu xanh huỳnh quang",
-        "D. Màu tím (tím kết tinh)"
+        "A. Lau nhanh bằng tay trần",
+        "B. Để tự khô rồi làm tiếp",
+        "C. Đổ nước lọc cho loãng",
+        "D. Khoanh vùng, mang bảo hộ, khử khuẩn"
       ],
       "correctIndex": 3,
-      "explanation": "Thành peptidoglycan dày của vi khuẩn Gram dương giữ lại phức hợp tím kết tinh – iod sau bước tẩy cồn.",
+      "explanation": "Mọi bệnh phẩm đều phải coi như có nguy cơ lây nhiễm và xử lý bằng dung dịch sát khuẩn đúng quy trình an toàn sinh học.",
       "difficulty": "hard"
     },
     {
       "id": "ML_75",
-      "question": "Xét nghiệm HbA1c kiểm tra sức khỏe cuối năm Noel phản ánh đường huyết trung bình bao lâu?",
+      "question": "Xét nghiệm HbA1c trong gói khám Noel giúp bác sĩ biết thông tin gì về đường huyết?",
       "options": [
-        "A. 2 đến 3 tháng gần nhất",
-        "B. 24 giờ gần nhất",
-        "C. 1 tuần gần nhất",
-        "D. 12 tháng gần nhất"
+        "A. Trung bình 2–3 tháng qua",
+        "B. Lượng đường ăn 30 phút trước",
+        "C. Nhóm máu ABO",
+        "D. Chức năng lọc thận 1 ngày"
       ],
       "correctIndex": 0,
-      "explanation": "HbA1c gắn với đời sống hồng cầu (~120 ngày), phản ánh kiểm soát đường huyết trung bình 2–3 tháng qua.",
+      "explanation": "HbA1c phản ánh tỷ lệ đường gắn vào hemoglobin của hồng cầu, cho thấy kiểm soát đường huyết suốt 2–3 tháng.",
       "difficulty": "hard"
     },
     {
       "id": "ML_76",
-      "question": "Trong Realtime RT-PCR phát hiện virus mùa Noel, chỉ số Ct (Cycle threshold) càng thấp nghĩa là gì?",
+      "question": "Kim tiêm đã dùng sau buổi lấy máu Noel phải bỏ vào đâu theo quy định an toàn?",
       "options": [
-        "A. Phản ứng bị ức chế",
-        "B. Tải lượng virus càng cao",
-        "C. Mẫu chắc chắn âm tính",
-        "D. Nồng độ virus càng thấp"
+        "A. Rửa sạch tái sử dụng",
+        "B. Hộp vật sắc nhọn màu vàng",
+        "C. Thùng rác sinh hoạt thường",
+        "D. Đậy nắp bỏ túi rác đen"
       ],
       "correctIndex": 1,
-      "explanation": "Ct là số chu kỳ cần để tín hiệu vượt ngưỡng; lượng RNA/DNA ban đầu càng nhiều thì vượt ngưỡng càng sớm (Ct càng thấp).",
+      "explanation": "Hộp kháng thủng màu vàng giúp phòng tránh thương tích do kim đâm và lây nhiễm mầm bệnh qua đường máu.",
       "difficulty": "hard"
     },
     {
       "id": "ML_77",
-      "question": "Ăn tiệc Noel nhiều mỡ rồi lấy máu ngay gây huyết thanh đục (Lipemia), ảnh hưởng xét nghiệm thế nào?",
+      "question": "Tại sao KHÔNG được ăn uống hay mang đồ tiệc Noel vào khu vực làm việc của phòng xét nghiệm?",
       "options": [
-        "A. Chỉ sai nhóm máu ABO",
-        "B. Không ảnh hưởng chỉ số nào",
-        "C. Nhiễu đo quang, tăng Triglycerid",
-        "D. Tăng độ chính xác sinh hóa"
+        "A. Vì phòng không có bàn",
+        "B. Sợ đồ ăn bị nguội",
+        "C. Nguy cơ nhiễm hóa chất, vi sinh",
+        "D. Sợ làm ồn máy xét nghiệm"
       ],
       "correctIndex": 2,
-      "explanation": "Huyết thanh đục do chylomicron gây tán xạ ánh sáng trong phép đo quang phổ và làm sai lệch nhiều chỉ số sinh hóa.",
+      "explanation": "Phòng xét nghiệm có hóa chất độc hại và bệnh phẩm sinh học có thể xâm nhập qua đường tiêu hóa nếu ăn uống tại chỗ.",
       "difficulty": "hard"
     },
     {
       "id": "ML_78",
-      "question": "Pha loãng huyết thanh tỷ lệ 1:5 trong ca trực Noel, máy đo được 120 U/L. Kết quả thực tế là?",
+      "question": "Điểm khác nhau cơ bản giữa test nhanh cúm mùa Noel và xét nghiệm PCR là gì?",
       "options": [
-        "A. 24 U/L",
-        "B. 125 U/L",
-        "C. 120 U/L",
-        "D. 600 U/L"
+        "A. Test nhanh luôn đắt hơn PCR",
+        "B. PCR không cần máy móc",
+        "C. Cả hai chính xác như nhau",
+        "D. Test nhanh có KQ sớm, PCR chuẩn hơn"
       ],
       "correctIndex": 3,
-      "explanation": "Pha loãng 1:5 (hệ số pha loãng = 5) nên phải nhân kết quả đo được với 5: 120 × 5 = 600 U/L.",
+      "explanation": "Test nhanh tiện lợi, sàng lọc nhanh tại chỗ; PCR khuếch đại vật liệu di truyền nên có độ nhạy và độ đặc hiệu rất cao.",
       "difficulty": "hard"
     },
     {
       "id": "ML_79",
-      "question": "Thao tác lấy máu nào dễ gây cô đặc máu, tăng giả Canxi toàn phần và Protein dịp khám Noel?",
+      "question": "Buộc dây garô lấy máu quá chặt và lâu trong buổi khám Noel có thể ảnh hưởng mẫu thế nào?",
       "options": [
-        "A. Buộc garô chặt quá 1–2 phút",
-        "B. Dùng kim đúng cỡ chuẩn",
-        "C. Đảo nhẹ ống 8 lần",
-        "D. Sát khuẩn cồn 70° chờ khô"
+        "A. Cô đặc máu gây sai chỉ số",
+        "B. Làm máu đổi màu xanh",
+        "C. Giúp kết quả chuẩn hơn",
+        "D. Không ảnh hưởng gì"
       ],
       "correctIndex": 0,
-      "explanation": "Garô kéo dài gây ứ trệ tĩnh mạch, dịch thoát ra gian bào làm cô đặc các thành phần phân tử lớn như protein, Ca2+.",
+      "explanation": "Garô quá 1–2 phút gây ứ trệ tuần hoàn tĩnh mạch, làm tăng giả tạo nồng độ protein, canxi và tế bào máu.",
       "difficulty": "hard"
     },
     {
       "id": "ML_80",
-      "question": "Nuôi cấy vi khuẩn lao (M. tuberculosis) lây qua khí dung trực mùa Noel đòi hỏi an toàn sinh học cấp mấy?",
+      "question": "Trước khi chọc kim lấy máu khám Noel, sau khi sát khuẩn da bằng cồn 70°, cần làm gì?",
       "options": [
-        "A. Không cần tủ an toàn",
-        "B. BSL-3",
-        "C. BSL-1",
-        "D. BSL-0"
+        "A. Lau lại bằng tay không",
+        "B. Chờ cồn tự khô rồi lấy máu",
+        "C. Chọc ngay khi còn ướt cồn",
+        "D. Thổi miệng cho nhanh khô"
       ],
       "correctIndex": 1,
-      "explanation": "Tác nhân lây qua đường hô hấp/khí dung có nguy cơ cao như nuôi cấy vi khuẩn lao yêu cầu điều kiện BSL-3 áp suất âm.",
+      "explanation": "Chờ cồn khô giúp diệt khuẩn hiệu quả, giảm cảm giác rát và tránh cồn lọt vào mẫu gây vỡ hồng cầu.",
       "difficulty": "hard"
     },
     {
       "id": "ML_81",
-      "question": "Lấy ống EDTA (tím) trước ống sinh hóa (đỏ) bằng cùng kim lấy máu Noel gây nguy cơ sai số nào?",
+      "question": "Trong công thức máu khám cuối năm Noel, tế bào máu nào có vai trò chính chống nhiễm trùng?",
       "options": [
-        "A. Không ảnh hưởng gì",
-        "B. Giảm giả Kali máu",
-        "C. Tăng giả K+, hạ giả Ca2+",
-        "D. Mẫu đông nhanh hơn"
+        "A. Tiểu cầu",
+        "B. Huyết tương",
+        "C. Bạch cầu",
+        "D. Hồng cầu"
       ],
       "correctIndex": 2,
-      "explanation": "EDTA-K2 chứa Kali và gắp Canxi (chelate Ca2+), nếu nhiễm sang ống sinh hóa sẽ gây tăng K+ và hạ Ca2+ giả tạo nghiêm trọng.",
+      "explanation": "Bạch cầu là lực lượng miễn dịch chống vi khuẩn, virus; hồng cầu vận chuyển oxy và tiểu cầu giúp cầm máu.",
       "difficulty": "hard"
     },
     {
       "id": "ML_82",
-      "question": "Nguyên lý cốt lõi của xét nghiệm ELISA tầm soát bệnh truyền nhiễm dịp Giáng sinh là gì?",
+      "question": "Trong tổng phân tích máu dịp Noel, thành phần nào đóng vai trò chính giúp cầm máu khi đứt tay?",
       "options": [
-        "A. Khuếch đại nhiệt ADN",
-        "B. Điện di theo khối lượng",
-        "C. Sắc ký khí bay hơi",
-        "D. Gắn đặc hiệu Kháng nguyên–Kháng thể"
+        "A. Hồng cầu",
+        "B. Bạch cầu ưa axit",
+        "C. Nước trong huyết tương",
+        "D. Tiểu cầu"
       ],
       "correctIndex": 3,
-      "explanation": "ELISA sử dụng phản ứng đặc hiệu giữa kháng nguyên và kháng thể kết hợp enzyme tạo màu để định tính/định lượng.",
+      "explanation": "Tiểu cầu kết dính tại vị trí tổn thương thành mạch để tạo nút chặn cầm máu ban đầu.",
       "difficulty": "hard"
     },
     {
       "id": "ML_83",
-      "question": "Mục đích 'định nhóm máu ngược' (huyết thanh mẫu) khi truyền máu cấp cứu đêm Giáng sinh là gì?",
+      "question": "Mục đích chạy mẫu kiểm chuẩn (QC) mỗi sáng trực Noel trước khi chạy mẫu bệnh nhân là gì?",
       "options": [
-        "A. Tìm kháng thể tự nhiên anti-A/B",
-        "B. Tìm kháng nguyên Rh(D)",
-        "C. Đo nồng độ Hemoglobin",
-        "D. Đo tốc độ máu lắng"
+        "A. Đảm bảo máy, hóa chất đo chuẩn",
+        "B. Làm nóng máy chạy nhanh",
+        "C. Kiểm tra giấy in kết quả",
+        "D. Thay thế vệ sinh phòng"
       ],
       "correctIndex": 0,
-      "explanation": "Định nhóm máu ngược dùng hồng cầu mẫu A, B để xác định kháng thể anti-A, anti-B trong huyết thanh bệnh nhân, đối chiếu nhóm xuôi.",
+      "explanation": "Nội kiểm (QC) giúp phát hiện sớm sai số của máy hoặc thuốc thử trước khi trả kết quả cho bệnh nhân.",
       "difficulty": "hard"
     },
     {
       "id": "ML_84",
-      "question": "Giá trị tiên đoán dương (PPV) của test cúm Noel thay đổi thế nào khi tỷ lệ mắc bệnh cộng đồng tăng?",
+      "question": "Vì sao cần đeo găng tay y tế khi thao tác mẫu máu buổi khám Noel và thay găng đúng quy trình?",
       "options": [
-        "A. Luôn bằng 50%",
-        "B. Tăng lên",
-        "C. Giảm xuống",
-        "D. Luôn giữ nguyên"
+        "A. Để đồng bộ trang phục",
+        "B. Bảo vệ bản thân, tránh nhiễm chéo",
+        "C. Giữ ấm tay mùa đông",
+        "D. Cầm ống nghiệm đỡ trơn"
       ],
       "correctIndex": 1,
-      "explanation": "Khác với độ nhạy/độ đặc hiệu, PPV phụ thuộc tỷ lệ hiện mắc (prevalence); bệnh càng phổ biến thì kết quả dương càng đáng tin.",
+      "explanation": "Găng tay tạo hàng rào bảo hộ sinh học chống lây nhiễm mầm bệnh và ngăn lây nhiễm chéo giữa các mẫu.",
       "difficulty": "hard"
     },
     {
       "id": "ML_85",
-      "question": "Bệnh phẩm cấy máu bệnh nhân sốt cao đêm Noel nên lấy tốt nhất vào thời điểm nào?",
+      "question": "Người bệnh sốt cao đêm Noel cần cấy máu tìm vi khuẩn, thời điểm lấy mẫu tốt nhất là lúc nào?",
       "options": [
-        "A. Sau ăn tiệc Noel 2 giờ",
-        "B. Chỉ lấy sáng hôm sau",
-        "C. Trước dùng kháng sinh, lúc sốt",
-        "D. Sau tiêm kháng sinh 6 giờ"
+        "A. Ngay sau ăn tiệc no",
+        "B. Chờ hết sốt 1 tuần sau",
+        "C. Trước khi dùng kháng sinh",
+        "D. Sau uống kháng sinh 2 ngày"
       ],
       "correctIndex": 2,
-      "explanation": "Lấy máu cấy trước khi dùng kháng sinh giúp tránh ức chế vi khuẩn mọc, tăng tỷ lệ phân lập được căn nguyên.",
+      "explanation": "Kháng sinh có thể ức chế vi khuẩn mọc trong chai cấy, nên cần lấy máu trước khi bắt đầu dùng kháng sinh.",
       "difficulty": "hard"
     },
     {
       "id": "ML_86",
-      "question": "Tổng phân tích nước tiểu cuối năm Noel có Nitrit (+) và Bạch cầu (LEU +) gợi ý mạnh nhất điều gì?",
+      "question": "Kính hiển vi quang học phòng xét nghiệm mùa Noel dùng để quan sát trực tiếp đối tượng nào?",
       "options": [
-        "A. Hạ đường huyết cấp",
-        "B. Thiếu máu thiếu sắt",
-        "C. Gãy xương kín",
-        "D. Nhiễm khuẩn tiết niệu"
+        "A. Chỉ số huyết áp",
+        "B. Trọng lượng ống nghiệm",
+        "C. Nhiệt độ tủ lạnh",
+        "D. Tế bào máu, vi khuẩn, ký sinh"
       ],
       "correctIndex": 3,
-      "explanation": "Nhiều vi khuẩn đường ruột (như E. coli) khử nitrat thành nitrit, kết hợp bạch cầu niệu gợi ý cao nhiễm khuẩn tiết niệu.",
+      "explanation": "Kính hiển vi quang học phóng đại mẫu soi giúp quan sát hình thái tế bào, vi khuẩn nhuộm màu và ký sinh trùng.",
       "difficulty": "hard"
     },
     {
       "id": "ML_87",
-      "question": "Ngoại kiểm tra chất lượng (EQA) khoa Xét nghiệm trước Giáng sinh nhằm đánh giá chủ yếu điều gì?",
+      "question": "Ống máu xét nghiệm công thức máu (CBC) khám Noel thường có nắp màu gì và chất chống đông nào?",
       "options": [
-        "A. Độ đúng (sai số hệ thống)",
-        "B. Tốc độ in phiếu KQ",
-        "C. Giá thành hóa chất",
-        "D. Thái độ tiếp đón"
+        "A. Nắp tím – EDTA",
+        "B. Nắp đỏ – không chống đông",
+        "C. Nắp vàng – nước cất",
+        "D. Nắp đen – cồn 90°"
       ],
       "correctIndex": 0,
-      "explanation": "EQA so sánh kết quả mẫu mù giữa nhiều phòng xét nghiệm cùng nhóm phương pháp để đánh giá độ đúng và sai số hệ thống.",
+      "explanation": "Ống nắp tím chứa EDTA giúp máu không đông và giữ nguyên hình dạng tế bào máu để máy đếm chính xác.",
       "difficulty": "hard"
     },
     {
       "id": "ML_88",
-      "question": "Để phòng sai số đo Bilirubin mẫu trẻ sơ sinh trực đêm Noel, cần bảo quản mẫu thế nào?",
+      "question": "Trong xét nghiệm y học mùa cao điểm Noel, đa số sai sót thường xảy ra nhiều nhất ở khâu nào?",
       "options": [
-        "A. Phơi đèn huỳnh quang",
-        "B. Tránh ánh sáng trực tiếp",
-        "C. Đun ấm mẫu ở 45°C",
-        "D. Lắc mạnh liên tục 5 phút"
+        "A. Lau dọn sàn nhà",
+        "B. Trước xét nghiệm (lấy, dán nhãn)",
+        "C. Máy tự động đọc kết quả",
+        "D. In tờ giấy kết quả"
       ],
       "correctIndex": 1,
-      "explanation": "Bilirubin rất nhạy cảm với ánh sáng (bị quang phân hủy), nên mẫu phải được bọc giấy bạc/ống tối màu tránh sáng.",
+      "explanation": "Giai đoạn tiền phân tích (nhận diện, chuẩn bị bệnh nhân, lấy và bảo quản mẫu) chiếm tới 60–70% tổng sai sót.",
       "difficulty": "hard"
     },
     {
       "id": "ML_89",
-      "question": "Chỉ số MCV = 68 fL và MCH = 21 pg trên công thức máu khám Noel cho biết đặc điểm hồng cầu là?",
+      "question": "Vận chuyển bệnh phẩm máu giữa hai cơ sở y tế dịp Giáng sinh, yêu cầu quan trọng nhất là gì?",
       "options": [
-        "A. Hồng cầu bình thường",
-        "B. Đa hồng cầu nguyên phát",
-        "C. Hồng cầu nhỏ, nhược sắc",
-        "D. Hồng cầu to, ưu sắc"
+        "A. Để chung hộp đồ ăn trưa",
+        "B. Để trong cốp xe nóng",
+        "C. Chống rò rỉ và giữ đúng nhiệt độ",
+        "D. Cầm tay trực tiếp cho nhanh"
       ],
       "correctIndex": 2,
-      "explanation": "MCV < 80 fL là hồng cầu nhỏ, MCH < 27 pg là nhược sắc (thường gặp trong thiếu máu thiếu sắt hoặc Thalassemia).",
+      "explanation": "Vận chuyển chuẩn 3 lớp chống rò rỉ và đảm bảo nhiệt độ giúp giữ chất lượng mẫu và an toàn sinh học.",
       "difficulty": "hard"
     },
     {
       "id": "ML_90",
-      "question": "Nhiệt độ chuẩn bảo quản khối hồng cầu dự trữ cấp cứu dịp Giáng sinh tại ngân hàng máu là?",
+      "question": "Trong ngân hàng máu cấp cứu Giáng sinh, túi khối hồng cầu thường bảo quản ở nhiệt độ nào?",
       "options": [
-        "A. -20°C đến -30°C",
-        "B. 20°C đến 24°C",
-        "C. 37°C ổn định",
+        "A. Nhiệt độ phòng 28°C",
+        "B. Ngăn đá -30°C",
+        "C. Tủ ấm 37°C",
         "D. 2°C đến 6°C"
       ],
       "correctIndex": 3,
-      "explanation": "Khối hồng cầu bảo quản ở 2°C–6°C (khác với tiểu cầu ở 20°C–24°C lắc liên tục và huyết tương đông lạnh ở ≤ -18°C).",
+      "explanation": "Khối hồng cầu được bảo quản ở 2–6°C để duy trì sự sống và khả năng vận chuyển oxy của hồng cầu.",
       "difficulty": "hard"
     }
   ],
@@ -3362,15 +3362,15 @@
     },
     {
       "id": "RH_29",
-      "question": "Khách chơi trò Giáng sinh bị bong gân cổ chân cấp (2 giờ đầu). Xử trí ban đầu phù hợp nhất là gì?",
+      "question": "Bạn chơi trò Noel bị bong gân cổ chân sưng đau ngay lập tức. Xử trí ban đầu đúng nhất là gì?",
       "options": [
-        "A. Chườm lạnh, băng ép, kê cao",
-        "B. Chườm nóng, xoa dầu nóng",
-        "C. Kéo giãn mạnh hết tầm",
-        "D. Chạy nhẹ làm nóng khớp"
+        "A. Chườm lạnh, nghỉ ngơi, kê cao",
+        "B. Xoa dầu nóng, bóp mạnh",
+        "C. Ngâm nước nóng 50°C",
+        "D. Chạy tiếp cho quen"
       ],
       "correctIndex": 0,
-      "explanation": "Trong giai đoạn cấp 24–48 giờ, chườm lạnh, băng ép và kê cao chi giúp giảm sưng nề, đau và xuất huyết mô mềm.",
+      "explanation": "Trong 24–48 giờ đầu, chườm lạnh và kê cao giúp co mạch, giảm sưng nề và đau; chườm nóng sớm làm sưng nặng hơn.",
       "difficulty": "hard"
     },
     {
@@ -3518,15 +3518,15 @@
     },
     {
       "id": "RH_41",
-      "question": "Tập co cơ đùi mà khớp gối không cử động (bệnh nhân đang bó bột dịp Noel) là loại co cơ nào?",
+      "question": "Bê thùng quà Noel nặng từ sàn lên, tư thế nào giúp bảo vệ cột sống thắt lưng tốt nhất?",
       "options": [
-        "A. Thụ động hoàn toàn",
-        "B. Đẳng trường (Isometric)",
-        "C. Hướng tâm (Concentric)",
-        "D. Ly tâm (Eccentric)"
+        "A. Duỗi thẳng tay ra xa",
+        "B. Gập gối, lưng thẳng, ôm sát",
+        "C. Cúi gập lưng, gối thẳng",
+        "D. Vặn xoắn eo khi nhấc"
       ],
       "correctIndex": 1,
-      "explanation": "Co cơ đẳng trường (Isometric) tạo sức căng cơ mà không thay đổi góc khớp, an toàn khi cần bất động khớp.",
+      "explanation": "Gập gối dùng sức cơ đùi và giữ thùng sát người giúp giảm áp lực rất lớn lên đĩa đệm cột sống thắt lưng.",
       "difficulty": "hard"
     },
     {
@@ -3557,15 +3557,15 @@
     },
     {
       "id": "RH_44",
-      "question": "Chỉnh chiều cao gậy 1 điểm cho người lớn tuổi đi lễ Noel, tay cầm gậy nên ngang mốc giải phẫu nào?",
+      "question": "Người đau khớp gối trái khi đi hội chợ Noel nên cầm gậy chống ở bên tay nào để đỡ lực tốt nhất?",
       "options": [
-        "A. Ngang rốn",
-        "B. Ngang khớp gối",
-        "C. Mấu chuyển lớn / nếp cổ tay",
-        "D. Ngang khớp vai"
+        "A. Đổi tay sau mỗi bước",
+        "B. Cầm ngang hai tay",
+        "C. Tay phải (đối diện chân đau)",
+        "D. Tay trái (cùng bên đau)"
       ],
       "correctIndex": 2,
-      "explanation": "Tay cầm ngang mấu chuyển lớn (nếp cổ tay khi đứng thẳng) giúp khuỷu gấp nhẹ 20–30° tạo lực đẩy tối ưu.",
+      "explanation": "Cầm gậy bên tay đối diện giúp mở rộng chân đế và chia sẻ trọng lực hiệu quả nhất cho bên khớp gối đang đau.",
       "difficulty": "hard"
     },
     {
@@ -3674,15 +3674,15 @@
     },
     {
       "id": "RH_53",
-      "question": "Người đau khớp gối trái khi đi hội chợ Noel nên cầm gậy chống ở bên tay nào để giảm tải tốt nhất?",
+      "question": "Chiều cao chuẩn tay cầm gậy chống cho người lớn tuổi đi lễ Noel nên ngang mức nào khi đứng thẳng?",
       "options": [
-        "A. Tay trái (cùng bên đau)",
-        "B. Hai tay trước bụng",
-        "C. Bên nào cũng như nhau",
-        "D. Tay phải (bên đối diện)"
+        "A. Ngang khớp vai",
+        "B. Ngang khớp gối",
+        "C. Ngang cằm",
+        "D. Ngang nếp cổ tay buông xuôi"
       ],
       "correctIndex": 3,
-      "explanation": "Cầm gậy bên đối diện (tay phải) và bước cùng lúc với chân đau giúp mở rộng chân đế và giảm lực nén khớp gối trái.",
+      "explanation": "Tay cầm ngang nếp cổ tay giúp khuỷu tay hơi gấp nhẹ 20–30°, tạo điểm tựa vững và không gây gù lưng hay nhún vai.",
       "difficulty": "hard"
     },
     {
@@ -3908,262 +3908,262 @@
     },
     {
       "id": "RH_71",
-      "question": "Tình nguyện viên bê thùng quà Noel nặng 15kg từ sàn lên, tư thế nào bảo vệ cột sống thắt lưng nhất?",
+      "question": "Người bị yếu một chân bước LÊN bậc cầu thang nhà thờ dịp Noel nên đưa chân nào lên trước?",
       "options": [
-        "A. Gập gối, lưng thẳng, ôm sát",
-        "B. Cúi gập lưng, gối thẳng",
-        "C. Vặn xoắn thân khi nhấc",
-        "D. Duỗi thẳng tay xa thân"
+        "A. Chân khỏe lên trước, yếu sau",
+        "B. Chân yếu lên trước, khỏe sau",
+        "C. Nhảy bật hai chân cùng lúc",
+        "D. Đi giật lùi lên bậc"
       ],
       "correctIndex": 0,
-      "explanation": "Gập hông-gối dùng cơ tứ đầu đùi và giữ vật sát trọng tâm giúp giảm mạnh mô-men lực lên đĩa đệm thắt lưng.",
+      "explanation": "Quy tắc an toàn: 'Lên chân lành, xuống chân đau' để chân khỏe gánh trọng lượng cơ thể khi bước lên cao.",
       "difficulty": "hard"
     },
     {
       "id": "RH_72",
-      "question": "Dụng cụ tiêu chuẩn trong Phục hồi chức năng đo chính xác tầm vận động khớp (ROM) dịp Noel là?",
+      "question": "Người ngồi xe lăn dự sự kiện Noel nhiều giờ nên thỉnh thoảng nhấc nhẹ người hoặc đổi tư thế để làm gì?",
       "options": [
-        "A. Máy đo SpO2 kẹp ngón",
-        "B. Thước đo góc (Goniometer)",
-        "C. Ống nghe tim phổi",
-        "D. Búa phản xạ gân xương"
+        "A. Không có tác dụng",
+        "B. Phòng loét da do tì đè",
+        "C. Tăng mỏi cánh tay",
+        "D. Giảm giữ thăng bằng"
       ],
       "correctIndex": 1,
-      "explanation": "Goniometer (thước đo góc khớp) là công cụ chuẩn lượng giá tầm vận động chủ động và thụ động của khớp.",
+      "explanation": "Giảm tì đè định kỳ giúp máu lưu thông trở lại vùng da bị ép, ngăn ngừa loét tì đè rất hiệu quả.",
       "difficulty": "hard"
     },
     {
       "id": "RH_73",
-      "question": "Theo thang thử cơ MMT Oxford (0–5), bậc 3/5 ở cơ duỗi gối bệnh nhân tập đi mùa Noel nghĩa là gì?",
+      "question": "Ngồi thiết kế poster Noel trước máy tính 4 giờ hay mỏi cổ vai gáy. Điều chỉnh nào đúng nhất?",
       "options": [
-        "A. Thắng lực kháng tối đa",
-        "B. Chỉ cử động khi bỏ trọng lực",
-        "C. Hết tầm thắng trọng lực",
-        "D. Co cơ nhẹ, không dịch chuyển"
+        "A. Ghế quá cao, chân lơ lửng",
+        "B. Tắt đèn cho đỡ mỏi",
+        "C. Màn hình ngang mắt, nghỉ định kỳ",
+        "D. Cúi gằm sát bàn phím"
       ],
       "correctIndex": 2,
-      "explanation": "Bậc 3/5 nghĩa là cơ thực hiện hết tầm vận động chống lại trọng lực nhưng chưa thắng được lực đề kháng thêm.",
+      "explanation": "Màn hình ngang tầm mắt giữ cột sống cổ ở vị trí trung tính, kết hợp đứng dậy giãn cơ định kỳ giúp giảm căng cơ.",
       "difficulty": "hard"
     },
     {
       "id": "RH_74",
-      "question": "Trường hợp nào CHỐNG CHỈ ĐỊNH tuyệt đối nhiệt trị liệu sâu (sóng ngắn) trong phòng tập Noel?",
+      "question": "Với người yếu liệt một bên tay sau đột quỵ tham gia tiệc Noel, cần tránh hành động nào?",
       "options": [
-        "A. Cứng khớp vai mạn tính",
-        "B. Đau mỏi thắt lưng mạn",
-        "C. Co thắt cơ thang nhẹ",
-        "D. Có máy tạo nhịp tim"
+        "A. Đỡ nhẹ ở thân mình",
+        "B. Để họ tự dùng tay khỏe",
+        "C. Giữ lối đi không trơn",
+        "D. Kéo mạnh cánh tay bên liệt"
       ],
       "correctIndex": 3,
-      "explanation": "Sóng ngắn tạo trường điện từ có thể làm nhiễu loạn hoặc hỏng máy tạo nhịp tim và gây bỏng quanh kim loại cấy ghép.",
+      "explanation": "Cơ quanh khớp vai bên liệt yếu không giữ vững được khớp, kéo mạnh cánh tay liệt rất dễ gây đau hoặc bán trật khớp vai.",
       "difficulty": "hard"
     },
     {
       "id": "RH_75",
-      "question": "Hoạt động trị liệu (OT) hỗ trợ người sau đột quỵ tự gói quà Noel tập trung trực tiếp vào nhóm nào?",
+      "question": "Khi dùng nạng nách đi lễ Giáng sinh, trọng lượng cơ thể nên dồn vào vị trí nào để không bị tê tay?",
       "options": [
-        "A. Sinh hoạt hằng ngày (ADL)",
-        "B. Phẫu thuật thần kinh",
-        "C. Kê đơn thuốc kháng đông",
-        "D. Chụp cộng hưởng từ MRI"
+        "A. Hai bàn tay nắm tay cầm",
+        "B. Tì chặt vào hố nách",
+        "C. Dồn hết vào đầu gối",
+        "D. Ngả người ra sau tối đa"
       ],
       "correctIndex": 0,
-      "explanation": "Hoạt động trị liệu (Occupational Therapy) tập trung phục hồi độc lập trong sinh hoạt (ADL/IADL) và vận động tinh.",
+      "explanation": "Tì mạnh vào hố nách dễ chèn ép dây thần kinh gây tê yếu tay; lực nâng phải dồn xuống tay cầm nạng.",
       "difficulty": "hard"
     },
     {
       "id": "RH_76",
-      "question": "Người dùng nạng nách đi lễ Giáng sinh tì mạnh đỉnh nạng vào hố nách kéo dài dễ tổn thương gì?",
+      "question": "Kỹ thuật thở chúm môi (hít mũi, thở chậm qua môi chúm) giúp ích nhiều nhất cho ai mùa đông Noel?",
       "options": [
-        "A. Cơ tứ đầu đùi",
-        "B. Đám rối thần kinh cánh tay",
-        "C. Dây thần kinh tọa",
-        "D. Khớp cùng đòn sau"
+        "A. Người bị sâu răng",
+        "B. Người bệnh phổi mạn hay khó thở",
+        "C. Người cận thị nặng",
+        "D. Người gãy ngón tay út"
       ],
       "correctIndex": 1,
-      "explanation": "Tì lực vào hố nách chèn ép dây thần kinh quay và đám rối cánh tay (crutch palsy); lực phải dồn vào tay cầm.",
+      "explanation": "Thở chúm môi giúp giữ đường thở nhỏ mở lâu hơn khi thở ra, đẩy khí ứ đọng ra ngoài và giảm cảm giác hụt hơi.",
       "difficulty": "hard"
     },
     {
       "id": "RH_77",
-      "question": "Kỹ thuật thở chúm môi cho bệnh nhân COPD mùa đông Giáng sinh có tác dụng sinh lý chính là gì?",
+      "question": "Trước trò chơi vận động mạnh ở hội chợ Noel trời lạnh, khởi động 5–10 phút có tác dụng chính là gì?",
       "options": [
-        "A. Giảm thể tích khí lưu thông",
-        "B. Tăng giữ CO2 phế nang",
-        "C. Giữ áp lực dương mở đường thở",
-        "D. Tăng nhịp thở trên 35 lần/phút"
+        "A. Hạ thân nhiệt nhanh",
+        "B. Thay việc uống nước",
+        "C. Làm ấm cơ khớp, ngừa chấn thương",
+        "D. Làm mệt trước khi thi"
       ],
       "correctIndex": 2,
-      "explanation": "Thở chúm môi tạo áp lực dương cuối thì thở ra nhẹ, giữ tiểu phế quản mở lâu hơn giúp đẩy khí cặn ra ngoài.",
+      "explanation": "Khởi động tăng lưu lượng máu đến cơ và dịch khớp, giúp gân cơ đàn hồi tốt hơn và tránh rách cơ, bong gân.",
       "difficulty": "hard"
     },
     {
       "id": "RH_78",
-      "question": "Ở bệnh nhân liệt nửa người sau đột quỵ dự tiệc Noel, kéo mạnh cánh tay liệt dễ gây biến chứng nào?",
+      "question": "Hoạt động trị liệu (OT) giúp người sau tai biến tự gói quà Noel tập trung vào mục tiêu nào?",
       "options": [
-        "A. Gãy xương chậu",
-        "B. Viêm khớp thái dương hàm",
-        "C. Đứt gân gót Achilles",
-        "D. Bán trật khớp vai"
+        "A. Kê đơn thuốc kháng sinh",
+        "B. Phẫu thuật xương khớp",
+        "C. Đọc phim X-quang phổi",
+        "D. Tự lập trong sinh hoạt hằng ngày"
       ],
       "correctIndex": 3,
-      "explanation": "Cơ quanh vai liệt mềm không giữ được chỏm xương cánh tay, nên kéo tay liệt dễ gây bán trật và đau khớp vai.",
+      "explanation": "Hoạt động trị liệu giúp người bệnh phục hồi vận động tinh và kỹ năng tự chăm sóc bản thân (ăn uống, mặc áo, cầm nắm).",
       "difficulty": "hard"
     },
     {
       "id": "RH_79",
-      "question": "Người ngồi xe lăn dự sự kiện Noel 4 giờ cần nâng mông (pressure relief) định kỳ nhằm mục đích gì?",
+      "question": "Âm ngữ trị liệu hỗ trợ người sau đột quỵ dự tiệc Noel giải quyết hai khó khăn chính nào?",
       "options": [
-        "A. Phòng loét tì đè vùng ụ ngồi",
-        "B. Tăng co cứng bắp chân",
-        "C. Giảm tầm vận động háng",
-        "D. Hạ huyết áp tư thế"
+        "A. Giao tiếp và rối loạn nuốt",
+        "B. Đau gối và đau thắt lưng",
+        "C. Cận thị và loạn thị",
+        "D. Rụng tóc và khô da"
       ],
       "correctIndex": 0,
-      "explanation": "Giảm áp lực ụ ngồi mỗi 15–30 phút giúp tái tưới máu mô mềm, phòng loét tì đè ở người mất cảm giác hoặc ngồi lâu.",
+      "explanation": "Âm ngữ trị liệu không chỉ tập nói mà còn đánh giá, phục hồi chức năng nuốt an toàn để tránh hít sặc thức ăn.",
       "difficulty": "hard"
     },
     {
       "id": "RH_80",
-      "question": "Trong khung ICF của WHO cho người khuyết tật dự hội Noel, dốc tiếp cận xe lăn thuộc yếu tố nào?",
+      "question": "Sau khi diễn văn nghệ Noel, bài tập kéo giãn cơ tĩnh nên thực hiện thế nào để an toàn?",
       "options": [
-        "A. Yếu tố di truyền",
-        "B. Yếu tố môi trường",
-        "C. Cấu trúc cơ thể",
-        "D. Chức năng cơ thể"
+        "A. Chỉ kéo 1 giây rồi thả",
+        "B. Kéo êm dịu và giữ 20–30 giây",
+        "C. Giật nảy mạnh cho đau",
+        "D. Nín thở suốt lúc tập"
       ],
       "correctIndex": 1,
-      "explanation": "ICF xem rào cản hoặc thuận lợi từ thiết kế không gian (dốc xe lăn) là yếu tố môi trường quyết định mức độ tham gia.",
+      "explanation": "Kéo giãn êm dịu, thở đều và giữ 20–30 giây giúp cơ thư giãn, tăng độ linh hoạt mà không gây tổn thương sợi cơ.",
       "difficulty": "hard"
     },
     {
       "id": "RH_81",
-      "question": "Bài tập kéo giãn tĩnh (Static stretching) sau tiết mục múa Noel nên giữ mỗi tư thế khoảng bao lâu?",
+      "question": "Người bó bột cẳng chân dịp Noel vẫn tập gồng nhẹ cơ đùi không cử động khớp gối để làm gì?",
       "options": [
-        "A. 15 phút liên tục",
-        "B. Nín thở 3 giây",
-        "C. 20 đến 30 giây",
-        "D. 1–2 giây giật mạnh"
+        "A. Tăng chiều dài xương",
+        "B. Thay thế tái khám",
+        "C. Hạn chế teo cơ, lưu thông máu",
+        "D. Làm lỏng bột dễ tháo"
       ],
       "correctIndex": 2,
-      "explanation": "Giữ kéo giãn tĩnh êm dịu 20–30 giây giúp thoi cơ thích nghi và cải thiện độ mềm dẻo an toàn không gây rách vi thể.",
+      "explanation": "Tập co cơ tĩnh (đẳng trường) an toàn khi bất động khớp, giúp duy trì sức cơ và giảm nguy cơ huyết khối.",
       "difficulty": "hard"
     },
     {
       "id": "RH_82",
-      "question": "Âm ngữ trị liệu hỗ trợ bệnh nhân khó nuốt (Dysphagia) ở tiệc Giáng sinh nhằm phòng biến chứng nào?",
+      "question": "Bố trí dốc tiếp cận độ dốc thoải tại sân khấu Noel mang lại lợi ích trực tiếp nhất cho nhóm nào?",
       "options": [
-        "A. Thoái hóa khớp gối",
-        "B. Hội chứng ống cổ tay",
-        "C. Viêm cân gan chân",
-        "D. Viêm phổi hít sặc"
+        "A. Chỉ cho người đi xe máy",
+        "B. Chỉ để trang trí đẹp",
+        "C. Làm lối đi trơn hơn",
+        "D. Người xe lăn, người già, xe đẩy"
       ],
       "correctIndex": 3,
-      "explanation": "Đánh giá nuốt và điều chỉnh độ đặc thức ăn giúp ngăn thức ăn/nước lọt vào đường thở gây viêm phổi hít.",
+      "explanation": "Thiết kế tiếp cận (Universal Design) giúp mọi người, đặc biệt người khuyết tật vận động, tham gia sự kiện bình đẳng.",
       "difficulty": "hard"
     },
     {
       "id": "RH_83",
-      "question": "Bệnh nhân đi nạng bước LÊN bậc cầu thang dịp Giáng sinh nên tuân theo trình tự an toàn nào?",
+      "question": "Người cao tuổi ngồi xem văn nghệ Noel lâu rồi đứng bật dậy ngay dễ chóng mặt. Lời khuyên đúng là?",
       "options": [
-        "A. Chân lành lên trước, đau+nạng sau",
-        "B. Chân đau lên trước, lành sau",
-        "C. Nhảy hai chân cùng lúc",
-        "D. Hai nạng lên trước rồi nhảy"
+        "A. Ngồi thẳng vài giây rồi đứng chậm",
+        "B. Đứng bật dậy chạy ngay",
+        "C. Nhắm mắt đi nhanh",
+        "D. Cúi gập đầu xuống đất"
       ],
       "correctIndex": 0,
-      "explanation": "Quy tắc kinh điển 'Up with the good, down with the bad': lên bậc bằng chân lành trước, xuống bậc bằng nạng và chân đau trước.",
+      "explanation": "Đứng dậy từ từ giúp mạch máu kịp điều chỉnh huyết áp, tránh hạ huyết áp tư thế gây choáng và té ngã.",
       "difficulty": "hard"
     },
     {
       "id": "RH_84",
-      "question": "Tập phục hồi kích thích mềm dẻo thần kinh (Neuroplasticity) dịp Noel đạt hiệu quả nhất theo nguyên tắc?",
+      "question": "Dụng cụ quen thuộc nào giúp đo góc gấp/duỗi của khớp gối bệnh nhân dịp Noel?",
       "options": [
-        "A. Tập 1 lần mỗi tháng",
-        "B. Lặp lại chủ động, gắn nhiệm vụ",
-        "C. Bất động chi liệt kéo dài",
-        "D. Chỉ tập thụ động"
+        "A. Cân sức khỏe",
+        "B. Thước đo góc khớp",
+        "C. Nhiệt kế thủy ngân",
+        "D. Ống nghe tim phổi"
       ],
       "correctIndex": 1,
-      "explanation": "Tái tổ chức vỏ não (Neuroplasticity) đòi hỏi bài tập lặp lại đủ cường độ, mang tính chức năng và có sự chủ động của người bệnh.",
+      "explanation": "Thước đo góc khớp (Goniometer) giúp đo chính xác tầm vận động (ROM) để theo dõi tiến độ hồi phục của người bệnh.",
       "difficulty": "hard"
     },
     {
       "id": "RH_85",
-      "question": "Bàn chân rũ (Foot drop) ở người đi hội chợ Noel do liệt gập mu chân thường liên quan thần kinh nào?",
+      "question": "Đẩy xe lăn đưa người lớn tuổi đi xuống một con dốc cao ở khuôn viên Noel, cách nào an toàn hơn?",
       "options": [
-        "A. Thần kinh trụ",
-        "B. Thần kinh thị giác",
-        "C. Thần kinh mác chung",
-        "D. Thần kinh giữa"
+        "A. Thả tay cho xe tự trôi",
+        "B. Bênh bánh trước lên cao",
+        "C. Quay lưng xe đi lùi chậm xuống",
+        "D. Đẩy lao thẳng thật nhanh"
       ],
       "correctIndex": 2,
-      "explanation": "Tổn thương thần kinh mác chung làm yếu cơ chày trước (gập mu bàn chân), gây dáng đi bước cao hoặc quẹt mũi chân.",
+      "explanation": "Đi lùi chậm khi xuống dốc cao giúp người ngồi dựa chắc vào lưng ghế, không bị trượt chúi về phía trước.",
       "difficulty": "hard"
     },
     {
       "id": "RH_86",
-      "question": "Dụng cụ chỉnh hình nào nâng đỡ bàn chân rũ giúp người bệnh đi an toàn tại sự kiện Giáng sinh?",
+      "question": "Mục tiêu lớn nhất của ngành Phục hồi chức năng khi đồng hành cùng người bệnh dịp Giáng sinh là gì?",
       "options": [
-        "A. Nẹp cổ tay trung tính",
-        "B. Đai cố định khớp vai",
-        "C. Nẹp cổ mềm cột sống",
-        "D. Nẹp cổ – bàn chân (AFO)"
+        "A. Khuyên nằm yên một chỗ",
+        "B. Chỉ làm đẹp ngoại hình",
+        "C. Thay vai trò gia đình",
+        "D. Tối đa tự lập và hòa nhập xã hội"
       ],
       "correctIndex": 3,
-      "explanation": "AFO (Ankle-Foot Orthosis) giữ cổ chân ở vị trí trung tính trong pha đu, tránh vấp ngã do bàn chân rũ.",
+      "explanation": "PHCN hướng tới giúp người bệnh phục hồi chức năng, tự chủ sinh hoạt và tự tin tham gia đầy đủ vào đời sống cộng đồng.",
       "difficulty": "hard"
     },
     {
       "id": "RH_87",
-      "question": "Người cao tuổi đứng dậy đột ngột sau khi ngồi xem văn nghệ Noel bị chóng mặt, cần kiểm tra gì ngay?",
+      "question": "Người mang máy tạo nhịp tim đi tập giảm đau vai dịp Noel cần báo bác sĩ trước khi dùng cách nào?",
       "options": [
-        "A. Hạ huyết áp tư thế đứng",
-        "B. Tăng thân nhiệt ác tính",
-        "C. Co giật cục bộ bàn tay",
-        "D. Tăng tầm vận động lưng"
+        "A. Điện trị liệu và sóng ngắn",
+        "B. Tập thở sâu thư giãn",
+        "C. Xoay nhẹ cổ tay",
+        "D. Đi bộ chậm trong phòng"
       ],
       "correctIndex": 0,
-      "explanation": "Hạ huyết áp tư thế (tụt huyết áp tâm thu ≥ 20 mmHg khi đứng) gây chóng mặt và nguy cơ té ngã cao ở người cao tuổi.",
+      "explanation": "Dòng điện và sóng điện từ có thể gây nhiễu hoạt động của máy tạo nhịp tim nên thuộc nhóm chống chỉ định.",
       "difficulty": "hard"
     },
     {
       "id": "RH_88",
-      "question": "Kiểm soát đau cơ xương khớp mùa lạnh Giáng sinh, dòng điện TENS hoạt động chủ yếu theo thuyết nào?",
+      "question": "Bạn trực gian hàng Noel đứng liên tục nhiều giờ bị mỏi chân, cách giảm mỏi hiệu quả tại chỗ là gì?",
       "options": [
-        "A. Đốt nhiệt mô sâu",
-        "B. Kiểm soát cổng (Gate Control)",
-        "C. Chọn lọc tự nhiên",
-        "D. Thẩm thấu ngược"
+        "A. Đi giày chật hơn",
+        "B. Nhón gót, đổi trụ và ngồi nghỉ",
+        "C. Khóa cứng gối đứng im",
+        "D. Đứng một chân suốt 1 giờ"
       ],
       "correctIndex": 1,
-      "explanation": "TENS kích thích sợi thần kinh cảm giác đường kính lớn (A-beta) đóng cổng truyền tín hiệu đau tại sừng sau tủy sống.",
+      "explanation": "Nhón gót nhẹ kích hoạt cơ bắp chân bơm máu tĩnh mạch về tim, kết hợp đổi tư thế giúp giảm ứ trệ và đau mỏi.",
       "difficulty": "hard"
     },
     {
       "id": "RH_89",
-      "question": "Bệnh nhân chấn thương Noel tập hạ tạ chậm có kiểm soát (cơ co nhưng giãn dài ra) là dạng co cơ nào?",
+      "question": "Phòng té ngã cho người lớn tuổi tại tiệc Giáng sinh trong nhà, yếu tố nào cần kiểm tra trước?",
       "options": [
-        "A. Đẳng trường (Isometric)",
-        "B. Phản xạ gân xương",
-        "C. Co cơ ly tâm (Eccentric)",
-        "D. Hướng tâm (Concentric)"
+        "A. Thể loại nhạc nền",
+        "B. Số lượng quà trong kho",
+        "C. Dây điện, sàn trơn, ánh sáng đủ",
+        "D. Màu dây kim tuyến trần"
       ],
       "correctIndex": 2,
-      "explanation": "Co cơ ly tâm xảy ra khi cơ sinh lực hãm trong lúc bị kéo dài, rất quan trọng trong phục hồi bệnh lý gân.",
+      "explanation": "Loại bỏ vật cản dưới sàn, giữ sàn khô ráo và đủ ánh sáng là biện pháp trực tiếp nhất để phòng ngừa té ngã.",
       "difficulty": "hard"
     },
     {
       "id": "RH_90",
-      "question": "Thang điểm Barthel Index trong hồ sơ Phục hồi chức năng cuối năm Noel dùng lượng giá nội dung nào?",
+      "question": "Người đau lưng mạn tính muốn tập nhẹ dịp nghỉ lễ Noel, môn nào thân thiện với cột sống nhất?",
       "options": [
-        "A. Mức đau theo mặt cười",
-        "B. Thông khí phổi hô hấp ký",
-        "C. Oxy hòa tan động mạch",
-        "D. Độc lập sinh hoạt cơ bản"
+        "A. Gánh tạ nặng hết sức",
+        "B. Nhảy bật cao trên bê tông",
+        "C. Nằm bất động cả tuần",
+        "D. Đi bộ nhẹ, bơi hoặc giãn cơ"
       ],
       "correctIndex": 3,
-      "explanation": "Barthel Index (0–100 điểm) đánh giá khả năng tự lập trong 10 hoạt động sinh hoạt hằng ngày cơ bản (ăn uống, di chuyển, vệ sinh...).",
+      "explanation": "Vận động nhẹ ít tác động mạnh lên khớp như bơi, đi bộ và giãn cơ giúp tăng sức mạnh cơ lõi và giảm đau lưng.",
       "difficulty": "hard"
     }
   ],
@@ -4300,15 +4300,15 @@
     },
     {
       "id": "PH_21",
-      "question": "Tiệc Giáng sinh có 200 người ăn bánh kem, 40 người bị ngộ độc. Tỷ lệ tấn công (Attack Rate) là?",
+      "question": "Sau tiệc Giáng sinh có 100 người ăn bánh kem và 20 người đau bụng. Tỷ lệ mắc trong nhóm ăn bánh là?",
       "options": [
         "A. 20%",
-        "B. 40%",
-        "C. 5%",
-        "D. 80%"
+        "B. 80%",
+        "C. 50%",
+        "D. 10%"
       ],
       "correctIndex": 0,
-      "explanation": "Tỷ lệ tấn công (Attack Rate) = (Số ca mắc mới / Tổng số người phơi nhiễm) × 100% = (40 / 200) × 100% = 20%.",
+      "explanation": "Tỷ lệ tấn công (Attack Rate) = (20 / 100) × 100% = 20%.",
       "difficulty": "hard"
     },
     {
@@ -4404,15 +4404,15 @@
     },
     {
       "id": "PH_29",
-      "question": "Điều tra ngộ độc tiệc Noel bằng cách so tiền sử ăn uống giữa nhóm bệnh và nhóm khỏe là nghiên cứu gì?",
+      "question": "Tiêm vắc-xin cúm mùa trước dịp lễ hội Giáng sinh thuộc nhóm biện pháp dự phòng nào?",
       "options": [
-        "A. Nghiên cứu sinh thái",
-        "B. Bệnh – chứng (Case-Control)",
-        "C. Thuần tập tương lai",
-        "D. Thử nghiệm lâm sàng RCT"
+        "A. Điều trị cấp cứu",
+        "B. Dự phòng cấp 1 (ngăn từ đầu)",
+        "C. Dự phòng cấp 2 (sàng lọc)",
+        "D. Dự phòng cấp 3 (phục hồi)"
       ],
       "correctIndex": 1,
-      "explanation": "Nghiên cứu bệnh – chứng (Case-Control) xuất phát từ tình trạng bệnh rồi hồi cứu tìm yếu tố phơi nhiễm (món ăn nghi ngờ).",
+      "explanation": "Dự phòng cấp 1 tác động trước khi bệnh xảy ra (tiêm chủng, vệ sinh môi trường, lối sống lành mạnh).",
       "difficulty": "hard"
     },
     {
@@ -4560,15 +4560,15 @@
     },
     {
       "id": "PH_41",
-      "question": "Tiêm vắc-xin cúm trước mùa lễ hội Giáng sinh thuộc cấp độ dự phòng nào trong Y tế công cộng?",
+      "question": "Đo huyết áp miễn phí dịp Noel để phát hiện sớm người chưa có triệu chứng thuộc dự phòng cấp mấy?",
       "options": [
         "A. Dự phòng cấp 3",
-        "B. Điều trị muộn",
-        "C. Dự phòng cấp 1",
-        "D. Dự phòng cấp 2"
+        "B. Không phải dự phòng",
+        "C. Dự phòng cấp 2 (phát hiện sớm)",
+        "D. Dự phòng cấp 1"
       ],
       "correctIndex": 2,
-      "explanation": "Dự phòng cấp 1 nhằm ngăn chặn bệnh xảy ra từ đầu (như tiêm chủng, vệ sinh môi trường, nâng cao sức khỏe).",
+      "explanation": "Dự phòng cấp 2 tập trung sàng lọc phát hiện bệnh sớm để điều trị kịp thời, tránh biến chứng nặng.",
       "difficulty": "hard"
     },
     {
@@ -4677,15 +4677,15 @@
     },
     {
       "id": "PH_50",
-      "question": "Khám sàng lọc tăng huyết áp dịp Noel phát hiện sớm người chưa có triệu chứng thuộc dự phòng cấp mấy?",
+      "question": "Phòng lây bệnh hô hấp tại đêm hội Noel đông người, người đang ho sốt nên ưu tiên làm gì?",
       "options": [
-        "A. Dự phòng cấp 1",
-        "B. Dự phòng cấp 3",
-        "C. Dự phòng cấp 0",
-        "D. Dự phòng cấp 2"
+        "A. Uống kháng sinh dự phòng ngay",
+        "B. Đứng gần loa cho thoáng",
+        "C. Không cần làm gì",
+        "D. Đeo khẩu trang, che miệng, giữ khoảng cách"
       ],
       "correctIndex": 3,
-      "explanation": "Dự phòng cấp 2 tập trung sàng lọc phát hiện sớm bệnh ở giai đoạn tiền lâm sàng để can thiệp kịp thời.",
+      "explanation": "Đeo khẩu trang, vệ sinh hô hấp và giữ khoảng cách giúp cắt đứt đường lây qua giọt bắn trong đám đông.",
       "difficulty": "hard"
     },
     {
@@ -4950,262 +4950,262 @@
     },
     {
       "id": "PH_71",
-      "question": "Trong dịch tễ mùa đông Giáng sinh, điểm khác biệt cốt lõi giữa Mới mắc (Incidence) và Hiện mắc là gì?",
+      "question": "Nghe tin đồn thất thiệt về dịch bệnh mùa Noel trên mạng, nguyên tắc truyền thông sức khỏe đúng là?",
       "options": [
-        "A. Mới mắc chỉ tính ca mới phát sinh",
-        "B. Hiện mắc chỉ tính ca tử vong",
-        "C. Mới mắc luôn lớn hơn",
-        "D. Hai chỉ số giống nhau"
+        "A. Kiểm chứng từ Bộ Y tế, WHO",
+        "B. Chia sẻ ngay để cảnh báo",
+        "C. Tin ngay nếu nhiều lượt thích",
+        "D. Mua thuốc tích trữ ngay"
       ],
       "correctIndex": 0,
-      "explanation": "Incidence đo các ca bệnh mới xuất hiện trong khoảng thời gian; Prevalence đo tổng số ca (cũ + mới) tại thời điểm/khoảng thời gian.",
+      "explanation": "Kiểm chứng nguồn uy tín giúp tránh hoang mang cộng đồng và ngăn lan truyền thông tin y tế sai lệch.",
       "difficulty": "hard"
     },
     {
       "id": "PH_72",
-      "question": "Bệnh hô hấp mùa Noel có R0 = 4. Ngưỡng miễn dịch cộng đồng tối thiểu (1 - 1/R0) là bao nhiêu?",
+      "question": "Rửa tay bằng xà phòng đúng 6 bước trước khi ăn tiệc Noel nên kéo dài tối thiểu bao lâu?",
       "options": [
-        "A. 80%",
-        "B. 75%",
-        "C. 25%",
-        "D. 50%"
+        "A. 1 giây là đủ sạch",
+        "B. Ít nhất 20–30 giây",
+        "C. Chỉ 3–5 giây tráng nước",
+        "D. Phải đủ 5 phút liên tục"
       ],
       "correctIndex": 1,
-      "explanation": "Công thức ngưỡng miễn dịch cộng đồng: p = 1 - 1/R0 = 1 - 1/4 = 0.75 (75%).",
+      "explanation": "Rửa tay với xà phòng tối thiểu 20–30 giây đủ để chà sạch lòng bàn tay, kẽ ngón và đầu ngón tay.",
       "difficulty": "hard"
     },
     {
       "id": "PH_73",
-      "question": "Trong nghiên cứu bệnh – chứng ngộ độc tiệc Noel, thước đo kết hợp giữa món ăn và bệnh là chỉ số nào?",
+      "question": "Điểm khác nhau giữa 'số ca mới mắc' và 'tổng số ca hiện mắc' dịch cúm mùa Noel là gì?",
       "options": [
-        "A. Tỷ suất tử vong thô",
-        "B. Tuổi thọ trung bình",
-        "C. Tỷ suất chênh (OR)",
-        "D. Nguy cơ tương đối trực tiếp"
+        "A. Hai khái niệm giống hệt nhau",
+        "B. Mới mắc tính cả năm ngoái",
+        "C. Mới mắc chỉ đếm ca phát sinh mới",
+        "D. Hiện mắc chỉ đếm ca đã khỏi"
       ],
       "correctIndex": 2,
-      "explanation": "Nghiên cứu bệnh – chứng không tính được tỷ lệ mới mắc trực tiếp nên dùng Odds Ratio (OR) để ước lượng độ mạnh kết hợp.",
+      "explanation": "Số ca mới mắc (Incidence) phản ánh tốc độ lây lan mới; hiện mắc (Prevalence) tính tổng cả ca cũ đang bệnh và ca mới.",
       "difficulty": "hard"
     },
     {
       "id": "PH_74",
-      "question": "Đường cong dịch vụ ngộ độc tiệc Noel có 1 đỉnh nhọn và dốc đứng. Đây là kiểu lây truyền gì?",
+      "question": "Đêm Noel báo chỉ số bụi mịn PM2.5 ở mức xấu, nhóm nào cần hạn chế ra ngoài nhất?",
       "options": [
-        "A. Lây người sang người kéo dài",
-        "B. Nguồn lây liên tục nhiều tháng",
-        "C. Bệnh di truyền không lây",
-        "D. Nguồn lây điểm (Point source)"
+        "A. Chỉ người đeo kính cận",
+        "B. Chỉ người nhóm máu O",
+        "C. Không ảnh hưởng ai",
+        "D. Trẻ nhỏ, người già, bệnh hô hấp"
       ],
       "correctIndex": 3,
-      "explanation": "Nguồn lây điểm (cùng ăn 1 món nhiễm độc tại một thời điểm) tạo biểu đồ 1 đỉnh nhọn trong phạm vi một thời kỳ ủ bệnh.",
+      "explanation": "Bụi mịn PM2.5 đi sâu vào phổi và máu, gây nguy cơ cao nhất cho nhóm nhạy cảm như trẻ em, người cao tuổi và người bệnh nền.",
       "difficulty": "hard"
     },
     {
       "id": "PH_75",
-      "question": "Nghiên cứu Noel thấy người uống cà phê hay bị bệnh tim nhưng thực chất họ hút thuốc nhiều hơn. Hút thuốc là?",
+      "question": "Nguyên tắc WASH (Nước sạch – Vệ sinh MT – Vệ sinh cá nhân) ở hội Noel giúp phòng mạnh nhất nhóm bệnh nào?",
       "options": [
-        "A. Yếu tố gây nhiễu (Confounder)",
-        "B. Sai số nhập liệu",
-        "C. Biến kết cục",
-        "D. Tiêu chuẩn vàng"
+        "A. Tiêu chảy và nhiễm khuẩn tiêu hóa",
+        "B. Tật khúc xạ cận thị",
+        "C. Gãy xương do té ngã",
+        "D. Bệnh di truyền bẩm sinh"
       ],
       "correctIndex": 0,
-      "explanation": "Yếu tố gây nhiễu liên quan cả phơi nhiễm (cà phê) lẫn kết cục (bệnh tim) làm sai lệch mối liên hệ thật.",
+      "explanation": "Đảm bảo nước sạch, nhà vệ sinh hợp chuẩn và điểm rửa tay cắt đứt hiệu quả đường lây phân–miệng gây bệnh tiêu hóa.",
       "difficulty": "hard"
     },
     {
       "id": "PH_76",
-      "question": "Trong đánh giá gánh nặng bệnh tật cuối năm Noel, chỉ số DALY bằng tổng của hai thành phần nào?",
+      "question": "Vì sao bếp ăn tiệc Noel đông người cần giữ 'mẫu thức ăn lưu' trong 24 giờ?",
       "options": [
-        "A. Chi phí thuốc + Giường",
-        "B. YLL + YLD",
-        "C. Tỷ lệ sinh + Tỷ lệ chết",
-        "D. Độ nhạy + Độ đặc hiệu"
+        "A. Để trang trí tủ lạnh",
+        "B. Xét nghiệm tìm nguyên nhân nếu ngộ độc",
+        "C. Cho nhân viên ăn lại hôm sau",
+        "D. Tính lại giá tiền bữa tiệc"
       ],
       "correctIndex": 1,
-      "explanation": "DALY (Disability-Adjusted Life Years) = YLL (Years of Life Lost) + YLD (Years Lived with Disability).",
+      "explanation": "Lưu mẫu thực phẩm 24 giờ là quy định bắt buộc tại bếp ăn tập thể giúp điều tra nhanh tác nhân nếu có sự cố ngộ độc.",
       "difficulty": "hard"
     },
     {
       "id": "PH_77",
-      "question": "Phỏng vấn hồi cứu tiệc Noel, người bị đau bụng nhớ kỹ món đã ăn hơn người khỏe. Đây là sai số nào?",
+      "question": "Khái niệm 'Miễn dịch cộng đồng' trong mùa dịch cúm Giáng sinh có ý nghĩa gì?",
       "options": [
-        "A. Sai lệch xuất bản",
-        "B. Hiệu ứng người khỏe",
-        "C. Sai số nhớ lại (Recall Bias)",
-        "D. Sai số chọn mẫu"
+        "A. Không ai cần tiêm vắc-xin",
+        "B. Virus tự biến mất khi lạnh",
+        "C. Đủ người có miễn dịch giúp giảm lây",
+        "D. Mọi người dùng chung 1 thuốc bổ"
       ],
       "correctIndex": 2,
-      "explanation": "Recall bias (sai số nhớ lại) thường gặp trong nghiên cứu bệnh – chứng do nhóm bệnh có xu hướng suy nghĩ, nhớ kỹ phơi nhiễm hơn.",
+      "explanation": "Khi tỷ lệ người có miễn dịch cao, mầm bệnh khó tìm vật chủ mới, gián tiếp bảo vệ cả người chưa tiêm được vắc-xin.",
       "difficulty": "hard"
     },
     {
       "id": "PH_78",
-      "question": "Trong tháp kiểm soát nguy cơ an toàn lao động khi trang trí Noel trên cao, biện pháp nào hiệu quả NHẤT?",
+      "question": "Để áp-phích truyền thông sức khỏe ở gian hàng Noel dễ hiểu và hiệu quả, tiêu chí nào quan trọng nhất?",
       "options": [
-        "A. Chỉ phát mũ bảo hộ (PPE)",
-        "B. Dán biển cảnh báo nhỏ",
-        "C. Nhắc nhở miệng",
-        "D. Loại trừ nguy cơ (Elimination)"
+        "A. Viết kín chữ như sách giáo khoa",
+        "B. Dùng nhiều từ tiếng Latin",
+        "C. Treo ở góc khuất",
+        "D. Ngắn gọn, rõ hành động cụ thể"
       ],
       "correctIndex": 3,
-      "explanation": "Theo tháp kiểm soát (Hierarchy of Controls), Loại trừ nguy cơ hiệu quả nhất, còn PPE là tuyến phòng vệ cuối cùng.",
+      "explanation": "Truyền thông y tế hiệu quả phải dễ hiểu, bắt mắt và nêu rõ 1–3 hành động cụ thể mà người xem làm được ngay.",
       "difficulty": "hard"
     },
     {
       "id": "PH_79",
-      "question": "Giám sát cúm Giáng sinh có RR = 0.40 (KTC 95%: 0.25–0.65) ở nhóm tiêm vắc-xin. Kết luận nào đúng?",
+      "question": "Yếu tố nào thuộc nhóm 'nguy cơ hành vi' có thể thay đổi để phòng bệnh không lây dịp cuối năm Noel?",
       "options": [
-        "A. Yếu tố bảo vệ có ý nghĩa",
-        "B. Làm tăng nguy cơ bệnh",
-        "C. Không có ý nghĩa thống kê",
-        "D. Mắc bệnh gấp 4 lần"
+        "A. Hút thuốc, ít vận động, ăn mặn",
+        "B. Tuổi tác tăng dần",
+        "C. Di truyền từ cha mẹ",
+        "D. Nhóm máu bẩm sinh"
       ],
       "correctIndex": 0,
-      "explanation": "RR < 1 và khoảng tin cậy 95% không chứa giá trị 1 cho thấy tiêm vắc-xin giúp giảm 60% nguy cơ mắc bệnh có ý nghĩa thống kê.",
+      "explanation": "Các hành vi lối sống (thuốc lá, rượu bia, dinh dưỡng, vận động) là 4 nhóm nguy cơ chính có thể chủ động thay đổi.",
       "difficulty": "hard"
     },
     {
       "id": "PH_80",
-      "question": "Không khí đêm Noel có bụi mịn PM2.5 tăng cao. Con số 2.5 chỉ đặc điểm nào của hạt bụi?",
+      "question": "Vì sao uống nhiều rượu bia ở tiệc Noel làm tăng nguy cơ tai nạn và hạ thân nhiệt khi ra ngoài trời lạnh?",
       "options": [
-        "A. Chỉ ở độ cao 2.5m",
-        "B. Đường kính ≤ 2.5 µm",
-        "C. Nồng độ tối đa 2.5 mg/L",
-        "D. Tồn tại trong 2.5 giờ"
+        "A. Giúp huyết áp ổn định",
+        "B. Giảm phản xạ, giãn mạch mất nhiệt",
+        "C. Tăng tập trung lái xe",
+        "D. Giữ nhiệt tốt gấp đôi"
       ],
       "correctIndex": 1,
-      "explanation": "PM2.5 là hạt bụi mịn có đường kính ≤ 2.5 micromet, có thể đi sâu vào phế nang và tuần hoàn máu.",
+      "explanation": "Rượu bia gây cảm giác ấm giả do giãn mạch ngoại vi nhưng thực tế làm cơ thể mất nhiệt nhanh hơn và suy giảm phản xạ.",
       "difficulty": "hard"
     },
     {
       "id": "PH_81",
-      "question": "Trong Tam giác dịch tễ học của bệnh truyền nhiễm mùa Giáng sinh, 3 đỉnh gồm những yếu tố nào?",
+      "question": "Trong Tam giác dịch tễ học của bệnh truyền nhiễm mùa Giáng sinh, 3 yếu tố tạo nên dịch bệnh là?",
       "options": [
-        "A. Tiền – Thời tiết – Thức ăn",
-        "B. Vi khuẩn – Virus – Nấm",
+        "A. Bệnh viện – Phòng khám – Thuốc",
+        "B. Tiền – Thời gian – Nhân lực",
         "C. Tác nhân – Vật chủ – Môi trường",
-        "D. Bác sĩ – Thuốc – Bệnh viện"
+        "D. Bác sĩ – Dược sĩ – Điều dưỡng"
       ],
       "correctIndex": 2,
-      "explanation": "Tam giác dịch tễ gồm Tác nhân gây bệnh (Agent), Vật chủ cảm thụ (Host) và Môi trường (Environment).",
+      "explanation": "Bệnh truyền nhiễm phát sinh và lây lan phụ thuộc vào sự tương tác giữa Tác nhân, Vật chủ cảm thụ và Môi trường.",
       "difficulty": "hard"
     },
     {
       "id": "PH_82",
-      "question": "Nguyên tắc WASH khi tổ chức lễ hội Giáng sinh ngoài trời an toàn viết tắt cho 3 trụ cột nào?",
+      "question": "Tổ chức sự kiện Noel có âm thanh lớn, biện pháp nào bảo vệ thính giác tốt nhất cho người tham dự?",
       "options": [
-        "A. Thời tiết–Ánh sáng–Âm thanh",
-        "B. Khám–Xét nghiệm–Kê đơn",
-        "C. Cấp cứu–Vận chuyển–Cách ly",
-        "D. Nước sạch–Vệ sinh MT–Vệ sinh cá nhân"
+        "A. Đứng sát mặt loa nghe rõ",
+        "B. Mở tối đa suốt 6 tiếng",
+        "C. Đóng kín cửa phòng nhỏ",
+        "D. Giữ khoảng cách loa, chỉnh âm vừa"
       ],
       "correctIndex": 3,
-      "explanation": "WASH viết tắt của Water (Nước sạch), Sanitation (Vệ sinh môi trường) và Hygiene (Vệ sinh cá nhân/rửa tay).",
+      "explanation": "Tiếp xúc tiếng ồn quá lớn (>85 dB) kéo dài gây tổn thương tế bào lông tai trong không hồi phục.",
       "difficulty": "hard"
     },
     {
       "id": "PH_83",
-      "question": "Thiết kế nghiên cứu nào có bằng chứng nhân quả cao nhất đánh giá chiến dịch sức khỏe Noel?",
+      "question": "Chiến dịch 'Noel xanh' đặt thùng phân loại rác tái chế và hữu cơ nhằm mục tiêu y tế môi trường nào?",
       "options": [
-        "A. Thử nghiệm ngẫu nhiên (RCT)",
-        "B. Báo cáo một ca bệnh",
-        "C. Cắt ngang mô tả",
-        "D. Phỏng vấn tự phát"
+        "A. Giảm rác chôn lấp và ô nhiễm",
+        "B. Tăng rác nhựa dùng 1 lần",
+        "C. Tăng chi phí thu gom",
+        "D. Chỉ để chụp ảnh"
       ],
       "correctIndex": 0,
-      "explanation": "Phân bổ ngẫu nhiên trong RCT giúp cân bằng cả các yếu tố gây nhiễu đã biết và chưa biết giữa nhóm can thiệp và nhóm chứng.",
+      "explanation": "Phân loại rác tại nguồn giúp tăng tỷ lệ tái chế, giảm ô nhiễm đất, nước và khí nhà kính.",
       "difficulty": "hard"
     },
     {
       "id": "PH_84",
-      "question": "Bệnh mạn tính cuối năm Noel có số ca mới không đổi nhưng bệnh nhân sống lâu hơn. Tỷ lệ hiện mắc sẽ?",
+      "question": "Điều tra ngộ độc tập thể sau tiệc Noel, bước đầu tiên giúp khoanh vùng món ăn nghi ngờ là gì?",
       "options": [
-        "A. Không liên quan",
-        "B. Tăng lên",
-        "C. Giảm về 0",
-        "D. Giảm một nửa"
+        "A. Đóng hết quán trong quận",
+        "B. So tỷ lệ bệnh giữa người ăn/không ăn",
+        "C. Xem món nào đẹp nhất",
+        "D. Chỉ kiểm tra món rẻ nhất"
       ],
       "correctIndex": 1,
-      "explanation": "Vì Prevalence ≈ Incidence × Thời gian mắc bệnh; kéo dài thời gian sống mà không chữa khỏi hoàn toàn sẽ làm Prevalence tăng.",
+      "explanation": "So sánh tỷ lệ mắc giữa nhóm có ăn và không ăn từng món giúp xác định nhanh món ăn liên quan mạnh nhất đến vụ ngộ độc.",
       "difficulty": "hard"
     },
     {
       "id": "PH_85",
-      "question": "Khái niệm 'Một Sức khỏe' (One Health) phòng dịch dịp Giáng sinh nhấn mạnh sự liên kết nào?",
+      "question": "Khái niệm 'Một Sức khỏe' (One Health) phòng dịch dịp Giáng sinh nhấn mạnh mối liên kết nào?",
       "options": [
-        "A. Tách biệt thú y và y học",
-        "B. Dùng 1 kháng sinh chung",
+        "A. Tách y tế khỏi môi trường",
+        "B. Chỉ chữa khi nhập viện",
         "C. Con người – động vật – môi trường",
-        "D. Chỉ bệnh viện tuyến cuối"
+        "D. Chỉ xây thêm bệnh viện"
       ],
       "correctIndex": 2,
-      "explanation": "One Health tiếp cận liên ngành kết nối sức khỏe con người, động vật và hệ sinh thái môi trường để phòng chống dịch lây truyền.",
+      "explanation": "Nhiều bệnh truyền nhiễm mới nổi có nguồn gốc từ động vật và biến đổi môi trường, nên cần phối hợp liên ngành One Health.",
       "difficulty": "hard"
     },
     {
       "id": "PH_86",
-      "question": "Trong truyền thông nguy cơ dịp lễ Noel, vì sao cần minh bạch cả điều chưa biết thay vì hứa tuyệt đối?",
+      "question": "Vì sao tự ý uống kháng sinh khi mới cảm lạnh thông thường do virus mùa Noel là sai lầm nguy hiểm?",
       "options": [
-        "A. Để dân tự xử lý",
-        "B. Tránh cập nhật tin mới",
-        "C. Làm thông điệp dài hơn",
-        "D. Xây dựng niềm tin cộng đồng"
+        "A. Làm cảm lạnh khỏi sau 1 giờ",
+        "B. Thay thế vắc-xin cúm",
+        "C. Không có tác dụng phụ",
+        "D. Không diệt virus, gây kháng thuốc"
       ],
       "correctIndex": 3,
-      "explanation": "Minh bạch thông tin sớm và trung thực là nguyên tắc cốt lõi của WHO trong truyền thông nguy cơ để giữ niềm tin công chúng.",
+      "explanation": "Kháng sinh chỉ diệt vi khuẩn, không có tác dụng với virus cảm cúm; lạm dụng gây kháng kháng sinh nguy hiểm cho cộng đồng.",
       "difficulty": "hard"
     },
     {
       "id": "PH_87",
-      "question": "Đánh giá nước uống sự kiện Noel, vi khuẩn chỉ điểm ô nhiễm phân kinh điển nhất là loại nào?",
+      "question": "Yếu tố xã hội nào ảnh hưởng mạnh đến sức khỏe cộng đồng dịp mùa đông Giáng sinh?",
       "options": [
-        "A. E. coli / Coliform chịu nhiệt",
-        "B. Lactobacillus casei",
-        "C. Saccharomyces cerevisiae",
-        "D. Bacillus subtilis"
+        "A. Nhà ở, thu nhập, tiếp cận y tế",
+        "B. Màu tóc tự nhiên",
+        "C. Sở thích nghe nhạc Noel",
+        "D. Chữ ký cá nhân"
       ],
       "correctIndex": 0,
-      "explanation": "E. coli là chỉ điểm đặc hiệu cho ô nhiễm phân tươi trong nguồn nước ăn uống và sinh hoạt.",
+      "explanation": "Các yếu tố xã hội quyết định sức khỏe (nhà ở ấm áp, thu nhập, giáo dục, bảo hiểm y tế) tác động sâu rộng đến sức khỏe.",
       "difficulty": "hard"
     },
     {
       "id": "PH_88",
-      "question": "Hệ thống quản lý an toàn thực phẩm HACCP tại bếp tiệc Noel tập trung vào nguyên lý nào?",
+      "question": "Phòng sốt xuất huyết quanh khu vực sự kiện Noel ở nơi ấm áp, biện pháp bền vững nhất là gì?",
       "options": [
-        "A. Tăng phụ gia bảo quản",
-        "B. Kiểm soát điểm tới hạn (CCP)",
-        "C. Chỉ kiểm nghiệm sau khi ăn",
-        "D. Chỉ xem hình thức bao bì"
+        "A. Bật nhạc lớn đuổi muỗi",
+        "B. Dọn nước đọng, diệt loăng quăng",
+        "C. Đóng cửa sổ buổi trưa",
+        "D. Uống nhiều nước đá"
       ],
       "correctIndex": 1,
-      "explanation": "HACCP phân tích mối nguy và thiết lập các điểm kiểm soát tới hạn (CCP) xuyên suốt quy trình để phòng ngừa chủ động.",
+      "explanation": "Loại bỏ nơi sinh sản của muỗi vằn (nước đọng trong chậu cây, chai lọ) là biện pháp phòng bệnh gốc rễ và hiệu quả nhất.",
       "difficulty": "hard"
     },
     {
       "id": "PH_89",
-      "question": "Yếu tố nào thuộc 'Các yếu tố xã hội quyết định sức khỏe' (SDOH) ảnh hưởng chăm sóc mùa Noel?",
+      "question": "Khuyến nghị vận động của WHO cho người lớn để giữ sức khỏe qua mùa lễ hội cuối năm Noel là?",
       "options": [
-        "A. Đột biến gen hiếm gặp",
-        "B. Màu mắt và vân tay",
-        "C. Thu nhập, nhà ở, học vấn",
-        "D. Nhóm máu ABO bẩm sinh"
+        "A. Tập nặng 10 giờ một ngày",
+        "B. Ngồi yên hoàn toàn",
+        "C. Ít nhất 150 phút vận động vừa/tuần",
+        "D. 10 phút mỗi tháng"
       ],
       "correctIndex": 2,
-      "explanation": "SDOH là các điều kiện phi y tế nơi con người sinh ra, lớn lên, sinh sống và làm việc như thu nhập, giáo dục, nhà ở.",
+      "explanation": "WHO khuyến nghị ít nhất 150 phút/tuần hoạt động thể lực cường độ trung bình (như đi bộ nhanh, đạp xe) để phòng bệnh mạn tính.",
       "difficulty": "hard"
     },
     {
       "id": "PH_90",
-      "question": "Chỉ số NNT = 20 của chương trình phòng ngã cho người già mùa Noel có nghĩa là gì?",
+      "question": "Sức khỏe theo định nghĩa đầy đủ của WHO khi chúc nhau dịp Giáng sinh gồm những mặt nào?",
       "options": [
-        "A. 20 người thì cả 20 bị ngã",
-        "B. Kéo dài đúng 20 tuần",
-        "C. Tỷ lệ thành công là 20%",
-        "D. Can thiệp 20 người ngăn 1 ca ngã"
+        "A. Chỉ cần không đi khám",
+        "B. Chỉ cần cân nặng chuẩn",
+        "C. Chỉ cần không sốt ho",
+        "D. Thể chất, tinh thần và xã hội"
       ],
       "correctIndex": 3,
-      "explanation": "NNT = 1 / ARR: số người cần được can thiệp để phòng ngừa thành công thêm 1 biến cố bất lợi (càng nhỏ càng hiệu quả).",
+      "explanation": "WHO định nghĩa sức khỏe là trạng thái thoải mái toàn diện về thể chất, tinh thần và xã hội, chứ không chỉ là không có bệnh.",
       "difficulty": "hard"
     }
   ],
@@ -5342,15 +5342,15 @@
     },
     {
       "id": "SW_21",
-      "question": "Buổi tham vấn dịp Noel, thân chủ tiết lộ kế hoạch tự sát tối nay. Đạo đức CTXH yêu cầu gì?",
+      "question": "Buổi tâm sự dịp Noel, một bạn tiết lộ ý định tự hại tối nay. Nhân viên CTXH cần làm gì?",
       "options": [
         "A. Phá bảo mật có giới hạn để cứu",
         "B. Giữ bí mật tuyệt đối",
-        "C. Hẹn gặp lại tuần sau",
-        "D. Đăng mạng nhờ khuyên"
+        "C. Khuyên ngủ một giấc",
+        "D. Đăng lên mạng xã hội"
       ],
       "correctIndex": 0,
-      "explanation": "Bảo mật có giới hạn bắt buộc: khi có nguy cơ đe dọa tính mạng thân chủ hoặc người khác, nhân viên CTXH phải can thiệp bảo vệ an toàn.",
+      "explanation": "Nguyên tắc bảo mật có ngoại lệ bắt buộc: khi có nguy cơ đe dọa tính mạng, ưu tiên hàng đầu là can thiệp bảo vệ an toàn.",
       "difficulty": "hard"
     },
     {
@@ -5628,15 +5628,15 @@
     },
     {
       "id": "SW_43",
-      "question": "Tổ chức Noel cho thanh thiếu niên theo tiếp cận dựa trên điểm mạnh (Strengths-based) tập trung vào gì?",
+      "question": "Tổ chức Noel cho trẻ khó khăn theo hướng 'dựa trên điểm mạnh' nên ưu tiên điều gì?",
       "options": [
-        "A. So sánh với nhóm khác",
-        "B. Năng lực và nguồn lực sẵn có",
-        "C. Chỉ liệt kê khuyết điểm",
-        "D. Quyết định thay các em"
+        "A. So sánh với bạn khác",
+        "B. Khơi gợi năng khiếu và tự tin",
+        "C. Nhắc mãi hoàn cảnh khổ",
+        "D. Làm hộ hết mọi thứ"
       ],
       "correctIndex": 1,
-      "explanation": "Tiếp cận dựa trên điểm mạnh nhìn nhận thân chủ có tiềm năng và khả năng phục hồi thay vì chỉ tập trung vào khiếm khuyết.",
+      "explanation": "Tiếp cận dựa trên điểm mạnh tôn trọng tiềm năng của mỗi cá nhân và tạo cơ hội để họ phát huy năng lực.",
       "difficulty": "hard"
     },
     {
@@ -5667,15 +5667,15 @@
     },
     {
       "id": "SW_46",
-      "question": "Công cụ nào vẽ sơ đồ tương tác giữa gia đình dịp Noel với các hệ thống bên ngoài (trường, y tế)?",
+      "question": "Trong trò chuyện dịp Noel, câu nào thể hiện 'Thấu cảm' thay vì thương hại hay gạt bỏ cảm xúc?",
       "options": [
-        "A. Bảng cân đối kế toán",
-        "B. Biểu đồ Gantt",
-        "C. Bản đồ sinh thái (Ecomap)",
-        "D. Phả hệ huyết thống"
+        "A. Nhiều người còn khổ hơn",
+        "B. Noel rồi, đừng buồn nữa",
+        "C. Mình thấy bạn đang rất áp lực",
+        "D. Tội nghiệp, sao số khổ vậy"
       ],
       "correctIndex": 2,
-      "explanation": "Ecomap mô tả mạng lưới tương tác và nguồn lực giữa gia đình với môi trường xã hội xung quanh; Genogram tập trung cây gia đình nhiều thế hệ.",
+      "explanation": "Thấu cảm là thừa nhận và gọi tên cảm xúc của đối phương một cách chân thành, không phán xét hay hạ thấp nỗi buồn.",
       "difficulty": "hard"
     },
     {
@@ -5901,15 +5901,15 @@
     },
     {
       "id": "SW_64",
-      "question": "Trong quản lý ca hỗ trợ hộ nghèo dịp Giáng sinh, trình tự các bước chuẩn nào sau đây đúng?",
+      "question": "Trước khi chụp và đăng ảnh trẻ em nhận quà Noel thiện nguyện lên fanpage, điều kiện bắt buộc là gì?",
       "options": [
-        "A. Can thiệp–Lượng giá–Tiếp nhận",
-        "B. Đóng ca–Đánh giá–Lập KH",
-        "C. Phát quà rồi mới đánh giá",
-        "D. Tiếp nhận–Đánh giá–Lập KH–Can thiệp"
+        "A. Chỉ cần nhà tài trợ đồng ý",
+        "B. Chụp trước xin phép sau",
+        "C. Mặc định ai nhận đều đồng ý",
+        "D. Giải thích rõ, người giám hộ đồng ý"
       ],
       "correctIndex": 3,
-      "explanation": "Quy trình quản lý ca chuẩn đi từ Tiếp nhận, Đánh giá nhu cầu, Lập kế hoạch, Triển khai can thiệp đến Giám sát và Lượng giá/Đóng ca.",
+      "explanation": "Bảo vệ quyền riêng tư và phẩm giá trẻ em đòi hỏi sự đồng thuận có thông tin (Informed Consent) từ người giám hộ hợp pháp.",
       "difficulty": "hard"
     },
     {
@@ -5992,262 +5992,262 @@
     },
     {
       "id": "SW_71",
-      "question": "Hỗ trợ người vô gia cư đêm Noel, hành động nào đúng nguyên tắc 'Trao quyền' (Empowerment)?",
+      "question": "Hỗ trợ gia đình khó khăn dịp Giáng sinh theo quy trình chuẩn, bước nào làm ĐẦU TIÊN?",
       "options": [
-        "A. Kết nối học nghề, để họ tự chọn",
-        "B. Bắt chụp ảnh cận mặt nhận quà",
-        "C. Tự xếp chỗ ở không hỏi ý",
-        "D. Chỉ phát tiền mặt"
+        "A. Tìm hiểu nhu cầu thực tế của họ",
+        "B. Mua sẵn quà mình thích",
+        "C. Đánh giá trước khi làm",
+        "D. Bắt ký cam kết ngay"
       ],
       "correctIndex": 0,
-      "explanation": "Trao quyền giúp thân chủ nâng cao năng lực tự chủ và quyền tham gia quyết định các vấn đề ảnh hưởng đến đời sống của chính họ.",
+      "explanation": "Tìm hiểu, đánh giá nhu cầu thực tế giúp sự hỗ trợ đúng đối tượng, đúng thứ họ cần và tôn trọng phẩm giá người nhận.",
       "difficulty": "hard"
     },
     {
       "id": "SW_72",
-      "question": "Trong tham vấn mùa Noel, câu nào thể hiện đúng kỹ năng 'Thấu cảm' thay vì 'Thương hại'?",
+      "question": "Hành động nào thể hiện 'Trao quyền' (giúp tự đứng vững) trong dự án thiện nguyện Noel?",
       "options": [
-        "A. Đừng buồn, Noel phải vui lên",
-        "B. Mình cảm nhận bạn đang rất áp lực",
-        "C. Tội nghiệp, sao số bạn khổ thế",
-        "D. Nhiều người còn khổ hơn bạn"
+        "A. Giữ họ luôn phụ thuộc",
+        "B. Kết nối học nghề, để họ tự chọn",
+        "C. Quyết định thay mọi việc",
+        "D. Chỉ phát quà chụp ảnh 1 lần"
       ],
       "correctIndex": 1,
-      "explanation": "Thấu cảm là đặt mình vào góc nhìn và gọi tên cảm xúc của thân chủ mà không phán xét, không hạ thấp hay gạt bỏ cảm xúc.",
+      "explanation": "Trao quyền hướng tới nâng cao năng lực tự chủ và quyền quyết định của chính người trong cuộc, thay vì chỉ cứu trợ ngắn hạn.",
       "difficulty": "hard"
     },
     {
       "id": "SW_73",
-      "question": "Nạn nhân bạo lực gia đình tìm đến điểm hỗ trợ đêm Giáng sinh. Ưu tiên SỐ 1 trong khủng hoảng là gì?",
+      "question": "Nạn nhân bạo lực gia đình tìm đến điểm hỗ trợ đêm Giáng sinh. Ưu tiên SỐ 1 lúc này là gì?",
       "options": [
-        "A. Phân tích lỗi hai vợ chồng",
-        "B. Chờ qua Noel lập hồ sơ",
-        "C. Đảm bảo an toàn tức thời",
-        "D. Ép quay về hòa giải ngay"
+        "A. Phân tích xem ai sai trước",
+        "B. Hẹn qua lễ mới tiếp nhận",
+        "C. Đảm bảo an toàn và nơi tạm lánh",
+        "D. Yêu cầu về hòa giải ngay"
       ],
       "correctIndex": 2,
-      "explanation": "Trong can thiệp khủng hoảng bạo lực, đảm bảo an toàn tính mạng và nơi tạm lánh luôn là ưu tiên hàng đầu trước mọi bước khác.",
+      "explanation": "Trong tình huống khủng hoảng bạo lực, đảm bảo an toàn tính mạng và thể chất luôn là ưu tiên hàng đầu.",
       "difficulty": "hard"
     },
     {
       "id": "SW_74",
-      "question": "Nhân viên CTXH được thân chủ tặng quà Giáng sinh giá trị lớn. Ứng xử chuẩn đạo đức nghề là gì?",
+      "question": "Nhân viên CTXH được gia đình đang hỗ trợ tặng quà Noel rất đắt tiền. Ứng xử đúng đạo đức là gì?",
       "options": [
-        "A. Nhận ngay cho thân chủ vui",
+        "A. Nhận ngay cho thân thiết",
         "B. Nhận và ưu tiên hồ sơ đó",
-        "C. Giấu không báo giám sát viên",
+        "C. Nhận kín không báo ai",
         "D. Từ chối khéo, nêu ranh giới nghề"
       ],
       "correctIndex": 3,
-      "explanation": "Duy trì ranh giới nghề nghiệp (Professional Boundaries) tránh xung đột lợi ích và quan hệ kép gây hại cho tiến trình hỗ trợ.",
+      "explanation": "Giữ ranh giới nghề nghiệp giúp đảm bảo sự công bằng, khách quan và tránh xung đột lợi ích trong quá trình hỗ trợ.",
       "difficulty": "hard"
     },
     {
       "id": "SW_75",
-      "question": "Nguyên tắc 'Quyền tự quyết' của thân chủ dịp Noel có giới hạn trong trường hợp nào?",
+      "question": "Nguyên tắc 'Tôn trọng quyền tự quyết' của người được hỗ trợ dịp Noel có nghĩa là gì?",
       "options": [
-        "A. Gây nguy hại cho mình/người khác",
-        "B. Chọn khác ý nhân viên CTXH",
-        "C. Hoàn cảnh kinh tế khó khăn",
-        "D. Không bao giờ có giới hạn"
+        "A. Cung cấp thông tin để họ tự chọn",
+        "B. Mặc kệ họ tự xoay xở",
+        "C. Ép làm theo ý mình",
+        "D. Đồng tình cả khi tự hại"
       ],
       "correctIndex": 0,
-      "explanation": "Quyền tự quyết được tôn trọng tối đa trừ khi hành vi đó gây nguy hiểm trực tiếp cho bản thân thân chủ hoặc cộng đồng.",
+      "explanation": "Nhân viên CTXH đồng hành, cung cấp lựa chọn và tôn trọng quyết định của thân chủ (trong giới hạn an toàn và pháp luật).",
       "difficulty": "hard"
     },
     {
       "id": "SW_76",
-      "question": "Chăm sóc hiểu biết về sang chấn (Trauma-Informed Care) cho trẻ tại mái ấm dịp Noel đề cao điều gì?",
+      "question": "Tổ chức trò chơi Noel có trẻ khuyết tật tham gia, cách làm nào thể hiện tinh thần hòa nhập đúng nhất?",
       "options": [
-        "A. Đổi lịch sinh hoạt đột ngột",
-        "B. Hỏi 'Điều gì đã xảy ra với em?'",
-        "C. Ép trẻ kể lại ký ức trước đám đông",
-        "D. Phạt nặng khi trẻ sợ hãi"
+        "A. Bắt chơi luật không phù hợp",
+        "B. Điều chỉnh luật để mọi trẻ cùng chơi",
+        "C. Cho các em ngồi riêng xem",
+        "D. Bỏ hẳn trò chơi"
       ],
       "correctIndex": 1,
-      "explanation": "Trauma-Informed Care ưu tiên an toàn tâm lý, tin cậy, lựa chọn và tránh tái sang chấn cho người từng chịu tổn thương.",
+      "explanation": "Hòa nhập là điều chỉnh môi trường và hoạt động để xóa bỏ rào cản, giúp mọi em nhỏ đều được tham gia bình đẳng.",
       "difficulty": "hard"
     },
     {
       "id": "SW_77",
-      "question": "Trong CTXH nhóm sinh hoạt Noel, giai đoạn 'Bão tố' (Storming) của Tuckman đặc trưng bởi gì?",
+      "question": "Nghe bạn kể chuyện áp lực mùa thi Noel, biểu hiện nào cho thấy bạn đang 'lắng nghe tích cực'?",
       "options": [
-        "A. Đạt hiệu suất cao nhất",
-        "B. Kết thúc chia tay tổng kết",
-        "C. Xung đột vai trò và khác ý kiến",
-        "D. E dè chưa dám phát biểu"
+        "A. Ngắt lời kể chuyện mình",
+        "B. Vội chê bạn thiếu cố gắng",
+        "C. Giao tiếp mắt, không ngắt, tóm ý",
+        "D. Vừa nghe vừa lướt điện thoại"
       ],
       "correctIndex": 2,
-      "explanation": "Mô hình Tuckman gồm Forming – Storming – Norming – Performing – Adjourning; giai đoạn Storming nảy sinh tranh luận và định hình vai trò.",
+      "explanation": "Lắng nghe tích cực thể hiện sự chú tâm trọn vẹn qua ngôn ngữ cơ thể và phản hồi xác nhận để người nói cảm thấy an toàn.",
       "difficulty": "hard"
     },
     {
       "id": "SW_78",
-      "question": "Công cụ 'Phả hệ gia đình' (Genogram) khi đánh giá ca dịp Noel giúp phát hiện rõ nhất điều gì?",
+      "question": "Trong dự án Noel cộng đồng, vì sao nên mời chính người dân địa phương góp ý thiết kế hoạt động?",
       "options": [
-        "A. Thu nhập bình quân khu phố",
-        "B. Đường tới trạm y tế gần nhất",
-        "C. Danh sách nhà tài trợ",
-        "D. Mô thức quan hệ nhiều thế hệ"
+        "A. Để nhóm đỡ phải làm việc",
+        "B. Chỉ để đủ người chụp ảnh",
+        "C. Không có ai biết làm",
+        "D. Sát nhu cầu và bền vững hơn"
       ],
       "correctIndex": 3,
-      "explanation": "Genogram trực quan hóa cấu trúc huyết thống, gắn kết, xung đột và tiền sử sức khỏe qua ít nhất 3 thế hệ gia đình.",
+      "explanation": "Sự tham gia của cộng đồng giúp khai thác hiểu biết địa phương, tăng tinh thần làm chủ và hiệu quả lâu dài.",
       "difficulty": "hard"
     },
     {
       "id": "SW_79",
-      "question": "Trong Phỏng vấn tạo động lực hỗ trợ người nghiện rượu dịp Noel, cách hỏi nào hiệu quả nhất?",
+      "question": "Hành động nào thể hiện vai trò 'Biện hộ' (bảo vệ quyền lợi) cho người khuyết tật ở lễ hội Noel?",
       "options": [
-        "A. Câu hỏi mở khơi gợi lý do đổi",
-        "B. Câu hỏi đóng ép hứa bỏ ngay",
-        "C. Phê phán gay gắt hậu quả",
-        "D. Dọa cắt toàn bộ hỗ trợ"
+        "A. Đề xuất BTC thêm dốc & ký hiệu",
+        "B. Khuyên ở nhà cho đỡ bất tiện",
+        "C. Im lặng khi lối đi bị chặn",
+        "D. Chỉ đăng lời chúc lên mạng"
       ],
       "correctIndex": 0,
-      "explanation": "Phỏng vấn tạo động lực dùng câu hỏi mở, khẳng định, phản hồi và tóm tắt (OARS) để khơi dậy động lực nội tại thay đổi.",
+      "explanation": "Biện hộ (Advocacy) là lên tiếng đề xuất thay đổi môi trường, quy định để bảo vệ quyền tiếp cận công bằng cho nhóm yếu thế.",
       "difficulty": "hard"
     },
     {
       "id": "SW_80",
-      "question": "Nhân viên CTXH kiệt sức cảm xúc, mất đồng cảm sau nhiều tháng trực ca nặng dịp Noel gọi là gì?",
+      "question": "Tình nguyện viên trực nhiều ca khó liên tục mùa Noel bị cạn kiệt cảm xúc kéo dài. Đây là dấu hiệu gì?",
       "options": [
-        "A. Bảo mật thông tin",
+        "A. Hiệu ứng đám đông",
         "B. Kiệt sức nghề nghiệp (Burnout)",
-        "C. Chuyển di tích cực",
-        "D. Lượng giá tiến trình"
+        "C. Thiếu kỹ năng máy tính",
+        "D. Dị ứng thời tiết lạnh"
       ],
       "correctIndex": 1,
-      "explanation": "Burnout và mệt mỏi trắc ẩn đòi hỏi cơ chế tự chăm sóc (Self-care) và giám sát chuyên môn (Supervision) định kỳ.",
+      "explanation": "Burnout (kiệt sức cảm xúc) thường gặp ở nghề trợ giúp; cần biết tự chăm sóc (Self-care) và chia sẻ với đồng đội/người giám sát.",
       "difficulty": "hard"
     },
     {
       "id": "SW_81",
-      "question": "Theo thuyết Hệ thống sinh thái (Bronfenbrenner) dịp Noel, gia đình và lớp học thuộc hệ thống nào?",
+      "question": "Công cụ 'Bản đồ sinh thái' (Ecomap) khi tìm hiểu một gia đình dịp Noel giúp nhìn rõ điều gì?",
       "options": [
-        "A. Hệ thống thời gian",
-        "B. Hệ thống ngoại vi",
-        "C. Hệ thống vi mô (Microsystem)",
-        "D. Hệ thống vĩ mô (Macrosystem)"
+        "A. Món ăn yêu thích của nhà",
+        "B. Dự báo thời tiết Noel",
+        "C. Liên hệ gia đình với trường, y tế",
+        "D. Vị trí các khu rừng gần đó"
       ],
       "correctIndex": 2,
-      "explanation": "Microsystem là môi trường trực tiếp hàng ngày nơi cá nhân tương tác mặt đối mặt như gia đình, lớp học, bạn bè.",
+      "explanation": "Ecomap trực quan hóa các nguồn lực hỗ trợ hoặc căng thẳng xung quanh gia đình (trường học, hàng xóm, cơ quan y tế...).",
       "difficulty": "hard"
     },
     {
       "id": "SW_82",
-      "question": "Hành động nào thể hiện vai trò 'Biện hộ' (Advocacy) cho người khuyết tật tại lễ hội Noel?",
+      "question": "Làm việc nhóm tổ chức Noel xảy ra bất đồng ý kiến gay gắt, cách xử lý tích cực nhất là gì?",
       "options": [
-        "A. Khuyên họ ở nhà xem livestream",
-        "B. Tự mua nước cho từng người",
-        "C. Ghi nhận nhưng không đề xuất",
-        "D. Kiến nghị BTC thêm dốc & ký hiệu"
+        "A. Để một người tự quyết hết",
+        "B. Phớt lờ tới khi tan nhóm",
+        "C. Công kích cá nhân nhau",
+        "D. Lắng nghe, tìm giải pháp chung"
       ],
       "correctIndex": 3,
-      "explanation": "Biện hộ (Advocacy) là lên tiếng bảo vệ quyền lợi và thúc đẩy thay đổi chính sách/môi trường vì công bằng xã hội.",
+      "explanation": "Xung đột ý tưởng là giai đoạn bình thường của làm việc nhóm; giải quyết bằng lắng nghe và tập trung mục tiêu chung giúp nhóm gắn kết hơn.",
       "difficulty": "hard"
     },
     {
       "id": "SW_83",
-      "question": "Thực hiện 'Đồng thuận có thông tin' trước khi chụp ảnh trẻ nhận quà Noel cần gì?",
+      "question": "Để khơi gợi một bạn đang thu mình chia sẻ thêm ở buổi sinh hoạt Noel, kiểu câu hỏi nào hiệu quả hơn?",
       "options": [
-        "A. Giải thích rõ & người giám hộ đồng ý",
-        "B. Chỉ cần nhà tài trợ đồng ý",
-        "C. Chụp trước xin phép sau",
-        "D. Mặc định ai nhận quà đều đồng ý"
+        "A. Câu hỏi mở nhẹ nhàng",
+        "B. Câu hỏi đóng liên tiếp",
+        "C. Câu hỏi tra khảo gay gắt",
+        "D. Tự đoán thay bạn ấy"
       ],
       "correctIndex": 0,
-      "explanation": "Informed Consent yêu cầu cung cấp đầy đủ thông tin, tự nguyện không ép buộc và có xác nhận của người giám hộ hợp pháp với trẻ em.",
+      "explanation": "Câu hỏi mở tạo không gian tự do, không áp lực để người nghe chủ động diễn đạt suy nghĩ theo cách của mình.",
       "difficulty": "hard"
     },
     {
       "id": "SW_84",
-      "question": "Trong tham vấn dịp Noel, thân chủ vô thức gán cảm xúc từ cha mẹ sang nhân viên CTXH gọi là gì?",
+      "question": "Nguyên tắc 'Không phán xét' khi hỗ trợ người từng lầm lỡ dịp Giáng sinh có nghĩa đúng nhất là gì?",
       "options": [
-        "A. Đồng thuận xã hội",
-        "B. Chuyển di (Transference)",
-        "C. Phản chuyển di",
-        "D. Lượng giá định lượng"
+        "A. Chỉ giúp người chưa từng sai",
+        "B. Tôn trọng phẩm giá, không kỳ thị",
+        "C. Đồng tình mọi sai phạm",
+        "D. Không hỗ trợ họ thay đổi"
       ],
       "correctIndex": 1,
-      "explanation": "Chuyển di là việc thân chủ chiếu cảm xúc từ mối quan hệ quá khứ lên nhà chuyên môn; ngược lại từ nhà chuyên môn sang thân chủ là phản chuyển di.",
+      "explanation": "Không phán xét nghĩa là tách biệt giá trị con người khỏi sai lầm quá khứ để đồng hành giúp họ tái hòa nhập.",
       "difficulty": "hard"
     },
     {
       "id": "SW_85",
-      "question": "Mục tiêu chính của giai đoạn 'Kết thúc ca' (Termination) sau khi hỗ trợ gia đình dịp Noel là gì?",
+      "question": "Đánh giá chương trình học bổng Giáng sinh, kết quả nào cho thấy 'tác động thực chất' rõ nhất?",
       "options": [
-        "A. Giữ thân chủ phụ thuộc mãi",
-        "B. Xóa toàn bộ hồ sơ",
-        "C. Củng cố thành quả để tự lập",
-        "D. Ngắt liên lạc đột ngột"
+        "A. Lễ kéo dài đúng 2 tiếng",
+        "B. In xong 100 băng-rôn",
+        "C. Các em duy trì đi học ổn định",
+        "D. Chụp được 200 ảnh đẹp"
       ],
       "correctIndex": 2,
-      "explanation": "Kết thúc ca có kế hoạch giúp thân chủ nhìn nhận tiến bộ, xử lý cảm xúc chia tay và duy trì kỹ năng tự chủ lâu dài.",
+      "explanation": "Tác động thực chất (Outcome) là sự thay đổi tích cực lâu dài trong cuộc sống người thụ hưởng, không chỉ là số lượng quà đã phát.",
       "difficulty": "hard"
     },
     {
       "id": "SW_86",
-      "question": "Trong Phát triển cộng đồng tổ chức hội Noel, phương pháp PRA (có sự tham gia) đề cao điều gì?",
+      "question": "Trong bệnh viện dịp Giáng sinh, nhân viên CTXH phối hợp bác sĩ nhằm hỗ trợ bệnh nhân điều gì?",
       "options": [
-        "A. Chuyên gia ngoài tự quyết hết",
-        "B. Chỉ hỏi lãnh đạo địa phương",
-        "C. Sao chép rập khuôn nơi khác",
-        "D. Người dân tự xác định nhu cầu"
+        "A. Thay bác sĩ kê đơn thuốc",
+        "B. Trực tiếp phẫu thuật",
+        "C. Chấm công trực đêm",
+        "D. Tâm lý, kết nối nguồn lực, hòa nhập"
       ],
       "correctIndex": 3,
-      "explanation": "PRA đặt cộng đồng làm chủ thể trung tâm để họ tự phân tích vấn đề, nguồn lực và đồng thiết kế giải pháp.",
+      "explanation": "CTXH bệnh viện giải quyết các rào cản tâm lý, xã hội và tài chính giúp người bệnh yên tâm điều trị và hồi phục toàn diện.",
       "difficulty": "hard"
     },
     {
       "id": "SW_87",
-      "question": "Lượng giá chương trình học bổng Giáng sinh, chỉ số nào là 'Tác động' (Outcome) thay vì 'Đầu ra'?",
+      "question": "Khi kết thúc đợt hỗ trợ dài hạn cho gia đình khó khăn dịp cuối năm Noel, nhân viên CTXH nên làm gì?",
       "options": [
-        "A. Tỷ lệ duy trì đi học tăng 25%",
-        "B. Phát xong 100 phong bì",
-        "C. Tổ chức 1 buổi lễ 2 giờ",
-        "D. Có 5 tình nguyện viên"
+        "A. Báo trước, tổng kết, giúp tự lập",
+        "B. Cắt liên lạc đột ngột",
+        "C. Làm thay mọi việc mãi mãi",
+        "D. Bỏ qua đánh giá kết quả"
       ],
       "correctIndex": 0,
-      "explanation": "Output là sản phẩm trực tiếp (100 phong bì); Outcome là sự thay đổi tích cực thực sự ở đối tượng thụ hưởng (duy trì đi học).",
+      "explanation": "Kết thúc ca có kế hoạch giúp thân chủ tự tin vào năng lực của bản thân và biết cách tìm nguồn lực khi cần về sau.",
       "difficulty": "hard"
     },
     {
       "id": "SW_88",
-      "question": "Kỹ thuật 'Phản hồi nội dung và cảm xúc' khi lắng nghe bệnh nhân đêm Noel giúp đạt hiệu quả nào?",
+      "question": "Giao tiếp với trẻ từng chịu tổn thương tâm lý tại mái ấm dịp Noel, thái độ nào quan trọng nhất?",
       "options": [
-        "A. Áp đặt lời khuyên chủ quan",
-        "B. Thân chủ thấy thấu hiểu, tự rõ hơn",
-        "C. Nhân viên kiểm soát câu chuyện",
-        "D. Kết thúc nhanh trong 2 phút"
+        "A. Đổi người chăm liên tục",
+        "B. Kiên nhẫn, an toàn, tôn trọng",
+        "C. Ép kể chuyện buồn trước lớp",
+        "D. Hứa điều không làm được"
       ],
       "correctIndex": 1,
-      "explanation": "Phản hồi bằng lời của mình giúp xác nhận ta đang lắng nghe chính xác và tạo không gian an toàn để thân chủ tự khám phá.",
+      "explanation": "Sự an toàn, nhất quán và tôn trọng giúp trẻ xây dựng lại lòng tin và tránh bị tái tổn thương cảm xúc.",
       "difficulty": "hard"
     },
     {
       "id": "SW_89",
-      "question": "CTXH bệnh viện dịp lễ Giáng sinh phối hợp bác sĩ, điều dưỡng theo mô hình nhóm nào?",
+      "question": "Công cụ 'Phả hệ gia đình' khi tìm hiểu ca dịp Noel giúp nhân viên CTXH hiểu rõ nhất điều gì?",
       "options": [
-        "A. Chỉ thu viện phí hành chính",
-        "B. Thay bác sĩ kê đơn thuốc",
-        "C. Nhóm đa ngành (Multidisciplinary)",
-        "D. Làm đơn lẻ tách hồ sơ"
+        "A. Lịch học các môn ở trường",
+        "B. Số lượng quà trong kho",
+        "C. Quan hệ gắn kết nhiều thế hệ",
+        "D. Địa chỉ quán ăn gần nhà"
       ],
       "correctIndex": 2,
-      "explanation": "CTXH bệnh viện là mắt xích trong nhóm đa ngành (y khoa – tâm lý – xã hội) giúp giải quyết rào cản tâm lý xã hội cho người bệnh.",
+      "explanation": "Sơ đồ phả hệ (Genogram) cho thấy bức tranh tổng quan về các thế hệ, mối quan hệ thân thiết hay căng thẳng trong gia đình.",
       "difficulty": "hard"
     },
     {
       "id": "SW_90",
-      "question": "Nguyên tắc 'Không phán xét' khi hỗ trợ người lầm lỡ dịp Giáng sinh có nghĩa là gì?",
+      "question": "Vì sao trong thiện nguyện Giáng sinh, 'cách trao tặng' quan trọng không kém 'món quà được trao'?",
       "options": [
-        "A. Cổ vũ mọi hành vi phạm pháp",
-        "B. Không đánh giá nguy cơ an toàn",
-        "C. Không được góp ý điều gì",
-        "D. Tách giá trị con người khỏi lỗi sai"
+        "A. Giảm tiền giấy gói quà",
+        "B. Kết thúc nhanh hơn 5 phút",
+        "C. Chỉ cần khi có máy quay",
+        "D. Giữ trọn tôn trọng và phẩm giá"
       ],
       "correctIndex": 3,
-      "explanation": "Không phán xét nghĩa là tôn trọng phẩm giá con người và không dán nhãn kỳ thị, trong khi vẫn đánh giá khách quan hành vi để hỗ trợ thay đổi.",
+      "explanation": "Tôn trọng phẩm giá con người là giá trị cốt lõi của Công tác xã hội; cách trao chân thành giúp người nhận thấy được trân trọng.",
       "difficulty": "hard"
     }
   ]

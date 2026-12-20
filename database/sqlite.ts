@@ -196,6 +196,26 @@ const MIGRATIONS: Migration[] = [
       }
     },
   },
+  {
+    version: 7,
+    name: "balanced_practical_final_questions",
+    apply(db) {
+      // Refresh all 144 hard questions to balanced, practical university-level scenarios. Respect BTC edits.
+      const update = db.prepare(`
+        UPDATE questions
+           SET question = ?, options_json = ?, correct_index = ?, explanation = ?
+         WHERE id = ? AND difficulty = 'hard'
+           AND id NOT IN (SELECT target FROM audit_logs WHERE action = 'QUESTION_UPDATED')
+      `);
+      for (const list of Object.values(questionsData)) {
+        for (const q of list) {
+          if (q.difficulty === "hard") {
+            update.run(q.question, JSON.stringify(q.options), q.correctIndex, q.explanation, q.id);
+          }
+        }
+      }
+    },
+  },
 ];
 
 declare global {

@@ -54,7 +54,7 @@ test.after(() => {
 test("Database migrations seed 480 questions (80 per major), 3 rewards, and default RBAC accounts", () => {
   const health = getDatabaseHealth();
   assert.equal(health.status, "ok");
-  assert.equal(health.schemaVersion, 6);
+  assert.equal(health.schemaVersion, 7);
   assert.equal(health.counts.questions, 480);
   assert.equal(health.counts.rewards, 3);
   assert.equal(health.counts.users, 2);
