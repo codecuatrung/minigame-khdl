@@ -4,6 +4,7 @@
 import crypto from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { APP_CONFIG } from "./config";
+import { isCloudSyncEnabled, syncFromCloud, syncToCloud } from "./cloudSync";
 import { logEvent } from "./logger";
 import { SlidingWindowRateLimiter } from "./security";
 
@@ -139,7 +140,30 @@ export function withApiHandler<TContext = unknown>(
     }
 
     try {
+      const isMutation = ["POST", "PATCH", "PUT", "DELETE"].includes(request.method);
+      const skipSync =
+        pathname.startsWith("/api/health/live") ||
+        pathname.startsWith("/api/openapi") ||
+        pathname.startsWith("/api/v1/meta") ||
+        pathname.startsWith("/api/chat");
+
+      if (isCloudSyncEnabled() && !skipSync) {
+        await syncFromCloud(isMutation);
+      }
+
       const response = await handler(request, { requestId, ip }, routeCtx);
+
+      if (
+        isCloudSyncEnabled() &&
+        !skipSync &&
+        isMutation &&
+        !pathname.startsWith("/api/admin/auth") &&
+        response.status >= 200 &&
+        response.status < 300
+      ) {
+        await syncToCloud();
+      }
+
       const durationMs = performance.now() - started;
       applySecurityHeaders(response, requestId, durationMs, options.noStore);
       logEvent(

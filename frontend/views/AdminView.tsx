@@ -408,6 +408,15 @@ export default function AdminPage() {
     }
   }, [user, fetchBoothData]);
 
+  // Tự động cập nhật đơn đặt bánh mới mỗi 15 giây khi Staff/Admin đang mở tab Gian hàng
+  useEffect(() => {
+    if (!user || activeTab !== "booth" || !can("booth:manage")) return;
+    const interval = setInterval(() => {
+      fetchBoothData();
+    }, 15000);
+    return () => clearInterval(interval);
+  }, [user, activeTab, fetchBoothData]);
+
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setAuthError("");
