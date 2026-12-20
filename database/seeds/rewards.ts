@@ -13,7 +13,7 @@ export const REWARD_TIERS: RewardTier[] = [
   {
     id: "R1",
     tierName: "Mốc 1",
-    minScore: 1,
+    minScore: 3,
     name: "Sticker",
     shortName: "Sticker",
     description: "Một chiếc sticker để lưu lại kỷ niệm Giáng sinh cùng HUPH.",
@@ -23,7 +23,7 @@ export const REWARD_TIERS: RewardTier[] = [
   {
     id: "R2",
     tierName: "Mốc 2",
-    minScore: 5,
+    minScore: 6,
     name: "Móc khoá",
     shortName: "Móc khoá",
     description: "Móc khoá Giáng sinh để gắn vào balô hoặc chùm chìa khoá của bạn.",

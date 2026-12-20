@@ -54,7 +54,7 @@ test.after(() => {
 test("Database migrations seed 480 questions (80 per major), 3 rewards, and default RBAC accounts", () => {
   const health = getDatabaseHealth();
   assert.equal(health.status, "ok");
-  assert.equal(health.schemaVersion, 8);
+  assert.equal(health.schemaVersion, 9);
   assert.equal(health.counts.questions, 480);
   assert.equal(health.counts.rewards, 3);
   assert.equal(health.counts.users, 2);
@@ -194,7 +194,7 @@ test("Each major has 24 distinct, concise Christmas scenarios in its final stage
 
 test("Only earned rewards are shown, and grading consistently selects one top prize", () => {
   assert.deepEqual(getRewards().map((r) => [r.id, r.min_score, r.short_name, r.stock_remaining]), [
-    ["R1", 1, "Sticker", 60], ["R2", 5, "Móc khoá", 30], ["R3", 9, "Bờm", 10],
+    ["R1", 3, "Sticker", 60], ["R2", 6, "Móc khoá", 30], ["R3", 9, "Bờm", 10],
   ]);
   const { questions } = getShuffledQuizQuestions("nutrition");
   for (let score = 0; score <= 10; score++) {
@@ -202,7 +202,7 @@ test("Only earned rewards are shown, and grading consistently selects one top pr
       questionId: q.id,
       selectedIndex: i < score ? q.optionOrder[q.correctIndex] : -1,
     }));
-    const expected = ["R1", "R2", "R3"].slice(0, score >= 9 ? 3 : score >= 5 ? 2 : score >= 1 ? 1 : 0);
+    const expected = ["R1", "R2", "R3"].slice(0, score >= 9 ? 3 : score >= 6 ? 2 : score >= 3 ? 1 : 0);
     const preview = gradeQuizAnswers("nutrition", answers.slice(0, score));
     assert.deepEqual(preview.unlocked.map((r) => r.id), expected);
     const { submission } = submitQuiz({

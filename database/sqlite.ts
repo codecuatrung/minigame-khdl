@@ -243,6 +243,25 @@ const MIGRATIONS: Migration[] = [
       }
     },
   },
+  {
+    version: 9,
+    name: "balanced_reward_thresholds_3_6_9",
+    apply(db) {
+      // Require 3 / 6 / 9 correct answers so players must earn every tier (respect BTC manual edits).
+      const edited = new Set(
+        (
+          db
+            .prepare("SELECT target FROM audit_logs WHERE action = 'REWARD_UPDATED'")
+            .all() as Array<{ target: string }>
+        ).map((r) => r.target)
+      );
+      const update = db.prepare("UPDATE rewards SET min_score = ? WHERE id = ?");
+      for (const tier of REWARD_TIERS) {
+        if (edited.has(tier.id)) continue;
+        update.run(tier.minScore, tier.id);
+      }
+    },
+  },
 ];
 
 declare global {
