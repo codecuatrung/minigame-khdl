@@ -27,6 +27,8 @@ import {
   ChristmasFairyLights,
   ChristmasFxToggle,
   CozyHolidayStrip,
+  FestiveButtonOrnaments,
+  FestiveCardTrim,
   HeroCyberChristmasBadge,
   MajorChristmasSticker,
   PythonSantaMascot,
@@ -225,7 +227,7 @@ export default function HomePage() {
             <button
               type="button"
               onClick={() => setShowRulesModal(true)}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700/90 bg-slate-900/80 px-2.5 py-1.5 text-xs font-semibold text-slate-200 transition hover:border-sky-400/60 hover:text-white cursor-pointer"
+              className="festive-nav-btn inline-flex items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-slate-200 hover:text-white cursor-pointer"
               title="Xem nhanh thể lệ & 3 mốc quà"
             >
               <BookOpen className="h-3.5 w-3.5 text-sky-400" />
@@ -234,7 +236,7 @@ export default function HomePage() {
 
             <a
               href="#leaderboard"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700/90 bg-slate-900/80 px-2.5 py-1.5 text-xs font-semibold text-slate-200 transition hover:border-amber-400/60 hover:text-white"
+              className="festive-nav-btn inline-flex items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-slate-200 hover:text-white"
               title="Xem Bảng Vàng Siêu Sao"
             >
               <Trophy className="h-3.5 w-3.5 text-amber-400" />
@@ -243,14 +245,14 @@ export default function HomePage() {
 
             <Link
               href="/tv"
-              className="hidden sm:inline-flex items-center gap-1.5 rounded-xl border border-slate-700/90 bg-slate-900/80 px-2.5 py-1.5 text-xs font-semibold text-slate-200 transition hover:border-emerald-400/60 hover:text-white"
+              className="festive-nav-btn hidden sm:inline-flex items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-slate-200 hover:text-white"
               title="Mở màn hình TV trực tiếp cho gian hàng"
             >
               <Tv className="h-3.5 w-3.5 text-emerald-400" />
               <span className="hidden lg:inline">TV Live</span>
             </Link>
 
-            <span className="hidden xl:inline-flex items-center gap-1.5 rounded-full border border-sky-400/30 bg-sky-500/10 px-3 py-1 text-xs font-semibold text-sky-300">
+            <span className="hidden xl:inline-flex items-center gap-1.5 rounded-full border border-sky-400/35 bg-sky-500/12 px-3 py-1 text-xs font-semibold text-sky-300 shadow-[inset_0_1px_0_rgba(186,230,253,0.22)]">
               <Sparkles className="h-3.5 w-3.5" />
               {totalPlays} lượt
             </span>
@@ -259,7 +261,7 @@ export default function HomePage() {
 
             <Link
               href="/admin"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800/80 px-2.5 sm:px-3 py-1.5 text-xs font-semibold text-slate-200 transition hover:border-sky-400/60 hover:text-white"
+              className="festive-nav-btn inline-flex items-center gap-1.5 rounded-xl px-2.5 sm:px-3 py-1.5 text-xs font-semibold text-slate-200 hover:text-white"
             >
               <Lock className="h-3.5 w-3.5 text-amber-400" />
               <span className="hidden sm:inline">Trang BTC</span>
@@ -304,7 +306,8 @@ export default function HomePage() {
         {/* Main Form & 6 Majors Selection */}
         <form onSubmit={handleStartGame} className="mt-8 space-y-6">
           {/* Step 1: Player Info */}
-          <div className="glass-card cyber-glow rounded-3xl p-5 sm:p-7">
+          <div className="glass-card cyber-glow relative rounded-3xl p-5 sm:p-7">
+            <FestiveCardTrim variant="panel" accentColor="#38BDF8" />
             <div className="mb-4 flex items-center gap-2">
               <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-sky-500 text-xs font-black text-slate-950">
                 1
@@ -465,43 +468,51 @@ export default function HomePage() {
                     whileHover={{ y: -4 }}
                     whileTap={{ scale: 0.985 }}
                     onClick={() => setSelectedMajor(major.slug)}
-                    className={`group relative flex flex-col justify-between rounded-2xl border-2 p-5 text-left transition-all cursor-pointer ${
+                    className={`festive-major-card group relative flex flex-col justify-between rounded-2xl border-2 p-5 text-left transition-all cursor-pointer ${
                       isSelected
-                        ? "bg-slate-900/90 shadow-xl"
-                        : "glass-card hover:bg-slate-800/80"
+                        ? "bg-slate-900/92 shadow-xl"
+                        : "glass-card hover:bg-slate-800/82"
                     }`}
                     style={{
                       borderColor: isSelected
                         ? major.theme.primary
                         : major.featured
-                        ? "rgba(56, 189, 248, 0.45)"
-                        : "rgba(148, 163, 184, 0.2)",
+                        ? "rgba(56, 189, 248, 0.5)"
+                        : "rgba(186, 230, 253, 0.22)",
                       boxShadow: isSelected
-                        ? `0 0 28px ${major.theme.glow}`
+                        ? `0 0 32px ${major.theme.glow}, inset 0 1px 0 rgba(254, 249, 195, 0.3)`
                         : major.featured
-                        ? "0 0 18px rgba(56, 189, 248, 0.16)"
+                        ? "0 0 20px rgba(56, 189, 248, 0.18), inset 0 1px 0 rgba(224, 242, 254, 0.22)"
                         : undefined,
                     }}
                   >
+                    <FestiveCardTrim
+                      active={isSelected}
+                      accentColor={major.theme.primary}
+                    />
+
                     {major.featured && (
-                      <span className="mb-3 inline-flex self-start items-center gap-1 rounded-full bg-sky-400/20 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-sky-300 border border-sky-400/40">
-                        <Sparkles className="h-3 w-3" /> Cyber-Christmas
+                      <span className="relative z-10 mb-3 inline-flex self-start items-center gap-1 rounded-full bg-sky-400/20 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-sky-200 border border-sky-300/45 shadow-[0_0_12px_rgba(56,189,248,0.22)]">
+                        <Sparkles className="h-3 w-3 text-amber-300" /> Cyber-Christmas
                       </span>
                     )}
 
-                    <div>
+                    <div className="relative z-10">
                       <div className="mb-3 flex items-center gap-3.5">
                         <div
-                          className="flex h-15 w-15 shrink-0 items-center justify-center rounded-2xl border p-1 transition-transform duration-300 group-hover:scale-110"
+                          className="relative flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border p-1 ring-1 ring-white/15 transition-transform duration-300 group-hover:scale-110"
                           style={{
-                            backgroundColor: major.theme.badgeBg,
-                            borderColor: major.theme.border,
+                            background: `radial-gradient(circle at 30% 20%, rgba(255,255,255,0.16), ${major.theme.badgeBg} 68%)`,
+                            borderColor: isSelected ? major.theme.primary : major.theme.border,
                             color: major.theme.primary,
+                            boxShadow: isSelected
+                              ? `0 0 16px ${major.theme.glow}, inset 0 1px 0 rgba(255,255,255,0.28)`
+                              : "inset 0 1px 0 rgba(255,255,255,0.2)",
                           }}
                         >
                           <MajorChristmasSticker
                             majorSlug={major.slug}
-                            className="h-13 w-13"
+                            className="h-14 w-14"
                           />
                         </div>
                         <div className="min-w-0">
@@ -522,21 +533,28 @@ export default function HomePage() {
                       </p>
                     </div>
 
-                    <div className="mt-4 flex items-center justify-between border-t border-slate-700/60 pt-3 text-[11px]">
-                      <span className="flex items-center gap-1 text-slate-400">
+                    <div className="relative z-10 mt-4 flex items-center justify-between border-t border-slate-700/60 pt-3 text-[11px]">
+                      <span className="flex items-center gap-1 text-slate-300">
                         <Gift className="h-3.5 w-3.5 text-amber-400" />
                         10 câu hỏi vui
                       </span>
-                      <span
-                        className="font-bold"
-                        style={{
-                          color: isSelected ? major.theme.primary : "#94A3B8",
-                        }}
-                      >
-                        {isSelected
-                          ? "✓ Đang chọn"
-                          : `${major.playCount ?? 0} lượt chơi`}
-                      </span>
+                      {isSelected ? (
+                        <span
+                          className="inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-extrabold shadow-sm"
+                          style={{
+                            borderColor: `${major.theme.primary}80`,
+                            backgroundColor: `${major.theme.primary}22`,
+                            color: major.theme.primary,
+                          }}
+                        >
+                          <Sparkles className="h-3 w-3" />
+                          Đang chọn
+                        </span>
+                      ) : (
+                        <span className="font-semibold text-slate-400 group-hover:text-slate-200 transition-colors">
+                          {major.playCount ?? 0} lượt chơi
+                        </span>
+                      )}
                     </div>
                   </motion.button>
                 );
@@ -549,14 +567,16 @@ export default function HomePage() {
             <button
               type="submit"
               disabled={checking}
-              className="cta-shimmer festive-cta group relative inline-flex w-full sm:w-auto min-w-[300px] items-center justify-center gap-2.5 rounded-2xl px-8 py-4 text-base sm:text-lg font-extrabold text-white transition hover:brightness-110 active:scale-[0.99] disabled:opacity-60 cursor-pointer"
+              className="cta-shimmer festive-cta group relative inline-flex w-full sm:w-auto min-w-[320px] items-center justify-center gap-2.5 rounded-2xl px-9 py-4 text-base sm:text-lg font-extrabold text-white transition hover:brightness-110 active:scale-[0.99] disabled:opacity-60 cursor-pointer"
             >
-              <span>
+              <FestiveButtonOrnaments />
+              <Gift className="relative z-10 h-5 w-5 text-amber-200 transition-transform group-hover:-rotate-6 group-hover:scale-110" />
+              <span className="relative z-10">
                 {checking
                   ? "Đang kiểm tra thông tin..."
                   : "Bắt Đầu Chơi & Rinh Quà Ngay"}
               </span>
-              <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
+              <ArrowRight className="relative z-10 h-5 w-5 transition-transform group-hover:translate-x-1" />
             </button>
           </div>
         </form>
@@ -564,8 +584,9 @@ export default function HomePage() {
         {/* Mini Live Leaderboard */}
         <section
           id="leaderboard"
-          className="mt-12 scroll-mt-20 glass-card rounded-3xl p-5 sm:p-6"
+          className="mt-12 scroll-mt-20 glass-card relative rounded-3xl p-5 sm:p-6"
         >
+          <FestiveCardTrim variant="panel" accentColor="#FBBF24" />
           <div className="mb-4 flex items-center justify-between">
             <div className="flex items-center gap-2">
               <Trophy className="h-5 w-5 text-amber-400" />

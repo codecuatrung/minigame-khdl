@@ -171,9 +171,9 @@ export function DataPineTreeSticker({
 
 const MAJOR_ICON_META: Record<string, { src: string; alt: string; glow: string }> = {
   "data-science": {
-    src: "/images/major-data-science.webp",
+    src: "/images/major-data-science.webp?v=2",
     alt: "Biểu tượng 3D Laptop và biểu đồ dữ liệu Khoa học dữ liệu Giáng sinh",
-    glow: "rgba(56,189,248,0.48)",
+    glow: "rgba(56,189,248,0.52)",
   },
   nutrition: {
     src: "/images/major-nutrition.webp",
@@ -201,6 +201,202 @@ const MAJOR_ICON_META: Record<string, { src: string; alt: string; glow: string }
     glow: "rgba(244,114,182,0.45)",
   },
 };
+
+/** Ornate Christmas corner filigree, frost hairline & mini holly accent for cards */
+export function FestiveCardTrim({
+  active = false,
+  accentColor = "#FBBF24",
+  variant = "major",
+}: {
+  active?: boolean;
+  accentColor?: string;
+  variant?: "major" | "panel";
+}) {
+  const cornerColor = active ? accentColor : variant === "panel" ? "#FCD34D" : "#BAE6FD";
+  const cornerOpacity = active ? 0.92 : variant === "panel" ? 0.55 : 0.42;
+
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]"
+    >
+      {/* Top frost & snow-glint highlight rim */}
+      <div
+        className="absolute inset-x-4 top-0 h-[1.5px]"
+        style={{
+          background: active
+            ? `linear-gradient(90deg, transparent, ${accentColor}cc, rgba(255,255,255,0.85), ${accentColor}cc, transparent)`
+            : "linear-gradient(90deg, transparent, rgba(224,242,254,0.45), rgba(254,243,199,0.5), rgba(224,242,254,0.45), transparent)",
+        }}
+      />
+
+      {/* Inner delicate double-border glow when active */}
+      <div
+        className={`absolute inset-[4px] rounded-[inherit] border transition-opacity duration-300 ${
+          active ? "opacity-100" : "opacity-35 group-hover:opacity-75"
+        }`}
+        style={{
+          borderColor: active ? `${accentColor}40` : "rgba(254, 243, 199, 0.14)",
+        }}
+      />
+
+      {/* Top-Left ornate Christmas corner bracket */}
+      <svg
+        viewBox="0 0 28 28"
+        fill="none"
+        className="absolute left-1.5 top-1.5 h-5 w-5 transition-opacity duration-300 group-hover:opacity-95"
+        style={{ opacity: cornerOpacity }}
+      >
+        <path
+          d="M2 18V7C2 4.2 4.2 2 7 2H18"
+          stroke={cornerColor}
+          strokeWidth="1.5"
+          strokeLinecap="round"
+        />
+        <path
+          d="M5.5 11.5C5.5 8 8 5.5 11.5 5.5"
+          stroke="#FEF08A"
+          strokeWidth="1"
+          strokeLinecap="round"
+          strokeOpacity="0.85"
+        />
+        <circle cx="5.5" cy="5.5" r="1.35" fill="#FEF08A" />
+      </svg>
+
+      {/* Top-Right ornate corner (or mini holly-berry emblem when active on major card) */}
+      {active && variant === "major" ? (
+        <svg
+          viewBox="0 0 38 38"
+          fill="none"
+          className="absolute right-1.5 top-1.5 h-7 w-7 drop-shadow-[0_2px_6px_rgba(220,38,38,0.45)]"
+        >
+          {/* Corner gold arc */}
+          <path
+            d="M12 3H29C32.3 3 35 5.7 35 9V26"
+            stroke="#FDE047"
+            strokeWidth="1.4"
+            strokeLinecap="round"
+            strokeOpacity="0.85"
+          />
+          {/* Left holly leaf */}
+          <path
+            d="M25 11C20 8.5 15.5 10.5 14 14C17.5 14.2 20 15.8 23.5 14.5Z"
+            fill="#15803D"
+            stroke="#86EFAC"
+            strokeWidth="0.7"
+          />
+          {/* Right holly leaf */}
+          <path
+            d="M27.5 13C30.5 17 29.5 22 26.5 24.5C25.5 21.2 24.2 18.5 25.2 14.8Z"
+            fill="#16A34A"
+            stroke="#86EFAC"
+            strokeWidth="0.7"
+          />
+          {/* 3 festive red berries */}
+          <circle cx="25.8" cy="12.2" r="2.3" fill="#EF4444" />
+          <circle cx="28.3" cy="14.4" r="2.1" fill="#DC2626" />
+          <circle cx="23.6" cy="14.5" r="2.0" fill="#DC2626" />
+          <circle cx="25.3" cy="11.6" r="0.65" fill="#FECACA" />
+        </svg>
+      ) : (
+        <svg
+          viewBox="0 0 28 28"
+          fill="none"
+          className="absolute right-1.5 top-1.5 h-5 w-5 transition-opacity duration-300 group-hover:opacity-95"
+          style={{ opacity: cornerOpacity }}
+        >
+          <path
+            d="M10 2H21C23.8 2 26 4.2 26 7V18"
+            stroke={cornerColor}
+            strokeWidth="1.5"
+            strokeLinecap="round"
+          />
+          <path
+            d="M16.5 5.5C20 5.5 22.5 8 22.5 11.5"
+            stroke="#FEF08A"
+            strokeWidth="1"
+            strokeLinecap="round"
+            strokeOpacity="0.85"
+          />
+          <circle cx="22.5" cy="5.5" r="1.35" fill="#FEF08A" />
+        </svg>
+      )}
+
+      {/* Bottom-Left corner bracket + subtle starlight */}
+      <svg
+        viewBox="0 0 28 28"
+        fill="none"
+        className="absolute bottom-1.5 left-1.5 h-5 w-5 transition-opacity duration-300 group-hover:opacity-95"
+        style={{ opacity: cornerOpacity * 0.9 }}
+      >
+        <path
+          d="M2 10V21C2 23.8 4.2 26 7 26H18"
+          stroke={cornerColor}
+          strokeWidth="1.5"
+          strokeLinecap="round"
+        />
+        <path
+          d="M6.5 19.5L7.3 21.3L9.1 22.1L7.3 22.9L6.5 24.7L5.7 22.9L3.9 22.1L5.7 21.3L6.5 19.5Z"
+          fill="#FEF08A"
+        />
+      </svg>
+
+      {/* Bottom-Right corner bracket */}
+      <svg
+        viewBox="0 0 28 28"
+        fill="none"
+        className="absolute bottom-1.5 right-1.5 h-5 w-5 transition-opacity duration-300 group-hover:opacity-95"
+        style={{ opacity: cornerOpacity * 0.9 }}
+      >
+        <path
+          d="M26 10V21C26 23.8 23.8 26 21 26H10"
+          stroke={cornerColor}
+          strokeWidth="1.5"
+          strokeLinecap="round"
+        />
+        <circle cx="22.5" cy="22.5" r="1.25" fill="#FEF08A" />
+      </svg>
+    </div>
+  );
+}
+
+/** Delicate golden inner frame & twin starlight sparkles for festive CTA buttons */
+export function FestiveButtonOrnaments() {
+  return (
+    <span
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]"
+    >
+      {/* Inner gilded double-rim */}
+      <span className="absolute inset-[3px] rounded-[13px] border border-amber-200/35" />
+      {/* Top snow-gloss sheen */}
+      <span className="absolute inset-x-6 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-amber-100/80 to-transparent" />
+      {/* Left 4-point golden star */}
+      <svg
+        viewBox="0 0 16 16"
+        fill="none"
+        className="animate-twinkle absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2"
+      >
+        <path
+          d="M8 1L9.6 6.4L15 8L9.6 9.6L8 15L6.4 9.6L1 8L6.4 6.4L8 1Z"
+          fill="#FEF08A"
+        />
+      </svg>
+      {/* Right miniature sparkle */}
+      <svg
+        viewBox="0 0 16 16"
+        fill="none"
+        className="animate-twinkle absolute right-3 top-2 h-2.5 w-2.5"
+        style={{ animationDelay: "0.9s" }}
+      >
+        <path
+          d="M8 1L9.6 6.4L15 8L9.6 9.6L8 15L6.4 9.6L1 8L6.4 6.4L8 1Z"
+          fill="#FDE047"
+        />
+      </svg>
+    </span>
+  );
+}
 
 /** Realistic 3D Christmas emblem tailored to each of the 6 HUPH majors */
 export function MajorChristmasSticker({

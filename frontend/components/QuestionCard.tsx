@@ -3,6 +3,10 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, CheckCircle2, XCircle, Sparkles } from "lucide-react";
 import { difficultyLabel, type Difficulty } from "@database/seeds/quiz";
+import {
+  FestiveButtonOrnaments,
+  FestiveCardTrim,
+} from "@frontend/components/ChristmasDecorations";
 
 export interface QuizQuestion {
   difficulty: Difficulty;
@@ -55,11 +59,12 @@ export default function QuestionCard({
       animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={{ opacity: 0, y: -14 }}
       transition={{ duration: 0.28 }}
-      className="glass-card rounded-2xl p-5 sm:p-7 shadow-2xl"
+      className="glass-card relative rounded-2xl p-5 sm:p-7 shadow-2xl"
       style={{
-        borderColor: `${accentColor}44`,
+        borderColor: `${accentColor}55`,
       }}
     >
+      <FestiveCardTrim variant="panel" accentColor={accentColor} />
       {/* Question Header */}
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-2">
@@ -148,7 +153,7 @@ export default function QuestionCard({
               disabled={isAnswered}
               whileTap={!isAnswered ? { scale: 0.985 } : undefined}
               onClick={() => onSelectOption(idx)}
-              className={`w-full rounded-xl border-2 px-4 py-3.5 text-left text-sm sm:text-base font-medium transition-all duration-200 flex items-center justify-between gap-3 ${btnStyle}`}
+              className={`festive-option-btn w-full rounded-xl border-2 px-4 py-3.5 text-left text-sm sm:text-base font-medium transition-all duration-200 flex items-center justify-between gap-3 ${btnStyle}`}
             >
               <span className="leading-snug">{opt}</span>
               {statusIcon}
@@ -185,21 +190,24 @@ export default function QuestionCard({
               type="button"
               disabled={submitting || revealing}
               onClick={onNext}
-              className="mt-4 w-full rounded-xl bg-gradient-to-r from-[#DC2626] via-red-600 to-rose-600 px-5 py-3.5 text-base font-bold text-white shadow-lg shadow-red-600/30 transition hover:brightness-110 active:scale-[0.99] disabled:opacity-60 flex items-center justify-center gap-2 cursor-pointer"
+              className="cta-shimmer festive-cta relative mt-4 w-full rounded-2xl px-6 py-3.5 text-base font-bold text-white transition hover:brightness-110 active:scale-[0.99] disabled:opacity-60 flex items-center justify-center gap-2 cursor-pointer"
             >
-              {revealing ? "Đang mở quà…" : submitting ? (
-                "Đang chấm điểm & tạo Mã QR..."
-              ) : isLastQuestion ? (
-                <>
-                  Hoàn thành và xem kết quả
-                  <ArrowRight className="h-5 w-5" />
-                </>
-              ) : (
-                <>
-                  Câu tiếp theo
-                  <ArrowRight className="h-5 w-5" />
-                </>
-              )}
+              <FestiveButtonOrnaments />
+              <span className="relative z-10 inline-flex items-center gap-2">
+                {revealing ? "Đang mở quà…" : submitting ? (
+                  "Đang chấm điểm & tạo Mã QR..."
+                ) : isLastQuestion ? (
+                  <>
+                    Hoàn thành và xem kết quả
+                    <ArrowRight className="h-5 w-5" />
+                  </>
+                ) : (
+                  <>
+                    Câu tiếp theo
+                    <ArrowRight className="h-5 w-5" />
+                  </>
+                )}
+              </span>
             </button>
           </motion.div>
         )}
