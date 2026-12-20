@@ -314,15 +314,15 @@
     },
     {
       "id": "DS_35",
-      "question": "Trong các dự án Khoa học dữ liệu, file văn bản đơn giản ngăn cách các cột dữ liệu bằng dấu phẩy rất hay dùng có đuôi là gì?",
+      "question": "Danh sách dự tiệc Noel có hai bạn trùng tên Minh. Dựa vào cột nào để kiểm tra có phải cùng một bạn?",
       "options": [
-        "A. .PDF",
-        "B. .PPTX",
-        "C. .CSV (Comma-Separated Values)",
-        "D. .MP4"
+        "A. Tên lớp",
+        "B. Ca dự tiệc",
+        "C. Mã sinh viên",
+        "D. Món đã chọn"
       ],
       "correctIndex": 2,
-      "explanation": "File .CSV siêu nhẹ, dễ đọc và là định dạng 'ruột' để nạp dữ liệu vào Python hay Excel!",
+      "explanation": "Mỗi sinh viên có mã riêng, còn tên, lớp hay món ăn có thể trùng nhau.",
       "difficulty": "hard"
     },
     {
@@ -561,15 +561,15 @@
     },
     {
       "id": "DS_54",
-      "question": "Trong thống kê dữ liệu, giá trị xuất hiện nhiều lần nhất trong một danh sách (ví dụ món quà được chọn nhiều nhất) gọi là gì?",
+      "question": "Khách chọn nhạc Noel gồm 8 phiếu pop, 6 phiếu jazz và 10 phiếu acoustic. Thể loại nào được chọn nhiều nhất?",
       "options": [
-        "A. Số nguyên tố",
-        "B. Số dư",
-        "C. Phân số",
-        "D. Yếu vị (Mode)"
+        "A. Pop",
+        "B. Jazz",
+        "C. Pop và jazz ngang nhau",
+        "D. Acoustic"
       ],
       "correctIndex": 3,
-      "explanation": "Mode giúp tìm ra ngay lựa chọn 'hot trend' được nhiều người bình chọn nhất!",
+      "explanation": "Acoustic dẫn đầu với 10 phiếu, nhiều hơn pop 2 phiếu.",
       "difficulty": "hard"
     },
     {
@@ -691,28 +691,28 @@
     },
     {
       "id": "DS_64",
-      "question": "Khi vẽ biểu đồ so sánh sự thay đổi số lượt người chơi minigame theo từng giờ trong ngày (8h, 9h, 10h...), loại biểu đồ nào thể hiện xu hướng tốt nhất?",
+      "question": "Muốn thấy lượng khách ở cây thông Noel tăng giảm theo từng giờ, bạn chọn biểu đồ nào?",
       "options": [
-        "A. Biểu đồ tròn (Pie Chart)",
-        "B. Biểu đồ đường (Line Chart)",
-        "C. Sơ đồ gia phả",
-        "D. Bản đồ sao"
+        "A. Biểu đồ tròn theo ngành",
+        "B. Biểu đồ đường theo giờ",
+        "C. Bản đồ vị trí các lớp",
+        "D. Bảng tên khách"
       ],
       "correctIndex": 1,
-      "explanation": "Biểu đồ đường giúp nhìn thấy ngay khung giờ cao điểm nào đông người chơi nhất!",
+      "explanation": "Nối số khách theo thứ tự thời gian giúp nhìn ra lúc đông và lúc vắng.",
       "difficulty": "hard"
     },
     {
       "id": "DS_65",
-      "question": "Cụm từ 'IoT' (Internet of Things – Internet vạn vật) có thể thấy ngay trong đời sống dịp Giáng sinh qua ví dụ nào?",
+      "question": "Đèn cây thông Noel tự bật khi sân tối. Để tìm hiểu vì sao đèn bật sớm, nên xem dữ liệu nào trước?",
       "options": [
-        "A. Chiếc tất len treo tường",
-        "B. Cây thông bằng nhựa không cắm điện",
-        "C. Tờ giấy ghi chú dán tủ lạnh",
-        "D. Bật tắt đèn cây thông Noel và điều hòa trong nhà từ xa bằng ứng dụng trên điện thoại"
+        "A. Số bóng trên cây",
+        "B. Màu của từng bóng",
+        "C. Số người chụp ảnh",
+        "D. Độ sáng quanh cây lúc đèn bật"
       ],
       "correctIndex": 3,
-      "explanation": "Đèn thông minh, đồng hồ thông minh kết nối Internet chính là những ứng dụng IoT siêu gần gũi quanh ta!",
+      "explanation": "Độ sáng cho biết lúc đó khu vực quanh cây đã tối đến mức nào.",
       "difficulty": "hard"
     },
     {
@@ -782,262 +782,262 @@
     },
     {
       "id": "DS_71",
-      "question": "Số lượt chơi trong 5 phút lần lượt là 2, 9, 3, 20 và 6. Trung vị bằng bao nhiêu?",
+      "question": "Trong bảng đăng ký Noel, “KHDL” và “Khoa học dữ liệu” đang được tính thành hai ngành. Sửa thế nào?",
       "options": [
-        "A. 6",
-        "B. 3",
-        "C. 8",
-        "D. 9"
+        "A. Quy về cùng một tên ngành",
+        "B. Xoá các dòng ghi tắt",
+        "C. Giữ mỗi nhóm một bạn",
+        "D. Sắp tên theo bảng chữ cái"
       ],
       "correctIndex": 0,
-      "explanation": "Xếp tăng dần được 2, 3, 6, 9, 20. Số ở giữa là 6.",
+      "explanation": "Thống nhất tên giúp đếm đủ người trong cùng một ngành.",
       "difficulty": "hard"
     },
     {
       "id": "DS_72",
-      "question": "Nhóm A có 10 bạn, điểm trung bình 6. Nhóm B có 30 bạn, trung bình 8. Điểm trung bình chung là bao nhiêu?",
+      "question": "Có 12 người đăng ký hát Noel, 3 người báo bận và 2 người mới tham gia. Danh sách hiện có mấy người?",
       "options": [
-        "A. 7",
-        "B. 7,5",
-        "C. 6,5",
-        "D. 7,75"
+        "A. 9",
+        "B. 11",
+        "C. 14",
+        "D. 17"
       ],
       "correctIndex": 1,
-      "explanation": "Cộng điểm của cả hai nhóm rồi chia cho 40 bạn, ta có (10 × 6 + 30 × 8) / 40 = 7,5.",
+      "explanation": "Từ 12 người, bớt 3 còn 9 rồi thêm 2 thành 11.",
       "difficulty": "hard"
     },
     {
       "id": "DS_73",
-      "question": "Cột mã sinh viên có các giá trị 01, 02, 01, trống, 03, 02. Bỏ ô trống rồi đếm mã khác nhau, kết quả là gì?",
+      "question": "Bảng Noel có cột “Đã đến”. Muốn nhắn riêng cho các bạn đã đăng ký nhưng chưa tới, nên làm gì?",
       "options": [
-        "A. 4",
-        "B. 5",
-        "C. 3",
-        "D. 6"
+        "A. Xếp tên từ A đến Z",
+        "B. Lấy 10 dòng đầu",
+        "C. Lọc các dòng ghi “Chưa đến”",
+        "D. Lọc theo giờ đăng ký"
       ],
       "correctIndex": 2,
-      "explanation": "Chỉ có ba mã khác nhau là 01, 02 và 03.",
+      "explanation": "Lọc đúng trạng thái giúp tìm đủ những bạn cần nhắn.",
       "difficulty": "hard"
     },
     {
       "id": "DS_74",
-      "question": "Một bảng có 12 dòng. Ghép từng dòng với cả 3 ca trực để lập lịch thử nghiệm. Bảng mới có bao nhiêu dòng?",
+      "question": "Bạn gửi ảnh thống kê đêm Noel lên trang trường. Cách nào cho thấy độ đông của từng ngành mà vẫn giữ riêng tư?",
       "options": [
-        "A. 15",
-        "B. 24",
-        "C. 48",
-        "D. 36"
+        "A. Chụp bảng họ tên",
+        "B. Đăng danh sách mã sinh viên",
+        "C. Đăng phiếu đăng ký gốc",
+        "D. Đăng số khách theo ngành"
       ],
       "correctIndex": 3,
-      "explanation": "Mỗi dòng ban đầu tạo thành 3 dòng mới, tổng cộng 12 × 3 = 36 dòng.",
+      "explanation": "Chỉ cần số lượng theo ngành để so sánh lượng khách.",
       "difficulty": "hard"
     },
     {
       "id": "DS_75",
-      "question": "Bộ lọc giữ các điểm lớn hơn 5 và không vượt quá 8. Trong dãy 4, 5, 6, 8, 8, 9 có mấy điểm được giữ?",
+      "question": "Khảo sát món yêu thích ở chợ Noel chỉ hỏi khách đang xếp hàng mua bánh. Kết quả dễ lệch về phía nào?",
       "options": [
-        "A. 3",
-        "B. 2",
-        "C. 4",
-        "D. 5"
+        "A. Món bánh",
+        "B. Món súp",
+        "C. Món nước",
+        "D. Các món được chọn ngang nhau"
       ],
       "correctIndex": 0,
-      "explanation": "6 và cả hai điểm 8 thỏa mãn. Điểm 5 nằm ngoài khoảng.",
+      "explanation": "Khách đang đợi mua bánh có thể thích bánh hơn nhóm khách ở quầy khác.",
       "difficulty": "hard"
     },
     {
       "id": "DS_76",
-      "question": "Một mã gồm 4 ký tự, mỗi ký tự là 0 hoặc 1. Nếu cho phép số 0 đứng đầu, có bao nhiêu mã?",
+      "question": "Mã vé Noel “007” nhập vào bảng tính lại thành “7”. Cần định dạng cột thế nào trước khi nhập để giữ đủ ba ký tự?",
       "options": [
-        "A. 8",
-        "B. 16",
-        "C. 12",
-        "D. 24"
+        "A. Phần trăm",
+        "B. Văn bản",
+        "C. Ngày tháng",
+        "D. Tiền tệ"
       ],
       "correctIndex": 1,
-      "explanation": "Mỗi vị trí có 2 cách chọn, nên có 2 × 2 × 2 × 2 = 16 mã.",
+      "explanation": "Định dạng văn bản giữ nguyên các số 0 đầu mã.",
       "difficulty": "hard"
     },
     {
       "id": "DS_77",
-      "question": "Trong bảng tính, A1 = 2 và A2 = 5. Sao chép công thức =$A$1+A1 từ B1 xuống B2, B2 cho kết quả nào?",
+      "question": "Lớp A có 8/10 bạn đi hội Noel, lớp B có 9/20 bạn đi. Lớp nào có tỉ lệ tham gia cao hơn?",
       "options": [
-        "A. 4",
-        "B. 10",
-        "C. 7",
-        "D. 2"
+        "A. Lớp B",
+        "B. Hai lớp bằng nhau",
+        "C. Lớp A",
+        "D. Cần biết tên các bạn"
       ],
       "correctIndex": 2,
-      "explanation": "Tham chiếu tuyệt đối $A$1 giữ nguyên, còn A1 tương đối chuyển thành A2. Kết quả là 2 + 5.",
+      "explanation": "Lớp A có 80% tham gia, còn lớp B là 45%.",
       "difficulty": "hard"
     },
     {
       "id": "DS_78",
-      "question": "Mô hình dự đoán 30 bạn sẽ tham dự, trong đó 24 bạn thực sự đến. Có 40 bạn đến tất cả. Bao nhiêu phần trăm dự đoán «sẽ đến» là đúng?",
+      "question": "Một bạn bỏ trống câu “Bạn chấm mấy sao cho đêm Noel?”. Nên ghi nhận thế nào?",
       "options": [
-        "A. 60%",
-        "B. 75%",
-        "C. 20%",
-        "D. 80%"
+        "A. 0 sao",
+        "B. 3 sao",
+        "C. 5 sao",
+        "D. Chưa có đánh giá"
       ],
       "correctIndex": 3,
-      "explanation": "Cần chia 24 dự đoán đúng cho 30 dự đoán «sẽ đến», được 80%.",
+      "explanation": "Để trống nghĩa là chưa biết ý kiến của bạn ấy. Tự điền sao sẽ làm lệch kết quả.",
       "difficulty": "hard"
     },
     {
       "id": "DS_79",
-      "question": "Muốn ước tính mức yêu thích Noel của toàn trường, chỉ khảo sát các thành viên CLB Giáng sinh dễ gây lỗi nào nhất?",
+      "question": "Gian ảnh Noel đón 5 nhóm lúc 18 giờ, 9 nhóm lúc 19 giờ và 6 nhóm lúc 20 giờ. Nên thêm người hỗ trợ vào giờ nào?",
       "options": [
-        "A. Thiên lệch chọn mẫu",
-        "B. Sai đơn vị đo",
-        "C. Trùng mã sinh viên",
-        "D. Làm tròn số quá sớm"
+        "A. 19 giờ",
+        "B. 18 giờ",
+        "C. 20 giờ",
+        "D. Cả ba giờ đông như nhau"
       ],
       "correctIndex": 0,
-      "explanation": "Nhóm yêu thích Giáng sinh có thể có ý kiến khác với sinh viên toàn trường.",
+      "explanation": "Lúc 19 giờ có tới 9 nhóm, đông nhất trong ba khung giờ.",
       "difficulty": "hard"
     },
     {
       "id": "DS_80",
-      "question": "Dãy 2, 3, 4, 5, 6 được sửa thành 2, 3, 4, 5, 106. Đại lượng nào giữ nguyên?",
+      "question": "Hai ca gói quà Giáng sinh làm được 8 và 12 hộp. Trung bình mỗi ca làm được mấy hộp?",
       "options": [
-        "A. Trung bình cộng",
-        "B. Trung vị",
-        "C. Giá trị lớn nhất",
-        "D. Khoảng biến thiên"
+        "A. 4",
+        "B. 10",
+        "C. 12",
+        "D. 20"
       ],
       "correctIndex": 1,
-      "explanation": "Giá trị giữa vẫn là 4. Giá trị cuối tăng làm cả ba đại lượng còn lại thay đổi.",
+      "explanation": "Hai ca làm tổng cộng 20 hộp. Chia đều cho hai ca được 10 hộp.",
       "difficulty": "hard"
     },
     {
       "id": "DS_81",
-      "question": "Một hàng có ba ô lưu số 0, ô trống và số 8. Nếu bỏ ô trống nhưng giữ số 0, trung bình bằng bao nhiêu?",
+      "question": "Sau khi sắp xếp riêng cột tên trong danh sách Noel, tên bị lệch với số ghế. Cách sửa phù hợp nhất là gì?",
       "options": [
-        "A. 8",
-        "B. 2,67",
-        "C. 4",
-        "D. 0"
+        "A. Sắp xếp số ghế tăng dần",
+        "B. Xoá tên trùng nhau",
+        "C. Hoàn tác rồi sắp xếp cả bảng",
+        "D. Đổi màu cột số ghế"
       ],
       "correctIndex": 2,
-      "explanation": "Có hai giá trị số được tính. Trung bình là (0 + 8) / 2 = 4.",
+      "explanation": "Sắp xếp cả dòng giữ tên và số ghế của từng người đi cùng nhau.",
       "difficulty": "hard"
     },
     {
       "id": "DS_82",
-      "question": "Tổng điểm của 5 người là 35. Nếu bỏ điểm cao nhất là 9, trung bình của nhóm còn lại bằng bao nhiêu?",
+      "question": "Đội Noel có 20 vé. Trên biểu đồ tròn, phần vé màu đỏ chiếm đúng một nửa. Có bao nhiêu vé đỏ?",
       "options": [
-        "A. 7",
-        "B. 6",
-        "C. 6,25",
-        "D. 6,5"
+        "A. 5",
+        "B. 15",
+        "C. 20",
+        "D. 10"
       ],
       "correctIndex": 3,
-      "explanation": "Bốn người còn lại có 26 điểm, trung bình 26 / 4 = 6,5.",
+      "explanation": "Một nửa của 20 vé là 10 vé.",
       "difficulty": "hard"
     },
     {
       "id": "DS_83",
-      "question": "Đợt đầu, tổ dữ liệu có 125 bản ghi. Đợt sau tăng 20%, đợt tiếp theo giảm 20% so với đợt ngay trước. So với ban đầu, số bản ghi thay đổi thế nào?",
+      "question": "Tệp ảnh Giáng sinh cần dễ tìm theo ngày và lớp. Tên nào giúp tìm ảnh của lớp A chụp ngày 24/12 nhanh nhất?",
       "options": [
-        "A. Giảm 4%",
-        "B. Giữ nguyên",
-        "C. Tăng 4%",
-        "D. Giảm 8%"
+        "A. 24-12_LopA.jpg",
+        "B. Anh_dep.jpg",
+        "C. LopA_moi.jpg",
+        "D. 24-12_chon.jpg"
       ],
       "correctIndex": 0,
-      "explanation": "Sau hai lần thay đổi, số lượng bằng 1,2 × 0,8 = 0,96 lần ban đầu.",
+      "explanation": "Tên có cả ngày lẫn lớp giúp phân biệt những đợt chụp khác nhau.",
       "difficulty": "hard"
     },
     {
       "id": "DS_84",
-      "question": "Ở tổ dữ liệu có 24 biểu đồ. Sau khi bổ sung thêm 6 biểu đồ, số mới bổ sung chiếm bao nhiêu phần trăm tổng số lúc này?",
+      "question": "Để biết khách chờ chụp ảnh Noel bao lâu, tình nguyện viên cần ghi hai mốc nào?",
       "options": [
-        "A. 25%",
-        "B. 20%",
-        "C. 30%",
-        "D. 15%"
+        "A. Lúc mở cửa và lúc đóng cửa",
+        "B. Lúc xếp hàng và lúc đến lượt",
+        "C. Lúc chụp và lúc đăng ảnh",
+        "D. Lúc đến trường và lúc về"
       ],
       "correctIndex": 1,
-      "explanation": "Số mới bổ sung chiếm 6 / 30 = 20% tổng số hiện tại.",
+      "explanation": "Khoảng từ khi vào hàng đến lúc được phục vụ là thời gian chờ.",
       "difficulty": "hard"
     },
     {
       "id": "DS_85",
-      "question": "Có 5 thư mục, mỗi thư mục chứa 7 tệp. Chuyển 3 tệp từ mỗi thư mục vào một thư mục mới. Các thư mục ban đầu còn tổng cộng bao nhiêu tệp?",
+      "question": "Một vé vào hội Noel được quét hai lần ở cổng vào. Để đếm số vé khác nhau, hệ thống nên tính mấy vé?",
       "options": [
-        "A. 12",
-        "B. 15",
-        "C. 20",
-        "D. 23"
+        "A. 2 vé",
+        "B. 0 vé",
+        "C. 1 vé",
+        "D. Tuỳ giờ quét"
       ],
       "correctIndex": 2,
-      "explanation": "Mỗi thư mục cũ còn 4 tệp. Có 5 thư mục cũ nên còn 20 tệp.",
+      "explanation": "Cùng một mã chỉ đại diện cho một vé dù được quét nhiều lần.",
       "difficulty": "hard"
     },
     {
       "id": "DS_86",
-      "question": "Trong trò chơi của tổ dữ liệu, túi có 3 nhãn đỏ và 6 nhãn xanh. Rút ngẫu nhiên một nhãn xanh và để ra ngoài. Xác suất lần sau rút được màu đỏ là bao nhiêu?",
+      "question": "Bạn cần in 15 thiệp Noel, bảng tiến độ báo đã in 10. Dòng nào mô tả đúng nhất?",
       "options": [
-        "A. 3/9",
-        "B. 2/8",
-        "C. 5/8",
-        "D. 3/8"
+        "A. Còn 10 thiệp",
+        "B. Đã in một nửa",
+        "C. Đã in xong",
+        "D. Còn 5 thiệp"
       ],
       "correctIndex": 3,
-      "explanation": "Còn 8 nhãn trong túi, trong đó có 3 nhãn đỏ.",
+      "explanation": "Lấy mục tiêu 15 trừ đi 10 thiệp đã in, còn 5 thiệp.",
       "difficulty": "hard"
     },
     {
       "id": "DS_87",
-      "question": "Cần xếp đều 32 thẻ nhớ vào 5 hộp sao cho số lượng giữa các hộp chênh nhau tối đa 1. Có mấy hộp chứa đúng 7 thẻ nhớ?",
+      "question": "Khách chấm nhạc Giáng sinh theo thang 1–5 sao. Bảng có một dòng ghi 55. Nên làm gì trước khi tính điểm?",
       "options": [
-        "A. 2",
-        "B. 3",
-        "C. 1",
-        "D. 8"
+        "A. Kiểm tra lại phiếu gốc",
+        "B. Tự đổi thành 5",
+        "C. Giữ 55 trong phép tính",
+        "D. Đổi thành 1"
       ],
       "correctIndex": 0,
-      "explanation": "Xếp mỗi hộp 6 thẻ nhớ thì dư 2. Chia thêm cho 2 hộp, mỗi hộp một thẻ nhớ.",
+      "explanation": "55 nằm ngoài thang điểm. Đối chiếu phiếu gốc giúp tránh đoán nhầm.",
       "difficulty": "hard"
     },
     {
       "id": "DS_88",
-      "question": "Trong 3 ngày đầu, tổ dữ liệu ghi nhận trung bình 30 lượt ghé mỗi ngày. Ngày thứ tư cần bao nhiêu lượt để trung bình 4 ngày đạt 33?",
+      "question": "Ở gian cây thông Noel, 10 bạn được chọn nhiều màu đèn. Có 7 lượt chọn vàng và 6 lượt chọn đỏ. Vì sao tổng vượt 10?",
       "options": [
-        "A. 33",
-        "B. 42",
-        "C. 39",
-        "D. 36"
+        "A. Chắc chắn có 13 người",
+        "B. Có bạn chọn cả hai màu",
+        "C. Có 3 người không chọn màu",
+        "D. Đèn đỏ được chọn nhiều hơn"
       ],
       "correctIndex": 1,
-      "explanation": "Tổng mục tiêu là 132 lượt. Trừ 90 lượt của ba ngày đầu còn 42.",
+      "explanation": "Một người có thể tạo nhiều lượt chọn. Số lượt chọn có thể lớn hơn số người.",
       "difficulty": "hard"
     },
     {
       "id": "DS_89",
-      "question": "Mỗi 3 phút, tổ dữ liệu đón một nhóm mới, bắt đầu lúc 9 giờ. Từ 9 giờ đến đúng 9 giờ 18 phút, tính cả hai đầu, có bao nhiêu nhóm đến?",
+      "question": "Đêm Giáng sinh vừa có nhạc sống vừa phát thiệp, lượng khách tăng. Dữ liệu này cho biết chắc điều gì?",
       "options": [
-        "A. 6",
-        "B. 8",
-        "C. 7",
-        "D. 5"
+        "A. Chỉ nhạc sống thu hút khách",
+        "B. Chỉ thiệp thu hút khách",
+        "C. Lượng khách đã tăng",
+        "D. Mọi người đều thích cả hai"
       ],
       "correctIndex": 2,
-      "explanation": "Có 6 khoảng cách 3 phút. Cộng nhóm đầu tiên lúc 9 giờ, ta có 7 nhóm.",
+      "explanation": "Hai hoạt động diễn ra cùng lúc nên chưa thể tách riêng tác động từng hoạt động.",
       "difficulty": "hard"
     },
     {
       "id": "DS_90",
-      "question": "Có 18 bạn ghé tổ dữ liệu. Một phần ba đi theo cặp, số còn lại đi theo nhóm 4 người. Có bao nhiêu nhóm tất cả, tính cả các cặp?",
+      "question": "BTC muốn biết gian nào được ghé đầu tiên trong hội Noel. Phiếu hỏi nào cung cấp đúng dữ liệu cần tìm?",
       "options": [
-        "A. 9",
-        "B. 7",
-        "C. 12",
-        "D. 6"
+        "A. Bạn thích gian nào nhất?",
+        "B. Bạn ghé bao nhiêu gian?",
+        "C. Bạn ở lại hội bao lâu?",
+        "D. Bạn ghé gian nào đầu tiên?"
       ],
       "correctIndex": 3,
-      "explanation": "Có 6 bạn tạo thành 3 cặp và 12 bạn tạo thành 3 nhóm bốn. Tổng cộng 6 nhóm.",
+      "explanation": "Gian được ghé đầu tiên có thể khác gian được yêu thích nhất.",
       "difficulty": "hard"
     }
   ],
@@ -1213,15 +1213,15 @@
     },
     {
       "id": "NU_24",
-      "question": "Mùa đông ít ánh nắng mặt trời, cơ thể dễ bị thiếu hụt loại Vitamin nào giúp hấp thu Canxi cho xương chắc khỏe?",
+      "question": "Ở tiệc Noel, bạn muốn thêm một loại rau màu xanh vào đĩa có cơm và gà nướng. Chọn món nào?",
       "options": [
-        "A. Vitamin Z",
-        "B. Vitamin U",
-        "C. Vitamin D",
-        "D. Vitamin Kẹo"
+        "A. Nho xanh",
+        "B. Bánh mì lá dứa",
+        "C. Bông cải xanh hấp",
+        "D. Thạch bạc hà"
       ],
       "correctIndex": 2,
-      "explanation": "Tắm nắng nhẹ buổi sáng và ăn thực phẩm giàu Vitamin D (cá hồi, trứng, sữa) giúp xương luôn cứng cáp!",
+      "explanation": "Bông cải xanh là rau. Màu xanh của món ăn chưa đủ để xác định nhóm thực phẩm.",
       "difficulty": "hard"
     },
     {
@@ -1304,15 +1304,15 @@
     },
     {
       "id": "NU_31",
-      "question": "Món bánh ngọt Giáng sinh nổi tiếng của nước Ý có hình dáng cao như chiếc vòm, bên trong trộn nho khô và vỏ cam sấy gọi là gì?",
+      "question": "Gian bánh Noel muốn làm bánh gừng ít ngọt hơn. Công thức cũ dùng 4 thìa đường, giảm một nửa thì dùng mấy thìa?",
       "options": [
-        "A. Bánh cuốn Thanh Trì",
-        "B. Bánh xèo miền Tây",
-        "C. Bánh bèo chén",
-        "D. Bánh Panettone"
+        "A. 1 thìa",
+        "B. 3 thìa",
+        "C. 4 thìa",
+        "D. 2 thìa"
       ],
       "correctIndex": 3,
-      "explanation": "Panettone mềm xốp, thơm lừng hương bơ và trái cây sấy là biểu tượng Giáng sinh trứ danh của nước Ý!",
+      "explanation": "Chia 4 thìa đường thành hai phần bằng nhau, mỗi phần có 2 thìa.",
       "difficulty": "hard"
     },
     {
@@ -1356,15 +1356,15 @@
     },
     {
       "id": "NU_35",
-      "question": "Bữa ăn cân bằng theo 'Đĩa dinh dưỡng lành mạnh' thường khuyến khích rau củ và trái cây chiếm khoảng bao nhiêu diện tích đĩa ăn?",
+      "question": "Đĩa trái cây Giáng sinh cần màu đỏ và xanh tự nhiên. Cặp nào đúng yêu cầu và đều là trái cây?",
       "options": [
-        "A. Không cần có chút rau nào",
-        "B. Chỉ một cọng ngò trang trí",
-        "C. Khoảng một nửa (1/2) đĩa ăn",
-        "D. 100% toàn bộ đĩa chỉ có thịt mỡ"
+        "A. Dâu tây và lá bạc hà",
+        "B. Cà rốt và kiwi xanh",
+        "C. Dâu tây và kiwi xanh",
+        "D. Chuối và dứa"
       ],
       "correctIndex": 2,
-      "explanation": "1/2 đĩa rau củ trái cây + 1/4 đạm + 1/4 tinh bột là công thức bữa ăn cân đối siêu dễ nhớ!",
+      "explanation": "Dâu tây chín có màu đỏ, ruột kiwi xanh tạo màu lá thông.",
       "difficulty": "hard"
     },
     {
@@ -1460,15 +1460,15 @@
     },
     {
       "id": "NU_43",
-      "question": "Loại vitamin nào có nhiều trong cà rốt, bí đỏ, gấc và đu đủ chín giúp đôi mắt sáng khỏe, hạn chế khô mỏi mắt mùa ôn thi?",
+      "question": "Tiệc Giáng sinh có bánh mì và súp bí đỏ. Nếu muốn bổ sung món từ đậu nành, bạn chọn gì?",
       "options": [
-        "A. Vitamin A",
-        "B. Vitamin Kẹo",
-        "C. Vitamin B12 duy nhất",
-        "D. Canxi"
+        "A. Đậu phụ áp chảo",
+        "B. Ngô luộc",
+        "C. Khoai nướng",
+        "D. Nấm xào"
       ],
       "correctIndex": 0,
-      "explanation": "Các loại rau củ màu cam, đỏ rực rỡ chứa rất nhiều Beta-carotene – tiền chất của Vitamin A cho đôi mắt sáng!",
+      "explanation": "Đậu phụ được làm từ đậu nành, phù hợp với yêu cầu của bữa tiệc.",
       "difficulty": "hard"
     },
     {
@@ -1824,262 +1824,262 @@
     },
     {
       "id": "NU_71",
-      "question": "Nhãn bánh gừng ghi 12 g đường trong 100 g bánh. Một túi 150 g chia đều cho 3 bạn. Mỗi bạn nhận bao nhiêu gam đường?",
+      "question": "Hai ly cacao Noel cùng dung tích ghi 6 g và 9 g đường. Chọn ly 6 g thì ít hơn bao nhiêu?",
       "options": [
-        "A. 4 g",
-        "B. 6 g",
-        "C. 12 g",
-        "D. 18 g"
+        "A. 2 g",
+        "B. 3 g",
+        "C. 6 g",
+        "D. 15 g"
       ],
       "correctIndex": 1,
-      "explanation": "Mỗi bạn ăn 50 g bánh, tương ứng với một nửa của 12 g đường.",
+      "explanation": "Chênh lệch giữa hai ly là 9 trừ 6, bằng 3 g đường.",
       "difficulty": "hard"
     },
     {
       "id": "NU_72",
-      "question": "Nước ép táo và cam được pha theo tỉ lệ 2 : 3. Để pha 750 ml, cần bao nhiêu ml nước táo?",
+      "question": "Gói bánh quy Noel ghi 2 khẩu phần, mỗi phần 3 chiếc. Ăn 3 chiếc tương ứng với bao nhiêu khẩu phần?",
       "options": [
-        "A. 250 ml",
-        "B. 375 ml",
-        "C. 300 ml",
-        "D. 450 ml"
+        "A. 2 phần",
+        "B. 3 phần",
+        "C. 1 phần",
+        "D. Nửa phần"
       ],
       "correctIndex": 2,
-      "explanation": "Nước táo chiếm 2 trong 5 phần, tức 750 × 2 / 5 = 300 ml.",
+      "explanation": "Nhãn ghi mỗi phần có 3 chiếc nên 3 chiếc vừa đủ một phần.",
       "difficulty": "hard"
     },
     {
       "id": "NU_73",
-      "question": "Công thức 12 bánh cần 180 g bột. Giữ nguyên kích cỡ bánh, làm 20 bánh cần bao nhiêu bột?",
+      "question": "Để khách tự chọn độ ngọt của trà táo Giáng sinh, quầy nước nên chuẩn bị thế nào?",
       "options": [
-        "A. 270 g",
-        "B. 320 g",
-        "C. 360 g",
-        "D. 300 g"
+        "A. Pha ngọt tất cả các bình như nhau",
+        "B. Đổi sang cốc lớn hơn",
+        "C. Thêm đường trước khi rót",
+        "D. Để siro riêng cạnh trà chưa pha ngọt"
       ],
       "correctIndex": 3,
-      "explanation": "Một chiếc dùng 15 g bột, vậy 20 chiếc dùng 300 g.",
+      "explanation": "Để siro riêng giúp mỗi người tự quyết định có thêm hay không.",
       "difficulty": "hard"
     },
     {
       "id": "NU_74",
-      "question": "Một túi ngũ cốc chứa 5 khẩu phần, mỗi phần 120 kcal. Ăn 30% túi tương ứng bao nhiêu kcal?",
+      "question": "Gian bánh Noel muốn khách biết bánh có thành phần gì. Thẻ nào hữu ích nhất?",
       "options": [
-        "A. 180 kcal",
-        "B. 150 kcal",
-        "C. 200 kcal",
-        "D. 360 kcal"
+        "A. Bánh gừng gồm bột mì, bơ, trứng, gừng",
+        "B. Bánh gừng nhà làm",
+        "C. Bánh thơm vị Noel",
+        "D. Bánh bán chạy nhất"
       ],
       "correctIndex": 0,
-      "explanation": "Cả túi ghi 600 kcal, 30% của 600 là 180.",
+      "explanation": "Danh sách nguyên liệu cụ thể giúp khách đối chiếu với món họ muốn dùng.",
       "difficulty": "hard"
     },
     {
       "id": "NU_75",
-      "question": "Đĩa trái cây có 40% táo. Thêm 100 g lê vào đĩa 400 g ban đầu, táo chiếm bao nhiêu phần trăm khối lượng mới?",
+      "question": "Khay tiệc Noel có cam nguyên múi và nước cam lọc bỏ bã. Muốn giữ phần xơ của múi cam, nên chọn gì?",
       "options": [
-        "A. 30%",
-        "B. 32%",
-        "C. 35%",
-        "D. 40%"
+        "A. Nước cam lọc",
+        "B. Cam nguyên múi",
+        "C. Nước cam lọc thêm đá",
+        "D. Nước cam lọc pha loãng"
       ],
       "correctIndex": 1,
-      "explanation": "Khối lượng táo giữ ở 160 g trên tổng mới 500 g, nên tỉ lệ là 32%.",
+      "explanation": "Các tép và màng múi cam giữ lại phần xơ đã bị lọc đi khi ép.",
       "difficulty": "hard"
     },
     {
       "id": "NU_76",
-      "question": "Mỗi hộp sữa 180 ml ghi 3 g đạm trên 100 ml. Hai hộp như nhau cung cấp tổng cộng bao nhiêu gam đạm theo nhãn?",
+      "question": "Nhóm bạn làm cây thông Noel từ 12 miếng dưa. Chia đều thành 4 đĩa nhỏ, mỗi đĩa có mấy miếng?",
       "options": [
-        "A. 5,4 g",
-        "B. 6 g",
-        "C. 10,8 g",
-        "D. 9,6 g"
+        "A. 2 miếng",
+        "B. 4 miếng",
+        "C. 3 miếng",
+        "D. 6 miếng"
       ],
       "correctIndex": 2,
-      "explanation": "Tổng thể tích là 360 ml. Lấy 3 × 3,6 được 10,8 g.",
+      "explanation": "12 miếng chia đều cho 4 đĩa, mỗi đĩa có 3 miếng.",
       "difficulty": "hard"
     },
     {
       "id": "NU_77",
-      "question": "Một mẻ bánh cần 250 g bột và 100 g bơ. Có 900 g bột và 400 g bơ thì làm được tối đa mấy mẻ trọn vẹn?",
+      "question": "Bạn muốn làm khoai tây cho tiệc Giáng sinh mà không phải ngập dầu. Chọn cách nào?",
       "options": [
-        "A. 4 mẻ",
-        "B. 5 mẻ",
-        "C. 2 mẻ",
-        "D. 3 mẻ"
+        "A. Rán ngập dầu",
+        "B. Chiên hai lượt trong chảo dầu",
+        "C. Tẩm bột rồi chiên ngập dầu",
+        "D. Nướng với một lớp dầu mỏng"
       ],
       "correctIndex": 3,
-      "explanation": "Bơ đủ cho 4 mẻ nhưng 4 mẻ cần tới 1.000 g bột. Chỉ đủ bột cho 3 mẻ.",
+      "explanation": "Lớp dầu mỏng đủ cho cách nướng đã chọn mà không cần cả chảo dầu.",
       "difficulty": "hard"
     },
     {
       "id": "NU_78",
-      "question": "Sau khi gọt, lượng trái cây dùng được bằng 80% khối lượng mua. Muốn có 1,2 kg dùng được, cần mua bao nhiêu?",
+      "question": "Thực đơn Noel cần một món có cả ngũ cốc và trái cây tươi. Món nào đáp ứng đủ?",
       "options": [
-        "A. 1,5 kg",
-        "B. 1,44 kg",
-        "C. 0,96 kg",
-        "D. 1,6 kg"
+        "A. Yến mạch với chuối thái lát",
+        "B. Trứng luộc với táo",
+        "C. Bánh mì với phô mai",
+        "D. Sữa chua với hạt điều"
       ],
       "correctIndex": 0,
-      "explanation": "Khối lượng ban đầu là 1,2 / 0,8 = 1,5 kg.",
+      "explanation": "Yến mạch thuộc nhóm ngũ cốc, còn chuối là trái cây.",
       "difficulty": "hard"
     },
     {
       "id": "NU_79",
-      "question": "Hai gói bánh A và B lần lượt ghi 90 kcal/30 g và 120 kcal/50 g. So theo 100 g, gói nào cao hơn và hơn bao nhiêu?",
+      "question": "Có 8 bạn dự tiệc Noel, mỗi bạn muốn một cốc sữa chua. Tủ có 5 cốc. Cần chuẩn bị thêm mấy cốc?",
       "options": [
-        "A. B hơn 30 kcal",
-        "B. A hơn 60 kcal",
-        "C. A hơn 30 kcal",
-        "D. B hơn 60 kcal"
+        "A. 2 cốc",
+        "B. 3 cốc",
+        "C. 5 cốc",
+        "D. 8 cốc"
       ],
       "correctIndex": 1,
-      "explanation": "Quy về 100 g, A có 300 kcal và B có 240 kcal, chênh lệch 60 kcal.",
+      "explanation": "Cần đủ 8 cốc. Đã có 5 nên chỉ cần thêm 3.",
       "difficulty": "hard"
     },
     {
       "id": "NU_80",
-      "question": "Khối lượng nho khô bằng 1/4 khối lượng yến mạch. Hai nguyên liệu nặng tổng cộng 250 g. Nho khô nặng bao nhiêu?",
+      "question": "Bàn tiệc Noel có bánh ngọt và nước ngọt. Muốn thêm đồ uống không đường, bạn chọn gì?",
       "options": [
-        "A. 62,5 g",
-        "B. 75 g",
-        "C. 50 g",
-        "D. 100 g"
+        "A. Trà pha mật ong",
+        "B. Sữa đặc pha nóng",
+        "C. Nước lọc với lá bạc hà",
+        "D. Nước chanh pha siro"
       ],
       "correctIndex": 2,
-      "explanation": "Nho khô chiếm 1 trong 5 phần bằng nhau của hỗn hợp.",
+      "explanation": "Nước lọc và lá bạc hà tạo mùi thơm mà không cần thêm chất tạo ngọt.",
       "difficulty": "hard"
     },
     {
       "id": "NU_81",
-      "question": "Bình 1 lít cacao có 80 g đường hoà tan đều. Rót ra 250 ml rồi thêm 250 ml nước lọc. Trong bình còn bao nhiêu gam đường?",
+      "question": "Đầu bếp Noel muốn trang trí súp bằng hình ngôi sao màu cam từ rau củ. Nên cắt lát nguyên liệu nào?",
       "options": [
-        "A. 20 g",
-        "B. 64 g",
-        "C. 80 g",
-        "D. 60 g"
+        "A. Củ cải trắng",
+        "B. Dưa chuột",
+        "C. Củ dền đỏ",
+        "D. Cà rốt"
       ],
       "correctIndex": 3,
-      "explanation": "Rót đi 1/4 lượng cacao cũng lấy đi 1/4 lượng đường. Thêm nước lọc không thêm đường.",
+      "explanation": "Cà rốt có màu cam tự nhiên và có thể cắt thành lát để tạo hình.",
       "difficulty": "hard"
     },
     {
       "id": "NU_82",
-      "question": "Đầu bếp dùng 30% số táo làm bánh, sau đó dùng một nửa số còn lại làm salad. Còn lại bao nhiêu phần trăm số táo ban đầu?",
+      "question": "Trước tiệc Giáng sinh, nhóm muốn mua vừa đủ đồ ăn cho khách. Thông tin nào hữu ích nhất?",
       "options": [
-        "A. 35%",
-        "B. 20%",
-        "C. 50%",
-        "D. 65%"
+        "A. Số khách xác nhận và khẩu phần dự kiến",
+        "B. Tổng lượt thích bài mời",
+        "C. Số ghế tối đa của hội trường",
+        "D. Số ảnh chụp lần trước"
       ],
       "correctIndex": 0,
-      "explanation": "Còn 70% sau khi làm bánh. Một nửa của 70% là 35%.",
+      "explanation": "Số khách thực tế dự kiến và lượng mỗi người ăn giúp nhóm ước tính lượng cần mua.",
       "difficulty": "hard"
     },
     {
       "id": "NU_83",
-      "question": "Đợt đầu, gian bếp có 150 bánh quy. Đợt sau tăng 20%, đợt tiếp theo giảm 20% so với đợt ngay trước. So với ban đầu, số bánh quy thay đổi thế nào?",
+      "question": "Có 4 quả táo để chia đều cho 8 đĩa salad Noel. Mỗi đĩa được bao nhiêu táo?",
       "options": [
-        "A. Giữ nguyên",
-        "B. Giảm 4%",
-        "C. Tăng 4%",
-        "D. Giảm 8%"
+        "A. Một quả",
+        "B. Nửa quả",
+        "C. Một phần tư quả",
+        "D. Hai quả"
       ],
       "correctIndex": 1,
-      "explanation": "Sau hai lần thay đổi, số lượng bằng 1,2 × 0,8 = 0,96 lần ban đầu.",
+      "explanation": "Bổ đôi mỗi quả sẽ có 8 phần bằng nhau.",
       "difficulty": "hard"
     },
     {
       "id": "NU_84",
-      "question": "Ở gian bếp có 32 hộp bánh. Sau khi bổ sung thêm 8 hộp bánh, số mới bổ sung chiếm bao nhiêu phần trăm tổng số lúc này?",
+      "question": "Quầy Noel có hai loại bánh với khẩu phần lớn nhỏ khác nhau. Muốn so lượng đường trên cùng khối lượng, xem dòng nào?",
       "options": [
-        "A. 25%",
-        "B. 30%",
-        "C. 20%",
-        "D. 15%"
+        "A. Gam đường mỗi hộp",
+        "B. Số chiếc mỗi túi",
+        "C. Gam đường trên 100 g bánh",
+        "D. Khối lượng cả hộp"
       ],
       "correctIndex": 2,
-      "explanation": "Số mới bổ sung chiếm 8 / 40 = 20% tổng số hiện tại.",
+      "explanation": "Quy về cùng 100 g giúp so sánh trực tiếp giữa hai loại bánh.",
       "difficulty": "hard"
     },
     {
       "id": "NU_85",
-      "question": "Có 6 giỏ, mỗi giỏ chứa 8 quả táo. Chuyển 4 quả táo từ mỗi giỏ vào một giỏ mới. Các giỏ ban đầu còn tổng cộng bao nhiêu quả táo?",
+      "question": "Khách dự tiệc Noel muốn bữa sáng có trứng, rau và bánh mì. Phần nào đủ cả ba?",
       "options": [
-        "A. 16",
-        "B. 20",
-        "C. 28",
-        "D. 24"
+        "A. Bánh mì kẹp trứng và bơ",
+        "B. Trứng cuộn rau với khoai",
+        "C. Bánh mì kẹp rau và nấm",
+        "D. Bánh mì kẹp trứng và xà lách"
       ],
       "correctIndex": 3,
-      "explanation": "Mỗi giỏ cũ còn 4 quả táo. Có 6 giỏ cũ nên còn 24 quả táo.",
+      "explanation": "Phần bánh có cả trứng lẫn xà lách đúng với ba món khách muốn.",
       "difficulty": "hard"
     },
     {
       "id": "NU_86",
-      "question": "Trong trò chơi của gian bếp, túi có 4 kẹo đỏ và 8 kẹo xanh. Rút ngẫu nhiên một kẹo xanh và để ra ngoài. Xác suất lần sau rút được màu đỏ là bao nhiêu?",
+      "question": "Tiệc Noel muốn khách thử nhiều món và ít bỏ thừa. Nên chia bánh thế nào?",
       "options": [
-        "A. 4/11",
-        "B. 4/12",
-        "C. 3/11",
-        "D. 7/11"
+        "A. Chia miếng nhỏ, khách có thể lấy thêm",
+        "B. Chia sẵn một đĩa lớn cho mỗi khách",
+        "C. Mỗi khách bắt buộc lấy đủ các món",
+        "D. Gộp nhiều bánh thành một phần lớn"
       ],
       "correctIndex": 0,
-      "explanation": "Còn 11 kẹo trong túi, trong đó có 4 kẹo đỏ.",
+      "explanation": "Phần thử nhỏ giúp khách nếm nhiều món và lấy thêm món mình thích.",
       "difficulty": "hard"
     },
     {
       "id": "NU_87",
-      "question": "Cần xếp đều 38 túi hạt vào 6 thùng sao cho số lượng giữa các thùng chênh nhau tối đa 1. Có mấy thùng chứa đúng 7 túi hạt?",
+      "question": "Công thức trà quế Noel cho 4 cốc dùng 2 thanh quế. Pha 8 cốc cùng công thức cần mấy thanh?",
       "options": [
-        "A. 4",
-        "B. 2",
-        "C. 1",
-        "D. 9"
+        "A. 2 thanh",
+        "B. 4 thanh",
+        "C. 6 thanh",
+        "D. 8 thanh"
       ],
       "correctIndex": 1,
-      "explanation": "Xếp mỗi thùng 6 túi hạt thì dư 2. Chia thêm cho 2 thùng, mỗi thùng một túi hạt.",
+      "explanation": "Số cốc gấp đôi nên lượng quế trong công thức cũng gấp đôi.",
       "difficulty": "hard"
     },
     {
       "id": "NU_88",
-      "question": "Trong 3 ngày đầu, gian bếp ghi nhận trung bình 40 lượt ghé mỗi ngày. Ngày thứ tư cần bao nhiêu lượt để trung bình 4 ngày đạt 43?",
+      "question": "Bạn muốn làm món tráng miệng Giáng sinh thuần thực vật. Công thức nào phù hợp?",
       "options": [
-        "A. 43",
-        "B. 49",
-        "C. 52",
-        "D. 46"
+        "A. Táo với sữa bò",
+        "B. Dâu với kem trứng",
+        "C. Chuối, xoài và nước cốt dừa",
+        "D. Bánh quy bơ sữa"
       ],
       "correctIndex": 2,
-      "explanation": "Tổng mục tiêu là 172 lượt. Trừ 120 lượt của ba ngày đầu còn 52.",
+      "explanation": "Chuối, xoài và dừa đều có nguồn gốc từ thực vật.",
       "difficulty": "hard"
     },
     {
       "id": "NU_89",
-      "question": "Mỗi 4 phút, gian bếp đón một nhóm mới, bắt đầu lúc 9 giờ. Từ 9 giờ đến đúng 9 giờ 24 phút, tính cả hai đầu, có bao nhiêu nhóm đến?",
+      "question": "Quầy Noel có bình 1 lít nước táo. Đã rót hai cốc, mỗi cốc 250 ml. Trong bình còn bao nhiêu?",
       "options": [
-        "A. 6",
-        "B. 8",
-        "C. 5",
-        "D. 7"
+        "A. 250 ml",
+        "B. 750 ml",
+        "C. 1.000 ml",
+        "D. 500 ml"
       ],
       "correctIndex": 3,
-      "explanation": "Có 6 khoảng cách 4 phút. Cộng nhóm đầu tiên lúc 9 giờ, ta có 7 nhóm.",
+      "explanation": "Một lít là 1.000 ml. Hai cốc dùng 500 ml nên còn 500 ml.",
       "difficulty": "hard"
     },
     {
       "id": "NU_90",
-      "question": "Có 24 bạn ghé gian bếp. Một phần ba đi theo cặp, số còn lại đi theo nhóm 4 người. Có bao nhiêu nhóm tất cả, tính cả các cặp?",
+      "question": "Khách muốn nhận biết vị gừng trong bánh Noel. Nhóm làm hai mẻ để thử, nên thay đổi duy nhất điều gì?",
       "options": [
-        "A. 8",
-        "B. 12",
-        "C. 9",
-        "D. 16"
+        "A. Lượng gừng",
+        "B. Nhiệt độ lò",
+        "C. Kích cỡ bánh",
+        "D. Thời gian nướng"
       ],
       "correctIndex": 0,
-      "explanation": "Có 8 bạn tạo thành 4 cặp và 16 bạn tạo thành 4 nhóm bốn. Tổng cộng 8 nhóm.",
+      "explanation": "Giữ cùng công thức và cách nướng rồi thay lượng gừng giúp so sánh vị gừng rõ hơn.",
       "difficulty": "hard"
     }
   ],
@@ -2489,15 +2489,15 @@
     },
     {
       "id": "ML_42",
-      "question": "Trong xét nghiệm mỡ máu (Lipid máu), chỉ số nào thường được gọi vui là 'Cholesterol tốt' giúp bảo vệ mạch máu?",
+      "question": "Ở gian xét nghiệm mô phỏng Noel, hai khách cùng tên Lan. Thông tin nào giúp ghép đúng phiếu riêng của mỗi người?",
       "options": [
-        "A. HDL-Cholesterol",
-        "B. Đường cát",
-        "C. Axit uric",
-        "D. LDL-Cholesterol"
+        "A. Mã riêng trên thẻ và phiếu",
+        "B. Màu áo của khách",
+        "C. Thứ tự khách đứng",
+        "D. Kiểu chữ viết tên"
       ],
       "correctIndex": 0,
-      "explanation": "Mẹo nhớ siêu dễ: HDL là 'Hảo' (tốt), còn LDL là 'Lười/Lắng đọng' (cần kiểm soát ở mức thấp)!",
+      "explanation": "Mã riêng trùng khớp giúp phân biệt hai người cùng tên.",
       "difficulty": "hard"
     },
     {
@@ -2658,15 +2658,15 @@
     },
     {
       "id": "ML_55",
-      "question": "Trong hệ nhóm máu Rh (thường viết kèm dấu + hoặc - sau nhóm A, B, AB, O như O+, A-), tỷ lệ người Việt Nam mang nhóm máu Rh+ là khoảng bao nhiêu?",
+      "question": "Phiếu mô phỏng Giáng sinh ghi mã GS-24. Trong khay có bốn thẻ, thẻ nào khớp hoàn toàn?",
       "options": [
-        "A. Không có ai mang Rh+",
-        "B. Rất phổ biến (trên 99% dân số Việt Nam là Rh+)",
-        "C. Đúng bằng 50%",
-        "D. Chỉ khoảng 1%"
+        "A. GS-42",
+        "B. GS-24",
+        "C. SG-24",
+        "D. GS-024"
       ],
       "correctIndex": 1,
-      "explanation": "Vì người mang nhóm máu Rh- ở Việt Nam rất hiếm (dưới 0,1%), họ thường lập các câu lạc bộ hiến máu hiếm để hỗ trợ nhau!",
+      "explanation": "Đối chiếu cả thứ tự chữ và số sẽ tránh ghép nhầm các mã gần giống nhau.",
       "difficulty": "hard"
     },
     {
@@ -2775,15 +2775,15 @@
     },
     {
       "id": "ML_64",
-      "question": "Chỉ số 'TSH, FT3, FT4' trên phiếu xét nghiệm máu dùng để kiểm tra hoạt động của tuyến nội tiết nào ở vùng cổ?",
+      "question": "Ở góc kính hiển vi Noel, muốn so hai ảnh sợi vải xem sợi nào to hơn, cần kiểm tra điều gì?",
       "options": [
-        "A. Tuyến lệ",
-        "B. Tuyến giáp",
-        "C. Tuyến mồ hôi",
-        "D. Tuyến nước bọt"
+        "A. Hai ảnh có cùng tên tệp không",
+        "B. Hai ảnh có cùng tỉ lệ phóng đại không",
+        "C. Khung ảnh có cùng màu không",
+        "D. Ảnh nào chụp trước"
       ],
       "correctIndex": 1,
-      "explanation": "Tuyến giáp hình con bướm ở cổ điều hòa quá trình trao đổi chất của toàn cơ thể!",
+      "explanation": "Cùng một sợi có thể trông to hơn chỉ vì ảnh được phóng lớn hơn.",
       "difficulty": "hard"
     },
     {
@@ -2827,15 +2827,15 @@
     },
     {
       "id": "ML_68",
-      "question": "Trên ống nghiệm máu có chữ 'EDTA', đây là tên của một loại chất có tác dụng gì?",
+      "question": "Gian trải nghiệm Noel in hai bản của cùng một phiếu giả lập. Có mấy lượt xét nghiệm được minh hoạ?",
       "options": [
-        "A. Chất làm máu đông cứng lại như đá",
-        "B. Chất chống đông máu (giữ cho máu không bị đông cục để đếm tế bào máu)",
-        "C. Chất tạo màu xanh cho máu",
-        "D. Chất tạo mùi thơm cho máu"
+        "A. 2 lượt",
+        "B. 1 lượt",
+        "C. 3 lượt",
+        "D. Chưa có lượt nào"
       ],
       "correctIndex": 1,
-      "explanation": "Ống nắp tím chứa EDTA là loại ống siêu quen thuộc dùng cho xét nghiệm tổng phân tích tế bào máu!",
+      "explanation": "In thêm bản giấy không tạo thêm một lượt xét nghiệm.",
       "difficulty": "hard"
     },
     {
@@ -2866,262 +2866,262 @@
     },
     {
       "id": "ML_71",
-      "question": "Bảng có 50 dòng, mỗi dòng một mã phiếu. Hai mã xuất hiện ba lần mỗi mã, các mã khác chỉ xuất hiện một lần. Có bao nhiêu mã khác nhau?",
+      "question": "Một thẻ trong trò ghép phiếu Noel bị nhòe mất số cuối. Bạn nên làm gì?",
       "options": [
-        "A. 44",
-        "B. 48",
-        "C. 46",
-        "D. 45"
+        "A. Đoán số theo thẻ bên cạnh",
+        "B. Chọn mã xuất hiện nhiều nhất",
+        "C. Đối chiếu bản gốc trước khi ghép",
+        "D. Điền số của người vừa đến"
       ],
       "correctIndex": 2,
-      "explanation": "Mỗi mã lặp ba lần tạo ra 2 dòng dư. Bỏ tổng cộng 4 dòng dư, còn 46 mã.",
+      "explanation": "Kiểm tra bản gốc giúp khôi phục đúng mã bị nhòe.",
       "difficulty": "hard"
     },
     {
       "id": "ML_72",
-      "question": "Có 6 khay đựng thẻ thực hành, mỗi khay 8 hàng và 5 cột. Đã dùng 3/4 tổng số ô. Còn trống bao nhiêu ô?",
+      "question": "Bảng mô phỏng Noel dùng cả màu đỏ và xanh. Muốn người khó phân biệt màu vẫn đọc được, nên thêm gì?",
       "options": [
-        "A. 40",
-        "B. 80",
-        "C. 180",
-        "D. 60"
+        "A. Hai sắc đỏ gần nhau",
+        "B. Nhiều bóng đèn màu",
+        "C. Khung màu đậm hơn",
+        "D. Ký hiệu và chữ bên cạnh mỗi màu"
       ],
       "correctIndex": 3,
-      "explanation": "Có 6 × 8 × 5 = 240 ô. Số ô trống bằng 1/4 của 240.",
+      "explanation": "Ký hiệu và chữ cho người xem thêm cách nhận biết từng nhóm.",
       "difficulty": "hard"
     },
     {
       "id": "ML_73",
-      "question": "Trong trò ghép mã, nhãn có dạng một chữ cái A, B hoặc C rồi đến hai chữ số khác nhau. Cho phép chữ số 0. Có mấy nhãn hợp lệ?",
+      "question": "Ở gian Noel, phiếu mẫu ghi “Hẹn trả lúc 15 giờ”. Dòng nào cho biết lúc phiếu thực sự được trao?",
       "options": [
-        "A. 270",
-        "B. 300",
-        "C. 243",
-        "D. 90"
+        "A. Giờ đã trả phiếu",
+        "B. Giờ khách đăng ký",
+        "C. Giờ hẹn trả",
+        "D. Giờ mở quầy"
       ],
       "correctIndex": 0,
-      "explanation": "Có 3 cách chọn chữ, 10 cách chọn số đầu và 9 cách chọn số sau.",
+      "explanation": "Giờ đã trả ghi nhận sự việc thực tế, còn giờ hẹn là dự kiến.",
       "difficulty": "hard"
     },
     {
       "id": "ML_74",
-      "question": "Nhóm kiểm kê 5 hộp thẻ có số thẻ trung bình là 18. Bốn hộp có 15, 21, 17 và 20 thẻ. Hộp thứ năm có bao nhiêu?",
+      "question": "Trong trò kiểm kê Noel, khay có 10 ô đựng ống nhựa rỗng, 3 ô còn trống. Có bao nhiêu ống nếu mỗi ô chỉ chứa một ống?",
       "options": [
-        "A. 18",
-        "B. 17",
-        "C. 19",
-        "D. 16"
+        "A. 3 ống",
+        "B. 7 ống",
+        "C. 10 ống",
+        "D. 13 ống"
       ],
       "correctIndex": 1,
-      "explanation": "Năm hộp chứa 90 thẻ. Bốn hộp đầu có 73 thẻ, còn 17 thẻ.",
+      "explanation": "Sau khi trừ 3 ô trống, còn 7 ô đã có ống.",
       "difficulty": "hard"
     },
     {
       "id": "ML_75",
-      "question": "Bảng điện tử hiển thị giờ 08:57:45. Sau đúng 150 giây, bảng hiển thị gì?",
+      "question": "Hai ảnh mô phỏng Noel cùng tên “Bông tuyết” nhưng chụp ở hai mức phóng đại. Nên ghi gì để phân biệt ảnh?",
       "options": [
-        "A. 08:59:15",
-        "B. 09:00:45",
-        "C. 09:00:15",
-        "D. 08:59:45"
+        "A. Tên gian hàng giống nhau",
+        "B. Màu áo người chụp",
+        "C. Mức phóng đại của từng ảnh",
+        "D. Tên bài nhạc đang phát"
       ],
       "correctIndex": 2,
-      "explanation": "150 giây là 2 phút 30 giây. Cộng vào 08:57:45 được 09:00:15.",
+      "explanation": "Mức phóng đại cho biết vì sao cùng một chi tiết có kích thước khác nhau trên ảnh.",
       "difficulty": "hard"
     },
     {
       "id": "ML_76",
-      "question": "Một sơ đồ có 12 cột đánh số từ 1. Đánh số ô từ trái sang phải, hết hàng mới xuống dòng, bắt đầu ở ô 1. Ô 38 thuộc hàng và cột nào?",
+      "question": "Máy đếm thẻ ở gian xét nghiệm Noel báo 8, bạn đếm tay được 9. Nên làm gì trước khi chốt?",
       "options": [
-        "A. Hàng 3, cột 2",
-        "B. Hàng 4, cột 3",
-        "C. Hàng 3, cột 12",
-        "D. Hàng 4, cột 2"
+        "A. Chọn số lớn hơn",
+        "B. Lấy trung bình thành 8,5 thẻ",
+        "C. Luôn lấy số máy báo",
+        "D. Đếm lại cùng một bộ thẻ"
       ],
       "correctIndex": 3,
-      "explanation": "Ba hàng đầu chứa 36 ô. Ô 38 là ô thứ hai của hàng thứ tư.",
+      "explanation": "Kiểm lại cùng một bộ thẻ giúp tìm chỗ bỏ sót hoặc đếm trùng.",
       "difficulty": "hard"
     },
     {
       "id": "ML_77",
-      "question": "Chỉ các mã gồm đúng 4 chữ số và có tổng các chữ số bằng 10 được nhận. Mã nào hợp lệ?",
+      "question": "Mỗi khách trong trò chơi Noel nhận một phiếu hẹn và một phiếu kết quả giả lập. Với 6 khách, cần in mấy tờ?",
       "options": [
-        "A. 0424",
-        "B. 1523",
-        "C. 6032",
-        "D. 910"
+        "A. 12 tờ",
+        "B. 6 tờ",
+        "C. 8 tờ",
+        "D. 10 tờ"
       ],
       "correctIndex": 0,
-      "explanation": "0 + 4 + 2 + 4 = 10. Mã 910 cũng có tổng bằng 10 nhưng thiếu một chữ số.",
+      "explanation": "Mỗi người cần hai tờ, nên 6 người cần 12 tờ.",
       "difficulty": "hard"
     },
     {
       "id": "ML_78",
-      "question": "Một bảng kết quả giả lập có 80 dòng, 10% thiếu mã. Đã bổ sung mã cho 5 dòng trong số đó. Còn bao nhiêu dòng thiếu mã?",
+      "question": "Một bạn muốn đăng ảnh phiếu xét nghiệm của mình tại hội Noel nhưng muốn giữ kín danh tính. Nên che phần nào?",
       "options": [
-        "A. 5",
-        "B. 3",
-        "C. 8",
-        "D. 13"
+        "A. Chỉ tên gian hàng",
+        "B. Tên, mã cá nhân và mã QR",
+        "C. Chỉ ngày tổ chức",
+        "D. Chỉ khung viền Noel"
       ],
       "correctIndex": 1,
-      "explanation": "Ban đầu thiếu 8 mã. Điền 5 mã còn thiếu 3.",
+      "explanation": "Tên và các mã có thể liên kết phiếu với người sở hữu.",
       "difficulty": "hard"
     },
     {
       "id": "ML_79",
-      "question": "Trong 120 phiếu giả lập, cứ 6 phiếu liên tiếp có đúng 1 phiếu màu xanh. Nếu lấy 3/4 số phiếu đầu, có bao nhiêu phiếu xanh?",
+      "question": "Bảng mô phỏng Noel ghi 1.000 ml. Thẻ nào ghi cùng một thể tích theo đơn vị khác?",
       "options": [
-        "A. 18",
-        "B. 20",
-        "C. 15",
-        "D. 12"
+        "A. Nửa lít",
+        "B. 2 lít",
+        "C. 1 lít",
+        "D. 10 lít"
       ],
       "correctIndex": 2,
-      "explanation": "Ba phần tư của 120 là 90. Chia 90 thành 15 nhóm, mỗi nhóm 6 phiếu.",
+      "explanation": "Một lít tương đương 1.000 mililít.",
       "difficulty": "hard"
     },
     {
       "id": "ML_80",
-      "question": "Máy in in 24 nhãn mỗi phút. Sau 2 phút in, máy dừng 30 giây rồi in thêm 1 phút. Tính từ lúc bắt đầu, in được bao nhiêu nhãn sau 3 phút 30 giây?",
+      "question": "Ở trạm Noel, khách đến lúc 9 giờ 10 và nhận phiếu lúc 9 giờ 25. Khách đợi mấy phút?",
       "options": [
-        "A. 84",
-        "B. 60",
-        "C. 96",
-        "D. 72"
+        "A. 10 phút",
+        "B. 20 phút",
+        "C. 25 phút",
+        "D. 15 phút"
       ],
       "correctIndex": 3,
-      "explanation": "Máy hoạt động thực tế 3 phút nên in được 3 × 24 = 72 nhãn.",
+      "explanation": "Từ phút thứ 10 đến phút thứ 25 là 15 phút.",
       "difficulty": "hard"
     },
     {
       "id": "ML_81",
-      "question": "Phiếu ghi một đoạn thẳng dài 2,4 cm trên ảnh phóng to 6 lần. Đoạn thẳng gốc dài bao nhiêu milimét?",
+      "question": "Trên phiếu giả lập Giáng sinh, ô kết quả để trống. Điều gì có thể khẳng định khi chỉ nhìn ô đó?",
       "options": [
-        "A. 4 mm",
-        "B. 0,4 mm",
-        "C. 14,4 mm",
-        "D. 40 mm"
+        "A. Chưa có kết quả hiển thị",
+        "B. Kết quả bằng 0",
+        "C. Mọi chỉ số đều bình thường",
+        "D. Khách đã nhận kết quả"
       ],
       "correctIndex": 0,
-      "explanation": "2,4 cm bằng 24 mm. Chia cho độ phóng đại 6 được 4 mm.",
+      "explanation": "Ô trống chưa cho biết giá trị hoặc tình trạng của người được ghi trên phiếu.",
       "difficulty": "hard"
     },
     {
       "id": "ML_82",
-      "question": "Màn hình ghi ba giá trị giả lập 9,8, 10,0 và 10,2. Khoảng cách từ giá trị lớn nhất đến nhỏ nhất bằng bao nhiêu?",
+      "question": "Gian Noel dùng mô hình giấy hình tế bào. Muốn khách biết phần nào là nhân tế bào, nên thêm gì?",
       "options": [
-        "A. 0,2",
-        "B. 0,4",
-        "C. 0,3",
-        "D. 0,6"
+        "A. Số thứ tự người chơi",
+        "B. Mũi tên kèm tên chỉ vào nhân",
+        "C. Tên người cắt giấy",
+        "D. Chỉ một tiêu đề chung"
       ],
       "correctIndex": 1,
-      "explanation": "Lấy giá trị lớn nhất 10,2 trừ giá trị nhỏ nhất 9,8 được 0,4.",
+      "explanation": "Nhãn có mũi tên gắn tên bộ phận với đúng vị trí trong mô hình.",
       "difficulty": "hard"
     },
     {
       "id": "ML_83",
-      "question": "Đợt đầu, gian xét nghiệm mô phỏng có 175 thẻ mã. Đợt sau tăng 20%, đợt tiếp theo giảm 20% so với đợt ngay trước. So với ban đầu, số thẻ mã thay đổi thế nào?",
+      "question": "Máy in ở quầy Giáng sinh cho ra hai tem cùng mã, nhưng trò chơi cần mỗi hộp có một mã riêng. Bạn làm gì?",
       "options": [
-        "A. Giữ nguyên",
-        "B. Tăng 4%",
-        "C. Giảm 4%",
-        "D. Giảm 8%"
+        "A. Dán mỗi tem lên một hộp",
+        "B. Tô hai tem bằng hai màu",
+        "C. Kiểm tra và in lại mã bị trùng",
+        "D. Xếp hai hộp xa nhau"
       ],
       "correctIndex": 2,
-      "explanation": "Sau hai lần thay đổi, số lượng bằng 1,2 × 0,8 = 0,96 lần ban đầu.",
+      "explanation": "Đổi màu hay vị trí không làm hai mã giống nhau trở thành hai mã riêng.",
       "difficulty": "hard"
     },
     {
       "id": "ML_84",
-      "question": "Ở gian xét nghiệm mô phỏng có 40 phiếu. Sau khi bổ sung thêm 10 phiếu, số mới bổ sung chiếm bao nhiêu phần trăm tổng số lúc này?",
+      "question": "Gian xét nghiệm Noel có 3 bàn mô phỏng, mỗi bàn cần 2 kính lúp. Đã có 4 chiếc, cần thêm mấy chiếc?",
       "options": [
-        "A. 25%",
-        "B. 30%",
-        "C. 15%",
-        "D. 20%"
+        "A. 1 chiếc",
+        "B. 3 chiếc",
+        "C. 6 chiếc",
+        "D. 2 chiếc"
       ],
       "correctIndex": 3,
-      "explanation": "Số mới bổ sung chiếm 10 / 50 = 20% tổng số hiện tại.",
+      "explanation": "Ba bàn cần 6 chiếc. Đã có 4 nên cần thêm 2 chiếc.",
       "difficulty": "hard"
     },
     {
       "id": "ML_85",
-      "question": "Có 7 hộp, mỗi hộp chứa 9 bút. Chuyển 5 bút từ mỗi hộp vào một hộp mới. Các hộp ban đầu còn tổng cộng bao nhiêu bút?",
+      "question": "Ở góc “Soi tuyết” Noel, một ảnh chụp có cả vạch chuẩn dài 1 mm. Vạch này giúp người xem làm gì?",
       "options": [
-        "A. 28",
-        "B. 20",
-        "C. 35",
-        "D. 33"
+        "A. Ước lượng kích thước vật trong ảnh",
+        "B. Biết giờ chụp ảnh",
+        "C. Đọc tên tác giả",
+        "D. Đo độ sáng màn hình"
       ],
       "correctIndex": 0,
-      "explanation": "Mỗi hộp cũ còn 4 bút. Có 7 hộp cũ nên còn 28 bút.",
+      "explanation": "So vật với vạch chuẩn trên cùng ảnh giúp hình dung kích thước thật.",
       "difficulty": "hard"
     },
     {
       "id": "ML_86",
-      "question": "Trong trò chơi của gian xét nghiệm mô phỏng, túi có 5 tem đỏ và 10 tem xanh. Rút ngẫu nhiên một tem xanh và để ra ngoài. Xác suất lần sau rút được màu đỏ là bao nhiêu?",
+      "question": "Khi xếp phiếu mô phỏng Noel theo giờ đến, phiếu nào đứng trước tiên?",
       "options": [
-        "A. 5/15",
-        "B. 5/14",
-        "C. 4/14",
-        "D. 9/14"
+        "A. 09 giờ 05",
+        "B. 08 giờ 55",
+        "C. 09 giờ 15",
+        "D. 09 giờ 50"
       ],
       "correctIndex": 1,
-      "explanation": "Còn 14 tem trong túi, trong đó có 5 tem đỏ.",
+      "explanation": "08 giờ 55 sớm hơn tất cả các mốc sau 09 giờ.",
       "difficulty": "hard"
     },
     {
       "id": "ML_87",
-      "question": "Cần xếp đều 44 tập phiếu vào 7 ngăn sao cho số lượng giữa các ngăn chênh nhau tối đa 1. Có mấy ngăn chứa đúng 7 tập phiếu?",
+      "question": "Khách ở gian Noel thấy hai phiếu có cùng con số nhưng khác đơn vị. Cần làm gì trước khi so sánh?",
       "options": [
-        "A. 5",
-        "B. 1",
-        "C. 2",
-        "D. 10"
+        "A. Coi hai kết quả bằng nhau",
+        "B. Chọn phiếu có chữ to hơn",
+        "C. Kiểm tra cùng chỉ số và quy về cùng đơn vị",
+        "D. So tên người in"
       ],
       "correctIndex": 2,
-      "explanation": "Xếp mỗi ngăn 6 tập phiếu thì dư 2. Chia thêm cho 2 ngăn, mỗi ngăn một tập phiếu.",
+      "explanation": "Muốn so sánh có ý nghĩa, hai giá trị cần nói về cùng đại lượng và cùng đơn vị.",
       "difficulty": "hard"
     },
     {
       "id": "ML_88",
-      "question": "Trong 3 ngày đầu, gian xét nghiệm mô phỏng ghi nhận trung bình 50 lượt ghé mỗi ngày. Ngày thứ tư cần bao nhiêu lượt để trung bình 4 ngày đạt 53?",
+      "question": "Để khách hội Noel phân biệt phiếu minh hoạ với phiếu thật, cách nào rõ nhất?",
       "options": [
-        "A. 53",
-        "B. 59",
-        "C. 56",
-        "D. 62"
+        "A. Đổi giấy trắng sang giấy kem",
+        "B. Đặt cạnh cây thông",
+        "C. Viết bằng bút màu đỏ",
+        "D. In nổi bật dòng “Phiếu mô phỏng”"
       ],
       "correctIndex": 3,
-      "explanation": "Tổng mục tiêu là 212 lượt. Trừ 150 lượt của ba ngày đầu còn 62.",
+      "explanation": "Dòng chữ trực tiếp cho biết mục đích của phiếu dù phiếu được mang đi nơi khác.",
       "difficulty": "hard"
     },
     {
       "id": "ML_89",
-      "question": "Mỗi 5 phút, gian xét nghiệm mô phỏng đón một nhóm mới, bắt đầu lúc 9 giờ. Từ 9 giờ đến đúng 9 giờ 30 phút, tính cả hai đầu, có bao nhiêu nhóm đến?",
+      "question": "Đội Noel cần tìm lại ảnh kính hiển vi của thẻ N12 giữa hàng chục ảnh. Cách lưu nào giúp tìm nhanh nhất?",
       "options": [
-        "A. 7",
-        "B. 6",
-        "C. 8",
-        "D. 5"
+        "A. Đặt tên tệp có mã N12",
+        "B. Đặt tất cả là “Ảnh đẹp”",
+        "C. Chỉ ghi tên người chụp",
+        "D. Chỉ ghi ngày hội"
       ],
       "correctIndex": 0,
-      "explanation": "Có 6 khoảng cách 5 phút. Cộng nhóm đầu tiên lúc 9 giờ, ta có 7 nhóm.",
+      "explanation": "Dùng đúng mã thẻ trong tên tệp giúp ghép ảnh với thẻ tương ứng.",
       "difficulty": "hard"
     },
     {
       "id": "ML_90",
-      "question": "Có 30 bạn ghé gian xét nghiệm mô phỏng. Một phần ba đi theo cặp, số còn lại đi theo nhóm 4 người. Có bao nhiêu nhóm tất cả, tính cả các cặp?",
+      "question": "Quầy trả phiếu Noel có màn hình gọi lượt. Cách nào giúp khách biết đến lượt mà vẫn giữ kín kết quả?",
       "options": [
-        "A. 15",
-        "B. 10",
-        "C. 11",
-        "D. 20"
+        "A. Chiếu toàn bộ phiếu kết quả",
+        "B. Hiển thị số lượt và quầy nhận",
+        "C. Đọc tên kèm kết quả",
+        "D. Dán ảnh phiếu lên bảng"
       ],
       "correctIndex": 1,
-      "explanation": "Có 10 bạn tạo thành 5 cặp và 20 bạn tạo thành 5 nhóm bốn. Tổng cộng 10 nhóm.",
+      "explanation": "Số lượt và quầy đã đủ để hướng dẫn khách đến đúng chỗ.",
       "difficulty": "hard"
     }
   ],
@@ -3362,15 +3362,15 @@
     },
     {
       "id": "RH_29",
-      "question": "Hiện tượng tê bì, châm chích ở ngón cái, ngón trỏ và ngón giữa khi dùng chuột máy tính quá nhiều thường liên quan đến hội chứng gì?",
+      "question": "Bạn ngồi xe lăn muốn tự treo ngôi sao lên cây thông Noel. Cách nào giúp bạn tự làm dễ nhất?",
       "options": [
-        "A. Hội chứng sợ cây thông Noel",
-        "B. Hội chứng ống cổ tay",
-        "C. Hội chứng mỏi mắt do nắng",
-        "D. Hội chứng đau gót chân"
+        "A. Chỉ để trống ngọn cây",
+        "B. Dành một cành trong tầm với của bạn",
+        "C. Treo sẵn tất cả các ngôi sao",
+        "D. Đặt cây lên bục cao hơn"
       ],
       "correctIndex": 1,
-      "explanation": "Kê cổ tay thẳng hàng với bàn phím và nghỉ giải lao thường xuyên giúp phòng hội chứng ống cổ tay!",
+      "explanation": "Một cành vừa tầm giúp bạn chọn vị trí và tự treo món trang trí.",
       "difficulty": "hard"
     },
     {
@@ -3518,15 +3518,15 @@
     },
     {
       "id": "RH_41",
-      "question": "Khi đeo balo đi học mỗi ngày tại trường HUPH, trọng lượng balo lý tưởng không nên vượt quá bao nhiêu phần trăm cân nặng cơ thể để bảo vệ cột sống?",
+      "question": "Trong điệu nhảy Giáng sinh, một bạn muốn tham gia khi ngồi. Nhóm có thể đổi động tác bật nhảy thành gì để vẫn theo nhịp?",
       "options": [
-        "A. Khoảng 10–15% cân nặng cơ thể",
-        "B. Khoảng 50% cân nặng cơ thể",
-        "C. Càng nặng càng tốt cho lưng",
-        "D. Bằng đúng 100% cân nặng cơ thể"
+        "A. Vỗ tay theo nhạc",
+        "B. Đứng yên hết bài",
+        "C. Nhảy nhanh gấp đôi",
+        "D. Đổi sang chạy vòng sân"
       ],
       "correctIndex": 0,
-      "explanation": "Đừng nhét cả thế giới vào balo nhé – chỉ mang đồ cần thiết giúp vai và cột sống luôn nhẹ nhàng!",
+      "explanation": "Vỗ tay giữ được nhịp bài hát và có thể thực hiện ngay trên ghế.",
       "difficulty": "hard"
     },
     {
@@ -3557,15 +3557,15 @@
     },
     {
       "id": "RH_44",
-      "question": "Khi bị bong gân cổ chân nhẹ (sưng đau mới xảy ra), nguyên tắc sơ cứu kinh điển 'R.I.C.E' gồm 4 bước nào?",
+      "question": "Góc gói quà Noel có bạn khó cầm bút thân nhỏ. Điều chỉnh nào giúp phần tay cầm to hơn?",
       "options": [
-        "A. Nghỉ ngơi (Rest) – Chườm đá (Ice) – Băng ép nhẹ (Compression) – Kê cao chân (Elevation)",
-        "B. Nhảy dây – Ngâm nước sôi – Kéo giật – Đi giày cao gót",
-        "C. Chạy nhảy – Chườm nóng – Xoa dầu thật mạnh – Đứng lâu",
-        "D. Ăn cơm – Ngủ – Chơi game – Xem phim"
+        "A. Bọc thêm mút quanh thân bút",
+        "B. Đổi màu mực",
+        "C. Thay giấy viết",
+        "D. Gọt đầu bút nhọn hơn"
       ],
       "correctIndex": 0,
-      "explanation": "Nhớ bộ tứ R.I.C.E giúp bạn xử lý chấn thương thể thao nhẹ đúng chuẩn như chuyên viên Phục hồi chức năng!",
+      "explanation": "Lớp mút làm tăng đường kính phần cầm bút.",
       "difficulty": "hard"
     },
     {
@@ -3674,15 +3674,15 @@
     },
     {
       "id": "RH_53",
-      "question": "Phương pháp 'Hoạt động trị liệu' (Occupational Therapy) trong ngành Phục hồi chức năng tập trung giúp người bệnh làm tốt điều gì?",
+      "question": "Khi gắn chuông lên vòng nguyệt quế Giáng sinh, một tay giữ vòng, tay kia buộc dây. Bạn đang phối hợp bộ phận nào?",
       "options": [
-        "A. Chỉ chạy nước rút 100m",
-        "B. Chỉ tập nâng tạ nặng 100kg",
-        "C. Thực hiện lại các kỹ năng sinh hoạt hằng ngày như tự mặc áo, cầm thìa ăn, viết chữ và làm việc",
-        "D. Chỉ học hát karaoke"
+        "A. Hai đầu gối",
+        "B. Hai bàn chân",
+        "C. Hai bàn tay",
+        "D. Hai mắt cá chân"
       ],
       "correctIndex": 2,
-      "explanation": "Hoạt động trị liệu giúp người bệnh lấy lại sự độc lập và tự tin trong những việc giản dị nhất mỗi ngày!",
+      "explanation": "Hai tay cùng làm một việc nhưng đảm nhận hai nhiệm vụ khác nhau.",
       "difficulty": "hard"
     },
     {
@@ -3908,262 +3908,262 @@
     },
     {
       "id": "RH_71",
-      "question": "Trong trò đo bước chân, một bạn đi 24 m bằng 40 bước đều nhau. Với cùng độ dài bước, bạn đi 30 bước được bao xa?",
+      "question": "Sân khấu Noel có lối lên bằng bậc thang và lối dốc dành cho xe lăn. Biển chỉ đường nào hữu ích nhất cho khách dùng xe lăn?",
       "options": [
-        "A. 16 m",
-        "B. 20 m",
-        "C. 32 m",
-        "D. 18 m"
+        "A. Chỉ ghi số bậc thang",
+        "B. Chỉ ghi giờ biểu diễn",
+        "C. Chỉ ghi tên sân khấu",
+        "D. Mũi tên chỉ tới lối dốc"
       ],
       "correctIndex": 3,
-      "explanation": "Mỗi bước dài 0,6 m. Ba mươi bước đi được 18 m.",
+      "explanation": "Chỉ hướng lối dốc giúp khách chọn được đường lên phù hợp.",
       "difficulty": "hard"
     },
     {
       "id": "RH_72",
-      "question": "Một bánh xe mô hình lăn đúng 1,5 m mỗi vòng. Sau 8 vòng về trước rồi lùi 2 vòng, xe cách điểm đầu bao xa trên đường thẳng?",
+      "question": "Bạn muốn tự gói quà Noel bằng một tay, nhưng giấy cứ trượt trên bàn. Vật nào giúp giữ giấy tại chỗ?",
       "options": [
-        "A. 9 m",
-        "B. 12 m",
-        "C. 15 m",
-        "D. 6 m"
+        "A. Kẹp cố định mép giấy",
+        "B. Một cuộn ruy băng dài",
+        "C. Giấy bóng trơn hơn",
+        "D. Một tấm thiệp nhỏ"
       ],
       "correctIndex": 0,
-      "explanation": "Xe tiến ròng 6 vòng. Sáu vòng nhân với 1,5 m là 9 m.",
+      "explanation": "Kẹp giữ mép giấy để tay còn lại có thể gấp giấy.",
       "difficulty": "hard"
     },
     {
       "id": "RH_73",
-      "question": "Video chuyển động quay 60 hình mỗi giây và phát ở 24 hình mỗi giây. Một động tác dài 2 giây thực sẽ phát trong bao lâu?",
+      "question": "Trò chơi Giáng sinh yêu cầu thả quả cầu vào giỏ. Muốn giảm quãng ném cho lượt đầu, nên đổi gì?",
       "options": [
-        "A. 4 giây",
-        "B. 5 giây",
-        "C. 2,5 giây",
-        "D. 3 giây"
+        "A. Đổi màu giỏ",
+        "B. Đưa giỏ lại gần",
+        "C. Đưa vạch ném lùi xa",
+        "D. Thay nhạc nền"
       ],
       "correctIndex": 1,
-      "explanation": "Có 120 hình. Phát 24 hình mỗi giây cần 5 giây.",
+      "explanation": "Đặt giỏ sát người chơi hơn sẽ rút ngắn quãng ném.",
       "difficulty": "hard"
     },
     {
       "id": "RH_74",
-      "question": "Một trạm trò chơi có 4 lượt, mỗi lượt 45 giây. Giữa hai lượt nghỉ 20 giây. Từ lúc bắt đầu đến khi xong lượt cuối mất bao lâu?",
+      "question": "Đêm Noel, một bạn đi được quãng ngắn và muốn nghỉ giữa các gian. Bố trí nào phù hợp nhất?",
       "options": [
-        "A. 4 phút 20 giây",
-        "B. 3 phút 40 giây",
-        "C. 4 phút",
-        "D. 3 phút"
+        "A. Dồn ghế về cuối đường",
+        "B. Chỉ đặt ghế sau sân khấu",
+        "C. Đặt ghế nghỉ dọc đường đi",
+        "D. Đổi số thứ tự các gian"
       ],
       "correctIndex": 2,
-      "explanation": "Bốn lượt có 3 khoảng nghỉ. Tổng là 4 × 45 + 3 × 20 = 240 giây.",
+      "explanation": "Ghế ở nhiều điểm giúp bạn chủ động chọn lúc nghỉ.",
       "difficulty": "hard"
     },
     {
       "id": "RH_75",
-      "question": "Đồng hồ đếm 90 bước trong 45 giây. Nếu giữ nhịp đó trong 2 phút, đồng hồ đếm được bao nhiêu bước?",
+      "question": "Góc làm thiệp Giáng sinh có bạn khó nhặt các hạt trang trí nhỏ. Nên đưa lựa chọn nào để bạn dễ tự làm hơn?",
       "options": [
-        "A. 180",
-        "B. 225",
-        "C. 270",
-        "D. 240"
+        "A. Hạt kim tuyến mịn hơn",
+        "B. Hạt cườm nhỏ hơn",
+        "C. Dây cước mảnh hơn",
+        "D. Hình sao lớn có tai cầm"
       ],
       "correctIndex": 3,
-      "explanation": "Mỗi giây đi 2 bước. Hai phút có 120 giây nên đi 240 bước.",
+      "explanation": "Miếng lớn có tai cầm tạo chỗ để tay dễ giữ và đặt lên thiệp.",
       "difficulty": "hard"
     },
     {
       "id": "RH_76",
-      "question": "Một bạn đi 60 m trong 50 giây, nghỉ 10 giây rồi đi thêm 40 m trong 40 giây. Tốc độ trung bình tính cả lúc nghỉ là bao nhiêu?",
+      "question": "Bạn hướng dẫn động tác múa Noel cho nhóm có người khó nghe. Cách nào giúp mọi người bắt nhịp cùng lúc?",
       "options": [
-        "A. 1 m/s",
-        "B. 1,1 m/s",
-        "C. 1,2 m/s",
-        "D. 0,9 m/s"
+        "A. Làm mẫu trước mặt và đếm bằng tay",
+        "B. Chỉ đếm qua loa",
+        "C. Đứng sau nhóm để hô nhịp",
+        "D. Chỉ phát nhạc nhanh hơn"
       ],
       "correctIndex": 0,
-      "explanation": "Tổng quãng đường là 100 m trong 100 giây kể cả nghỉ.",
+      "explanation": "Nhìn thấy động tác và nhịp đếm giúp nhóm theo dõi ngay cả khi nghe không rõ.",
       "difficulty": "hard"
     },
     {
       "id": "RH_77",
-      "question": "Một vòng sân dài 250 m. Sau 3 vòng rưỡi, còn bao nhiêu mét để đủ 1 km?",
+      "question": "Tại gian Noel, người chơi muốn tự mang một cốc nước nhưng khó giữ cốc trơn. Cốc nào đáng thử trước?",
       "options": [
-        "A. 150 m",
-        "B. 125 m",
-        "C. 175 m",
-        "D. 250 m"
+        "A. Cốc thuỷ tinh trơn không quai",
+        "B. Cốc nhẹ có quai cầm vừa tay",
+        "C. Cốc lớn rót đầy sát miệng",
+        "D. Cốc thân nhẵn phủ hơi nước"
       ],
       "correctIndex": 1,
-      "explanation": "Ba vòng rưỡi dài 875 m. Lấy 1.000 m trừ 875 m còn 125 m.",
+      "explanation": "Quai vừa tay tạo thêm chỗ nắm để người chơi thử cách cầm phù hợp.",
       "difficulty": "hard"
     },
     {
       "id": "RH_78",
-      "question": "Kim trên mô hình đo góc ở vạch 25°, quay thêm 70° rồi quay ngược 15°. Góc giữa vị trí cuối và vị trí ban đầu là bao nhiêu?",
+      "question": "Trong trò đón Giáng sinh, bạn bước 3 bước về cây thông rồi lùi 1 bước bằng độ dài cũ. Bạn đã tiến được mấy bước?",
       "options": [
-        "A. 80°",
-        "B. 95°",
-        "C. 55°",
-        "D. 40°"
+        "A. 1 bước",
+        "B. 3 bước",
+        "C. 2 bước",
+        "D. 4 bước"
       ],
       "correctIndex": 2,
-      "explanation": "So với vị trí ban đầu, kim đã quay thêm 70° rồi lùi 15°, tổng cộng 55°.",
+      "explanation": "Tiến 3 bước rồi lùi 1 bước, bạn còn cách vị trí ban đầu 2 bước về phía trước.",
       "difficulty": "hard"
     },
     {
       "id": "RH_79",
-      "question": "Lượt đi 30 m hết 20 giây, lượt về cùng quãng đường hết 30 giây. Tốc độ trung bình cả hai lượt là bao nhiêu?",
+      "question": "Khi làm thiệp Noel, thao tác nào cần ngón cái và ngón trỏ phối hợp chính xác nhất?",
       "options": [
-        "A. 1,25 m/s",
-        "B. 1,5 m/s",
-        "C. 1 m/s",
-        "D. 1,2 m/s"
+        "A. Đẩy ghế vào bàn",
+        "B. Bước tới quầy giấy",
+        "C. Vẫy tay chào bạn",
+        "D. Nhặt một ngôi sao giấy nhỏ"
       ],
       "correctIndex": 3,
-      "explanation": "Cả hai lượt dài 60 m và mất 50 giây. Chia 60 cho 50 được 1,2 m/s.",
+      "explanation": "Nhặt miếng giấy nhỏ cần các đầu ngón tay phối hợp để kẹp và thả.",
       "difficulty": "hard"
     },
     {
       "id": "RH_80",
-      "question": "Trong bài chơi phối hợp, tay trái gõ chuông mỗi 4 giây, tay phải mỗi 6 giây. Cùng gõ lúc đầu thì sau bao lâu hai tay lại gõ cùng lúc lần đầu?",
+      "question": "Một bạn muốn hát Noel nhưng cần thêm thời gian đọc lời. Nhóm nên chuẩn bị gì?",
       "options": [
-        "A. 12 giây",
-        "B. 10 giây",
-        "C. 18 giây",
-        "D. 24 giây"
+        "A. Lời bài hát chia thành từng dòng ngắn, hiện sớm",
+        "B. Chạy cả bài thật nhanh",
+        "C. Chỉ hiện chữ sau khi hát xong",
+        "D. Để lời bài hát ở sau lưng nhóm"
       ],
       "correctIndex": 0,
-      "explanation": "Bội chung dương nhỏ nhất của 4 và 6 là 12.",
+      "explanation": "Dòng ngắn xuất hiện trước lượt hát cho bạn thời gian chuẩn bị.",
       "difficulty": "hard"
     },
     {
       "id": "RH_81",
-      "question": "Thời gian hoàn thành đường đua giảm từ 50 giây xuống 40 giây. So với lần đầu, thời gian giảm bao nhiêu phần trăm?",
+      "question": "Mỗi lượt chơi chuyền chuông Noel dài 30 giây. Hai lượt liên tiếp không nghỉ kéo dài bao lâu?",
       "options": [
-        "A. 10%",
-        "B. 20%",
-        "C. 25%",
-        "D. 80%"
+        "A. 30 giây",
+        "B. 1 phút",
+        "C. 90 giây",
+        "D. 2 phút"
       ],
       "correctIndex": 1,
-      "explanation": "Tiết kiệm 10 giây so với mốc 50 giây ban đầu, tức 20%.",
+      "explanation": "Hai lượt mỗi lượt 30 giây cộng lại là 60 giây, tức 1 phút.",
       "difficulty": "hard"
     },
     {
       "id": "RH_82",
-      "question": "Một bạn đứng ở vạch 0, bước sang phải 5 bước rồi sang trái 8 bước. Mỗi bước ngang dài 40 cm. Bạn đang ở vị trí nào?",
+      "question": "Một bạn muốn tự mặc áo choàng Noel nhưng thấy hàng cúc nhỏ khó cài. Nên thử kiểu đóng áo nào?",
       "options": [
-        "A. Bên phải 1,2 m",
-        "B. Bên trái 3,2 m",
-        "C. Bên trái 1,2 m",
-        "D. Bên trái 5,2 m"
+        "A. Cúc nhỏ hơn",
+        "B. Dây buộc nhiều nút",
+        "C. Miếng dán lớn dễ kéo mở",
+        "D. Hàng móc nhỏ sát nhau"
       ],
       "correctIndex": 2,
-      "explanation": "Sau hai lượt, bạn cách vạch 0 đúng 3 bước về bên trái, tương ứng 120 cm.",
+      "explanation": "Miếng dán lớn giảm số thao tác nhỏ cần làm bằng đầu ngón tay.",
       "difficulty": "hard"
     },
     {
       "id": "RH_83",
-      "question": "Đợt đầu, trạm vận động có 200 lượt nhảy. Đợt sau tăng 20%, đợt tiếp theo giảm 20% so với đợt ngay trước. So với ban đầu, số lượt nhảy thay đổi thế nào?",
+      "question": "Góc chụp ảnh Noel chỉ có chỗ đứng. Cần thêm gì để người muốn ngồi vẫn có ảnh với cây thông?",
       "options": [
-        "A. Giữ nguyên",
-        "B. Tăng 4%",
-        "C. Giảm 8%",
-        "D. Giảm 4%"
+        "A. Bục đứng cao hơn",
+        "B. Hàng rào sát cây thông",
+        "C. Đèn treo cao hơn",
+        "D. Ghế trong khung hình bên cây thông"
       ],
       "correctIndex": 3,
-      "explanation": "Sau hai lần thay đổi, số lượng bằng 1,2 × 0,8 = 0,96 lần ban đầu.",
+      "explanation": "Đặt ghế ngay trong khung hình tạo lựa chọn ngồi chụp cùng phông nền.",
       "difficulty": "hard"
     },
     {
       "id": "RH_84",
-      "question": "Ở trạm vận động có 48 vòng tập. Sau khi bổ sung thêm 12 vòng tập, số mới bổ sung chiếm bao nhiêu phần trăm tổng số lúc này?",
+      "question": "Khi chỉnh bảng dán sao Noel cho người chơi ngồi trên ghế, độ cao nào phù hợp?",
       "options": [
-        "A. 20%",
-        "B. 25%",
-        "C. 30%",
-        "D. 15%"
+        "A. Khi ngồi thoải mái vẫn chạm được chỗ dán",
+        "B. Khi ngang đầu người hướng dẫn",
+        "C. Khi cao bằng cây thông",
+        "D. Khi đứng trên bục mới chạm được"
       ],
       "correctIndex": 0,
-      "explanation": "Số mới bổ sung chiếm 12 / 60 = 20% tổng số hiện tại.",
+      "explanation": "Tầm với thực tế của người chơi là căn cứ để chỉnh bảng.",
       "difficulty": "hard"
     },
     {
       "id": "RH_85",
-      "question": "Có 8 rổ, mỗi rổ chứa 10 quả bóng. Chuyển 6 quả bóng từ mỗi rổ vào một rổ mới. Các rổ ban đầu còn tổng cộng bao nhiêu quả bóng?",
+      "question": "Đội Noel đo thời gian xếp cùng một bộ hình. Lần đầu mất 40 giây, lần sau 35 giây. Lần sau nhanh hơn bao lâu?",
       "options": [
-        "A. 24",
-        "B. 32",
-        "C. 48",
-        "D. 38"
+        "A. 10 giây",
+        "B. 5 giây",
+        "C. 15 giây",
+        "D. 75 giây"
       ],
       "correctIndex": 1,
-      "explanation": "Mỗi rổ cũ còn 4 quả bóng. Có 8 rổ cũ nên còn 32 quả bóng.",
+      "explanation": "Cùng một nhiệm vụ, thời gian giảm từ 40 xuống 35 giây, tức giảm 5 giây.",
       "difficulty": "hard"
     },
     {
       "id": "RH_86",
-      "question": "Trong trò chơi của trạm vận động, túi có 6 cờ đỏ và 12 cờ xanh. Rút ngẫu nhiên một cờ xanh và để ra ngoài. Xác suất lần sau rút được màu đỏ là bao nhiêu?",
+      "question": "Bạn dẫn trò Giáng sinh muốn biết người chơi có thích được hỗ trợ đẩy xe lăn không. Nên làm gì đầu tiên?",
       "options": [
-        "A. 6/18",
-        "B. 5/17",
-        "C. 6/17",
-        "D. 11/17"
+        "A. Đẩy luôn cho kịp giờ",
+        "B. Chọn đường đi thay bạn ấy",
+        "C. Hỏi người chơi có muốn được hỗ trợ không",
+        "D. Nhờ cả nhóm tự quyết định"
       ],
       "correctIndex": 2,
-      "explanation": "Còn 17 cờ trong túi, trong đó có 6 cờ đỏ.",
+      "explanation": "Hỏi trực tiếp để người chơi tự chọn có cần hỗ trợ và hỗ trợ thế nào.",
       "difficulty": "hard"
     },
     {
       "id": "RH_87",
-      "question": "Cần xếp đều 50 dây tập vào 8 túi sao cho số lượng giữa các túi chênh nhau tối đa 1. Có mấy túi chứa đúng 7 dây tập?",
+      "question": "Ở góc tô tranh Noel, tờ giấy cứ xê dịch khi bạn tô. Dụng cụ nào tăng độ bám giữa giấy và mặt bàn?",
       "options": [
-        "A. 6",
-        "B. 1",
-        "C. 11",
-        "D. 2"
+        "A. Túi nhựa bóng",
+        "B. Khăn lụa trơn",
+        "C. Tờ giấy bóng kính",
+        "D. Tấm lót chống trượt"
       ],
       "correctIndex": 3,
-      "explanation": "Xếp mỗi túi 6 dây tập thì dư 2. Chia thêm cho 2 túi, mỗi túi một dây tập.",
+      "explanation": "Tấm lót có độ bám giúp giấy ít trượt khi tay di chuyển.",
       "difficulty": "hard"
     },
     {
       "id": "RH_88",
-      "question": "Trong 3 ngày đầu, trạm vận động ghi nhận trung bình 60 lượt ghé mỗi ngày. Ngày thứ tư cần bao nhiêu lượt để trung bình 4 ngày đạt 63?",
+      "question": "Trò ghép cây thông Giáng sinh có 3 mức gồm 4, 8 và 16 mảnh. Bạn đã ghép được 4 mảnh và muốn tăng thử thách từng bước. Nên chọn mức nào tiếp theo?",
       "options": [
-        "A. 72",
-        "B. 63",
-        "C. 69",
-        "D. 66"
+        "A. 8 mảnh",
+        "B. 16 mảnh",
+        "C. 4 mảnh",
+        "D. Ghép cả ba bộ cùng lúc"
       ],
       "correctIndex": 0,
-      "explanation": "Tổng mục tiêu là 252 lượt. Trừ 180 lượt của ba ngày đầu còn 72.",
+      "explanation": "Mức 8 mảnh là bước kế tiếp giữa 4 và 16 mảnh.",
       "difficulty": "hard"
     },
     {
       "id": "RH_89",
-      "question": "Mỗi 6 phút, trạm vận động đón một nhóm mới, bắt đầu lúc 9 giờ. Từ 9 giờ đến đúng 9 giờ 36 phút, tính cả hai đầu, có bao nhiêu nhóm đến?",
+      "question": "Trong trò gõ chuông Noel, tay trái gõ 2 tiếng rồi tay phải gõ 2 tiếng. Lặp lại cả chuỗi một lần nữa, có mấy tiếng chuông?",
       "options": [
-        "A. 6",
-        "B. 7",
-        "C. 8",
-        "D. 5"
+        "A. 4 tiếng",
+        "B. 8 tiếng",
+        "C. 6 tiếng",
+        "D. 10 tiếng"
       ],
       "correctIndex": 1,
-      "explanation": "Có 6 khoảng cách 6 phút. Cộng nhóm đầu tiên lúc 9 giờ, ta có 7 nhóm.",
+      "explanation": "Một chuỗi có 4 tiếng. Chơi hai chuỗi có tất cả 8 tiếng.",
       "difficulty": "hard"
     },
     {
       "id": "RH_90",
-      "question": "Có 36 bạn ghé trạm vận động. Một phần ba đi theo cặp, số còn lại đi theo nhóm 4 người. Có bao nhiêu nhóm tất cả, tính cả các cặp?",
+      "question": "Một khách ở hội Noel muốn gọi món bằng cách chỉ tay. Quầy nào thuận tiện nhất?",
       "options": [
-        "A. 18",
-        "B. 13",
-        "C. 12",
-        "D. 24"
+        "A. Quầy chỉ đọc món qua loa",
+        "B. Quầy treo thực đơn sát trần",
+        "C. Quầy có bảng hình món ăn trong tầm tay",
+        "D. Quầy chỉ nhận gọi món qua điện thoại"
       ],
       "correctIndex": 2,
-      "explanation": "Có 12 bạn tạo thành 6 cặp và 24 bạn tạo thành 6 nhóm bốn. Tổng cộng 12 nhóm.",
+      "explanation": "Hình món ăn đặt vừa tầm biến việc chỉ tay thành một cách gọi món.",
       "difficulty": "hard"
     }
   ],
@@ -4300,15 +4300,15 @@
     },
     {
       "id": "PH_21",
-      "question": "Bộ Y tế thường khuyến cáo người dân rửa tay bằng xà phòng theo quy trình chuẩn gồm mấy bước?",
+      "question": "Sau hội chợ Noel, BTC thấy rất nhiều cốc dùng một lần. Thay đổi nào giúp giảm số cốc phải phát ngay từ đầu?",
       "options": [
-        "A. 12 bước nhảy",
-        "B. 1 bước nhúng nước lạnh",
-        "C. 2 bước vẩy tay cho khô",
-        "D. 6 bước rửa tay thường quy"
+        "A. Đổi màu cốc giấy",
+        "B. Dùng hai cốc cho một suất",
+        "C. In logo lớn hơn trên cốc",
+        "D. Đặt điểm tiếp nước cho bình cá nhân"
       ],
       "correctIndex": 3,
-      "explanation": "6 bước rửa tay trong ít nhất 20–30 giây giúp làm sạch cả lòng bàn tay, mu bàn tay, kẽ ngón và đầu ngón tay!",
+      "explanation": "Khách có thể dùng lại bình mang theo thay vì lấy cốc mới.",
       "difficulty": "hard"
     },
     {
@@ -4404,15 +4404,15 @@
     },
     {
       "id": "PH_29",
-      "question": "Tổ chức Y tế Thế giới (WHO) khuyến nghị người trưởng thành nên duy trì vận động thể lực mức độ vừa phải ít nhất bao nhiêu phút mỗi tuần?",
+      "question": "Quầy bánh Giáng sinh có hai làn, một làn xếp dài còn làn kia vắng vì bị cây thông che. Nên làm gì trước?",
       "options": [
-        "A. 150 tiếng mỗi tuần",
-        "B. Ít nhất 150 phút mỗi tuần (khoảng 30 phút/ngày, 5 ngày/tuần)",
-        "C. Không cần vận động chút nào",
-        "D. Chỉ cần 5 phút mỗi tháng"
+        "A. Cho mọi người vào cùng một làn",
+        "B. Đặt biển chỉ sang làn còn trống",
+        "C. Dời biển ra sau cây",
+        "D. Đóng làn vắng"
       ],
       "correctIndex": 1,
-      "explanation": "Chỉ 30 phút đi bộ nhanh, đạp xe hay tập thể dục mỗi ngày đã giúp giảm hẳn nguy cơ bệnh tim mạch, tiểu đường!",
+      "explanation": "Chỉ đường rõ giúp khách biết có thêm nơi phục vụ và giảm thời gian xếp hàng.",
       "difficulty": "hard"
     },
     {
@@ -4560,15 +4560,15 @@
     },
     {
       "id": "PH_41",
-      "question": "Ngày Sức khỏe Thế giới (World Health Day) do Tổ chức Y tế Thế giới (WHO) phát động được kỷ niệm hằng năm vào ngày nào?",
+      "question": "Gần sân khấu Noel có thùng rác nhưng khách hay bỏ nhầm loại. Biển nào giúp phân loại nhanh nhất?",
       "options": [
-        "A. Ngày 7 tháng 4",
-        "B. Ngày 25 tháng 12",
-        "C. Ngày 31 tháng 10",
-        "D. Ngày 1 tháng 1"
+        "A. Hình ví dụ từng loại rác trên nắp thùng",
+        "B. Tên nhà tài trợ",
+        "C. Câu chúc mừng Noel",
+        "D. Số thứ tự gian hàng"
       ],
       "correctIndex": 0,
-      "explanation": "Ngày 7/4 hằng năm là dịp toàn cầu cùng nâng cao nhận thức về những vấn đề sức khỏe cộng đồng quan trọng!",
+      "explanation": "Hình minh hoạ giúp khách đối chiếu món đang cầm với đúng thùng.",
       "difficulty": "hard"
     },
     {
@@ -4677,15 +4677,15 @@
     },
     {
       "id": "PH_50",
-      "question": "Mỗi năm, Bộ Y tế tổ chức chiến dịch uống bổ sung Vitamin A liều cao miễn phí cho đối tượng nào tại các trạm y tế xã/phường?",
+      "question": "Khách hội Noel muốn tìm điểm rửa tay trước khi ăn. Biển nên đặt ở đâu để họ thấy đúng lúc?",
       "options": [
-        "A. Chỉ dành cho vận động viên bơi lội",
-        "B. Trẻ em từ 6 tháng đến 35 tháng tuổi (và trẻ có nguy cơ thiếu Vitamin A)",
-        "C. Chỉ dành cho người trên 80 tuổi",
-        "D. Chỉ dành cho sinh viên đại học"
+        "A. Mặt sau sân khấu",
+        "B. Lối vào khu ăn uống",
+        "C. Kho để đồ của BTC",
+        "D. Bên trong phòng nhân viên"
       ],
       "correctIndex": 1,
-      "explanation": "Chiến dịch uống Vitamin A giúp phòng chống mù lòa và tăng cường miễn dịch cho hàng triệu trẻ em Việt Nam!",
+      "explanation": "Lối vào là nơi khách đi qua trước khi chọn món.",
       "difficulty": "hard"
     },
     {
@@ -4950,262 +4950,262 @@
     },
     {
       "id": "PH_71",
-      "question": "Khảo sát ở hai lớp. Lớp A có 20 bạn, 50% đi bộ. Lớp B có 30 bạn, 80% đi bộ. Tỉ lệ đi bộ chung là bao nhiêu?",
+      "question": "Đêm Giáng sinh có 3 quầy, mỗi quầy cần 2 tình nguyện viên hướng dẫn. Có 5 bạn đã đến, còn thiếu mấy bạn?",
       "options": [
-        "A. 68%",
-        "B. 65%",
-        "C. 70%",
-        "D. 60%"
+        "A. 1 bạn",
+        "B. 2 bạn",
+        "C. 3 bạn",
+        "D. 5 bạn"
       ],
       "correctIndex": 0,
-      "explanation": "Có 10 + 24 = 34 bạn đi bộ trong tổng số 50 bạn, tương đương 68%.",
+      "explanation": "Ba quầy cần tổng cộng 6 người. Đã có 5 người nên thiếu 1.",
       "difficulty": "hard"
     },
     {
       "id": "PH_72",
-      "question": "Tỉ lệ mang bình nước cá nhân tăng từ 40% lên 50%. Mức tăng tương đối so với ban đầu là bao nhiêu?",
+      "question": "BTC muốn biết khách chờ vào khu Noel có lâu không. Nên hỏi câu nào khi khách vừa qua cổng?",
       "options": [
-        "A. 10%",
-        "B. 25%",
-        "C. 20%",
-        "D. 50%"
+        "A. Bạn thích bài hát nào?",
+        "B. Bạn đã đợi bao nhiêu phút?",
+        "C. Bạn đi cùng lớp nào?",
+        "D. Bạn muốn chụp mấy ảnh?"
       ],
       "correctIndex": 1,
-      "explanation": "Chênh lệch là 10 điểm phần trăm. So với mức ban đầu, 10 / 40 = 25%.",
+      "explanation": "Số phút chờ phản ánh trực tiếp thời gian xếp hàng của khách.",
       "difficulty": "hard"
     },
     {
       "id": "PH_73",
-      "question": "Để đo tỉ lệ sinh viên đi xe buýt, nhóm chỉ phát phiếu tại bến xe buýt. Điều gì dễ xảy ra nhất?",
+      "question": "Sân Noel có hai lối ra nhưng khách chỉ biết một lối. Sơ đồ nào giúp họ chọn đường dễ nhất?",
       "options": [
-        "A. Ước tính thấp hơn thực tế",
-        "B. Luôn đúng nếu đủ 100 phiếu",
-        "C. Ước tính cao hơn thực tế",
-        "D. Chỉ ảnh hưởng đến thời gian nhập liệu"
+        "A. Ảnh cổng chính",
+        "B. Danh sách các lớp dự hội",
+        "C. Sơ đồ đánh dấu “Bạn ở đây” và cả hai lối ra",
+        "D. Lịch diễn văn nghệ"
       ],
       "correctIndex": 2,
-      "explanation": "Người đi xe buýt có nhiều cơ hội được hỏi hơn nên kết quả dễ bị lệch lên.",
+      "explanation": "Biết mình đang ở đâu và các lối ra nằm phía nào giúp khách định hướng.",
       "difficulty": "hard"
     },
     {
       "id": "PH_74",
-      "question": "Khảo sát 200 bạn, 120 bạn chọn đi bộ, 90 bạn chọn xe đạp, 40 bạn chọn cả hai. Bao nhiêu bạn không chọn cách nào trong hai cách?",
+      "question": "Đội truyền thông Giáng sinh muốn thông báo đổi giờ mở cổng từ 18 giờ sang 19 giờ. Dòng nào rõ nhất?",
       "options": [
-        "A. 10",
-        "B. 40",
-        "C. 50",
-        "D. 30"
+        "A. Giờ mở cổng có thay đổi",
+        "B. Hẹn gặp mọi người tối nay",
+        "C. Các bạn nhớ đến đúng giờ",
+        "D. Hôm nay cổng mở lúc 19 giờ, muộn hơn 1 giờ"
       ],
       "correctIndex": 3,
-      "explanation": "Có 120 + 90 − 40 = 170 bạn chọn ít nhất một cách. Còn lại 30 bạn.",
+      "explanation": "Thông báo nêu chính xác giờ mới giúp khách điều chỉnh lịch đi.",
       "difficulty": "hard"
     },
     {
       "id": "PH_75",
-      "question": "Một chiến dịch gửi 500 phiếu, nhận về 60%. Trong số phiếu nhận về, 10% không hợp lệ. Có bao nhiêu phiếu hợp lệ?",
+      "question": "Sau tiệc Noel, khu A thu 4 túi rác, khu B thu 6 túi cùng cỡ và đầy như nhau. Cả hai khu thu mấy túi?",
       "options": [
-        "A. 270",
-        "B. 290",
-        "C. 300",
-        "D. 250"
+        "A. 10 túi",
+        "B. 2 túi",
+        "C. 8 túi",
+        "D. 12 túi"
       ],
       "correctIndex": 0,
-      "explanation": "Nhận về 300 phiếu, loại 30 phiếu còn 270.",
+      "explanation": "Cộng 4 túi của khu A với 6 túi của khu B được 10 túi.",
       "difficulty": "hard"
     },
     {
       "id": "PH_76",
-      "question": "Phường A có 60 người tham gia trên 300 cư dân. Phường B có 80 người trên 500 cư dân. Phường nào có tỉ lệ cao hơn và chênh bao nhiêu điểm phần trăm?",
+      "question": "Nhóm lớp báo đổi địa điểm hội Noel. Trước khi chia sẻ, nên kiểm tra ở đâu?",
       "options": [
-        "A. B cao hơn 4",
-        "B. A cao hơn 4",
-        "C. A cao hơn 20",
-        "D. B cao hơn 20"
+        "A. Bài có nhiều biểu tượng cảm xúc nhất",
+        "B. Kênh chính thức của BTC",
+        "C. Bình luận mới nhất",
+        "D. Tin nhắn được chuyển tiếp nhiều lần"
       ],
       "correctIndex": 1,
-      "explanation": "Tỉ lệ tương ứng là 20% và 16%. Phường A cao hơn 4 điểm phần trăm.",
+      "explanation": "BTC phụ trách địa điểm nên có thể xác nhận thông tin thay đổi.",
       "difficulty": "hard"
     },
     {
       "id": "PH_77",
-      "question": "Bản đồ tỉ lệ 1 : 5.000 cho thấy hai điểm thu gom cách nhau 4 cm theo đường thẳng. Khoảng cách thật là bao nhiêu?",
+      "question": "Gian Noel muốn thông báo cho cả khách khó nghe và khách ở xa sân khấu. Nên kết hợp cách nào?",
       "options": [
-        "A. 20 m",
-        "B. 2 km",
-        "C. 200 m",
-        "D. 125 m"
+        "A. Chỉ phát loa to hơn",
+        "B. Chỉ nhờ người đứng đầu hàng nhắc lại",
+        "C. Phát loa và hiện chữ trên bảng",
+        "D. Đọc nhanh một lần lúc mở cửa"
       ],
       "correctIndex": 2,
-      "explanation": "4 × 5.000 = 20.000 cm, tức 200 m.",
+      "explanation": "Thông tin bằng chữ và âm thanh cho khách nhiều cách tiếp nhận.",
       "difficulty": "hard"
     },
     {
       "id": "PH_78",
-      "question": "Chọn người thứ 3 trong danh sách, sau đó cứ cách 5 vị trí lại chọn một người. Người thứ 10 được chọn ở vị trí nào?",
+      "question": "Sau đêm Noel, nhóm muốn biết vì sao khách ít dùng trạm nước. Cách tìm hiểu nào cho thông tin trực tiếp nhất?",
       "options": [
-        "A. 50",
-        "B. 53",
-        "C. 45",
-        "D. 48"
+        "A. Đếm số bóng đèn",
+        "B. Chụp ảnh sân khấu",
+        "C. Đo chiều cao cây thông",
+        "D. Hỏi khách lý do họ chưa dùng trạm"
       ],
       "correctIndex": 3,
-      "explanation": "Sau vị trí 3 có 9 lần nhảy thêm 5 vị trí, nên kết quả là 3 + 45 = 48.",
+      "explanation": "Ý kiến của chính khách chưa dùng trạm có thể chỉ ra khó khăn như vị trí khó tìm.",
       "difficulty": "hard"
     },
     {
       "id": "PH_79",
-      "question": "Khảo sát 100 bạn cho thấy nhóm mang bình nước cá nhân cũng hay đi bộ hơn. Dữ liệu này đủ để kết luận điều gì?",
+      "question": "Hội Noel có 20 khách được hỏi, 15 người biết vị trí thùng tái chế. Có mấy người chưa biết nếu ai cũng trả lời có hoặc không?",
       "options": [
-        "A. Hai thói quen có liên hệ trong mẫu",
-        "B. Mang bình khiến mọi người đi bộ",
-        "C. Đi bộ khiến mọi người mang bình",
-        "D. Cả trường đều có hai thói quen này"
+        "A. 5 người",
+        "B. 10 người",
+        "C. 15 người",
+        "D. 35 người"
       ],
       "correctIndex": 0,
-      "explanation": "Quan sát thấy hai thói quen đi cùng nhau chưa đủ để xác định quan hệ nhân quả hay suy rộng ra cả trường.",
+      "explanation": "20 người trả lời, trừ 15 người đã biết còn 5 người chưa biết.",
       "difficulty": "hard"
     },
     {
       "id": "PH_80",
-      "question": "Một kế hoạch cần ít nhất 75% trong số 240 hộ tham gia. Đã có 156 hộ đăng ký. Cần thêm ít nhất bao nhiêu hộ?",
+      "question": "Cổng chợ Giáng sinh có giờ cao điểm từ 18 đến 19 giờ. Ca hỗ trợ nào bao phủ trọn giờ đông nhất?",
       "options": [
-        "A. 18",
-        "B. 24",
-        "C. 36",
-        "D. 44"
+        "A. 17 đến 18 giờ",
+        "B. 18 đến 19 giờ",
+        "C. 18 giờ 30 đến 19 giờ 30",
+        "D. 19 đến 20 giờ"
       ],
       "correctIndex": 1,
-      "explanation": "Mục tiêu là 180 hộ. Lấy 180 trừ 156 được 24 hộ.",
+      "explanation": "Ca 18 đến 19 giờ có mặt từ đầu đến cuối khoảng cao điểm.",
       "difficulty": "hard"
     },
     {
       "id": "PH_81",
-      "question": "Trong 400 người được mời, 100 người không trả lời. Có 210 người trả lời đồng ý. Tỉ lệ đồng ý trong số người trả lời là bao nhiêu?",
+      "question": "Khách ở cuối hàng Noel thường bỏ lỡ thông báo vì đứng xa quầy. Thêm bảng thông báo ở đâu hợp lý nhất?",
       "options": [
-        "A. 52,5%",
-        "B. 75%",
-        "C. 70%",
-        "D. 60%"
+        "A. Sau lưng người bán",
+        "B. Trong kho của quầy",
+        "C. Ngay chỗ bắt đầu xếp hàng",
+        "D. Dưới gầm bàn"
       ],
       "correctIndex": 2,
-      "explanation": "Mẫu số là 300 người đã trả lời. Có 210 / 300 = 70% đồng ý.",
+      "explanation": "Khách sẽ thấy thông tin từ lúc vào hàng, trước khi tới quầy.",
       "difficulty": "hard"
     },
     {
       "id": "PH_82",
-      "question": "Lượng rác mỗi ngày giảm từ 80 kg xuống 60 kg rồi tăng trở lại 20% so với 60 kg. Lượng rác cuối cùng thấp hơn ban đầu bao nhiêu kg?",
+      "question": "Hai khu Noel đều có 10 người mang bình cá nhân. Khu A có 20 khách, khu B có 40 khách. Khu nào có tỉ lệ mang bình cao hơn?",
       "options": [
-        "A. 4 kg",
-        "B. 12 kg",
-        "C. 16 kg",
-        "D. 8 kg"
+        "A. Khu B",
+        "B. Hai khu bằng nhau",
+        "C. Cần biết màu bình",
+        "D. Khu A"
       ],
       "correctIndex": 3,
-      "explanation": "Sau khi tăng, lượng rác là 60 × 1,2 = 72 kg. Chênh lệch so với 80 kg là 8 kg.",
+      "explanation": "Ở khu A là một nửa số khách, còn ở khu B là một phần tư.",
       "difficulty": "hard"
     },
     {
       "id": "PH_83",
-      "question": "Đợt đầu, nhóm môi trường có 225 chai nhựa. Đợt sau tăng 20%, đợt tiếp theo giảm 20% so với đợt ngay trước. So với ban đầu, số chai nhựa thay đổi thế nào?",
+      "question": "BTC muốn khảo sát trải nghiệm của cả người đến sớm và đến muộn ở hội Noel. Nên phát phiếu lúc nào?",
       "options": [
-        "A. Giảm 4%",
-        "B. Giữ nguyên",
-        "C. Tăng 4%",
-        "D. Giảm 8%"
+        "A. Ở nhiều khung giờ trong suốt sự kiện",
+        "B. Chỉ lúc mở cổng",
+        "C. Chỉ trước khi đóng cửa",
+        "D. Chỉ lúc khai mạc"
       ],
       "correctIndex": 0,
-      "explanation": "Sau hai lần thay đổi, số lượng bằng 1,2 × 0,8 = 0,96 lần ban đầu.",
+      "explanation": "Khảo sát nhiều khung giờ giúp lắng nghe những nhóm đến vào thời điểm khác nhau.",
       "difficulty": "hard"
     },
     {
       "id": "PH_84",
-      "question": "Ở nhóm môi trường có 56 túi vải. Sau khi bổ sung thêm 14 túi vải, số mới bổ sung chiếm bao nhiêu phần trăm tổng số lúc này?",
+      "question": "Bảng Noel nền đỏ, chữ nhỏ màu đỏ nhạt. Làm sao để khách đọc từ xa dễ hơn?",
       "options": [
-        "A. 25%",
-        "B. 20%",
-        "C. 30%",
-        "D. 15%"
+        "A. Thêm nhiều dòng chữ nhỏ",
+        "B. Chữ lớn, màu tương phản với nền",
+        "C. Giữ chữ nhỏ và thêm hoa văn",
+        "D. Dùng màu chữ gần màu nền hơn"
       ],
       "correctIndex": 1,
-      "explanation": "Số mới bổ sung chiếm 14 / 70 = 20% tổng số hiện tại.",
+      "explanation": "Chữ lớn và màu tương phản giúp thông tin nổi bật giữa nhiều đồ trang trí.",
       "difficulty": "hard"
     },
     {
       "id": "PH_85",
-      "question": "Có 9 sọt, mỗi sọt chứa 11 lon. Chuyển 7 lon từ mỗi sọt vào một sọt mới. Các sọt ban đầu còn tổng cộng bao nhiêu lon?",
+      "question": "Khu hội Noel có tiếng nhạc lớn. BTC muốn tạo chỗ trò chuyện yên tĩnh. Nên chọn vị trí nào?",
       "options": [
-        "A. 28",
-        "B. 63",
-        "C. 36",
-        "D. 43"
+        "A. Ngay trước loa chính",
+        "B. Giữa hai loa sân khấu",
+        "C. Góc cách xa loa và sân khấu",
+        "D. Cạnh đội trống đang tập"
       ],
       "correctIndex": 2,
-      "explanation": "Mỗi sọt cũ còn 4 lon. Có 9 sọt cũ nên còn 36 lon.",
+      "explanation": "Một góc xa nguồn âm thanh lớn phù hợp hơn để mọi người trò chuyện.",
       "difficulty": "hard"
     },
     {
       "id": "PH_86",
-      "question": "Trong trò chơi của nhóm môi trường, túi có 7 tờ rơi đỏ và 14 tờ rơi xanh. Rút ngẫu nhiên một tờ rơi xanh và để ra ngoài. Xác suất lần sau rút được màu đỏ là bao nhiêu?",
+      "question": "Muốn đo xem chương trình dùng lại cốc ở hội Noel có giảm rác không, chỉ số nào sát mục tiêu nhất?",
       "options": [
-        "A. 7/21",
-        "B. 6/20",
-        "C. 13/20",
-        "D. 7/20"
+        "A. Tổng số bài hát",
+        "B. Số lượt thích ảnh cây thông",
+        "C. Số lớp đăng ký văn nghệ",
+        "D. Số cốc dùng một lần bỏ đi trên 100 khách"
       ],
       "correctIndex": 3,
-      "explanation": "Còn 20 tờ rơi trong túi, trong đó có 7 tờ rơi đỏ.",
+      "explanation": "So số cốc bỏ đi trên cùng 100 khách giúp tính đến việc lượng người tham dự thay đổi.",
       "difficulty": "hard"
     },
     {
       "id": "PH_87",
-      "question": "Cần xếp đều 56 cây con vào 9 khu sao cho số lượng giữa các khu chênh nhau tối đa 1. Có mấy khu chứa đúng 7 cây con?",
+      "question": "Năm ngoái hội Noel dùng 50 túi nhựa, năm nay dùng 35 túi. Năm nay đã giảm bao nhiêu túi?",
       "options": [
-        "A. 2",
-        "B. 7",
-        "C. 1",
-        "D. 12"
+        "A. 15 túi",
+        "B. 5 túi",
+        "C. 25 túi",
+        "D. 85 túi"
       ],
       "correctIndex": 0,
-      "explanation": "Xếp mỗi khu 6 cây con thì dư 2. Chia thêm cho 2 khu, mỗi khu một cây con.",
+      "explanation": "Từ 50 túi xuống 35 túi nghĩa là giảm 15 túi.",
       "difficulty": "hard"
     },
     {
       "id": "PH_88",
-      "question": "Trong 3 ngày đầu, nhóm môi trường ghi nhận trung bình 70 lượt ghé mỗi ngày. Ngày thứ tư cần bao nhiêu lượt để trung bình 4 ngày đạt 73?",
+      "question": "Để khách từ nhiều quốc gia tìm điểm nước ở hội Noel, nên thêm gì trên biển?",
       "options": [
-        "A. 73",
-        "B. 82",
-        "C. 79",
-        "D. 76"
+        "A. Một đoạn giải thích dài",
+        "B. Hình vòi nước và cốc kèm mũi tên",
+        "C. Tên viết tắt của câu lạc bộ",
+        "D. Số phòng không kèm chú thích"
       ],
       "correctIndex": 1,
-      "explanation": "Tổng mục tiêu là 292 lượt. Trừ 210 lượt của ba ngày đầu còn 82.",
+      "explanation": "Hình quen thuộc và mũi tên giúp khách nhận ra dịch vụ và hướng đi.",
       "difficulty": "hard"
     },
     {
       "id": "PH_89",
-      "question": "Mỗi 7 phút, nhóm môi trường đón một nhóm mới, bắt đầu lúc 9 giờ. Từ 9 giờ đến đúng 9 giờ 42 phút, tính cả hai đầu, có bao nhiêu nhóm đến?",
+      "question": "Một góc chụp ảnh Noel nằm ngay giữa lối đi khiến khách phải dừng lại. Nên bố trí lại thế nào?",
       "options": [
-        "A. 6",
-        "B. 8",
-        "C. 7",
-        "D. 5"
+        "A. Kéo hàng chờ ngang lối đi",
+        "B. Thêm ghế giữa lối",
+        "C. Chuyển góc ảnh sang khoảng trống bên cạnh",
+        "D. Đặt thêm phông chụp ngay đối diện"
       ],
       "correctIndex": 2,
-      "explanation": "Có 6 khoảng cách 7 phút. Cộng nhóm đầu tiên lúc 9 giờ, ta có 7 nhóm.",
+      "explanation": "Tách khu đứng chụp ảnh khỏi dòng người di chuyển giúp lối đi thông thoáng.",
       "difficulty": "hard"
     },
     {
       "id": "PH_90",
-      "question": "Có 42 bạn ghé nhóm môi trường. Một phần ba đi theo cặp, số còn lại đi theo nhóm 4 người. Có bao nhiêu nhóm tất cả, tính cả các cặp?",
+      "question": "Ở hội Noel, bảng nào giúp đội trực biết điểm rửa tay nào cần thêm xà phòng?",
       "options": [
-        "A. 21",
-        "B. 15",
-        "C. 28",
-        "D. 14"
+        "A. Tên lớp và bài hát",
+        "B. Màu chai và màu khăn",
+        "C. Tên gian và kiểu trang trí",
+        "D. Vị trí điểm rửa tay và lượng xà phòng còn lại"
       ],
       "correctIndex": 3,
-      "explanation": "Có 14 bạn tạo thành 7 cặp và 28 bạn tạo thành 7 nhóm bốn. Tổng cộng 14 nhóm.",
+      "explanation": "Biết đúng vị trí và lượng còn lại giúp đội trực mang đồ tiếp tế đến nơi cần.",
       "difficulty": "hard"
     }
   ],
@@ -5342,15 +5342,15 @@
     },
     {
       "id": "SW_21",
-      "question": "Kỹ năng 'đặt mình vào vị trí của người khác để hiểu được cảm xúc và suy nghĩ của họ' trong Công tác xã hội gọi là gì?",
+      "question": "Một bạn nói “Noel này mình nhớ nhà quá”. Lời đáp nào cho thấy bạn đang lắng nghe?",
       "options": [
-        "A. Sự phán xét",
-        "B. Sự thờ ơ",
-        "C. Sự thấu cảm (Empathy)",
-        "D. Sự thương hại"
+        "A. Để mình kể chuyện kỳ nghỉ của mình nhé",
+        "B. Bận rộn lên là quên thôi",
+        "C. Bạn nhớ nhà lắm nhỉ. Bạn muốn kể thêm không?",
+        "D. Ai cũng từng xa nhà mà"
       ],
       "correctIndex": 2,
-      "explanation": "Thấu cảm khác với thương hại – thấu cảm là đồng hành bình đẳng và tôn trọng cảm xúc của người đối diện!",
+      "explanation": "Nhắc lại cảm xúc và hỏi nhẹ nhàng giúp bạn ấy tự chọn điều muốn chia sẻ.",
       "difficulty": "hard"
     },
     {
@@ -5628,15 +5628,15 @@
     },
     {
       "id": "SW_43",
-      "question": "Ngày Công tác xã hội Việt Nam được tổ chức hằng năm vào ngày nào để tôn vinh những người làm nghề nhân ái này?",
+      "question": "Nhóm định tặng áo ấm Giáng sinh cho các em nhỏ. Trước khi chọn cỡ áo, nên hỏi điều gì?",
       "options": [
-        "A. Ngày 20 tháng 11",
-        "B. Ngày 25 tháng 12",
-        "C. Ngày 1 tháng 4",
-        "D. Ngày 25 tháng 3"
+        "A. Nhóm thích màu áo nào nhất?",
+        "B. Màu phông sân khấu là gì?",
+        "C. Túi đựng quà có in logo không?",
+        "D. Các em cần những cỡ áo nào?"
       ],
       "correctIndex": 3,
-      "explanation": "Ngày 25/3 hằng năm là dịp tôn vinh giá trị cao đẹp của nghề Công tác xã hội trên khắp Việt Nam!",
+      "explanation": "Biết cỡ áo thực tế giúp nhóm chuẩn bị món quà dùng được ngay.",
       "difficulty": "hard"
     },
     {
@@ -5667,15 +5667,15 @@
     },
     {
       "id": "SW_46",
-      "question": "Tổng đài Quốc gia bảo vệ trẻ em tại Việt Nam hoạt động 24/7 và hoàn toàn miễn phí cuộc gọi là số nào?",
+      "question": "Một bạn mới ngại chơi trò Noel. Lời mời nào tôn trọng lựa chọn của bạn?",
       "options": [
-        "A. Số 1088",
-        "B. Số 000",
-        "C. Số 111",
-        "D. Số 999"
+        "A. Mình đã ghi tên bạn lên sân khấu rồi nhé",
+        "B. Cả lớp đang đợi bạn đấy",
+        "C. Bạn thích chơi cùng hay ngồi xem trước?",
+        "D. Bạn cứ làm như mọi người thôi"
       ],
       "correctIndex": 2,
-      "explanation": "Ghi nhớ số 111 – Tổng đài Quốc gia bảo vệ trẻ em, nơi tiếp nhận thông tin và hỗ trợ bảo vệ trẻ em trên toàn quốc!",
+      "explanation": "Đưa ra lựa chọn giúp bạn mới tham gia theo cách mình thấy thoải mái.",
       "difficulty": "hard"
     },
     {
@@ -5901,15 +5901,15 @@
     },
     {
       "id": "SW_64",
-      "question": "Trong Công tác xã hội, 'Vận động chính sách' (Advocacy) hiểu đơn giản là việc làm gì?",
+      "question": "Bạn muốn đăng ảnh nhóm trao quà Noel. Một người trong ảnh không muốn xuất hiện. Nên làm gì?",
       "options": [
-        "A. Lên tiếng bảo vệ quyền lợi chính đáng và đề xuất giải pháp giúp cải thiện đời sống cho nhóm yếu thế",
-        "B. Bán vé số gây quỹ",
-        "C. Tổ chức giải chạy marathon",
-        "D. Tập thể dục buổi sáng cùng nhau"
+        "A. Chọn ảnh khác không có người ấy",
+        "B. Đăng rồi mới hỏi lại",
+        "C. Chỉ bỏ phần ghi tên",
+        "D. Đăng ảnh vào giờ ít người xem"
       ],
       "correctIndex": 0,
-      "explanation": "Nhân viên CTXH không chỉ hỗ trợ trực tiếp mà còn là tiếng nói bảo vệ công bằng xã hội cho người yếu thế!",
+      "explanation": "Dùng ảnh khác giúp tôn trọng quyết định của người trong ảnh.",
       "difficulty": "hard"
     },
     {
@@ -5992,262 +5992,262 @@
     },
     {
       "id": "SW_71",
-      "question": "Có 84 khăn và 60 mũ. Muốn chia hết thành nhiều phần quà giống hệt nhau nhất, mỗi phần đều có cả hai món. Chia được bao nhiêu phần?",
+      "question": "Gian đổi sách Giáng sinh có 12 cuốn truyện để chia đều cho 3 nhóm. Mỗi nhóm nhận mấy cuốn?",
       "options": [
-        "A. 6",
-        "B. 12",
-        "C. 14",
-        "D. 24"
+        "A. 3 cuốn",
+        "B. 4 cuốn",
+        "C. 6 cuốn",
+        "D. 9 cuốn"
       ],
       "correctIndex": 1,
-      "explanation": "Số phần lớn nhất là ước chung lớn nhất của 84 và 60, bằng 12. Mỗi phần có 7 khăn và 5 mũ.",
+      "explanation": "Chia 12 cuốn cho 3 nhóm được 4 cuốn mỗi nhóm.",
       "difficulty": "hard"
     },
     {
       "id": "SW_72",
-      "question": "Đội có 18 bạn biết gói quà, 14 bạn biết dẫn trò chơi, 6 bạn làm được cả hai. Có bao nhiêu bạn biết ít nhất một việc?",
+      "question": "Bạn cùng lớp ngại chi phí dự hội Noel. Nên hỗ trợ thế nào để giữ riêng tư?",
       "options": [
-        "A. 32",
-        "B. 20",
-        "C. 26",
-        "D. 28"
+        "A. Hỏi trước cả lớp bạn có bao nhiêu tiền",
+        "B. Tự đăng hoàn cảnh của bạn lên nhóm",
+        "C. Nhắn riêng gợi ý các hoạt động miễn phí",
+        "D. Tự huỷ đăng ký của bạn"
       ],
       "correctIndex": 2,
-      "explanation": "Sáu bạn được đếm trong cả hai nhóm nên chỉ tính một lần. Tổng là 18 + 14 − 6 = 26.",
+      "explanation": "Trao đổi riêng và hỏi ý kiến giúp bạn tự quyết định có nhận hỗ trợ hay không.",
       "difficulty": "hard"
     },
     {
       "id": "SW_73",
-      "question": "Một quỹ có 2 triệu đồng. Nhóm dùng 40% mua sách và 25% số còn lại mua bút. Còn bao nhiêu tiền?",
+      "question": "Khách khó nghe ghé gian viết thiệp Noel. Bạn nên làm gì trước?",
       "options": [
-        "A. 700.000 đồng",
-        "B. 800.000 đồng",
-        "C. 1.100.000 đồng",
-        "D. 900.000 đồng"
+        "A. Chỉ nói từ phía sau",
+        "B. Nhờ người khác chọn thiệp thay",
+        "C. Đọc toàn bộ nội dung thật nhanh",
+        "D. Đưa bảng hướng dẫn và hỏi cách bạn ấy muốn trao đổi"
       ],
       "correctIndex": 3,
-      "explanation": "Sau khi mua sách còn 1,2 triệu đồng. Mua bút hết 300.000 đồng, còn 900.000 đồng.",
+      "explanation": "Hỏi cách giao tiếp mong muốn giúp khách chủ động tham gia.",
       "difficulty": "hard"
     },
     {
       "id": "SW_74",
-      "question": "Ba đội cùng gói quà với năng suất như nhau. Sau 2 giờ, cả ba gói được 90 phần. Nếu chỉ có 2 đội làm 3 giờ, họ gói được bao nhiêu phần?",
+      "question": "Minh thích làm đồ thủ công, Hà thích nói trước đám đông. Chia việc đêm Noel thế nào cho hợp?",
       "options": [
-        "A. 90",
-        "B. 60",
-        "C. 120",
-        "D. 135"
+        "A. Minh gói quà, Hà dẫn chương trình",
+        "B. Minh dẫn chương trình, Hà gói quà",
+        "C. Cả hai cùng dẫn chương trình",
+        "D. Cả hai cùng gói quà"
       ],
       "correctIndex": 0,
-      "explanation": "Mỗi đội gói 15 phần trong một giờ. Hai đội làm ba giờ cũng được 90 phần.",
+      "explanation": "Cách phân công này tận dụng sở thích của cả hai và có người ở mỗi vị trí.",
       "difficulty": "hard"
     },
     {
       "id": "SW_75",
-      "question": "Dự án muốn đánh giá kết quả giúp các bạn mới bớt cô đơn. Chỉ số nào phản ánh trực tiếp mục tiêu nhất?",
+      "question": "Có 10 phần quà Giáng sinh, 8 phần đã trao tận tay. Cần kiểm lại mấy phần chưa trao?",
       "options": [
-        "A. Số buổi gặp gỡ đã tổ chức",
-        "B. Mức thay đổi cảm nhận cô đơn trước và sau dự án",
-        "C. Tổng tiền quyên góp",
-        "D. Số tình nguyện viên được tuyển"
+        "A. 3 phần",
+        "B. 2 phần",
+        "C. 8 phần",
+        "D. 18 phần"
       ],
       "correctIndex": 1,
-      "explanation": "So sánh cảm nhận của người tham gia ở hai thời điểm bám sát mục tiêu của dự án nhất.",
+      "explanation": "Tổng 10 phần trừ 8 phần đã trao còn 2 phần.",
       "difficulty": "hard"
     },
     {
       "id": "SW_76",
-      "question": "Một bạn nói «Mình muốn đi nhưng sợ không quen ai». Lời đáp nào vừa phản ánh cảm xúc vừa gợi mở để bạn tự lựa chọn?",
+      "question": "Hai bạn cùng cần chiếc kéo duy nhất ở bàn thiệp Noel. Làm sao để cả hai vẫn làm được thiệp?",
       "options": [
-        "A. Bạn thử tham gia ngay hôm nay nhé?",
-        "B. Mình sẽ đăng ký giúp bạn cho nhanh nhé?",
-        "C. Bạn thấy ngại khi chưa quen ai. Điều gì sẽ giúp bạn thoải mái hơn?",
-        "D. Lần đầu mình cũng ngại, để mình kể bạn nghe."
+        "A. Cất kéo đến cuối buổi",
+        "B. Để một bạn giữ kéo cả buổi",
+        "C. Thay phiên cắt, bạn còn lại viết lời chúc",
+        "D. Dừng toàn bộ hoạt động"
       ],
       "correctIndex": 2,
-      "explanation": "Lời đáp nhắc lại điều bạn đang lo và dùng câu hỏi mở để bạn tự tìm cách phù hợp.",
+      "explanation": "Chia lượt và đổi việc giúp cả hai có cơ hội sử dụng dụng cụ.",
       "difficulty": "hard"
     },
     {
       "id": "SW_77",
-      "question": "Có 5 bạn đều có thể trực bàn. Chọn 2 bạn trực cùng một ca, hai vị trí như nhau. Có bao nhiêu cặp khác nhau?",
+      "question": "Bạn đến thăm một cụ lớn tuổi dịp Giáng sinh. Câu hỏi nào dễ gợi cụ kể lại kỷ niệm nhất?",
       "options": [
-        "A. 20",
-        "B. 15",
-        "C. 5",
-        "D. 10"
+        "A. Bác có thích lễ hội không?",
+        "B. Bác đã ăn tối chưa?",
+        "C. Bác có muốn uống trà không?",
+        "D. Bác nhớ nhất điều gì về những mùa lễ trước?"
       ],
       "correctIndex": 3,
-      "explanation": "Có 5 × 4 cách chọn theo thứ tự. Vì đổi thứ tự vẫn là cùng một cặp, chia đôi được 10.",
+      "explanation": "Câu hỏi mở về kỷ niệm mời cụ chia sẻ câu chuyện theo ý mình.",
       "difficulty": "hard"
     },
     {
       "id": "SW_78",
-      "question": "Có 75 hộ đăng ký. Mỗi chuyến xe chở quà cho tối đa 12 hộ. Sau 4 chuyến đầy tải, cần ít nhất mấy chuyến nữa?",
+      "question": "Một bạn xin đổi ca trực Noel vì việc nhà. Nhóm trưởng nên làm gì trước?",
       "options": [
-        "A. 3",
-        "B. 2",
-        "C. 4",
-        "D. 7"
+        "A. Hỏi riêng khung giờ bạn còn có thể trực",
+        "B. Chuyển bạn sang ca muộn nhất ngay",
+        "C. Kể lý do của bạn cho mọi khách",
+        "D. Gạch tên bạn khỏi tất cả hoạt động"
       ],
       "correctIndex": 0,
-      "explanation": "Bốn chuyến phục vụ 48 hộ. Còn 27 hộ nên cần ít nhất 3 chuyến.",
+      "explanation": "Biết thời gian bạn có thể tham gia giúp nhóm tìm phương án thay ca hợp lý.",
       "difficulty": "hard"
     },
     {
       "id": "SW_79",
-      "question": "Hoạt động kéo dài 3 giờ và luôn cần 4 bạn trực cùng lúc. Mỗi bạn chỉ trực đúng 45 phút. Cần tối thiểu bao nhiêu bạn?",
+      "question": "Nhóm Noel muốn biết người nhận cần sách gì. Cách nào để họ tự chọn theo nhu cầu?",
       "options": [
-        "A. 12",
-        "B. 16",
-        "C. 18",
-        "D. 20"
+        "A. Chỉ chọn sách nhóm trưởng thích",
+        "B. Gửi danh sách thể loại để họ đánh dấu",
+        "C. Lấy ngẫu nhiên sách cùng màu bìa",
+        "D. Chọn theo độ dày cuốn sách"
       ],
       "correctIndex": 1,
-      "explanation": "Có 4 ca, mỗi ca 45 phút và cần 4 bạn. Tổng cần 16 bạn.",
+      "explanation": "Cho người nhận chọn thể loại giúp nhóm tìm sách phù hợp sở thích và nhu cầu.",
       "difficulty": "hard"
     },
     {
       "id": "SW_80",
-      "question": "Trong 80 bộ sách, 25% dành cho điểm A. Điểm B nhận gấp đôi điểm A. Điểm C nhận phần còn lại. Điểm C có bao nhiêu bộ?",
+      "question": "Một em chưa biết viết muốn gửi thiệp Noel. Bạn gợi ý thế nào?",
       "options": [
-        "A. 10",
-        "B. 30",
-        "C. 20",
-        "D. 40"
+        "A. Đợi đến khi biết viết rồi tham gia nhé",
+        "B. Để mình tự nghĩ toàn bộ lời chúc",
+        "C. Em vẽ hoặc đọc để mình viết giúp nhé?",
+        "D. Chỉ các bạn viết đẹp mới làm thiệp"
       ],
       "correctIndex": 2,
-      "explanation": "Điểm A nhận 20 bộ và B nhận 40 bộ. Điểm C nhận 80 − 20 − 40 = 20 bộ.",
+      "explanation": "Có nhiều cách thể hiện tình cảm mà vẫn giữ ý tưởng của chính em.",
       "difficulty": "hard"
     },
     {
       "id": "SW_81",
-      "question": "Khảo sát mức hài lòng của 200 người tham gia nhưng chỉ hỏi 20 bạn tích cực nhất. Cách thay đổi nào giảm thiên lệch chọn mẫu tốt nhất?",
+      "question": "Quỹ Noel có 500.000 đồng, đã mua khăn hết 300.000 đồng. Còn bao nhiêu để mua sách?",
       "options": [
-        "A. Hỏi 20 bạn đó thêm một lần",
-        "B. Tăng số câu hỏi lên gấp đôi",
-        "C. Chỉ phỏng vấn các trưởng nhóm",
-        "D. Chọn ngẫu nhiên từ cả 200 người"
+        "A. 100.000 đồng",
+        "B. 300.000 đồng",
+        "C. 800.000 đồng",
+        "D. 200.000 đồng"
       ],
       "correctIndex": 3,
-      "explanation": "Chọn ngẫu nhiên từ toàn bộ danh sách giúp cả những người ít tham gia có cơ hội được hỏi.",
+      "explanation": "Sau khi trừ khoản mua khăn, quỹ còn 200.000 đồng.",
       "difficulty": "hard"
     },
     {
       "id": "SW_82",
-      "question": "Ba điểm nhận quà A, B, C chia 96 suất theo tỉ lệ 2 : 3 : 7. Điểm C nhận nhiều hơn điểm B bao nhiêu suất?",
+      "question": "Muốn báo cáo đợt quyên góp Giáng sinh minh bạch mà vẫn giữ riêng tư, nhóm nên công bố gì?",
       "options": [
-        "A. 32",
-        "B. 24",
-        "C. 40",
-        "D. 56"
+        "A. Tổng thu, các khoản chi và số dư",
+        "B. Số điện thoại người nhận",
+        "C. Địa chỉ nhà từng bạn",
+        "D. Chỉ ảnh các hộp quà"
       ],
       "correctIndex": 0,
-      "explanation": "Tổng là 12 phần nên mỗi phần có 8 suất. Chênh lệch 4 phần tương ứng 32 suất.",
+      "explanation": "Bảng thu chi cho biết tiền được sử dụng ra sao mà không cần đăng thông tin cá nhân.",
       "difficulty": "hard"
     },
     {
       "id": "SW_83",
-      "question": "Đợt đầu, đội tình nguyện có 250 tấm thiệp. Đợt sau tăng 20%, đợt tiếp theo giảm 20% so với đợt ngay trước. So với ban đầu, số tấm thiệp thay đổi thế nào?",
+      "question": "Khách dự tiệc Noel nói mình không muốn hát nhưng rất thích âm nhạc. Gợi ý nào phù hợp nhất?",
       "options": [
-        "A. Giữ nguyên",
-        "B. Giảm 4%",
-        "C. Tăng 4%",
-        "D. Giảm 8%"
+        "A. Đăng ký cho bạn hát đơn",
+        "B. Mời bạn chọn bài cho danh sách nhạc nếu thích",
+        "C. Đưa micro ngay lúc mở màn",
+        "D. Yêu cầu bạn hát cùng nhóm"
       ],
       "correctIndex": 1,
-      "explanation": "Sau hai lần thay đổi, số lượng bằng 1,2 × 0,8 = 0,96 lần ban đầu.",
+      "explanation": "Chọn nhạc vẫn là một cách đóng góp mà không cần biểu diễn.",
       "difficulty": "hard"
     },
     {
       "id": "SW_84",
-      "question": "Ở đội tình nguyện có 64 khăn len. Sau khi bổ sung thêm 16 khăn len, số mới bổ sung chiếm bao nhiêu phần trăm tổng số lúc này?",
+      "question": "Bạn cùng lớp nói “Lúc chia nhóm Noel, mình bị bỏ quên”. Bạn đáp thế nào?",
       "options": [
-        "A. 25%",
-        "B. 30%",
-        "C. 20%",
-        "D. 15%"
+        "A. Bạn tự tìm nhóm khác nhé",
+        "B. Chắc bạn hiểu nhầm rồi",
+        "C. Mình nghe bạn nói bạn bị bỏ sót. Bạn muốn mình hỗ trợ thế nào?",
+        "D. Mình sẽ kể chuyện này lên sân khấu"
       ],
       "correctIndex": 2,
-      "explanation": "Số mới bổ sung chiếm 16 / 80 = 20% tổng số hiện tại.",
+      "explanation": "Ghi nhận trải nghiệm của bạn ấy và hỏi nhu cầu giúp tránh tự quyết định thay.",
       "difficulty": "hard"
     },
     {
       "id": "SW_85",
-      "question": "Có 10 thùng, mỗi thùng chứa 12 quyển vở. Chuyển 8 quyển vở từ mỗi thùng vào một thùng mới. Các thùng ban đầu còn tổng cộng bao nhiêu quyển vở?",
+      "question": "Hai điểm sinh hoạt Noel cần lần lượt 6 và 4 bộ bút. Nhóm có đúng 10 bộ. Chia thế nào để mỗi điểm đủ theo nhu cầu?",
       "options": [
-        "A. 32",
-        "B. 80",
-        "C. 48",
-        "D. 40"
+        "A. 5 bộ và 5 bộ",
+        "B. 4 bộ và 6 bộ",
+        "C. 7 bộ và 3 bộ",
+        "D. 6 bộ và 4 bộ"
       ],
       "correctIndex": 3,
-      "explanation": "Mỗi thùng cũ còn 4 quyển vở. Có 10 thùng cũ nên còn 40 quyển vở.",
+      "explanation": "Chia theo số lượng từng điểm cần giúp cả hai nơi đều đủ bút.",
       "difficulty": "hard"
     },
     {
       "id": "SW_86",
-      "question": "Trong trò chơi của đội tình nguyện, túi có 8 ngôi sao giấy đỏ và 16 ngôi sao giấy xanh. Rút ngẫu nhiên một ngôi sao giấy xanh và để ra ngoài. Xác suất lần sau rút được màu đỏ là bao nhiêu?",
+      "question": "Một bạn tình nguyện ở hội Noel muốn nghỉ sau ca dài nhưng quầy cần luôn có người. Nhóm nên làm gì?",
       "options": [
-        "A. 8/23",
-        "B. 8/24",
-        "C. 7/23",
-        "D. 15/23"
+        "A. Bố trí người thay rồi bàn giao để bạn nghỉ",
+        "B. Để bạn trực hết mọi ca",
+        "C. Cùng rời quầy ngay",
+        "D. Đợi hết lễ mới tính"
       ],
       "correctIndex": 0,
-      "explanation": "Còn 23 ngôi sao giấy trong túi, trong đó có 8 ngôi sao giấy đỏ.",
+      "explanation": "Bàn giao ca vừa duy trì hoạt động vừa dành thời gian nghỉ cho thành viên.",
       "difficulty": "hard"
     },
     {
       "id": "SW_87",
-      "question": "Cần xếp đều 62 áo ấm vào 10 kiện sao cho số lượng giữa các kiện chênh nhau tối đa 1. Có mấy kiện chứa đúng 7 áo ấm?",
+      "question": "Muốn người ngại nói trước đám đông cũng góp ý cho đêm Noel, nhóm nên làm gì?",
       "options": [
-        "A. 8",
-        "B. 2",
-        "C. 1",
-        "D. 13"
+        "A. Mời từng bạn phát biểu trên sân khấu",
+        "B. Đặt hộp góp ý không cần ghi tên",
+        "C. Đọc tên từng người trước khi hỏi",
+        "D. Chỉ hỏi các bạn trong ban tổ chức"
       ],
       "correctIndex": 1,
-      "explanation": "Xếp mỗi kiện 6 áo ấm thì dư 2. Chia thêm cho 2 kiện, mỗi kiện một áo ấm.",
+      "explanation": "Góp ý không cần ghi tên tạo thêm lựa chọn cho người không thoải mái phát biểu công khai.",
       "difficulty": "hard"
     },
     {
       "id": "SW_88",
-      "question": "Trong 3 ngày đầu, đội tình nguyện ghi nhận trung bình 80 lượt ghé mỗi ngày. Ngày thứ tư cần bao nhiêu lượt để trung bình 4 ngày đạt 83?",
+      "question": "Khi nhận quà Noel, một bạn bảo đã đủ khăn ấm. Bạn nên làm gì?",
       "options": [
-        "A. 83",
-        "B. 89",
-        "C. 92",
-        "D. 86"
+        "A. Yêu cầu họ nhận cho đủ số",
+        "B. Để khăn lại dù họ đã từ chối",
+        "C. Hỏi xem họ cần món nào khác hoặc muốn từ chối",
+        "D. Nhờ mọi người cùng thuyết phục"
       ],
       "correctIndex": 2,
-      "explanation": "Tổng mục tiêu là 332 lượt. Trừ 240 lượt của ba ngày đầu còn 92.",
+      "explanation": "Người nhận có quyền lựa chọn món phù hợp hoặc từ chối nhận.",
       "difficulty": "hard"
     },
     {
       "id": "SW_89",
-      "question": "Mỗi 8 phút, đội tình nguyện đón một nhóm mới, bắt đầu lúc 9 giờ. Từ 9 giờ đến đúng 9 giờ 48 phút, tính cả hai đầu, có bao nhiêu nhóm đến?",
+      "question": "Làm sao để các bạn ở điểm nhận sách tự duy trì góc đọc sau lễ Noel?",
       "options": [
-        "A. 6",
-        "B. 8",
-        "C. 5",
-        "D. 7"
+        "A. Chỉ chụp ảnh ngày bàn giao",
+        "B. Tổ chức một buổi văn nghệ rồi đóng tủ",
+        "C. Mang chìa khoá tủ về trường",
+        "D. Cùng lập lịch và hướng dẫn cách quản lý sách"
       ],
       "correctIndex": 3,
-      "explanation": "Có 6 khoảng cách 8 phút. Cộng nhóm đầu tiên lúc 9 giờ, ta có 7 nhóm.",
+      "explanation": "Lịch và cách quản lý do cả nhóm thống nhất giúp góc sách tiếp tục hoạt động.",
       "difficulty": "hard"
     },
     {
       "id": "SW_90",
-      "question": "Có 48 bạn ghé đội tình nguyện. Một phần ba đi theo cặp, số còn lại đi theo nhóm 4 người. Có bao nhiêu nhóm tất cả, tính cả các cặp?",
+      "question": "Bạn muốn góp sức cho hội Noel nhưng không có tiền quyên góp. Bạn có thể làm gì?",
       "options": [
-        "A. 16",
-        "B. 24",
-        "C. 17",
-        "D. 32"
+        "A. Đăng ký một ca phân loại quà",
+        "B. Vay tiền để bằng mức đóng của nhóm",
+        "C. Chỉ tham gia khi có tiền",
+        "D. Đặt tên mình vào danh sách tài trợ tiền"
       ],
       "correctIndex": 0,
-      "explanation": "Có 16 bạn tạo thành 8 cặp và 32 bạn tạo thành 8 nhóm bốn. Tổng cộng 16 nhóm.",
+      "explanation": "Thời gian và công sức cũng là nguồn hỗ trợ quý cho hoạt động cộng đồng.",
       "difficulty": "hard"
     }
   ]

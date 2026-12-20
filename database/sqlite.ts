@@ -16,7 +16,7 @@ import { hashPassword, verifyPassword } from "../backend/infrastructure/security
 export interface Migration {
   version: number;
   name: string;
-  sql: string;
+  sql?: string;
   apply?: (db: DatabaseSync) => void;
 }
 
@@ -128,6 +128,54 @@ const MIGRATIONS: Migration[] = [
     `,
     apply: migrateQuiz,
   },
+  {
+    version: 4,
+    name: "practical_christmas_final_questions",
+    apply(db) {
+      // Keep the IDs and answer positions stable for ongoing games. Respect BTC edits.
+      const update = db.prepare(`
+        UPDATE questions
+           SET question = ?, options_json = ?, correct_index = ?, explanation = ?
+         WHERE id = ? AND difficulty = 'hard'
+           AND id NOT IN (SELECT target FROM audit_logs WHERE action = 'QUESTION_UPDATED')
+      `);
+      for (const list of Object.values(questionsData)) {
+        for (const q of list) {
+          if (q.difficulty === "hard") {
+            update.run(q.question, JSON.stringify(q.options), q.correctIndex, q.explanation, q.id);
+          }
+        }
+      }
+    },
+  },
+  {
+    version: 5,
+    name: "update_default_reward_stocks",
+    apply(db) {
+      // Sync default reward stocks (60, 30, 10) on existing databases unless BTC manually edited them.
+      const edited = new Set(
+        (
+          db
+            .prepare("SELECT target FROM audit_logs WHERE action = 'REWARD_STOCK_UPDATED'")
+            .all() as Array<{ target: string }>
+        ).map((r) => r.target)
+      );
+      const getRow = db.prepare("SELECT stock_total, stock_remaining FROM rewards WHERE id = ?");
+      const update = db.prepare(
+        "UPDATE rewards SET stock_total = ?, stock_remaining = ? WHERE id = ?"
+      );
+      for (const tier of REWARD_TIERS) {
+        if (edited.has(tier.id)) continue;
+        const row = getRow.get(tier.id) as
+          | { stock_total: number; stock_remaining: number }
+          | undefined;
+        if (!row) continue;
+        const redeemed = Math.max(0, Number(row.stock_total) - Number(row.stock_remaining));
+        const nextRemaining = Math.max(0, tier.defaultStock - redeemed);
+        update.run(tier.defaultStock, nextRemaining, tier.id);
+      }
+    },
+  },
 ];
 
 declare global {
@@ -205,7 +253,7 @@ function runMigrations(db: DatabaseSync): void {
         db.exec("COMMIT");
         continue;
       }
-      db.exec(m.sql);
+      if (m.sql) db.exec(m.sql);
       m.apply?.(db);
       db.prepare(
         "INSERT INTO schema_migrations (version, name) VALUES (?, ?)"

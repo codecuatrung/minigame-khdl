@@ -606,7 +606,7 @@ export default function PlayQuizPage() {
               title="Đảo ngẫu nhiên câu hỏi từ kho và đảo thứ tự đáp án A/B/C/D chống trùng lặp"
             >
               <Shuffle className="h-3.5 w-3.5" />
-              {questions.length}/{poolSize} câu · Độ khó tăng dần
+              {questions.length}/{poolSize} câu · 3 chặng
             </span>
             {/* 20s Countdown Pill */}
             {!needPlayerInfo && (

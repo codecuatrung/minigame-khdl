@@ -1,7 +1,7 @@
 export const QUIZ_STAGES = [
   { difficulty: "easy", count: 4, label: "Dễ" },
   { difficulty: "medium", count: 3, label: "Trung bình" },
-  { difficulty: "hard", count: 3, label: "Khó" },
+  { difficulty: "hard", count: 3, label: "Vận dụng" },
 ] as const;
 
 export type Difficulty = (typeof QUIZ_STAGES)[number]["difficulty"];

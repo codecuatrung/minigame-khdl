@@ -11,6 +11,7 @@ process.env.DATABASE_PATH = path.join(tmpDir, "test.db");
 (process.env as Record<string, string>).NODE_ENV = "test";
 
 import {
+  getDatabase,
   getDatabaseHealth,
   resetDbConnectionForTests,
 } from "../database/sqlite.ts";
@@ -53,7 +54,7 @@ test.after(() => {
 test("Database migrations seed 480 questions (80 per major), 3 rewards, and default RBAC accounts", () => {
   const health = getDatabaseHealth();
   assert.equal(health.status, "ok");
-  assert.equal(health.schemaVersion, 3);
+  assert.equal(health.schemaVersion, 5);
   assert.equal(health.counts.questions, 480);
   assert.equal(health.counts.rewards, 3);
   assert.equal(health.counts.users, 2);
@@ -160,9 +161,23 @@ test("All six majors draw 4 easy, 3 medium and 3 hard questions without repeats"
   }
 });
 
+test("Each major has 24 distinct, concise Christmas scenarios in its final stage", () => {
+  for (const major of MAJORS) {
+    const final = getQuestionsByMajor(major.slug).filter((q) => q.difficulty === "hard");
+    assert.equal(final.length, 24);
+    assert.equal(new Set(final.map((q) => q.question)).size, 24);
+    for (const q of final) {
+      assert.match(q.question, /Giáng sinh|Noel/i, q.id);
+      assert.ok([q.question, ...q.options].join(" ").length <= 230, q.id);
+      assert.ok(q.explanation && q.options[q.correctIndex], q.id);
+      assert.ok(q.options.every((option, i) => option.startsWith("ABCD"[i] + ". ")), q.id);
+    }
+  }
+});
+
 test("Only earned rewards are shown, and grading consistently selects one top prize", () => {
   assert.deepEqual(getRewards().map((r) => [r.id, r.min_score, r.short_name, r.stock_remaining]), [
-    ["R1", 1, "Sticker", 180], ["R2", 5, "Móc khoá", 300], ["R3", 8, "Bờm", 30],
+    ["R1", 1, "Sticker", 60], ["R2", 5, "Móc khoá", 30], ["R3", 8, "Bờm", 10],
   ]);
   const { questions } = getShuffledQuizQuestions("nutrition");
   for (let score = 0; score <= 10; score++) {
@@ -276,11 +291,11 @@ test("RBAC Auth, Atomic Gift Redemption, Inventory Update, Question Edit, Audit 
 
   // Another QR cannot consume an exhausted limited prize or be marked as redeemed.
   const pending = getLeaderboard(20).entries.find((entry) => entry.score === 8)!;
-  updateRewardStock("R3", 30, 0, auth.user, meta);
+  updateRewardStock("R3", 10, 0, auth.user, meta);
   assert.equal(redeemGift(pending.code, auth.user, meta).ok, false);
   assert.equal(findSubmissionByCode(pending.code)?.redeemed, false);
   assert.equal(getRewards().find((r) => r.id === "R3")!.stock_remaining, 0);
-  updateRewardStock("R3", 30, 1, auth.user, meta);
+  updateRewardStock("R3", 10, 1, auth.user, meta);
   assert.equal(redeemGift(pending.code, auth.user, meta).ok, true);
   assert.equal(getRewards().find((r) => r.id === "R3")!.stock_remaining, 0);
 
@@ -365,4 +380,24 @@ test("RBAC Auth, Atomic Gift Redemption, Inventory Update, Question Edit, Audit 
   assert.equal(snapshot.questions.length, 480);
   assert.equal(snapshot.rewards.length, 3);
   assert.ok(findSubmissionByCode(code));
+});
+
+test("Upgrading an existing database refreshes final questions and preserves BTC edits and stock", () => {
+  const db = getDatabase();
+  const [original, edited] = getQuestionsByMajor("nutrition").filter((q) => q.difficulty === "hard");
+  const inventory = getRewards();
+  const count = getDatabaseHealth().counts.submissions;
+  db.prepare("UPDATE questions SET question = ?, options_json = '[]' WHERE id = ?")
+    .run("Câu cũ", original.id);
+  db.prepare("UPDATE questions SET question = ? WHERE id = ?").run("BTC đã sửa", edited.id);
+  db.prepare(`INSERT INTO audit_logs (actor, actor_role, action, target)
+              VALUES ('test', 'admin', 'QUESTION_UPDATED', ?)`).run(edited.id);
+  db.exec("DELETE FROM schema_migrations WHERE version = 4");
+  resetDbConnectionForTests();
+
+  const after = getQuestionsByMajor("nutrition");
+  assert.deepEqual(after.find((q) => q.id === original.id), original);
+  assert.equal(after.find((q) => q.id === edited.id)?.question, "BTC đã sửa");
+  assert.deepEqual(getRewards(), inventory);
+  assert.equal(getDatabaseHealth().counts.submissions, count);
 });

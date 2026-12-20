@@ -166,7 +166,7 @@ export default function LiveTvView() {
               QUÉT MÃ QR CHƠI NGAY TRÊN ĐIỆN THOẠI!
             </div>
             <p className="text-xs text-slate-300">
-              10 câu từ dễ đến khó • 20 giây mỗi câu • 3 mốc quà bí mật
+              10 câu vui mùa Noel • 20 giây mỗi câu • 3 mốc quà bí mật
             </p>
 
             <div className="my-5 inline-flex flex-col items-center rounded-3xl bg-white p-4 shadow-[0_0_36px_rgba(56,189,248,0.35)]">

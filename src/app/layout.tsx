@@ -17,7 +17,7 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "HUPH Winter Quest | Vui Giáng Sinh – Rinh Quà Xinh Cùng 6 Ngành Học",
   description:
-    "Web Minigame Giáng Sinh Trường Đại học Y tế Công cộng (HUPH) – Trả lời nhanh 10 câu hỏi từ dễ đến khó, mở khóa 3 mốc quà bí mật và nhận Mã QR đổi quà ngay!",
+    "Web Minigame Giáng Sinh Trường Đại học Y tế Công cộng (HUPH) – Trả lời nhanh 10 câu hỏi vui theo ngành, mở khóa 3 mốc quà bí mật và nhận Mã QR đổi quà ngay!",
   icons: {
     icon: "/images/huph-logo.webp",
     apple: "/images/huph-logo.webp",

@@ -34,7 +34,7 @@ function stripAccents(text: string): string {
     .toLowerCase();
 }
 
-const DIFFICULTY_RULE = "Câu 1–4 dễ, câu 5–7 trung bình, câu 8–10 khó.";
+const DIFFICULTY_RULE = "Câu 1–4 dễ, câu 5–7 trung bình, câu 8–10 là tình huống Giáng sinh theo ngành, chỉ cần suy luận nhẹ nhàng.";
 function describeMilestones() {
   const thresholds = getRewards().map((r) => r.min_score).join(" · ");
   return `Các mốc mở quà là **${thresholds} câu đúng**. Quà chỉ bật mí khi đạt mốc. Mỗi người nhận một phần quà ở mốc cao nhất, theo thứ tự đổi mã cho đến khi hết quà.`;

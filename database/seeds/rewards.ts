@@ -18,7 +18,7 @@ export const REWARD_TIERS: RewardTier[] = [
     shortName: "Sticker",
     description: "Một chiếc sticker để lưu lại kỷ niệm Giáng sinh cùng HUPH.",
     emoji: "❄️",
-    defaultStock: 180,
+    defaultStock: 60,
   },
   {
     id: "R2",
@@ -28,7 +28,7 @@ export const REWARD_TIERS: RewardTier[] = [
     shortName: "Móc khoá",
     description: "Móc khoá Giáng sinh để gắn vào balô hoặc chùm chìa khoá của bạn.",
     emoji: "🔑",
-    defaultStock: 300,
+    defaultStock: 30,
   },
   {
     id: "R3",
@@ -38,7 +38,7 @@ export const REWARD_TIERS: RewardTier[] = [
     shortName: "Bờm",
     description: "Bạn đã chinh phục mốc cao nhất! Hãy mang mã QR tới gian hàng khi chơi xong.",
     emoji: "🦌",
-    defaultStock: 30,
+    defaultStock: 10,
   },
 ];
 

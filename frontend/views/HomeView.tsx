@@ -251,8 +251,8 @@ export default function HomePage() {
           </h1>
 
           <p className="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed">
-            Chọn một ngành và thử sức với 10 câu hỏi từ dễ đến khó. Quà sẽ được
-            bật mí khi bạn đạt mốc. Dùng <span className="font-bold text-amber-300">mã QR</span>{" "}
+            Chọn một ngành, trả lời 10 câu và thử xử lý những tình huống vui mùa Noel.
+            Quà sẽ được bật mí khi bạn đạt mốc. Dùng <span className="font-bold text-amber-300">mã QR</span>{" "}
             để nhận một phần quà ở mốc cao nhất bạn đạt được.
           </p>
         </motion.div>

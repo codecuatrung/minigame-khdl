@@ -4,14 +4,14 @@
 
 ## Thể lệ và kho quà
 
-Mỗi lượt chơi có 10 câu, mỗi câu 20 giây. Câu 1–4 dễ, câu 5–7 trung bình và câu 8–10 khó. Mỗi câu đúng được 1 điểm. Hệ thống đảo câu trong từng nhóm độ khó và đảo thứ tự đáp án.
+Mỗi lượt chơi có 10 câu, mỗi câu 20 giây. Câu 1–4 dễ, câu 5–7 trung bình và câu 8–10 là tình huống Giáng sinh để vận dụng kiến thức theo ngành. Mỗi ngành có 24 câu vận dụng. Mỗi câu đúng được 1 điểm. Hệ thống đảo câu trong từng nhóm độ khó và đảo thứ tự đáp án.
 
 | Số câu đúng | Quà ở mốc cao nhất | Kho mặc định |
 |---|---|---|
 | 0 | Chưa có quà | — |
-| 1–4 | Sticker | 180 |
-| 5–7 | Móc khoá | 300 |
-| 8–10 | Bờm Giáng sinh phiên bản giới hạn | 30 |
+| 1–4 | Sticker | 60 |
+| 5–7 | Móc khoá | 30 |
+| 8–10 | Bờm Giáng sinh phiên bản giới hạn | 10 |
 
 Tên quà chỉ hiện khi người chơi đạt mốc. Mỗi mã được đổi một lần cho phần quà ở mốc cao nhất. Số lượng giảm khi BTC xác nhận đổi mã tại gian hàng. Mã QR không giữ chỗ. Khi hết kho, hệ thống từ chối phát quà và giữ trạng thái chưa đổi. BTC có thể chỉnh tổng số và số còn lại tại trang quản trị.
 
