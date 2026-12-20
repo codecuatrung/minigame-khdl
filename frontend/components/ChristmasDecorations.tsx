@@ -858,42 +858,109 @@ export function ChristmasBackgroundScene({
         }}
       />
 
-      {/* 0b. Subtle Drifting Milky Way Galaxy Band arcing across the winter night sky */}
-      <div
-        className="animate-milky-way pointer-events-none absolute -left-[18%] top-[8%] h-[230px] w-[136vw] mix-blend-screen"
-        style={{
-          background:
-            "radial-gradient(ellipse 68% 36% at 50% 50%, rgba(224,242,254,0.22) 0%, rgba(167,139,250,0.20) 28%, rgba(56,189,248,0.14) 52%, rgba(99,102,241,0.08) 72%, transparent 90%)",
-          filter: "blur(24px)",
-        }}
-      />
-      {/* Sparkling micro-star cluster along the Milky Way core */}
+      {/* 0b. Vivid Curving S-Wave Milky Way Galaxy flowing gracefully across the night sky */}
       <svg
-        viewBox="0 0 1200 260"
+        viewBox="0 0 1440 420"
         preserveAspectRatio="none"
-        className="animate-milky-way pointer-events-none absolute -left-[10%] top-[6%] h-[240px] w-[120vw] opacity-75"
+        className="animate-milky-way pointer-events-none absolute -left-[6%] top-[1%] h-[42vh] min-h-[260px] w-[112vw] mix-blend-screen"
       >
-        <g fill="#E0F2FE">
-          <circle cx="95" cy="148" r="1.2" opacity="0.7" />
-          <circle cx="168" cy="132" r="1.6" opacity="0.85" />
-          <circle cx="242" cy="142" r="1.1" opacity="0.6" />
-          <circle cx="315" cy="118" r="1.8" opacity="0.9" fill="#FEF08A" />
-          <circle cx="388" cy="136" r="1.3" opacity="0.7" />
-          <circle cx="460" cy="112" r="1.5" opacity="0.85" />
-          <circle cx="522" cy="128" r="2.1" opacity="0.95" fill="#FDE68A" />
-          <circle cx="596" cy="106" r="1.2" opacity="0.65" />
-          <circle cx="662" cy="124" r="1.7" opacity="0.85" fill="#DDD6FE" />
-          <circle cx="734" cy="108" r="1.4" opacity="0.75" />
-          <circle cx="808" cy="122" r="2.0" opacity="0.9" fill="#FEF08A" />
-          <circle cx="885" cy="102" r="1.3" opacity="0.7" />
-          <circle cx="958" cy="118" r="1.6" opacity="0.8" fill="#BAE6FD" />
-          <circle cx="1032" cy="96" r="1.2" opacity="0.65" />
-          <circle cx="1108" cy="112" r="1.5" opacity="0.8" />
-          <circle cx="280" cy="98" r="1.0" opacity="0.55" />
-          <circle cx="495" cy="154" r="1.1" opacity="0.6" />
-          <circle cx="695" cy="86" r="1.2" opacity="0.65" />
-          <circle cx="848" cy="148" r="1.0" opacity="0.55" />
-          <circle cx="1012" cy="136" r="1.1" opacity="0.6" />
+        <defs>
+          <linearGradient id="mwOuterGrad" x1="0%" y1="60%" x2="100%" y2="25%">
+            <stop offset="0%" stopColor="#6366F1" stopOpacity="0" />
+            <stop offset="16%" stopColor="#8B5CF6" stopOpacity="0.58" />
+            <stop offset="42%" stopColor="#38BDF8" stopOpacity="0.68" />
+            <stop offset="68%" stopColor="#C084FC" stopOpacity="0.62" />
+            <stop offset="88%" stopColor="#818CF8" stopOpacity="0.45" />
+            <stop offset="100%" stopColor="#6366F1" stopOpacity="0" />
+          </linearGradient>
+          <linearGradient id="mwCoreGrad" x1="0%" y1="55%" x2="100%" y2="30%">
+            <stop offset="0%" stopColor="#E0F2FE" stopOpacity="0" />
+            <stop offset="18%" stopColor="#DDD6FE" stopOpacity="0.72" />
+            <stop offset="48%" stopColor="#F0F9FF" stopOpacity="0.88" />
+            <stop offset="72%" stopColor="#FEF08A" stopOpacity="0.62" />
+            <stop offset="90%" stopColor="#BAE6FD" stopOpacity="0.48" />
+            <stop offset="100%" stopColor="#E0F2FE" stopOpacity="0" />
+          </linearGradient>
+          <filter id="mwBlurWide" x="-15%" y="-35%" width="130%" height="170%">
+            <feGaussianBlur stdDeviation="24" />
+          </filter>
+          <filter id="mwBlurCore" x="-10%" y="-25%" width="120%" height="150%">
+            <feGaussianBlur stdDeviation="9" />
+          </filter>
+        </defs>
+
+        {/* Wide swirling purple-blue cosmic nebula S-curve */}
+        <path
+          d="M -60 310 C 210 155, 420 345, 720 195 C 1010 50, 1210 235, 1500 95"
+          fill="none"
+          stroke="url(#mwOuterGrad)"
+          strokeWidth="128"
+          strokeLinecap="round"
+          filter="url(#mwBlurWide)"
+        />
+
+        {/* Secondary translucent cyan-violet wisp ribbon */}
+        <path
+          d="M -40 275 C 240 195, 460 300, 740 165 C 1030 35, 1230 195, 1490 120"
+          fill="none"
+          stroke="url(#mwOuterGrad)"
+          strokeWidth="72"
+          strokeLinecap="round"
+          opacity="0.75"
+          filter="url(#mwBlurCore)"
+        />
+
+        {/* Bright pearlescent stardust core curving along the S-wave */}
+        <path
+          d="M -40 305 C 215 162, 425 338, 720 192 C 1010 54, 1210 228, 1490 98"
+          fill="none"
+          stroke="url(#mwCoreGrad)"
+          strokeWidth="30"
+          strokeLinecap="round"
+          filter="url(#mwBlurCore)"
+        />
+
+        {/* Dense sparkling star river embedded along the S-wave Milky Way */}
+        <g fill="#FFFFFF">
+          <circle cx="95" cy="258" r="1.8" opacity="0.85" />
+          <circle cx="152" cy="236" r="2.2" opacity="0.9" fill="#FEF08A" />
+          <circle cx="208" cy="222" r="1.5" opacity="0.75" />
+          <circle cx="265" cy="224" r="2.4" opacity="0.95" fill="#E0F2FE" />
+          <circle cx="322" cy="242" r="1.7" opacity="0.8" />
+          <circle cx="378" cy="264" r="2.1" opacity="0.9" fill="#DDD6FE" />
+          <circle cx="436" cy="276" r="2.5" opacity="0.95" fill="#FEF08A" />
+          <circle cx="494" cy="268" r="1.6" opacity="0.8" />
+          <circle cx="552" cy="250" r="2.3" opacity="0.92" />
+          <circle cx="612" cy="228" r="1.8" opacity="0.85" fill="#BAE6FD" />
+          <circle cx="670" cy="204" r="2.8" opacity="1" fill="#FEF9C3" />
+          <circle cx="728" cy="184" r="2.0" opacity="0.9" />
+          <circle cx="788" cy="158" r="2.5" opacity="0.95" fill="#DDD6FE" />
+          <circle cx="848" cy="136" r="1.9" opacity="0.88" />
+          <circle cx="908" cy="122" r="2.7" opacity="1" fill="#FEF08A" />
+          <circle cx="968" cy="118" r="1.6" opacity="0.82" />
+          <circle cx="1028" cy="126" r="2.2" opacity="0.92" fill="#E0F2FE" />
+          <circle cx="1088" cy="142" r="1.8" opacity="0.85" />
+          <circle cx="1148" cy="156" r="2.5" opacity="0.95" fill="#FEF08A" />
+          <circle cx="1208" cy="160" r="1.7" opacity="0.8" />
+          <circle cx="1268" cy="148" r="2.2" opacity="0.9" fill="#BAE6FD" />
+          <circle cx="1328" cy="128" r="2.0" opacity="0.88" />
+          <circle cx="1386" cy="112" r="1.6" opacity="0.78" />
+          {/* Secondary stardust scatter */}
+          <circle cx="182" cy="252" r="1.2" opacity="0.65" />
+          <circle cx="294" cy="208" r="1.3" opacity="0.7" />
+          <circle cx="408" cy="292" r="1.4" opacity="0.75" />
+          <circle cx="524" cy="242" r="1.2" opacity="0.7" />
+          <circle cx="642" cy="236" r="1.5" opacity="0.8" fill="#FEF08A" />
+          <circle cx="758" cy="146" r="1.3" opacity="0.75" />
+          <circle cx="878" cy="154" r="1.5" opacity="0.8" fill="#BAE6FD" />
+          <circle cx="998" cy="102" r="1.4" opacity="0.75" />
+          <circle cx="1118" cy="172" r="1.3" opacity="0.7" />
+          <circle cx="1238" cy="132" r="1.5" opacity="0.8" fill="#DDD6FE" />
+          {/* 4-point hero sparkles on the Milky Way */}
+          <path d="M436 266 L438 274 L446 276 L438 278 L436 286 L434 278 L426 276 L434 274 Z" fill="#FEF08A" opacity="0.95" />
+          <path d="M670 192 L672.5 201.5 L682 204 L672.5 206.5 L670 216 L667.5 206.5 L658 204 L667.5 201.5 Z" fill="#FFFFFF" opacity="0.95" />
+          <path d="M908 111 L910 120 L919 122 L910 124 L908 133 L906 124 L897 122 L906 120 Z" fill="#FEF08A" opacity="0.95" />
+          <path d="M1148 146 L1150 154 L1158 156 L1150 158 L1148 166 L1146 158 L1138 156 L1146 154 Z" fill="#E0F2FE" opacity="0.92" />
         </g>
       </svg>
 
