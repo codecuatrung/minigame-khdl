@@ -858,6 +858,45 @@ export function ChristmasBackgroundScene({
         }}
       />
 
+      {/* 0b. Subtle Drifting Milky Way Galaxy Band arcing across the winter night sky */}
+      <div
+        className="animate-milky-way pointer-events-none absolute -left-[18%] top-[8%] h-[230px] w-[136vw] mix-blend-screen"
+        style={{
+          background:
+            "radial-gradient(ellipse 68% 36% at 50% 50%, rgba(224,242,254,0.22) 0%, rgba(167,139,250,0.20) 28%, rgba(56,189,248,0.14) 52%, rgba(99,102,241,0.08) 72%, transparent 90%)",
+          filter: "blur(24px)",
+        }}
+      />
+      {/* Sparkling micro-star cluster along the Milky Way core */}
+      <svg
+        viewBox="0 0 1200 260"
+        preserveAspectRatio="none"
+        className="animate-milky-way pointer-events-none absolute -left-[10%] top-[6%] h-[240px] w-[120vw] opacity-75"
+      >
+        <g fill="#E0F2FE">
+          <circle cx="95" cy="148" r="1.2" opacity="0.7" />
+          <circle cx="168" cy="132" r="1.6" opacity="0.85" />
+          <circle cx="242" cy="142" r="1.1" opacity="0.6" />
+          <circle cx="315" cy="118" r="1.8" opacity="0.9" fill="#FEF08A" />
+          <circle cx="388" cy="136" r="1.3" opacity="0.7" />
+          <circle cx="460" cy="112" r="1.5" opacity="0.85" />
+          <circle cx="522" cy="128" r="2.1" opacity="0.95" fill="#FDE68A" />
+          <circle cx="596" cy="106" r="1.2" opacity="0.65" />
+          <circle cx="662" cy="124" r="1.7" opacity="0.85" fill="#DDD6FE" />
+          <circle cx="734" cy="108" r="1.4" opacity="0.75" />
+          <circle cx="808" cy="122" r="2.0" opacity="0.9" fill="#FEF08A" />
+          <circle cx="885" cy="102" r="1.3" opacity="0.7" />
+          <circle cx="958" cy="118" r="1.6" opacity="0.8" fill="#BAE6FD" />
+          <circle cx="1032" cy="96" r="1.2" opacity="0.65" />
+          <circle cx="1108" cy="112" r="1.5" opacity="0.8" />
+          <circle cx="280" cy="98" r="1.0" opacity="0.55" />
+          <circle cx="495" cy="154" r="1.1" opacity="0.6" />
+          <circle cx="695" cy="86" r="1.2" opacity="0.65" />
+          <circle cx="848" cy="148" r="1.0" opacity="0.55" />
+          <circle cx="1012" cy="136" r="1.1" opacity="0.6" />
+        </g>
+      </svg>
+
       {/* 1. Flowing Multi-Layer Aurora Borealis Ribbons (dynamically tinted by selected major) */}
       <div
         className="animate-aurora-ribbon absolute -left-[12%] -top-16 h-[290px] w-[124vw] blur-[42px] mix-blend-screen transition-all duration-700 ease-out"

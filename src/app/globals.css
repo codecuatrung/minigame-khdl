@@ -673,3 +673,20 @@ body {
   animation: bokehDrift 9s ease-in-out infinite;
   will-change: transform, opacity;
 }
+
+/* Slow cosmic Milky Way galaxy band drifting across the winter night sky */
+@keyframes milkyWayDrift {
+  0%, 100% {
+    transform: translate3d(-2%, 0, 0) rotate(-17deg) scale(1);
+    opacity: 0.42;
+  }
+  50% {
+    transform: translate3d(2.5%, -10px, 0) rotate(-15.5deg) scale(1.04);
+    opacity: 0.62;
+  }
+}
+
+.animate-milky-way {
+  animation: milkyWayDrift 28s ease-in-out infinite;
+  will-change: transform, opacity;
+}
