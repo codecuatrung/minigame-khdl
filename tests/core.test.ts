@@ -35,11 +35,14 @@ import {
   updateQuestion,
 } from "../backend/application/quizService.ts";
 import {
+  createAdminSubmission,
   createReward,
+  deleteAdminSubmission,
   deleteReward,
   exportBackupSnapshot,
   listAuditLogs,
   redeemGift,
+  updateAdminSubmission,
   updateReward,
   updateRewardStock,
 } from "../backend/application/redemptionService.ts";
@@ -459,4 +462,50 @@ test("Signed receipt recovers a missing submission after cold start and rejects 
   assert.equal(restored.score, 10);
   assert.equal(restored.highest_reward_id, "R3");
   assert.ok(findSubmissionByCode(submission.code));
+});
+
+test("Admin can create, update, and delete player submissions with automatic stock restoration", () => {
+  const meta = { ip: "127.0.0.1", requestId: "req-admin-sub-crud" };
+  const auth = authenticateCredentials("admin", "Qtrung3107", meta.ip, meta.requestId);
+
+  const created = createAdminSubmission(
+    {
+      playerName: "Trần Văn Bình",
+      studentId: "23018899",
+      majorSlug: "data-science",
+      score: 9,
+      durationSeconds: 45,
+    },
+    auth.user,
+    meta
+  );
+  assert.equal(created.player_name, "Trần Văn Bình");
+  assert.equal(created.highest_reward_id, "R3");
+  assert.ok(created.code.startsWith("HUPH-"));
+
+  const updated = updateAdminSubmission(
+    created.id,
+    {
+      playerName: "Trần Văn Bình (Đã sửa)",
+      score: 6,
+      majorSlug: "nutrition",
+    },
+    auth.user,
+    meta
+  );
+  assert.equal(updated.player_name, "Trần Văn Bình (Đã sửa)");
+  assert.equal(updated.score, 6);
+  assert.equal(updated.major_slug, "nutrition");
+  assert.equal(updated.highest_reward_id, "R2");
+
+  const r2Before = getRewards().find((r) => r.id === "R2")!.stock_remaining;
+  const redeemed = redeemGift(updated.code, auth.user, meta);
+  assert.equal(redeemed.ok, true);
+  assert.equal(getRewards().find((r) => r.id === "R2")!.stock_remaining, r2Before - 1);
+
+  const deleted = deleteAdminSubmission(updated.id, auth.user, meta);
+  assert.equal(deleted.deletedId, updated.id);
+  assert.equal(deleted.stockRestored, true);
+  assert.equal(findSubmissionByCode(updated.code), null);
+  assert.equal(getRewards().find((r) => r.id === "R2")!.stock_remaining, r2Before);
 });

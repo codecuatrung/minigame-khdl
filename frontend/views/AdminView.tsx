@@ -179,6 +179,19 @@ export default function AdminPage() {
   } | null>(null);
   const [redeeming, setRedeeming] = useState(false);
 
+  // Player Submissions CRUD (Add / Edit / Delete)
+  const [playerFormMode, setPlayerFormMode] = useState<null | "create" | "edit">(null);
+  const [playerDraft, setPlayerDraft] = useState({
+    id: null as number | null,
+    playerName: "",
+    studentId: "",
+    majorSlug: "data-science",
+    score: "8",
+    durationSeconds: "60",
+  });
+  const [playerMsg, setPlayerMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  const [savingPlayer, setSavingPlayer] = useState(false);
+
   // Stock editing
   const [stockDrafts, setStockDrafts] = useState<
     Record<string, { total: string; remaining: string }>
@@ -364,6 +377,103 @@ export default function AdminPage() {
       }
     } finally {
       setRedeeming(false);
+    }
+  };
+
+  const openCreatePlayer = () => {
+    setPlayerMsg(null);
+    setPlayerDraft({
+      id: null,
+      playerName: "",
+      studentId: "",
+      majorSlug: "data-science",
+      score: "8",
+      durationSeconds: "60",
+    });
+    setPlayerFormMode("create");
+  };
+
+  const openEditPlayer = (s: SubmissionRow) => {
+    setPlayerMsg(null);
+    setPlayerDraft({
+      id: s.id,
+      playerName: s.player_name,
+      studentId: s.student_id,
+      majorSlug: s.major_slug,
+      score: String(s.score),
+      durationSeconds: String(s.duration_seconds),
+    });
+    setPlayerFormMode("edit");
+  };
+
+  const handleSubmitPlayer = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setPlayerMsg(null);
+    setSavingPlayer(true);
+    try {
+      const isCreate = playerFormMode === "create";
+      const url = isCreate
+        ? "/api/admin/submissions"
+        : `/api/admin/submissions/${playerDraft.id}`;
+      const res = await fetch(url, {
+        method: isCreate ? "POST" : "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          playerName: playerDraft.playerName,
+          studentId: playerDraft.studentId,
+          majorSlug: playerDraft.majorSlug,
+          score: Number(playerDraft.score),
+          durationSeconds: Number(playerDraft.durationSeconds),
+        }),
+      });
+      const data = await res.json();
+      if (res.ok) {
+        setPlayerMsg({
+          ok: true,
+          text: isCreate
+            ? `Đã thêm người chơi "${data.submission?.player_name}" (Mã QR: ${data.submission?.code})!`
+            : `Đã cập nhật thông tin người chơi "${data.submission?.player_name}" (${data.submission?.code})!`,
+        });
+        setPlayerFormMode(null);
+        fetchStats();
+      } else {
+        setPlayerMsg({
+          ok: false,
+          text: data.detail || data.error || "Không thể lưu thông tin người chơi.",
+        });
+      }
+    } finally {
+      setSavingPlayer(false);
+    }
+  };
+
+  const handleDeletePlayer = async (s: SubmissionRow) => {
+    const confirmMsg = s.redeemed
+      ? `Xóa lượt chơi của "${s.player_name}" (${s.code})?\nLượt này đã đổi quà nên hệ thống sẽ tự động hoàn lại +1 suất tồn kho quà.`
+      : `Bạn có chắc muốn xóa lượt chơi của "${s.player_name}" (${s.code})? Sinh viên này sẽ có thể chơi lại bằng MSV ${s.student_id}.`;
+    if (!window.confirm(confirmMsg)) return;
+
+    setPlayerMsg(null);
+    const res = await fetch(`/api/admin/submissions/${s.id}`, {
+      method: "DELETE",
+    });
+    const data = await res.json();
+    if (res.ok) {
+      setPlayerMsg({
+        ok: true,
+        text: data.stockRestored
+          ? `Đã xóa lượt chơi ${s.code} (${s.player_name}) và hoàn lại +1 suất tồn kho quà.`
+          : `Đã xóa lượt chơi ${s.code} (${s.player_name}).`,
+      });
+      if (playerFormMode === "edit" && playerDraft.id === s.id) {
+        setPlayerFormMode(null);
+      }
+      fetchStats();
+    } else {
+      setPlayerMsg({
+        ok: false,
+        text: data.detail || data.error || "Không thể xóa lượt chơi.",
+      });
     }
   };
 
@@ -1094,11 +1204,28 @@ export default function AdminPage() {
                 </section>
 
                 {/* Submissions Table */}
-                <section className="glass-card rounded-3xl p-5">
-                  <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                    <h3 className="text-sm font-extrabold text-white">
-                      Danh sách người chơi ({stats.submissions.length})
-                    </h3>
+                <section className="glass-card relative rounded-3xl p-5">
+                  <FestiveCardTrim variant="panel" accentColor="#FBBF24" />
+                  <div className="relative z-10 mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      <h3 className="font-serif text-base font-extrabold text-white">
+                        Danh sách người chơi ({stats.submissions.length})
+                      </h3>
+                      {can("submissions:write") && (
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            triggerSnowburstFromEvent(e);
+                            openCreatePlayer();
+                          }}
+                          className="cta-shimmer festive-cta relative inline-flex items-center gap-1.5 rounded-xl px-6 py-1.5 text-xs font-extrabold text-white transition hover:brightness-110 cursor-pointer"
+                        >
+                          <FestiveButtonOrnaments />
+                          <UserPlus className="relative z-10 h-3.5 w-3.5 text-amber-200" />
+                          <span className="relative z-10">Thêm người chơi</span>
+                        </button>
+                      )}
+                    </div>
 
                     <div className="flex flex-wrap items-center gap-2">
                       <div className="relative">
@@ -1141,8 +1268,170 @@ export default function AdminPage() {
                     </div>
                   </div>
 
-                  <div className="overflow-x-auto">
-                    <table className="w-full min-w-[740px] text-left text-xs">
+                  {playerMsg && (
+                    <div
+                      className={`relative z-10 mb-4 flex items-center gap-2 rounded-xl border px-4 py-2.5 text-xs font-semibold ${
+                        playerMsg.ok
+                          ? "border-emerald-400/45 bg-emerald-500/15 text-emerald-200"
+                          : "border-red-400/45 bg-red-500/15 text-red-200"
+                      }`}
+                    >
+                      {playerMsg.ok ? (
+                        <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" />
+                      ) : (
+                        <XCircle className="h-4 w-4 shrink-0 text-red-400" />
+                      )}
+                      <span>{playerMsg.text}</span>
+                    </div>
+                  )}
+
+                  {playerFormMode && can("submissions:write") && (
+                    <form
+                      onSubmit={handleSubmitPlayer}
+                      className="relative z-10 mb-4 space-y-3 rounded-2xl border border-amber-400/50 bg-slate-900/90 p-4 sm:p-5"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <h4 className="font-serif text-sm font-extrabold text-amber-300">
+                          {playerFormMode === "create"
+                            ? "➕ Thêm người chơi mới (Tự sinh Mã QR & Mốc quà)"
+                            : `✏️ Chỉnh sửa thông tin người chơi #${playerDraft.id}`}
+                        </h4>
+                        <button
+                          type="button"
+                          onClick={() => setPlayerFormMode(null)}
+                          className="text-xs font-bold text-slate-400 hover:text-white cursor-pointer"
+                        >
+                          Đóng
+                        </button>
+                      </div>
+
+                      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+                        <div>
+                          <label className="mb-1 block text-[11px] font-semibold text-slate-300">
+                            Họ và tên *
+                          </label>
+                          <input
+                            type="text"
+                            value={playerDraft.playerName}
+                            onChange={(e) =>
+                              setPlayerDraft((p) => ({
+                                ...p,
+                                playerName: e.target.value,
+                              }))
+                            }
+                            placeholder="VD: Nguyễn Minh Anh"
+                            className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white outline-none focus:border-sky-400"
+                            required
+                          />
+                        </div>
+
+                        <div>
+                          <label className="mb-1 block text-[11px] font-semibold text-slate-300">
+                            Mã sinh viên *
+                          </label>
+                          <input
+                            type="text"
+                            value={playerDraft.studentId}
+                            onChange={(e) =>
+                              setPlayerDraft((p) => ({
+                                ...p,
+                                studentId: e.target.value,
+                              }))
+                            }
+                            placeholder="VD: 23010123"
+                            className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 font-mono text-xs text-white outline-none focus:border-sky-400"
+                            required
+                          />
+                        </div>
+
+                        <div>
+                          <label className="mb-1 block text-[11px] font-semibold text-slate-300">
+                            Ngành học
+                          </label>
+                          <select
+                            value={playerDraft.majorSlug}
+                            onChange={(e) =>
+                              setPlayerDraft((p) => ({
+                                ...p,
+                                majorSlug: e.target.value,
+                              }))
+                            }
+                            className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white outline-none focus:border-sky-400"
+                          >
+                            {MAJORS.map((m) => (
+                              <option key={m.slug} value={m.slug}>
+                                {m.name}
+                              </option>
+                            ))}
+                          </select>
+                        </div>
+
+                        <div>
+                          <label className="mb-1 block text-[11px] font-semibold text-slate-300">
+                            Điểm (0 – 10)
+                          </label>
+                          <input
+                            type="number"
+                            min={0}
+                            max={10}
+                            value={playerDraft.score}
+                            onChange={(e) =>
+                              setPlayerDraft((p) => ({ ...p, score: e.target.value }))
+                            }
+                            className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 font-mono text-xs text-white outline-none focus:border-sky-400"
+                            required
+                          />
+                        </div>
+
+                        <div>
+                          <label className="mb-1 block text-[11px] font-semibold text-slate-300">
+                            Thời gian (giây)
+                          </label>
+                          <input
+                            type="number"
+                            min={1}
+                            max={3600}
+                            value={playerDraft.durationSeconds}
+                            onChange={(e) =>
+                              setPlayerDraft((p) => ({
+                                ...p,
+                                durationSeconds: e.target.value,
+                              }))
+                            }
+                            className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 font-mono text-xs text-white outline-none focus:border-sky-400"
+                            required
+                          />
+                        </div>
+                      </div>
+
+                      <div className="flex flex-wrap justify-end gap-2 pt-1">
+                        <button
+                          type="button"
+                          onClick={() => setPlayerFormMode(null)}
+                          className="festive-nav-btn rounded-xl px-4 py-2 text-xs font-bold text-slate-300 hover:text-white cursor-pointer"
+                        >
+                          Hủy
+                        </button>
+                        <button
+                          type="submit"
+                          disabled={savingPlayer}
+                          className="cta-shimmer festive-cta relative inline-flex items-center gap-1.5 rounded-xl px-7 py-2 text-xs font-extrabold text-white disabled:opacity-60 cursor-pointer"
+                        >
+                          <FestiveButtonOrnaments />
+                          <span className="relative z-10">
+                            {savingPlayer
+                              ? "Đang lưu..."
+                              : playerFormMode === "create"
+                              ? "Lưu & Tạo Mã QR"
+                              : "Lưu thay đổi"}
+                          </span>
+                        </button>
+                      </div>
+                    </form>
+                  )}
+
+                  <div className="relative z-10 overflow-x-auto">
+                    <table className="w-full min-w-[820px] text-left text-xs">
                       <thead>
                         <tr className="border-b border-slate-700 text-slate-400">
                           <th className="py-2.5 pr-3">Mã QR</th>
@@ -1207,15 +1496,43 @@ export default function AdminPage() {
                                   )}
                                 </td>
                                 <td className="py-3 text-right">
-                                  {!s.redeemed && s.highest_reward_id && can("redeem:execute") && (
-                                    <button
-                                      type="button"
-                                      onClick={() => handleRedeem(s.code)}
-                                      className="rounded-lg bg-emerald-500 px-3 py-1 font-bold text-slate-950 hover:bg-emerald-400 cursor-pointer"
-                                    >
-                                      Trao quà
-                                    </button>
-                                  )}
+                                  <div className="inline-flex items-center justify-end gap-1.5">
+                                    {!s.redeemed && s.highest_reward_id && can("redeem:execute") && (
+                                      <button
+                                        type="button"
+                                        onClick={(e) => {
+                                          triggerSnowburstFromEvent(e);
+                                          playBellChime(true);
+                                          handleRedeem(s.code);
+                                        }}
+                                        className="rounded-lg bg-emerald-500 px-2.5 py-1 font-bold text-slate-950 hover:bg-emerald-400 cursor-pointer"
+                                      >
+                                        Trao quà
+                                      </button>
+                                    )}
+                                    {can("submissions:write") && (
+                                      <>
+                                        <button
+                                          type="button"
+                                          onClick={() => openEditPlayer(s)}
+                                          title="Sửa thông tin người chơi"
+                                          className="festive-nav-btn inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-bold text-sky-300 hover:text-white cursor-pointer"
+                                        >
+                                          <Edit3 className="h-3.5 w-3.5" />
+                                          Sửa
+                                        </button>
+                                        <button
+                                          type="button"
+                                          onClick={() => handleDeletePlayer(s)}
+                                          title="Xóa lượt chơi này"
+                                          className="festive-nav-btn inline-flex items-center gap-1 rounded-lg border-red-400/40 px-2 py-1 text-[11px] font-bold text-red-300 hover:text-red-100 cursor-pointer"
+                                        >
+                                          <Trash2 className="h-3.5 w-3.5" />
+                                          Xóa
+                                        </button>
+                                      </>
+                                    )}
+                                  </div>
                                 </td>
                               </tr>
                             );

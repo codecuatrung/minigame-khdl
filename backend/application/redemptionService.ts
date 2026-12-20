@@ -2,7 +2,9 @@
  * Application Layer: Atomic Gift Redemption, Inventory Stock Management,
  * Event Analytics, Audit Logs & Full JSON Backup Snapshot.
  */
+import crypto from "crypto";
 import { getDatabase, writeAuditLog } from "../../database/sqlite";
+import { MAJORS } from "../../database/seeds/majors";
 import { AppError } from "../infrastructure/http";
 import type { AuthUser } from "./authService";
 import {
@@ -468,4 +470,274 @@ export function exportBackupSnapshot(
     submissions,
     auditLogs: listAuditLogs(500),
   };
+}
+
+function generateAdminSubmissionCode(): string {
+  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  const bytes = crypto.randomBytes(6);
+  let raw = "";
+  for (let i = 0; i < 6; i++) {
+    raw += chars[bytes[i] % chars.length];
+  }
+  return `HUPH-${raw.slice(0, 3)}-${raw.slice(3, 6)}`;
+}
+
+function computeRewardsForScore(score: number): {
+  unlockedRewards: string[];
+  highestRewardId: string | null;
+} {
+  const rewards = getRewards().sort((a, b) => a.min_score - b.min_score);
+  const unlocked = rewards.filter((r) => score >= r.min_score).map((r) => r.id);
+  const highestRewardId = unlocked.length > 0 ? unlocked[unlocked.length - 1] : null;
+  return { unlockedRewards: unlocked, highestRewardId };
+}
+
+export function createAdminSubmission(
+  input: {
+    playerName: string;
+    studentId: string;
+    majorSlug: string;
+    score: number;
+    durationSeconds?: number;
+  },
+  actor: AuthUser,
+  meta: { ip: string; requestId: string }
+): SubmissionDTO {
+  const db = getDatabase();
+  const playerName = input.playerName.trim();
+  const studentId = input.studentId.trim();
+  const majorSlug = input.majorSlug.trim();
+  const score = Math.max(0, Math.min(10, Math.floor(Number(input.score))));
+  const durationSeconds = Math.max(
+    1,
+    Math.min(3600, Math.floor(Number(input.durationSeconds ?? 60)))
+  );
+
+  if (playerName.length < 2) {
+    throw new AppError(
+      400,
+      "Họ tên không hợp lệ",
+      "Vui lòng nhập họ tên người chơi tối thiểu 2 ký tự."
+    );
+  }
+  if (studentId.length < 4) {
+    throw new AppError(
+      400,
+      "Mã sinh viên không hợp lệ",
+      "Vui lòng nhập Mã sinh viên tối thiểu 4 ký tự."
+    );
+  }
+  if (!MAJORS.some((m) => m.slug === majorSlug)) {
+    throw new AppError(400, "Ngành học không hợp lệ", `Ngành '${majorSlug}' không tồn tại.`);
+  }
+
+  const existing = findSubmissionByStudentId(studentId);
+  if (existing) {
+    throw new AppError(
+      409,
+      "Mã sinh viên đã tồn tại",
+      `Mã sinh viên '${studentId}' đã có lượt chơi (${existing.code}). Hãy sửa hoặc xóa lượt cũ trước.`
+    );
+  }
+
+  const { unlockedRewards, highestRewardId } = computeRewardsForScore(score);
+  let code = generateAdminSubmissionCode();
+  while (findSubmissionByCode(code)) {
+    code = generateAdminSubmissionCode();
+  }
+
+  const studentIdNorm = studentId.replace(/\s+/g, "").toUpperCase();
+
+  db.prepare(
+    `INSERT INTO submissions
+     (code, player_name, student_id, student_id_norm, major_slug, score, total_questions, highest_reward_id, unlocked_rewards_json, answers_json, duration_seconds, redeemed)
+     VALUES (?, ?, ?, ?, ?, ?, 10, ?, ?, '[]', ?, 0)`
+  ).run(
+    code,
+    playerName,
+    studentId,
+    studentIdNorm,
+    majorSlug,
+    score,
+    highestRewardId,
+    JSON.stringify(unlockedRewards),
+    durationSeconds
+  );
+
+  writeAuditLog({
+    actor: actor.username,
+    actorRole: actor.role,
+    action: "SUBMISSION_CREATED_ADMIN",
+    target: code,
+    detail: { playerName, studentId, majorSlug, score, highestRewardId },
+    ip: meta.ip,
+    requestId: meta.requestId,
+  });
+
+  return findSubmissionByCode(code)!;
+}
+
+export function updateAdminSubmission(
+  id: number,
+  patch: {
+    playerName?: string;
+    studentId?: string;
+    majorSlug?: string;
+    score?: number;
+    durationSeconds?: number;
+  },
+  actor: AuthUser,
+  meta: { ip: string; requestId: string }
+): SubmissionDTO {
+  const db = getDatabase();
+  const row = db
+    .prepare("SELECT * FROM submissions WHERE id = ?")
+    .get(id) as Record<string, unknown> | undefined;
+  if (!row) {
+    throw new AppError(404, "Không tìm thấy người chơi", `Lượt chơi #${id} không tồn tại.`);
+  }
+
+  const existing = mapSubmissionRow(row);
+  const nextName =
+    patch.playerName !== undefined ? patch.playerName.trim() : existing.player_name;
+  const nextStudentId =
+    patch.studentId !== undefined ? patch.studentId.trim() : existing.student_id;
+  const nextMajorSlug =
+    patch.majorSlug !== undefined ? patch.majorSlug.trim() : existing.major_slug;
+  const nextScore =
+    patch.score !== undefined
+      ? Math.max(0, Math.min(10, Math.floor(Number(patch.score))))
+      : existing.score;
+  const nextDuration =
+    patch.durationSeconds !== undefined
+      ? Math.max(1, Math.min(3600, Math.floor(Number(patch.durationSeconds))))
+      : existing.duration_seconds;
+
+  if (nextName.length < 2) {
+    throw new AppError(400, "Họ tên không hợp lệ", "Họ tên tối thiểu 2 ký tự.");
+  }
+  if (nextStudentId.length < 4) {
+    throw new AppError(400, "Mã sinh viên không hợp lệ", "Mã sinh viên tối thiểu 4 ký tự.");
+  }
+  if (!MAJORS.some((m) => m.slug === nextMajorSlug)) {
+    throw new AppError(400, "Ngành học không hợp lệ", `Ngành '${nextMajorSlug}' không tồn tại.`);
+  }
+
+  if (nextStudentId.toLowerCase() !== existing.student_id.toLowerCase()) {
+    const dup = findSubmissionByStudentId(nextStudentId);
+    if (dup && dup.id !== existing.id) {
+      throw new AppError(
+        409,
+        "Trùng Mã sinh viên",
+        `Mã sinh viên '${nextStudentId}' đã thuộc về lượt chơi ${dup.code}.`
+      );
+    }
+  }
+
+  const { unlockedRewards, highestRewardId } =
+    nextScore !== existing.score
+      ? computeRewardsForScore(nextScore)
+      : {
+          unlockedRewards: existing.unlocked_rewards,
+          highestRewardId: existing.highest_reward_id,
+        };
+
+  const nextStudentIdNorm = nextStudentId.replace(/\s+/g, "").toUpperCase();
+
+  db.prepare(
+    `UPDATE submissions
+     SET player_name = ?, student_id = ?, student_id_norm = ?, major_slug = ?, score = ?,
+         highest_reward_id = ?, unlocked_rewards_json = ?, duration_seconds = ?
+     WHERE id = ?`
+  ).run(
+    nextName,
+    nextStudentId,
+    nextStudentIdNorm,
+    nextMajorSlug,
+    nextScore,
+    highestRewardId,
+    JSON.stringify(unlockedRewards),
+    nextDuration,
+    existing.id
+  );
+
+  writeAuditLog({
+    actor: actor.username,
+    actorRole: actor.role,
+    action: "SUBMISSION_UPDATED_ADMIN",
+    target: existing.code,
+    detail: {
+      before: {
+        playerName: existing.player_name,
+        studentId: existing.student_id,
+        majorSlug: existing.major_slug,
+        score: existing.score,
+      },
+      after: {
+        playerName: nextName,
+        studentId: nextStudentId,
+        majorSlug: nextMajorSlug,
+        score: nextScore,
+      },
+    },
+    ip: meta.ip,
+    requestId: meta.requestId,
+  });
+
+  return findSubmissionByCode(existing.code)!;
+}
+
+export function deleteAdminSubmission(
+  id: number,
+  actor: AuthUser,
+  meta: { ip: string; requestId: string }
+): { deletedId: number; code: string; stockRestored: boolean } {
+  const db = getDatabase();
+  const row = db
+    .prepare("SELECT * FROM submissions WHERE id = ?")
+    .get(id) as Record<string, unknown> | undefined;
+  if (!row) {
+    throw new AppError(404, "Không tìm thấy người chơi", `Lượt chơi #${id} không tồn tại.`);
+  }
+
+  const existing = mapSubmissionRow(row);
+  let stockRestored = false;
+
+  db.exec("BEGIN IMMEDIATE");
+  try {
+    db.prepare("DELETE FROM submissions WHERE id = ?").run(existing.id);
+    if (existing.redeemed && existing.highest_reward_id) {
+      const restored = db
+        .prepare(
+          `UPDATE rewards
+           SET stock_remaining = MIN(stock_total, stock_remaining + 1)
+           WHERE id = ?`
+        )
+        .run(existing.highest_reward_id);
+      stockRestored = restored.changes > 0;
+    }
+    db.exec("COMMIT");
+  } catch (err) {
+    db.exec("ROLLBACK");
+    throw err;
+  }
+
+  writeAuditLog({
+    actor: actor.username,
+    actorRole: actor.role,
+    action: "SUBMISSION_DELETED_ADMIN",
+    target: existing.code,
+    detail: {
+      playerName: existing.player_name,
+      studentId: existing.student_id,
+      majorSlug: existing.major_slug,
+      score: existing.score,
+      redeemed: existing.redeemed,
+      stockRestored,
+    },
+    ip: meta.ip,
+    requestId: meta.requestId,
+  });
+
+  return { deletedId: existing.id, code: existing.code, stockRestored };
 }
