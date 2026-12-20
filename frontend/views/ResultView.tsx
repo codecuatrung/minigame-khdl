@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
 import { QRCodeSVG } from "qrcode.react";
@@ -15,10 +15,14 @@ import {
   Download,
   Gift,
   Home,
+  Image as ImageIcon,
   QrCode,
+  Share2,
+  ShieldCheck,
   Sparkles,
   Trophy,
   AlertCircle,
+  X,
   XCircle,
 } from "lucide-react";
 import SnowfallCanvas from "@frontend/components/SnowfallCanvas";
@@ -29,8 +33,22 @@ import {
   ChristmasBackgroundScene,
   ChristmasFairyLights,
   CozyFireplaceSticker,
+  FestiveButtonOrnaments,
+  FestiveCardTrim,
   MajorChristmasSticker,
 } from "@frontend/components/ChristmasDecorations";
+import {
+  ChristmasClickSnowburst,
+  ChristmasCursorSparkle,
+  ChristmasViewportFrame,
+  triggerSnowburstFromEvent,
+} from "@frontend/components/ChristmasInteractiveEffects";
+import {
+  renderChristmasShareCardDataUrl,
+  slugifyCardFilename,
+  type ShareCardFormat,
+} from "@frontend/lib/christmasCardExporter";
+import { playBellChime } from "@frontend/lib/sound";
 import type { MajorConfig } from "@database/seeds/majors";
 
 interface RewardInfo {
@@ -83,6 +101,11 @@ export default function ResultPage() {
   const [error, setError] = useState("");
   const [copied, setCopied] = useState(false);
   const [showReview, setShowReview] = useState(false);
+  const [showCardModal, setShowCardModal] = useState(false);
+  const [cardFormat, setCardFormat] = useState<ShareCardFormat>("feed");
+  const [cardPreviewUrl, setCardPreviewUrl] = useState<string | null>(null);
+  const [generatingCard, setGeneratingCard] = useState(false);
+  const [shareStatus, setShareStatus] = useState("");
 
   useEffect(() => {
     let receiptParam = "";
@@ -142,120 +165,101 @@ export default function ResultPage() {
     });
   };
 
-  // Render a crisp 1080x1350 Story/Facebook share card PNG on an offscreen Canvas
-  const handleDownloadShareCard = () => {
+  const generateCard = useCallback(
+    async (format: ShareCardFormat): Promise<string | null> => {
+      if (!data) return null;
+      setGeneratingCard(true);
+      setShareStatus("");
+      try {
+        const url = await renderChristmasShareCardDataUrl({
+          playerName: data.submission.player_name,
+          majorSlug: data.submission.major_slug,
+          major: data.major,
+          score: data.submission.score,
+          totalQuestions: data.submission.total_questions,
+          durationSeconds: data.submission.duration_seconds,
+          highestReward: data.highestReward,
+          unlockedCount: data.submission.unlocked_rewards.length,
+          tierCount: data.tierCount,
+          format,
+        });
+        setCardPreviewUrl(url);
+        return url;
+      } catch {
+        setShareStatus("Không thể tạo ảnh thiệp lúc này, bạn thử lại nhé.");
+        return null;
+      } finally {
+        setGeneratingCard(false);
+      }
+    },
+    [data]
+  );
+
+  const handleOpenCardModal = async (format: ShareCardFormat = "feed") => {
+    setCardFormat(format);
+    setShowCardModal(true);
+    await generateCard(format);
+  };
+
+  const handleSwitchFormat = async (format: ShareCardFormat) => {
+    setCardFormat(format);
+    await generateCard(format);
+  };
+
+  const handleDownloadShareCard = async (format: ShareCardFormat = cardFormat) => {
     if (!data) return;
-    const canvas = document.createElement("canvas");
-    canvas.width = 1080;
-    canvas.height = 1350;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
+    const url =
+      showCardModal && format === cardFormat && cardPreviewUrl
+        ? cardPreviewUrl
+        : await generateCard(format);
+    if (!url) return;
 
-    const { submission, major, highestReward } = data;
+    const safeName = slugifyCardFilename(data.submission.player_name);
+    const suffix = format === "story" ? "Story-9x16" : "Facebook-4x5";
+    const link = document.createElement("a");
+    link.download = `Thiep-Giang-Sinh-HUPH-${safeName}-${suffix}.png`;
+    link.href = url;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    setShareStatus("Đã lưu ảnh thiệp PNG về máy! Bạn có thể đăng ngay lên Facebook / Story.");
+  };
 
-    // Background gradient
-    const grad = ctx.createLinearGradient(0, 0, 0, 1350);
-    grad.addColorStop(0, major?.theme.bgFrom || "#0F172A");
-    grad.addColorStop(0.55, major?.theme.bgVia || "#0B1E3B");
-    grad.addColorStop(1, "#090F1E");
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, 1080, 1350);
+  const handleNativeShareCard = async () => {
+    if (!data) return;
+    const url = cardPreviewUrl || (await generateCard(cardFormat));
+    if (!url) return;
 
-    // Decorative stars & binary dust
-    ctx.fillStyle = "rgba(56, 189, 248, 0.22)";
-    ctx.font = "600 22px monospace";
-    for (let i = 0; i < 45; i++) {
-      const x = (i * 197) % 1040;
-      const y = (i * 313) % 1300;
-      ctx.fillText(i % 2 === 0 ? "0" : "1", x, y);
+    try {
+      const res = await fetch(url);
+      const blob = await res.blob();
+      const safeName = slugifyCardFilename(data.submission.player_name);
+      const file = new File(
+        [blob],
+        `Thiep-Giang-Sinh-HUPH-${safeName}.png`,
+        { type: "image/png" }
+      );
+
+      if (
+        typeof navigator !== "undefined" &&
+        typeof navigator.share === "function" &&
+        typeof navigator.canShare === "function" &&
+        navigator.canShare({ files: [file] })
+      ) {
+        await navigator.share({
+          title: "Thiệp Giáng Sinh HUPH Winter Quest 2026",
+          text: `Mình vừa đạt ${data.submission.score}/${data.submission.total_questions} điểm tại HUPH Winter Quest 2026! Thử sức cùng mình tại https://huphminigame.vercel.app 🎄🎁`,
+          files: [file],
+        });
+        setShareStatus("Đã mở bảng chia sẻ mạng xã hội!");
+        return;
+      }
+    } catch (err) {
+      if ((err as Error)?.name === "AbortError") return;
     }
 
-    // Outer glowing frame
-    ctx.strokeStyle = major?.theme.primary || "#38BDF8";
-    ctx.lineWidth = 6;
-    ctx.strokeRect(48, 48, 984, 1254);
-
-    // Header
-    ctx.textAlign = "center";
-    ctx.fillStyle = "#38BDF8";
-    ctx.font = "700 30px sans-serif";
-    ctx.fillText("TRƯỜNG ĐẠI HỌC Y TẾ CÔNG CỘNG (HUPH)", 540, 145);
-
-    ctx.fillStyle = "#FBBF24";
-    ctx.font = "900 58px sans-serif";
-    ctx.fillText("HUPH WINTER QUEST", 540, 225);
-
-    ctx.fillStyle = "#E2E8F0";
-    ctx.font = "600 30px sans-serif";
-    ctx.fillText("🎄 Vui Giáng Sinh – Rinh Quà Xinh 🎁", 540, 285);
-
-    // Score circle
-    ctx.beginPath();
-    ctx.arc(540, 490, 155, 0, Math.PI * 2);
-    ctx.fillStyle = "rgba(15, 23, 42, 0.85)";
-    ctx.fill();
-    ctx.lineWidth = 10;
-    ctx.strokeStyle = submission.score >= 8 ? "#FBBF24" : "#10B981";
-    ctx.stroke();
-
-    ctx.fillStyle = "#FFFFFF";
-    ctx.font = "900 108px sans-serif";
-    ctx.fillText(`${submission.score}/${submission.total_questions}`, 540, 520);
-
-    ctx.fillStyle = "#94A3B8";
-    ctx.font = "600 26px sans-serif";
-    ctx.fillText("ĐIỂM CHÍNH XÁC", 540, 575);
-
-    // Player Name & Major
-    ctx.fillStyle = "#FFFFFF";
-    ctx.font = "800 52px sans-serif";
-    ctx.fillText(submission.player_name, 540, 740);
-
-    ctx.fillStyle = major?.theme.primary || "#38BDF8";
-    ctx.font = "700 34px sans-serif";
-    ctx.fillText(`Ngành: ${major?.name || submission.major_slug}`, 540, 800);
-
-    // Reward Box
-    ctx.fillStyle = "rgba(30, 41, 59, 0.85)";
-    ctx.fillRect(100, 860, 880, 210);
-    ctx.strokeStyle = "#FBBF24";
-    ctx.lineWidth = 3;
-    ctx.strokeRect(100, 860, 880, 210);
-
-    ctx.fillStyle = "#FBBF24";
-    ctx.font = "800 34px sans-serif";
-    ctx.fillText(
-      highestReward
-        ? `${highestReward.emoji} ${highestReward.tier_name}`
-        : "🎄 Chúc bạn Giáng sinh an lành!",
-      540,
-      935
-    );
-
-    ctx.fillStyle = "#F8FAFC";
-    ctx.font = "600 28px sans-serif";
-    ctx.fillText(
-      highestReward
-        ? highestReward.short_name
-        : "Cảm ơn bạn đã tham gia cùng HUPH!",
-      540,
-      995
-    );
-
-    // QR Code Text Footer
-    ctx.fillStyle = "#94A3B8";
-    ctx.font = "600 26px monospace";
-    ctx.fillText(`MÃ KẾT QUẢ: ${submission.code}`, 540, 1170);
-
-    ctx.fillStyle = "#CBD5E1";
-    ctx.font = "500 24px sans-serif";
-    ctx.fillText("Merry Christmas & Happy New Year • #HUPHWinterQuest", 540, 1240);
-
-    const url = canvas.toDataURL("image/png");
-    const link = document.createElement("a");
-    link.download = `HUPH-Winter-Quest-${submission.code}.png`;
-    link.href = url;
-    link.click();
+    // Fallback: download PNG directly if browser doesn't support native file sharing
+    await handleDownloadShareCard(cardFormat);
   };
 
   if (loading) {
@@ -295,6 +299,9 @@ export default function ResultPage() {
 
   return (
     <div className="relative min-h-screen bg-[#060D1C] pb-16">
+      <ChristmasViewportFrame />
+      <ChristmasCursorSparkle />
+      <ChristmasClickSnowburst />
       <ChristmasBackgroundScene />
       <SnowfallCanvas
         mode={submission.score >= 9 ? "gold" : "cyber"}
@@ -322,10 +329,14 @@ export default function ResultPage() {
 
         {/* Score & Greeting Card */}
         <div
-          className={`glass-card rounded-3xl p-6 sm:p-8 text-center ${
+          className={`glass-card relative rounded-3xl p-6 sm:p-8 text-center ${
             isVip ? "gold-glow border-amber-400/60" : "cyber-glow"
           }`}
         >
+          <FestiveCardTrim
+            variant="panel"
+            accentColor={major?.theme.primary || "#FBBF24"}
+          />
           <div className="mb-3 flex items-center justify-center gap-3">
             <CozyFireplaceSticker className="h-11 w-11 shrink-0" />
             <div className="inline-flex items-center gap-1.5 rounded-full bg-amber-400/15 px-3.5 py-1 text-xs font-extrabold text-amber-300 border border-amber-400/40">
@@ -455,21 +466,46 @@ export default function ResultPage() {
             </p>
           </div>
 
-          {/* Share / Download Button */}
+          {/* Share / Download Christmas Greeting Card Buttons */}
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
             <button
               type="button"
-              onClick={handleDownloadShareCard}
-              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-sky-500 to-cyan-500 px-5 py-3 text-sm font-extrabold text-slate-950 shadow-lg shadow-sky-500/25 transition hover:brightness-110 cursor-pointer"
+              onClick={(e) => {
+                triggerSnowburstFromEvent(e);
+                playBellChime(true);
+                handleOpenCardModal("feed");
+              }}
+              className="cta-shimmer festive-cta relative inline-flex items-center gap-2 rounded-2xl px-10 py-3.5 text-sm font-extrabold text-white transition hover:brightness-110 active:scale-[0.99] cursor-pointer"
             >
-              <Download className="h-4 w-4" />
-              Tải ảnh thiệp chia sẻ Story / Facebook
+              <FestiveButtonOrnaments />
+              <ImageIcon className="relative z-10 h-4 w-4 text-amber-200" />
+              <span className="relative z-10">
+                Xem &amp; Lưu Thiệp Giáng Sinh (Đăng MXH)
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={(e) => {
+                triggerSnowburstFromEvent(e);
+                handleDownloadShareCard("story");
+              }}
+              disabled={generatingCard}
+              className="festive-nav-btn inline-flex items-center gap-2 rounded-2xl px-4 py-3.5 text-xs sm:text-sm font-bold text-sky-200 hover:text-white disabled:opacity-60 cursor-pointer"
+            >
+              <Download className="h-4 w-4 text-sky-300" />
+              Tải nhanh khổ Story (9:16)
             </button>
           </div>
+          <p className="mt-2.5 inline-flex items-center justify-center gap-1.5 text-[11px] text-slate-400">
+            <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" />
+            Thiệp đăng MXH tự động ẩn Mã QR đổi quà &amp; MSSV để bảo vệ phần quà của bạn.
+          </p>
         </div>
 
         {/* Electronic Christmas Greeting Card */}
-        <section className="mt-6 rounded-3xl border border-red-500/40 bg-gradient-to-br from-red-950/60 via-slate-900/90 to-emerald-950/60 p-6 text-center shadow-xl">
+        <section className="relative mt-6 rounded-3xl border border-red-500/40 bg-gradient-to-br from-red-950/60 via-slate-900/90 to-emerald-950/60 p-6 text-center shadow-xl">
+          <FestiveCardTrim variant="panel" accentColor="#FBBF24" />
           <p className="text-xs font-bold uppercase tracking-widest text-amber-300">
             💌 Thiệp Chúc Mừng Giáng Sinh Điện Tử HUPH
           </p>
@@ -559,6 +595,114 @@ export default function ResultPage() {
           </section>
         )}
       </main>
+      {/* Social Christmas Greeting Card Preview & Export Modal */}
+      {showCardModal && (
+        <div
+          onClick={() => setShowCardModal(false)}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 p-4 backdrop-blur-sm"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="glass-card cyber-glow relative flex max-h-[92vh] w-full max-w-xl flex-col rounded-3xl p-5 sm:p-6 text-center"
+          >
+            <button
+              type="button"
+              onClick={() => setShowCardModal(false)}
+              aria-label="Đóng xem trước thiệp"
+              className="absolute right-4 top-4 rounded-xl border border-slate-700 bg-slate-900/85 p-1.5 text-slate-300 hover:text-white cursor-pointer"
+            >
+              <X className="h-4 w-4" />
+            </button>
+
+            <p className="text-[11px] font-bold uppercase tracking-wider text-amber-300">
+              🎄 Xuất Thiệp Chúc Mừng &amp; Khoe Thành Tích
+            </p>
+            <h3 className="font-serif mt-1 text-lg sm:text-xl font-bold text-white">
+              Thiệp Giáng Sinh HUPH của {submission.player_name}
+            </h3>
+
+            {/* Format switcher */}
+            <div className="mt-3 inline-flex self-center rounded-xl border border-slate-700 bg-slate-900/80 p-1 text-xs font-bold">
+              <button
+                type="button"
+                onClick={() => handleSwitchFormat("feed")}
+                className={`rounded-lg px-3.5 py-1.5 transition cursor-pointer ${
+                  cardFormat === "feed"
+                    ? "bg-amber-400 text-slate-950 shadow"
+                    : "text-slate-300 hover:text-white"
+                }`}
+              >
+                Facebook / Feed (4:5)
+              </button>
+              <button
+                type="button"
+                onClick={() => handleSwitchFormat("story")}
+                className={`rounded-lg px-3.5 py-1.5 transition cursor-pointer ${
+                  cardFormat === "story"
+                    ? "bg-amber-400 text-slate-950 shadow"
+                    : "text-slate-300 hover:text-white"
+                }`}
+              >
+                Story / TikTok (9:16)
+              </button>
+            </div>
+
+            {/* Live High-Res Preview */}
+            <div className="mt-4 flex min-h-[260px] flex-1 items-center justify-center overflow-hidden rounded-2xl border border-slate-700/80 bg-slate-950/75 p-2">
+              {generatingCard || !cardPreviewUrl ? (
+                <div className="flex flex-col items-center gap-2 py-12 text-xs text-slate-300">
+                  <Sparkles className="h-7 w-7 animate-spin text-amber-400" />
+                  <span>Đang vẽ thiệp Giáng sinh độ nét cao...</span>
+                </div>
+              ) : (
+                <img
+                  src={cardPreviewUrl}
+                  alt="Xem trước Thiệp Giáng Sinh HUPH"
+                  className="max-h-[48vh] w-auto rounded-xl object-contain shadow-2xl"
+                />
+              )}
+            </div>
+
+            {shareStatus && (
+              <p className="mt-2.5 text-xs font-semibold text-emerald-300">
+                {shareStatus}
+              </p>
+            )}
+
+            {/* Download & Share Actions */}
+            <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5">
+              <button
+                type="button"
+                disabled={generatingCard || !cardPreviewUrl}
+                onClick={(e) => {
+                  triggerSnowburstFromEvent(e);
+                  handleDownloadShareCard(cardFormat);
+                }}
+                className="cta-shimmer festive-cta relative inline-flex items-center gap-2 rounded-2xl px-9 py-3 text-sm font-extrabold text-white transition hover:brightness-110 disabled:opacity-60 cursor-pointer"
+              >
+                <FestiveButtonOrnaments />
+                <Download className="relative z-10 h-4 w-4 text-amber-200" />
+                <span className="relative z-10">Lưu file ảnh PNG</span>
+              </button>
+
+              <button
+                type="button"
+                disabled={generatingCard || !cardPreviewUrl}
+                onClick={handleNativeShareCard}
+                className="festive-nav-btn inline-flex items-center gap-2 rounded-2xl px-5 py-3 text-sm font-bold text-amber-200 hover:text-white disabled:opacity-60 cursor-pointer"
+              >
+                <Share2 className="h-4 w-4 text-amber-300" />
+                Chia sẻ MXH
+              </button>
+            </div>
+
+            <p className="mt-2 text-[11px] text-slate-400">
+              🔒 Đã ẩn Mã QR đổi quà &amp; MSSV — an toàn tuyệt đối khi đăng công khai!
+            </p>
+          </div>
+        </div>
+      )}
+
       <ChristmasAiChat />
     </div>
   );
