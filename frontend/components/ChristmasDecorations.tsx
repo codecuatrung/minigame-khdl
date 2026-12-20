@@ -46,86 +46,25 @@ export function ChristmasFairyLights() {
   );
 }
 
-/** Warm animated Christmas fireplace sticker (Bếp lửa Giáng sinh) */
+/** Realistic warm Christmas fireplace sticker with subtle flickering hearth glow */
 export function CozyFireplaceSticker({
-  className = "h-16 w-16",
+  className = "h-12 w-12",
 }: {
   className?: string;
 }) {
   return (
-    <svg
-      viewBox="0 0 80 80"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className={className}
-      role="img"
-      aria-label="Lò sưởi Giáng sinh ấm áp"
-    >
-      {/* Mantel & chimney */}
-      <rect x="10" y="18" width="60" height="7" rx="3" fill="#92400E" />
-      <rect x="14" y="25" width="52" height="44" rx="4" fill="#991B1B" />
-      {/* Brick accents */}
-      <rect x="17" y="29" width="12" height="4" rx="1" fill="#B91C1C" />
-      <rect x="51" y="29" width="12" height="4" rx="1" fill="#B91C1C" />
-      <rect x="17" y="40" width="9" height="4" rx="1" fill="#B91C1C" />
-      <rect x="54" y="40" width="9" height="4" rx="1" fill="#B91C1C" />
-      {/* Hearth opening */}
-      <path
-        d="M26 69V46C26 38.268 32.268 32 40 32C47.732 32 54 38.268 54 46V69H26Z"
-        fill="#1E1B18"
+    <div className={`relative inline-flex items-center justify-center ${className}`}>
+      <img
+        src="/images/cozy-fireplace.webp"
+        alt="Bếp lửa Giáng sinh treo tất ấm áp"
+        className="h-full w-full object-contain drop-shadow-[0_0_10px_rgba(249,115,22,0.45)]"
+        loading="lazy"
       />
-      {/* Warm inner fire glow */}
-      <ellipse cx="40" cy="57" rx="13" ry="11" fill="#F97316" fillOpacity="0.22" />
-      {/* Animated flames */}
-      <g className="animate-flame">
-        <path
-          d="M40 39C40 39 48 47 47 55C46.4 60 43.2 63 40 63C36.8 63 33.6 60 33 55C32 47 40 39 40 39Z"
-          fill="#F97316"
-        />
-        <path
-          d="M40 45C40 45 45 50.5 44.3 56C43.9 59.3 42 61.5 40 61.5C38 61.5 36.1 59.3 35.7 56C35 50.5 40 45 40 45Z"
-          fill="#FBBF24"
-        />
-        <path
-          d="M40 52C40 52 42.5 55.2 42 58.2C41.8 59.8 40.9 60.8 40 60.8C39.1 60.8 38.2 59.8 38 58.2C37.5 55.2 40 52 40 52Z"
-          fill="#FEF3C7"
-        />
-      </g>
-      {/* Firewood logs */}
-      <rect
-        x="30"
-        y="61"
-        width="20"
-        height="4.5"
-        rx="2"
-        transform="rotate(-8 30 61)"
-        fill="#78350F"
+      <span
+        aria-hidden="true"
+        className="animate-flame pointer-events-none absolute bottom-[22%] left-1/2 h-[26%] w-[26%] -translate-x-1/2 rounded-full bg-amber-400/35 blur-[4px] mix-blend-screen"
       />
-      <rect
-        x="31"
-        y="60"
-        width="20"
-        height="4.5"
-        rx="2"
-        transform="rotate(9 31 60)"
-        fill="#451A03"
-      />
-      {/* Base */}
-      <rect x="8" y="67" width="64" height="5" rx="2.5" fill="#78350F" />
-      {/* Hanging stockings on mantel */}
-      <g className="animate-gentle-sway">
-        <path d="M20 25H26V32C26 34 24 36 21 36C19 36 18 34.5 18 33C18 31.5 19.5 31 20 30.5V25Z" fill="#10B981" />
-        <rect x="19" y="24" width="8" height="2.5" rx="1" fill="#F8FAFC" />
-      </g>
-      <g className="animate-gentle-sway" style={{ animationDelay: "0.7s" }}>
-        <path d="M54 25H60V32C60 34 58 36 55 36C53 36 52 34.5 52 33C52 31.5 53.5 31 54 30.5V25Z" fill="#EF4444" />
-        <rect x="53" y="24" width="8" height="2.5" rx="1" fill="#F8FAFC" />
-      </g>
-      {/* Holly garland & star on mantel */}
-      <circle cx="40" cy="14" r="3.5" fill="#FBBF24" />
-      <circle cx="34" cy="16" r="2" fill="#10B981" />
-      <circle cx="46" cy="16" r="2" fill="#10B981" />
-    </svg>
+    </div>
   );
 }
 
@@ -408,136 +347,37 @@ export function ChristmasBackgroundScene({
         }}
       />
 
-      {/* 6. Cozy Background Fireplace with 3 Hanging Stockings (Bottom-Left) */}
-      <div className="absolute bottom-0 left-2 sm:left-6 opacity-55 sm:opacity-75">
-        <svg
-          viewBox="0 0 220 180"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          className="h-36 w-44 sm:h-52 sm:w-64"
-        >
-          {/* Chimney body */}
-          <rect x="52" y="0" width="116" height="44" fill="#7F1D1D" fillOpacity="0.7" />
-          {/* Wooden Mantel Shelf */}
-          <rect x="18" y="40" width="184" height="14" rx="5" fill="#78350F" />
-          <rect x="22" y="42" width="176" height="4" rx="2" fill="#B45309" fillOpacity="0.6" />
-
-          {/* Pine garland on mantel */}
-          <path
-            d="M28 40C52 34 78 44 110 38C142 32 168 44 192 38"
-            stroke="#10B981"
-            strokeWidth="5"
-            strokeLinecap="round"
+      {/* 6. Realistic Cozy Background Fireplace with 3 Knitted Stockings & Live Ember Glow (Bottom-Left) */}
+      <div className="absolute bottom-0 left-1 sm:left-5 opacity-60 sm:opacity-80">
+        <div className="relative h-40 w-44 sm:h-60 sm:w-68">
+          <img
+            src="/images/cozy-fireplace.webp"
+            alt=""
+            className="h-full w-full object-contain object-bottom drop-shadow-[0_0_24px_rgba(249,115,22,0.35)]"
+            loading="eager"
           />
-          <circle cx="52" cy="38" r="3" fill="#EF4444" />
-          <circle cx="110" cy="38" r="3.5" fill="#FBBF24" />
-          <circle cx="168" cy="38" r="3" fill="#EF4444" />
-
-          {/* Brick Fireplace Frame */}
-          <rect x="28" y="54" width="164" height="122" rx="4" fill="#991B1B" />
-          {/* Brick pattern */}
-          <rect x="34" y="64" width="24" height="8" rx="1.5" fill="#B91C1C" />
-          <rect x="162" y="64" width="24" height="8" rx="1.5" fill="#B91C1C" />
-          <rect x="34" y="92" width="20" height="8" rx="1.5" fill="#B91C1C" />
-          <rect x="166" y="92" width="20" height="8" rx="1.5" fill="#B91C1C" />
-          <rect x="34" y="124" width="22" height="8" rx="1.5" fill="#B91C1C" />
-          <rect x="164" y="124" width="22" height="8" rx="1.5" fill="#B91C1C" />
-
-          {/* Hearth Arch */}
-          <path
-            d="M64 176V116C64 90.5949 84.5949 70 110 70C135.405 70 156 90.5949 156 116V176H64Z"
-            fill="#141210"
+          {/* Flickering warm firelight overlay over the hearth */}
+          <div
+            className="animate-flame pointer-events-none absolute bottom-[18%] left-1/2 h-[32%] w-[34%] -translate-x-1/2 rounded-full blur-md mix-blend-screen"
+            style={{
+              background:
+                "radial-gradient(circle, rgba(254,240,138,0.65) 0%, rgba(249,115,22,0.45) 55%, transparent 80%)",
+            }}
           />
-          {/* Inner warm glow */}
-          <ellipse cx="110" cy="144" rx="38" ry="28" fill="#F97316" fillOpacity="0.32" />
-
-          {/* Flickering Multi-layer Fire */}
-          <g className="animate-flame">
-            <path
-              d="M110 92C110 92 132 114 130 136C128.5 151 120 158 110 158C100 158 91.5 151 90 136C88 114 110 92 110 92Z"
-              fill="#EA580C"
-            />
-            <path
-              d="M110 108C110 108 124 124 122 140C121 150 116 155 110 155C104 155 99 150 98 140C96 124 110 108 110 108Z"
-              fill="#FBBF24"
-            />
-            <path
-              d="M110 124C110 124 117 134 116 144C115.5 150 113 153 110 153C107 153 104.5 150 104 144C103 134 110 124 110 124Z"
-              fill="#FEF3C7"
-            />
-          </g>
-
-          {/* Rising Golden Embers */}
-          <circle cx="98" cy="128" r="2.2" fill="#FDE047" className="animate-ember" />
-          <circle
-            cx="118"
-            cy="124"
-            r="1.8"
-            fill="#FDBA74"
-            className="animate-ember"
+          {/* Rising golden embers */}
+          <span
+            className="animate-ember pointer-events-none absolute bottom-[34%] left-[44%] h-1.5 w-1.5 rounded-full bg-amber-200 shadow-[0_0_6px_#FBBF24]"
+            style={{ animationDelay: "0s" }}
+          />
+          <span
+            className="animate-ember pointer-events-none absolute bottom-[36%] left-[53%] h-1.5 w-1.5 rounded-full bg-orange-300 shadow-[0_0_6px_#FB923C]"
             style={{ animationDelay: "1.1s" }}
           />
-          <circle
-            cx="108"
-            cy="118"
-            r="2"
-            fill="#FEF08A"
-            className="animate-ember"
+          <span
+            className="animate-ember pointer-events-none absolute bottom-[32%] left-[49%] h-1 w-1 rounded-full bg-yellow-100 shadow-[0_0_6px_#FEF08A]"
             style={{ animationDelay: "2.1s" }}
           />
-
-          {/* Firewood Logs */}
-          <rect
-            x="80"
-            y="156"
-            width="58"
-            height="10"
-            rx="4"
-            transform="rotate(-7 80 156)"
-            fill="#78350F"
-          />
-          <rect
-            x="84"
-            y="153"
-            width="58"
-            height="10"
-            rx="4"
-            transform="rotate(8 84 153)"
-            fill="#451A03"
-          />
-
-          {/* Hearth Floor Base */}
-          <rect x="12" y="172" width="196" height="8" rx="4" fill="#78350F" />
-
-          {/* 3 Hanging Christmas Stockings swaying gently from the mantel */}
-          <g className="animate-gentle-sway" style={{ transformOrigin: "52px 54px" }}>
-            <path
-              d="M44 54H60V74C60 80 54 84 46 84C40 84 37 80 37 76C37 72 41 70 44 69V54Z"
-              fill="#10B981"
-            />
-            <rect x="42" y="52" width="20" height="6" rx="2.5" fill="#F8FAFC" />
-          </g>
-          <g
-            className="animate-gentle-sway"
-            style={{ transformOrigin: "110px 54px", animationDelay: "0.8s" }}
-          >
-            <path
-              d="M102 54H118V74C118 80 112 84 104 84C98 84 95 80 95 76C95 72 99 70 102 69V54Z"
-              fill="#EF4444"
-            />
-            <rect x="100" y="52" width="20" height="6" rx="2.5" fill="#F8FAFC" />
-          </g>
-          <g
-            className="animate-gentle-sway"
-            style={{ transformOrigin: "168px 54px", animationDelay: "1.5s" }}
-          >
-            <path
-              d="M160 54H176V74C176 80 170 84 162 84C156 84 153 80 153 76C153 72 157 70 160 69V54Z"
-              fill="#F59E0B"
-            />
-            <rect x="158" y="52" width="20" height="6" rx="2.5" fill="#F8FAFC" />
-          </g>
-        </svg>
+        </div>
       </div>
 
       {/* 7. Snow-Dusted Pine Trees & Gifts Silhouette (Bottom-Right) */}
@@ -575,108 +415,35 @@ export function ChristmasBackgroundScene({
       </div>
       </div>
 
-      {/* Dedicated foreground-ambient flying Santa Sleigh layer (always visibly soaring across screen, never blocks clicks) */}
+      {/* Dedicated realistic flying Santa Sleigh layer (always visibly soaring across screen, never blocks clicks) */}
       <div
         aria-hidden="true"
         className={`pointer-events-none fixed inset-0 z-[15] overflow-hidden select-none ${
-          subtle ? "opacity-45" : "opacity-90"
+          subtle ? "opacity-45" : "opacity-95"
         }`}
       >
         <div className="animate-sleigh absolute left-0 top-0">
           <div className="relative flex items-center">
-            {/* Sparkling gift particles trailing behind sleigh */}
+            {/* Sparkling golden gift dust trailing behind sleigh */}
             <span
-              className="animate-gift-drop absolute left-8 top-12 h-3 w-3 rounded-sm bg-amber-300 shadow-[0_0_12px_#FBBF24]"
+              className="animate-gift-drop absolute left-10 bottom-5 h-3 w-3 rounded-sm bg-amber-300 shadow-[0_0_12px_#FBBF24]"
               style={{ animationDelay: "0s" }}
             />
             <span
-              className="animate-gift-drop absolute left-16 top-10 h-2.5 w-2.5 rounded-sm bg-rose-400 shadow-[0_0_12px_#FB7185]"
+              className="animate-gift-drop absolute left-20 bottom-7 h-2.5 w-2.5 rounded-sm bg-rose-400 shadow-[0_0_12px_#FB7185]"
               style={{ animationDelay: "0.7s" }}
             />
             <span
-              className="animate-gift-drop absolute left-3 top-13 h-2.5 w-2.5 rounded-sm bg-emerald-300 shadow-[0_0_12px_#34D399]"
+              className="animate-gift-drop absolute left-4 bottom-3 h-2.5 w-2.5 rounded-sm bg-emerald-300 shadow-[0_0_12px_#34D399]"
               style={{ animationDelay: "1.4s" }}
             />
 
-            <svg
-              viewBox="0 0 260 76"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              className="h-16 w-52 sm:h-20 sm:w-68 drop-shadow-[0_0_20px_rgba(251,191,36,0.55)]"
-            >
-              {/* Golden stardust swoosh behind sleigh */}
-              <path
-                d="M4 50C26 52 44 46 66 44"
-                stroke="url(#sleighTrailFg)"
-                strokeWidth="2.4"
-                strokeLinecap="round"
-                strokeDasharray="4 4"
-              />
-              <defs>
-                <linearGradient id="sleighTrailFg" x1="4" y1="50" x2="66" y2="44" gradientUnits="userSpaceOnUse">
-                  <stop stopColor="#FBBF24" stopOpacity="0" />
-                  <stop offset="1" stopColor="#FDE68A" stopOpacity="0.95" />
-                </linearGradient>
-              </defs>
-
-              {/* Gift sack & colorful presents inside sleigh */}
-              <rect x="64" y="26" width="11" height="11" rx="2" fill="#10B981" />
-              <rect x="68.5" y="26" width="2" height="11" fill="#FDE047" />
-              <rect x="73" y="22" width="12" height="14" rx="2" fill="#38BDF8" />
-              <rect x="78" y="22" width="2" height="14" fill="#F8FAFC" />
-              <circle cx="82" cy="34" r="9" fill="#B45309" />
-
-              {/* Santa Claus */}
-              <circle cx="96" cy="24" r="6" fill="#FDE68A" />
-              <path d="M92 26C93 32 100 32 101 26H92Z" fill="#F8FAFC" />
-              <path d="M90 21C92 14 100 13 103 19L90 21Z" fill="#DC2626" />
-              <rect x="89" y="19.5" width="14" height="3" rx="1.5" fill="#F8FAFC" />
-              <circle cx="90" cy="15" r="2.2" fill="#F8FAFC" />
-              <path d="M88 30H104V43H88V30Z" fill="#DC2626" />
-              <path d="M101 32L110 24" stroke="#DC2626" strokeWidth="4" strokeLinecap="round" />
-              <circle cx="111" cy="23" r="2.3" fill="#F8FAFC" />
-
-              {/* Ornate Red & Gold Sleigh */}
-              <path
-                d="M58 34C61 44 68 50 82 50H108C115 50 120 45 122 39H106C103 42 98 43 92 43H74C68 43 63 39 61 34H58Z"
-                fill="#DC2626"
-              />
-              <path
-                d="M57 55H118C124 55 128 50 127 45"
-                stroke="#FBBF24"
-                strokeWidth="3"
-                strokeLinecap="round"
-              />
-              <path d="M72 50V55M104 50V55" stroke="#FBBF24" strokeWidth="2.5" strokeLinecap="round" />
-
-              {/* Harness reins connecting sleigh to reindeer */}
-              <path
-                d="M114 38C134 39 156 36 184 34L226 30"
-                stroke="#FDE68A"
-                strokeWidth="1.5"
-                strokeOpacity="0.9"
-              />
-
-              {/* Reindeer 1 (back) */}
-              <g transform="translate(158, 22)">
-                <ellipse cx="18" cy="18" rx="11" ry="6" fill="#92400E" />
-                <path d="M25 14L31 6L35 9L29 18Z" fill="#92400E" />
-                <circle cx="34" cy="7" r="3.5" fill="#B45309" />
-                <path d="M32 4L30 0M32 2L35 0" stroke="#FDE68A" strokeWidth="1.3" strokeLinecap="round" />
-                <path d="M11 22L5 31M16 23L14 32M22 23L27 31M26 21L33 27" stroke="#78350F" strokeWidth="2.2" strokeLinecap="round" />
-              </g>
-
-              {/* Reindeer 2 (Rudolph lead with glowing red nose!) */}
-              <g transform="translate(206, 16)">
-                <ellipse cx="18" cy="18" rx="11.5" ry="6.2" fill="#B45309" />
-                <path d="M25 14L32 6L36 9L29 18Z" fill="#B45309" />
-                <circle cx="35" cy="7" r="3.8" fill="#D97706" />
-                <circle cx="39.5" cy="7.5" r="2.5" fill="#EF4444" />
-                <circle cx="39.5" cy="7.5" r="5.5" fill="#EF4444" fillOpacity="0.4" />
-                <path d="M33 4L31 -1M33 2L37 -1" stroke="#FDE68A" strokeWidth="1.4" strokeLinecap="round" />
-                <path d="M11 22L4 31M16 23L14 32M22 23L28 31M26 21L34 26" stroke="#92400E" strokeWidth="2.3" strokeLinecap="round" />
-              </g>
-            </svg>
+            <img
+              src="/images/santa-sleigh.webp"
+              alt=""
+              className="w-56 sm:w-80 md:w-96 h-auto object-contain drop-shadow-[0_6px_24px_rgba(251,191,36,0.38)]"
+              loading="eager"
+            />
           </div>
         </div>
       </div>
