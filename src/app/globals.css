@@ -20,6 +20,34 @@ body {
   color: #f8fafc;
 }
 
+/* Festive custom mouse cursors (desktop / trackpad only) */
+@media (pointer: fine) {
+  html,
+  body {
+    cursor: url("/cursors/snow-arrow.svg") 3 2, auto;
+  }
+
+  a,
+  button:not(:disabled),
+  summary,
+  select,
+  label[for],
+  [role="button"],
+  .cursor-pointer {
+    cursor: url("/cursors/gold-pointer.svg") 3 2, pointer !important;
+  }
+
+  input:not([type="checkbox"]):not([type="radio"]),
+  textarea {
+    cursor: text;
+  }
+
+  button:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+}
+
 .glass-card {
   background: linear-gradient(
     145deg,
@@ -481,4 +509,73 @@ body {
 
 .animate-bell-shower {
   animation: bellShowerFall var(--dur, 3.6s) cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+}
+
+@keyframes majorIconBob {
+  0%, 100% {
+    transform: translateY(0px) rotate(-1.5deg);
+  }
+  50% {
+    transform: translateY(-5px) rotate(1.8deg);
+  }
+}
+
+.animate-major-icon {
+  animation: majorIconBob 3.6s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes majorShimmerPass {
+  0% {
+    transform: translateX(-160%) skewX(-22deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.9;
+  }
+  80% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateX(260%) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+.major-card-sheen {
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.14),
+    rgba(254, 249, 195, 0.2),
+    transparent
+  );
+  transform: translateX(-160%) skewX(-22deg);
+  pointer-events: none;
+}
+
+.group:hover .major-card-sheen {
+  animation: majorShimmerPass 1.15s ease-out forwards;
+}
+
+.major-card-sheen-active {
+  animation: majorShimmerPass 4.6s ease-in-out infinite;
+}
+
+@keyframes cardSparkleFloat {
+  0%, 100% {
+    transform: translateY(0px) scale(0.85);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translateY(-7px) scale(1.18);
+    opacity: 0.95;
+  }
+}
+
+.animate-card-sparkle {
+  animation: cardSparkleFloat 2.8s ease-in-out infinite;
 }

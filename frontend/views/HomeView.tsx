@@ -474,108 +474,175 @@ export default function HomePage() {
                 const isSelected = selectedMajor === major.slug;
 
                 return (
-                  <motion.button
+                  <motion.div
                     key={major.slug}
-                    type="button"
-                    initial={{ opacity: 0, y: 12 }}
+                    initial={{ opacity: 0, y: 14 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.3, delay: idx * 0.05 }}
-                    whileHover={{ y: -4 }}
-                    whileTap={{ scale: 0.985 }}
-                    onClick={(e) => {
-                      setSelectedMajor(major.slug);
-                      triggerSnowburstFromEvent(e);
-                      playClickSparkle(true);
-                    }}
-                    className={`festive-major-card group relative flex flex-col justify-between rounded-2xl border-2 p-5 text-left transition-all cursor-pointer ${
-                      isSelected
-                        ? "bg-slate-900/92 shadow-xl"
-                        : "glass-card hover:bg-slate-800/82"
-                    }`}
-                    style={{
-                      borderColor: isSelected
-                        ? major.theme.primary
-                        : major.featured
-                        ? "rgba(56, 189, 248, 0.5)"
-                        : "rgba(186, 230, 253, 0.22)",
-                      boxShadow: isSelected
-                        ? `0 0 32px ${major.theme.glow}, inset 0 1px 0 rgba(254, 249, 195, 0.3)`
-                        : major.featured
-                        ? "0 0 20px rgba(56, 189, 248, 0.18), inset 0 1px 0 rgba(224, 242, 254, 0.22)"
-                        : undefined,
-                    }}
+                    transition={{ duration: 0.35, delay: idx * 0.06 }}
+                    className="h-full"
                   >
-                    <FestiveCardTrim
-                      active={isSelected}
-                      accentColor={major.theme.primary}
-                    />
-
-                    {major.featured && (
-                      <span className="relative z-10 mb-3 inline-flex self-start items-center gap-1 rounded-full bg-sky-400/20 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-sky-200 border border-sky-300/45 shadow-[0_0_12px_rgba(56,189,248,0.22)]">
-                        <Sparkles className="h-3 w-3 text-amber-300" /> Cyber-Christmas
-                      </span>
-                    )}
-
-                    <div className="relative z-10">
-                      <div className="mb-3 flex items-center gap-3.5">
+                    <button
+                      type="button"
+                      onMouseMove={(e) => {
+                        const rect = e.currentTarget.getBoundingClientRect();
+                        const px = (e.clientX - rect.left) / rect.width;
+                        const py = (e.clientY - rect.top) / rect.height;
+                        const rx = ((0.5 - py) * 9).toFixed(2);
+                        const ry = ((px - 0.5) * 9).toFixed(2);
+                        e.currentTarget.style.setProperty("--mx", `${Math.round(px * 100)}%`);
+                        e.currentTarget.style.setProperty("--my", `${Math.round(py * 100)}%`);
+                        e.currentTarget.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-5px)`;
+                      }}
+                      onMouseLeave={(e) => {
+                        e.currentTarget.style.transform = "";
+                      }}
+                      onClick={(e) => {
+                        setSelectedMajor(major.slug);
+                        triggerSnowburstFromEvent(e);
+                        playClickSparkle(true);
+                      }}
+                      className={`festive-major-card group relative flex h-full w-full flex-col justify-between rounded-2xl border-2 p-5 text-left transition-[transform,background-color,border-color,box-shadow] duration-200 ease-out active:scale-[0.985] cursor-pointer ${
+                        isSelected
+                          ? "bg-slate-900/92 shadow-xl"
+                          : "glass-card hover:bg-slate-800/82"
+                      }`}
+                      style={
+                        {
+                          borderColor: isSelected
+                            ? major.theme.primary
+                            : major.featured
+                            ? "rgba(56, 189, 248, 0.5)"
+                            : "rgba(186, 230, 253, 0.22)",
+                          boxShadow: isSelected
+                            ? `0 0 32px ${major.theme.glow}, inset 0 1px 0 rgba(254, 249, 195, 0.3)`
+                            : major.featured
+                            ? "0 0 20px rgba(56, 189, 248, 0.18), inset 0 1px 0 rgba(224, 242, 254, 0.22)"
+                            : undefined,
+                          "--mx": "50%",
+                          "--my": "30%",
+                        } as React.CSSProperties
+                      }
+                    >
+                      {/* Clipped internal sheen, mouse spotlight & floating sparkles */}
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]"
+                      >
+                        {/* Mouse-following frost spotlight */}
                         <div
-                          className="relative flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border p-1 ring-1 ring-white/15 transition-transform duration-300 group-hover:scale-110"
+                          className="absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
                           style={{
-                            background: `radial-gradient(circle at 30% 20%, rgba(255,255,255,0.16), ${major.theme.badgeBg} 68%)`,
-                            borderColor: isSelected ? major.theme.primary : major.theme.border,
-                            color: major.theme.primary,
-                            boxShadow: isSelected
-                              ? `0 0 16px ${major.theme.glow}, inset 0 1px 0 rgba(255,255,255,0.28)`
-                              : "inset 0 1px 0 rgba(255,255,255,0.2)",
+                            background: `radial-gradient(240px circle at var(--mx) var(--my), ${major.theme.primary}26, transparent 70%)`,
                           }}
-                        >
-                          <MajorChristmasSticker
-                            majorSlug={major.slug}
-                            className="h-14 w-14"
-                          />
-                        </div>
-                        <div className="min-w-0">
-                          <h3 className="font-serif text-base font-bold text-white leading-snug">
-                            {major.name}
-                          </h3>
-                          <p
-                            className="text-xs font-semibold"
-                            style={{ color: major.theme.primary }}
-                          >
-                            {major.englishName}
-                          </p>
-                        </div>
+                        />
+                        {/* Diagonal frosted glass shimmer pass */}
+                        <div
+                          className={`major-card-sheen ${
+                            isSelected ? "major-card-sheen-active" : ""
+                          }`}
+                        />
+                        {/* Twinkling mini frost stars inside the selected major card */}
+                        {isSelected && (
+                          <>
+                            <span
+                              className="animate-card-sparkle absolute right-12 top-9 text-[10px] text-amber-200/85"
+                              style={{ animationDelay: "0s" }}
+                            >
+                              ✦
+                            </span>
+                            <span
+                              className="animate-card-sparkle absolute bottom-12 right-8 text-[11px] text-sky-200/80"
+                              style={{ animationDelay: "1.1s" }}
+                            >
+                              ❄
+                            </span>
+                            <span
+                              className="animate-card-sparkle absolute bottom-14 left-5 text-[9px] text-amber-300/75"
+                              style={{ animationDelay: "0.55s" }}
+                            >
+                              ✧
+                            </span>
+                          </>
+                        )}
                       </div>
 
-                      <p className="text-xs leading-relaxed text-slate-300">
-                        {major.description}
-                      </p>
-                    </div>
+                      <FestiveCardTrim
+                        active={isSelected}
+                        accentColor={major.theme.primary}
+                      />
 
-                    <div className="relative z-10 mt-4 flex items-center justify-between border-t border-slate-700/60 pt-3 text-[11px]">
-                      <span className="flex items-center gap-1 text-slate-300">
-                        <Gift className="h-3.5 w-3.5 text-amber-400" />
-                        10 câu hỏi vui
-                      </span>
-                      {isSelected ? (
-                        <span
-                          className="inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-extrabold shadow-sm"
-                          style={{
-                            borderColor: `${major.theme.primary}80`,
-                            backgroundColor: `${major.theme.primary}22`,
-                            color: major.theme.primary,
-                          }}
-                        >
-                          <Sparkles className="h-3 w-3" />
-                          Đang chọn
-                        </span>
-                      ) : (
-                        <span className="font-semibold text-slate-400 group-hover:text-slate-200 transition-colors">
-                          {major.playCount ?? 0} lượt chơi
+                      {major.featured && (
+                        <span className="relative z-10 mb-3 inline-flex self-start items-center gap-1 rounded-full bg-sky-400/20 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-sky-200 border border-sky-300/45 shadow-[0_0_12px_rgba(56,189,248,0.22)]">
+                          <Sparkles className="h-3 w-3 text-amber-300" /> Cyber-Christmas
                         </span>
                       )}
-                    </div>
-                  </motion.button>
+
+                      <div className="relative z-10">
+                        <div className="mb-3 flex items-center gap-3.5">
+                          <div
+                            className="relative flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border p-1 ring-1 ring-white/15 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3"
+                            style={{
+                              background: `radial-gradient(circle at 30% 20%, rgba(255,255,255,0.16), ${major.theme.badgeBg} 68%)`,
+                              borderColor: isSelected ? major.theme.primary : major.theme.border,
+                              color: major.theme.primary,
+                              boxShadow: isSelected
+                                ? `0 0 18px ${major.theme.glow}, inset 0 1px 0 rgba(255,255,255,0.32)`
+                                : "inset 0 1px 0 rgba(255,255,255,0.2)",
+                            }}
+                          >
+                            <div
+                              className="animate-major-icon"
+                              style={{ animationDelay: `${idx * 0.4}s` }}
+                            >
+                              <MajorChristmasSticker
+                                majorSlug={major.slug}
+                                className="h-14 w-14"
+                              />
+                            </div>
+                          </div>
+                          <div className="min-w-0">
+                            <h3 className="font-serif text-base font-bold text-white leading-snug transition-colors group-hover:text-amber-100">
+                              {major.name}
+                            </h3>
+                            <p
+                              className="text-xs font-semibold"
+                              style={{ color: major.theme.primary }}
+                            >
+                              {major.englishName}
+                            </p>
+                          </div>
+                        </div>
+
+                        <p className="text-xs leading-relaxed text-slate-300">
+                          {major.description}
+                        </p>
+                      </div>
+
+                      <div className="relative z-10 mt-4 flex items-center justify-between border-t border-slate-700/60 pt-3 text-[11px]">
+                        <span className="flex items-center gap-1 text-slate-300">
+                          <Gift className="h-3.5 w-3.5 text-amber-400 transition-transform duration-300 group-hover:scale-115 group-hover:-rotate-12" />
+                          10 câu hỏi vui
+                        </span>
+                        {isSelected ? (
+                          <span
+                            className="inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-extrabold shadow-sm"
+                            style={{
+                              borderColor: `${major.theme.primary}80`,
+                              backgroundColor: `${major.theme.primary}22`,
+                              color: major.theme.primary,
+                            }}
+                          >
+                            <Sparkles className="h-3 w-3 animate-pulse" />
+                            Đang chọn
+                          </span>
+                        ) : (
+                          <span className="font-semibold text-slate-400 group-hover:text-slate-200 transition-colors">
+                            {major.playCount ?? 0} lượt chơi
+                          </span>
+                        )}
+                      </div>
+                    </button>
+                  </motion.div>
                 );
               })}
             </div>
