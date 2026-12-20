@@ -262,6 +262,58 @@ const MIGRATIONS: Migration[] = [
       }
     },
   },
+  {
+    version: 10,
+    name: "booth_products_and_orders",
+    sql: `
+      CREATE TABLE IF NOT EXISTS booth_products (
+        id TEXT PRIMARY KEY,
+        name TEXT NOT NULL,
+        variant TEXT NOT NULL,
+        category TEXT NOT NULL DEFAULT 'cookie',
+        price INTEGER NOT NULL CHECK(price >= 0),
+        stock_total INTEGER NOT NULL CHECK(stock_total >= 0),
+        stock_remaining INTEGER NOT NULL CHECK(stock_remaining >= 0),
+        sort_order INTEGER NOT NULL DEFAULT 0
+      );
+
+      CREATE TABLE IF NOT EXISTS booth_orders (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        code TEXT NOT NULL UNIQUE,
+        customer_name TEXT NOT NULL DEFAULT 'Khách tại quầy',
+        note TEXT NOT NULL DEFAULT '',
+        items_json TEXT NOT NULL,
+        total_items INTEGER NOT NULL CHECK(total_items >= 1),
+        total_price INTEGER NOT NULL CHECK(total_price >= 0),
+        status TEXT NOT NULL DEFAULT 'pending' CHECK(status IN ('pending', 'completed', 'cancelled')),
+        handled_by TEXT,
+        handled_at TEXT,
+        created_at TEXT NOT NULL DEFAULT (datetime('now', 'localtime'))
+      );
+
+      CREATE INDEX IF NOT EXISTS idx_booth_orders_status ON booth_orders(status, created_at DESC);
+    `,
+    apply(db) {
+      const seed = db.prepare(`
+        INSERT OR IGNORE INTO booth_products
+          (id, name, variant, category, price, stock_total, stock_remaining, sort_order)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+      `);
+      const defaults: Array<[string, string, string, string, number, number, number]> = [
+        ["crinkle_green", "Bánh Quy Nứt Tuyết", "Vị Xanh Matcha", "cookie", 20000, 30, 1],
+        ["crinkle_red", "Bánh Quy Nứt Tuyết", "Vị Đỏ Red Velvet", "cookie", 20000, 30, 2],
+        ["crinkle_mix", "Bánh Quy Nứt Tuyết", "Mix 2 vị Xanh & Đỏ", "cookie", 20000, 30, 3],
+        ["chocochip_green", "Cookie Chocochip Mềm", "Vị Xanh Matcha", "cookie", 20000, 30, 4],
+        ["chocochip_red", "Cookie Chocochip Mềm", "Vị Đỏ Red Velvet", "cookie", 20000, 30, 5],
+        ["chocochip_mix", "Cookie Chocochip Mềm", "Mix 2 vị Xanh & Đỏ", "cookie", 20000, 30, 6],
+        ["combo_duo-cookie", "Combo Song Sắc Xanh – Đỏ", "TIẾT KIỆM 5K", "combo", 35000, 20, 7],
+        ["combo_warm-winter", "Combo Bánh Noel & Nước Nóng", "ẤM TAY MÙA ĐÔNG", "combo", 30000, 20, 8],
+      ];
+      for (const [id, name, variant, category, price, stock, order] of defaults) {
+        seed.run(id, name, variant, category, price, stock, stock, order);
+      }
+    },
+  },
 ];
 
 declare global {

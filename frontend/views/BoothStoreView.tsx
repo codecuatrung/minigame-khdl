@@ -165,16 +165,28 @@ function formatVnd(amount: number): string {
   return `${amount.toLocaleString("vi-VN")}đ`;
 }
 
+interface LiveProductStock {
+  id: string;
+  price: number;
+  stock_total: number;
+  stock_remaining: number;
+}
+
 export default function BoothStoreView() {
   const [selectedFlavor, setSelectedFlavor] = useState<Record<string, FlavorKey>>({
     crinkle: "mix",
     chocochip: "mix",
   });
+  const [liveStockMap, setLiveStockMap] = useState<Record<string, LiveProductStock>>({});
   const [cart, setCart] = useState<CartItem[]>([]);
   const [cartOpen, setCartOpen] = useState(false);
+  const [customerName, setCustomerName] = useState("");
   const [buyerNote, setBuyerNote] = useState("");
+  const [submittingOrder, setSubmittingOrder] = useState(false);
+  const [orderError, setOrderError] = useState("");
   const [orderSlip, setOrderSlip] = useState<{
     code: string;
+    customerName: string;
     items: CartItem[];
     total: number;
     turns: number;
@@ -184,6 +196,17 @@ export default function BoothStoreView() {
   const [addedToast, setAddedToast] = useState<string | null>(null);
 
   useEffect(() => {
+    fetch("/api/booth/products", { cache: "no-store" })
+      .then((r) => r.json())
+      .then((d) => {
+        if (Array.isArray(d.products)) {
+          const map: Record<string, LiveProductStock> = {};
+          for (const p of d.products) map[p.id] = p;
+          setLiveStockMap(map);
+        }
+      })
+      .catch(() => {});
+
     try {
       const saved = localStorage.getItem(CART_STORAGE_KEY);
       if (saved) {
@@ -240,30 +263,62 @@ export default function BoothStoreView() {
     setCart((prev) => prev.filter((x) => x.key !== key));
   };
 
-  const handleCreateOrderSlip = (e: React.MouseEvent<HTMLButtonElement>) => {
-    if (cart.length === 0) return;
-    triggerSnowburstFromEvent(e);
-    playBellChime(true);
-    confetti({
-      zIndex: 80,
-      particleCount: 70,
-      spread: 75,
-      origin: { y: 0.65 },
-      colors: ["#FDE047", "#10B981", "#EF4444", "#38BDF8"],
-    });
-    const rand = Math.floor(100 + Math.random() * 900);
-    setOrderSlip({
-      code: `HUPH-BANH-${rand}`,
-      items: cart,
-      total: totalPrice,
-      turns: totalQty,
-      note: buyerNote.trim(),
-      createdAt: new Date().toLocaleTimeString("vi-VN", {
-        hour: "2-digit",
-        minute: "2-digit",
-      }),
-    });
-    setCartOpen(false);
+  const handleCreateOrderSlip = async (e: React.MouseEvent<HTMLButtonElement>) => {
+    if (cart.length === 0 || submittingOrder) return;
+    setOrderError("");
+    setSubmittingOrder(true);
+    try {
+      const res = await fetch("/api/booth/orders", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          customerName: customerName.trim() || undefined,
+          note: buyerNote.trim() || undefined,
+          items: cart.map((c) => ({ productId: c.key, qty: c.qty })),
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setOrderError(data.detail || data.error || "Không thể đặt bánh lúc này.");
+        return;
+      }
+
+      if (Array.isArray(data.products)) {
+        const map: Record<string, LiveProductStock> = {};
+        for (const p of data.products) map[p.id] = p;
+        setLiveStockMap(map);
+      }
+
+      triggerSnowburstFromEvent(e);
+      playBellChime(true);
+      confetti({
+        zIndex: 80,
+        particleCount: 70,
+        spread: 75,
+        origin: { y: 0.65 },
+        colors: ["#FDE047", "#10B981", "#EF4444", "#38BDF8"],
+      });
+
+      setOrderSlip({
+        code: data.order.code,
+        customerName: data.order.customer_name,
+        items: cart,
+        total: data.order.total_price,
+        turns: data.order.total_items,
+        note: data.order.note || "",
+        createdAt: new Date().toLocaleTimeString("vi-VN", {
+          hour: "2-digit",
+          minute: "2-digit",
+        }),
+      });
+      setCart([]);
+      setBuyerNote("");
+      setCartOpen(false);
+    } catch {
+      setOrderError("Lỗi kết nối tới gian hàng. Bạn thử bấm lại nhé!");
+    } finally {
+      setSubmittingOrder(false);
+    }
   };
 
   return (
@@ -469,34 +524,59 @@ export default function BoothStoreView() {
                 </div>
 
                 {/* Add to Cart Button + Perk */}
-                <div className="relative z-10 mt-5 space-y-2.5 border-t border-slate-700/60 pt-4">
-                  <button
-                    type="button"
-                    onClick={(e) =>
-                      addToCart(
-                        {
-                          key: `${item.id}_${activeFlavorKey}`,
-                          name: item.name,
-                          variant: activeFlavor.label,
-                          priceNum: item.priceNum,
-                          image: item.image,
-                        },
-                        e
-                      )
-                    }
-                    className="cta-shimmer festive-cta relative inline-flex w-full items-center justify-center gap-2 rounded-2xl px-8 py-3 text-sm font-extrabold text-white transition hover:brightness-110 active:scale-[0.99] cursor-pointer"
-                  >
-                    <FestiveButtonOrnaments />
-                    <Plus className="relative z-10 h-4 w-4 text-amber-200" />
-                    <span className="relative z-10">
-                      Thêm vào giỏ ({activeFlavor.label}) · {item.price}
-                    </span>
-                  </button>
-                  <p className="flex items-center justify-center gap-1.5 text-[11px] font-semibold text-amber-200/90">
-                    <Gift className="h-3.5 w-3.5 text-amber-400" />
-                    Mỗi túi tặng 1 lượt chơi Minigame rinh quà Noel
-                  </p>
-                </div>
+                {(() => {
+                  const prodKey = `${item.id}_${activeFlavorKey}`;
+                  const liveProd = liveStockMap[prodKey];
+                  const remaining = liveProd ? liveProd.stock_remaining : 30;
+                  const unitPrice = liveProd ? liveProd.price : item.priceNum;
+                  const soldOut = remaining <= 0;
+                  return (
+                    <div className="relative z-10 mt-5 space-y-2.5 border-t border-slate-700/60 pt-4">
+                      <button
+                        type="button"
+                        disabled={soldOut}
+                        onClick={(e) =>
+                          addToCart(
+                            {
+                              key: prodKey,
+                              name: item.name,
+                              variant: activeFlavor.label,
+                              priceNum: unitPrice,
+                              image: item.image,
+                            },
+                            e
+                          )
+                        }
+                        className="cta-shimmer festive-cta relative inline-flex w-full items-center justify-center gap-2 rounded-2xl px-8 py-3 text-sm font-extrabold text-white transition hover:brightness-110 active:scale-[0.99] disabled:opacity-50 cursor-pointer"
+                      >
+                        <FestiveButtonOrnaments />
+                        <Plus className="relative z-10 h-4 w-4 text-amber-200" />
+                        <span className="relative z-10">
+                          {soldOut
+                            ? `Tạm hết (${activeFlavor.label})`
+                            : `Thêm vào giỏ (${activeFlavor.label}) · ${formatVnd(unitPrice)}`}
+                        </span>
+                      </button>
+                      <div className="flex items-center justify-between gap-2 text-[11px]">
+                        <span className="inline-flex items-center gap-1.5 font-semibold text-amber-200/90">
+                          <Gift className="h-3.5 w-3.5 text-amber-400" />
+                          Tặng 1 lượt chơi Minigame
+                        </span>
+                        <span
+                          className={`rounded-full border px-2.5 py-0.5 font-mono font-bold ${
+                            soldOut
+                              ? "border-red-400/45 bg-red-500/15 text-red-300"
+                              : remaining <= 5
+                              ? "border-amber-400/50 bg-amber-500/15 text-amber-300"
+                              : "border-emerald-400/40 bg-emerald-500/15 text-emerald-300"
+                          }`}
+                        >
+                          {soldOut ? "Hết hàng" : `Còn ${remaining} túi`}
+                        </span>
+                      </div>
+                    </div>
+                  );
+                })()}
               </motion.article>
             );
           })}
@@ -751,18 +831,38 @@ export default function BoothStoreView() {
                       </div>
                     ))}
 
-                    <div className="pt-1">
-                      <label className="mb-1 block text-[11px] font-semibold text-slate-300">
-                        Ghi chú cho gian hàng (tùy chọn):
-                      </label>
-                      <input
-                        type="text"
-                        value={buyerNote}
-                        onChange={(e) => setBuyerNote(e.target.value)}
-                        placeholder="VD: Lấy nhiều vị Xanh Matcha, ít ngọt..."
-                        maxLength={100}
-                        className="w-full rounded-xl border border-slate-700 bg-slate-900/90 px-3.5 py-2 text-xs text-white placeholder-slate-500 outline-none focus:border-amber-400"
-                      />
+                    <div className="space-y-2.5 pt-1">
+                      <div>
+                        <label className="mb-1 block text-[11px] font-semibold text-slate-300">
+                          Tên của bạn (để quầy gọi lấy bánh):
+                        </label>
+                        <input
+                          type="text"
+                          value={customerName}
+                          onChange={(e) => setCustomerName(e.target.value)}
+                          placeholder="VD: Minh Anh (có thể bỏ trống)"
+                          maxLength={60}
+                          className="w-full rounded-xl border border-slate-700 bg-slate-900/90 px-3.5 py-2 text-xs text-white placeholder-slate-500 outline-none focus:border-amber-400"
+                        />
+                      </div>
+                      <div>
+                        <label className="mb-1 block text-[11px] font-semibold text-slate-300">
+                          Ghi chú cho gian hàng (tùy chọn):
+                        </label>
+                        <input
+                          type="text"
+                          value={buyerNote}
+                          onChange={(e) => setBuyerNote(e.target.value)}
+                          placeholder="VD: Lấy nhiều vị Xanh Matcha, ít ngọt..."
+                          maxLength={100}
+                          className="w-full rounded-xl border border-slate-700 bg-slate-900/90 px-3.5 py-2 text-xs text-white placeholder-slate-500 outline-none focus:border-amber-400"
+                        />
+                      </div>
+                      {orderError && (
+                        <p className="rounded-xl border border-red-400/50 bg-red-500/15 px-3 py-2 text-xs font-semibold text-red-200">
+                          ⚠️ {orderError}
+                        </p>
+                      )}
                     </div>
                   </div>
 
@@ -778,13 +878,16 @@ export default function BoothStoreView() {
 
                     <button
                       type="button"
+                      disabled={submittingOrder}
                       onClick={handleCreateOrderSlip}
-                      className="cta-shimmer festive-cta relative inline-flex w-full items-center justify-center gap-2 rounded-2xl px-8 py-3.5 text-sm font-extrabold text-white transition hover:brightness-110 cursor-pointer"
+                      className="cta-shimmer festive-cta relative inline-flex w-full items-center justify-center gap-2 rounded-2xl px-8 py-3.5 text-sm font-extrabold text-white transition hover:brightness-110 disabled:opacity-60 cursor-pointer"
                     >
                       <FestiveButtonOrnaments />
                       <Receipt className="relative z-10 h-4 w-4 text-amber-200" />
                       <span className="relative z-10">
-                        Tạo Phiếu Đặt Bánh Tại Quầy
+                        {submittingOrder
+                          ? "Đang gửi đơn về quầy..."
+                          : "Tạo Phiếu Đặt Bánh Tại Quầy"}
                       </span>
                     </button>
                   </div>

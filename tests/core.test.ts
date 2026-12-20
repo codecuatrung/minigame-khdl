@@ -35,6 +35,13 @@ import {
   updateQuestion,
 } from "../backend/application/quizService.ts";
 import {
+  createBoothOrder,
+  getAdminBoothDashboard,
+  listBoothProducts,
+  updateBoothOrderStatus,
+  updateBoothProductStock,
+} from "../backend/application/boothService.ts";
+import {
   createAdminSubmission,
   createReward,
   deleteAdminSubmission,
@@ -59,7 +66,7 @@ test.after(() => {
 test("Database migrations seed 480 questions (80 per major), 3 rewards, and default RBAC accounts", () => {
   const health = getDatabaseHealth();
   assert.equal(health.status, "ok");
-  assert.equal(health.schemaVersion, 9);
+  assert.equal(health.schemaVersion, 10);
   assert.equal(health.counts.questions, 480);
   assert.equal(health.counts.rewards, 3);
   assert.equal(health.counts.users, 2);
@@ -508,4 +515,56 @@ test("Admin can create, update, and delete player submissions with automatic sto
   assert.equal(deleted.stockRestored, true);
   assert.equal(findSubmissionByCode(updated.code), null);
   assert.equal(getRewards().find((r) => r.id === "R2")!.stock_remaining, r2Before);
+});
+
+test("Booth bakery orders deduct stock atomically and Staff/Admin can fulfill or cancel with stock restore", () => {
+  const meta = { ip: "127.0.0.1", requestId: "req-booth-test" };
+  const staffAuth = authenticateCredentials("staff", "Qtrung3107", meta.ip, meta.requestId);
+
+  const initialProducts = listBoothProducts();
+  assert.equal(initialProducts.length, 8);
+  const crinkleGreen = initialProducts.find((p) => p.id === "crinkle_green")!;
+  assert.equal(crinkleGreen.stock_remaining, 30);
+
+  // Customer places order for 2 Matcha Crinkle + 1 Duo Combo
+  const { order } = createBoothOrder({
+    customerName: "Nguyễn Lan Anh",
+    note: "Ít ngọt",
+    items: [
+      { productId: "crinkle_green", qty: 2 },
+      { productId: "combo_duo-cookie", qty: 1 },
+    ],
+  });
+  assert.ok(order.code.startsWith("HUPH-BANH-"));
+  assert.equal(order.total_items, 3);
+  assert.equal(order.total_price, 75000);
+  assert.equal(order.status, "pending");
+  assert.equal(
+    listBoothProducts().find((p) => p.id === "crinkle_green")!.stock_remaining,
+    28
+  );
+
+  // Staff views dashboard & cancels order -> stock automatically restored
+  const dash = getAdminBoothDashboard("pending");
+  assert.equal(dash.summary.pendingOrders, 1);
+  assert.equal(dash.summary.totalRevenue, 75000);
+
+  const cancelled = updateBoothOrderStatus(order.id, "cancelled", staffAuth.user, meta);
+  assert.equal(cancelled.stockRestored, true);
+  assert.equal(cancelled.order.status, "cancelled");
+  assert.equal(
+    listBoothProducts().find((p) => p.id === "crinkle_green")!.stock_remaining,
+    30
+  );
+
+  // Staff updates booth stock & price directly
+  const updatedProd = updateBoothProductStock(
+    "crinkle_red",
+    { price: 22000, stockTotal: 40, stockRemaining: 35 },
+    staffAuth.user,
+    meta
+  );
+  assert.equal(updatedProd.price, 22000);
+  assert.equal(updatedProd.stock_total, 40);
+  assert.equal(updatedProd.stock_remaining, 35);
 });

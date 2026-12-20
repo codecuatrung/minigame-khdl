@@ -34,13 +34,20 @@ export const ROLE_PERMISSIONS: Record<UserRole, string[]> = {
     "stats:read",
     "redeem:execute",
     "submissions:write",
+    "booth:manage",
     "rewards:write",
     "questions:write",
     "users:manage",
     "audit:read",
     "backup:export",
   ],
-  staff: ["stats:read", "redeem:execute", "submissions:write", "rewards:write"],
+  staff: [
+    "stats:read",
+    "redeem:execute",
+    "submissions:write",
+    "booth:manage",
+    "rewards:write",
+  ],
   viewer: ["stats:read"],
 };
 
