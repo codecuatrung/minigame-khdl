@@ -190,7 +190,7 @@ export default function QuestionCard({
               type="button"
               disabled={submitting || revealing}
               onClick={onNext}
-              className="cta-shimmer festive-cta relative mt-4 w-full rounded-2xl px-6 py-3.5 text-base font-bold text-white transition hover:brightness-110 active:scale-[0.99] disabled:opacity-60 flex items-center justify-center gap-2 cursor-pointer"
+              className="cta-shimmer festive-cta relative mt-4 w-full rounded-2xl px-11 py-3.5 text-base font-bold text-white transition hover:brightness-110 active:scale-[0.99] disabled:opacity-60 flex items-center justify-center gap-2 cursor-pointer"
             >
               <FestiveButtonOrnaments />
               <span className="relative z-10 inline-flex items-center gap-2">

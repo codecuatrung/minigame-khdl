@@ -567,7 +567,7 @@ export default function HomePage() {
             <button
               type="submit"
               disabled={checking}
-              className="cta-shimmer festive-cta group relative inline-flex w-full sm:w-auto min-w-[320px] items-center justify-center gap-2.5 rounded-2xl px-9 py-4 text-base sm:text-lg font-extrabold text-white transition hover:brightness-110 active:scale-[0.99] disabled:opacity-60 cursor-pointer"
+              className="cta-shimmer festive-cta group relative inline-flex w-full sm:w-auto min-w-[330px] items-center justify-center gap-2.5 rounded-2xl px-11 sm:px-12 py-4 text-base sm:text-lg font-extrabold text-white transition hover:brightness-110 active:scale-[0.99] disabled:opacity-60 cursor-pointer"
             >
               <FestiveButtonOrnaments />
               <Gift className="relative z-10 h-5 w-5 text-amber-200 transition-transform group-hover:-rotate-6 group-hover:scale-110" />

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useId, useState } from "react";
 
 const FX_STORAGE_KEY = "huph_christmas_fx";
 const FX_EVENT = "huph-fx-change";
@@ -202,7 +202,7 @@ const MAJOR_ICON_META: Record<string, { src: string; alt: string; glow: string }
   },
 };
 
-/** Ornate Christmas corner filigree, frost hairline & mini holly accent for cards */
+/** Ornate Christmas pine-vine garland, golden jingle bells, holly & filigree frame for cards */
 export function FestiveCardTrim({
   active = false,
   accentColor = "#FBBF24",
@@ -212,186 +212,381 @@ export function FestiveCardTrim({
   accentColor?: string;
   variant?: "major" | "panel";
 }) {
+  const uid = useId().replace(/:/g, "");
   const cornerColor = active ? accentColor : variant === "panel" ? "#FCD34D" : "#BAE6FD";
-  const cornerOpacity = active ? 0.92 : variant === "panel" ? 0.55 : 0.42;
+  const showTwinBells = active || variant === "panel";
 
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]"
+      className="pointer-events-none absolute inset-0 rounded-[inherit]"
     >
-      {/* Top frost & snow-glint highlight rim */}
-      <div
-        className="absolute inset-x-4 top-0 h-[1.5px]"
-        style={{
-          background: active
-            ? `linear-gradient(90deg, transparent, ${accentColor}cc, rgba(255,255,255,0.85), ${accentColor}cc, transparent)`
-            : "linear-gradient(90deg, transparent, rgba(224,242,254,0.45), rgba(254,243,199,0.5), rgba(224,242,254,0.45), transparent)",
-        }}
-      />
-
-      {/* Inner delicate double-border glow when active */}
-      <div
-        className={`absolute inset-[4px] rounded-[inherit] border transition-opacity duration-300 ${
-          active ? "opacity-100" : "opacity-35 group-hover:opacity-75"
-        }`}
-        style={{
-          borderColor: active ? `${accentColor}40` : "rgba(254, 243, 199, 0.14)",
-        }}
-      />
-
-      {/* Top-Left ornate Christmas corner bracket */}
-      <svg
-        viewBox="0 0 28 28"
-        fill="none"
-        className="absolute left-1.5 top-1.5 h-5 w-5 transition-opacity duration-300 group-hover:opacity-95"
-        style={{ opacity: cornerOpacity }}
-      >
-        <path
-          d="M2 18V7C2 4.2 4.2 2 7 2H18"
-          stroke={cornerColor}
-          strokeWidth="1.5"
-          strokeLinecap="round"
+      {/* Clipped inner frame: frost hairline, glowing double-border, and twinkling string beads */}
+      <div className="absolute inset-0 overflow-hidden rounded-[inherit]">
+        {/* Top snow-frost luminous rim */}
+        <div
+          className="absolute inset-x-6 top-0 h-[2px]"
+          style={{
+            background: active
+              ? `linear-gradient(90deg, transparent, ${accentColor}dd, rgba(255,255,255,0.9), ${accentColor}dd, transparent)`
+              : "linear-gradient(90deg, transparent, rgba(224,242,254,0.45), rgba(254,243,199,0.58), rgba(224,242,254,0.45), transparent)",
+          }}
         />
-        <path
-          d="M5.5 11.5C5.5 8 8 5.5 11.5 5.5"
-          stroke="#FEF08A"
-          strokeWidth="1"
-          strokeLinecap="round"
-          strokeOpacity="0.85"
-        />
-        <circle cx="5.5" cy="5.5" r="1.35" fill="#FEF08A" />
-      </svg>
 
-      {/* Top-Right ornate corner (or mini holly-berry emblem when active on major card) */}
-      {active && variant === "major" ? (
+        {/* Delicate inner gilded/icy double-border */}
+        <div
+          className={`absolute inset-[4px] rounded-[inherit] border transition-opacity duration-300 ${
+            active ? "opacity-100" : "opacity-40 group-hover:opacity-80"
+          }`}
+          style={{
+            borderColor: active ? `${accentColor}48` : "rgba(254, 243, 199, 0.16)",
+          }}
+        />
+
+        {/* Delicate fairy-light vine strand draping along the top center edge */}
         <svg
-          viewBox="0 0 38 38"
+          viewBox="0 0 320 22"
+          preserveAspectRatio="none"
           fill="none"
-          className="absolute right-1.5 top-1.5 h-7 w-7 drop-shadow-[0_2px_6px_rgba(220,38,38,0.45)]"
+          className={`absolute inset-x-10 top-0 h-5 w-[calc(100%-5rem)] transition-opacity duration-300 ${
+            showTwinBells ? "opacity-90" : "opacity-55 group-hover:opacity-85"
+          }`}
         >
-          {/* Corner gold arc */}
+          {/* Thin curving pine/gold vine wire */}
           <path
-            d="M12 3H29C32.3 3 35 5.7 35 9V26"
+            d="M0 3 Q80 12 160 4 Q240 12 320 3"
+            stroke="#15803D"
+            strokeWidth="1.6"
+            strokeOpacity="0.75"
+          />
+          <path
+            d="M0 2.5 Q80 11 160 3.5 Q240 11 320 2.5"
             stroke="#FDE047"
+            strokeWidth="0.75"
+            strokeOpacity="0.6"
+          />
+          {/* Tiny glowing Christmas fairy bulbs along the vine */}
+          <circle cx="48" cy="7.5" r="2.2" fill="#FDE047" className="animate-twinkle" />
+          <circle cx="105" cy="8.5" r="2.1" fill="#F87171" className="animate-twinkle" style={{ animationDelay: "0.6s" }} />
+          <circle cx="160" cy="4.2" r="2.4" fill="#38BDF8" className="animate-twinkle" style={{ animationDelay: "1.1s" }} />
+          <circle cx="215" cy="8.5" r="2.1" fill="#FDE047" className="animate-twinkle" style={{ animationDelay: "0.3s" }} />
+          <circle cx="272" cy="7.5" r="2.2" fill="#4ADE80" className="animate-twinkle" style={{ animationDelay: "0.9s" }} />
+        </svg>
+
+        {/* Bottom-left curving ivy vine + 4-point star */}
+        <svg
+          viewBox="0 0 48 48"
+          fill="none"
+          className="absolute bottom-1 left-1 h-9 w-9 transition-opacity duration-300 group-hover:opacity-100"
+          style={{ opacity: showTwinBells ? 0.92 : 0.65 }}
+        >
+          <path
+            d="M4 16V35C4 40 8 44 13 44H34"
+            stroke={cornerColor}
             strokeWidth="1.4"
             strokeLinecap="round"
-            strokeOpacity="0.85"
+            strokeOpacity="0.8"
           />
-          {/* Left holly leaf */}
+          {/* Ivy leaves */}
           <path
-            d="M25 11C20 8.5 15.5 10.5 14 14C17.5 14.2 20 15.8 23.5 14.5Z"
+            d="M7 33C4 28 7 24 11 25C11 29 9.5 32 7 33Z"
             fill="#15803D"
             stroke="#86EFAC"
-            strokeWidth="0.7"
+            strokeWidth="0.6"
           />
-          {/* Right holly leaf */}
           <path
-            d="M27.5 13C30.5 17 29.5 22 26.5 24.5C25.5 21.2 24.2 18.5 25.2 14.8Z"
+            d="M14 41C18 37 23 38 24 42C20 43.5 16.5 43 14 41Z"
             fill="#16A34A"
             stroke="#86EFAC"
-            strokeWidth="0.7"
+            strokeWidth="0.6"
           />
-          {/* 3 festive red berries */}
-          <circle cx="25.8" cy="12.2" r="2.3" fill="#EF4444" />
-          <circle cx="28.3" cy="14.4" r="2.1" fill="#DC2626" />
-          <circle cx="23.6" cy="14.5" r="2.0" fill="#DC2626" />
-          <circle cx="25.3" cy="11.6" r="0.65" fill="#FECACA" />
+          {/* Berry & twinkling gold star */}
+          <circle cx="9.5" cy="38.5" r="2" fill="#EF4444" />
+          <circle cx="12.5" cy="40.2" r="1.5" fill="#DC2626" />
+          <path
+            d="M15 31L16 33.4L18.4 34.4L16 35.4L15 37.8L14 35.4L11.6 34.4L14 33.4L15 31Z"
+            fill="#FEF08A"
+          />
         </svg>
-      ) : (
+
+        {/* Bottom-right curving ivy vine + holly berries */}
         <svg
-          viewBox="0 0 28 28"
+          viewBox="0 0 48 48"
           fill="none"
-          className="absolute right-1.5 top-1.5 h-5 w-5 transition-opacity duration-300 group-hover:opacity-95"
-          style={{ opacity: cornerOpacity }}
+          className="absolute bottom-1 right-1 h-9 w-9 transition-opacity duration-300 group-hover:opacity-100"
+          style={{ opacity: showTwinBells ? 0.92 : 0.65 }}
         >
           <path
-            d="M10 2H21C23.8 2 26 4.2 26 7V18"
+            d="M44 16V35C44 40 40 44 35 44H14"
             stroke={cornerColor}
-            strokeWidth="1.5"
+            strokeWidth="1.4"
             strokeLinecap="round"
+            strokeOpacity="0.8"
           />
           <path
-            d="M16.5 5.5C20 5.5 22.5 8 22.5 11.5"
-            stroke="#FEF08A"
-            strokeWidth="1"
-            strokeLinecap="round"
-            strokeOpacity="0.85"
+            d="M41 33C44 28 41 24 37 25C37 29 38.5 32 41 33Z"
+            fill="#15803D"
+            stroke="#86EFAC"
+            strokeWidth="0.6"
           />
-          <circle cx="22.5" cy="5.5" r="1.35" fill="#FEF08A" />
+          <path
+            d="M34 41C30 37 25 38 24 42C28 43.5 31.5 43 34 41Z"
+            fill="#16A34A"
+            stroke="#86EFAC"
+            strokeWidth="0.6"
+          />
+          <circle cx="38.5" cy="38.5" r="2" fill="#EF4444" />
+          <circle cx="35.5" cy="40.2" r="1.5" fill="#DC2626" />
+          <circle cx="38" cy="37.8" r="0.6" fill="#FECACA" />
         </svg>
-      )}
+      </div>
 
-      {/* Bottom-Left corner bracket + subtle starlight */}
+      {/* Overhanging Top-Left Pine & Ivy Vine Garland with dangling crystal snowflake */}
       <svg
-        viewBox="0 0 28 28"
+        viewBox="0 0 64 56"
         fill="none"
-        className="absolute bottom-1.5 left-1.5 h-5 w-5 transition-opacity duration-300 group-hover:opacity-95"
-        style={{ opacity: cornerOpacity * 0.9 }}
+        className="absolute -left-1.5 -top-1.5 z-20 h-11 w-12 drop-shadow-[0_3px_8px_rgba(2,6,23,0.65)] transition-transform duration-300 group-hover:scale-105"
       >
+        <defs>
+          <linearGradient id={`pineL-${uid}`} x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#22C55E" />
+            <stop offset="55%" stopColor="#15803D" />
+            <stop offset="100%" stopColor="#14532D" />
+          </linearGradient>
+        </defs>
+        {/* Curved vine stem */}
         <path
-          d="M2 10V21C2 23.8 4.2 26 7 26H18"
-          stroke={cornerColor}
-          strokeWidth="1.5"
+          d="M8 42C6 25 11 12 24 8C35 5 46 6 56 8"
+          stroke="#166534"
+          strokeWidth="2.4"
           strokeLinecap="round"
         />
+        {/* Layered pine & holly leaves */}
         <path
-          d="M6.5 19.5L7.3 21.3L9.1 22.1L7.3 22.9L6.5 24.7L5.7 22.9L3.9 22.1L5.7 21.3L6.5 19.5Z"
-          fill="#FEF08A"
+          d="M15 17C19 9 28 6 36 8C30 13 24 16 15 17Z"
+          fill={`url(#pineL-${uid})`}
+          stroke="#86EFAC"
+          strokeWidth="0.65"
         />
+        <path
+          d="M10 28C6 21 8 13 14 10C15 16 14 22 10 28Z"
+          fill="#16A34A"
+          stroke="#86EFAC"
+          strokeWidth="0.65"
+        />
+        <path
+          d="M28 10C34 4 43 4 49 7C43 10.5 36 11.5 28 10Z"
+          fill="#15803D"
+          stroke="#4ADE80"
+          strokeWidth="0.55"
+        />
+        {/* Glossy red holly berries */}
+        <circle cx="15.5" cy="13.5" r="2.7" fill="#EF4444" />
+        <circle cx="19.2" cy="15.2" r="2.2" fill="#DC2626" />
+        <circle cx="13.8" cy="17.2" r="2.1" fill="#B91C1C" />
+        <circle cx="14.9" cy="12.7" r="0.75" fill="#FECACA" />
+        {/* Tiny hanging snowflake */}
+        <line x1="9" y1="28" x2="9" y2="35" stroke="#BAE6FD" strokeWidth="0.9" strokeOpacity="0.8" />
+        <g stroke="#E0F2FE" strokeWidth="1" strokeLinecap="round" className="animate-twinkle">
+          <line x1="9" y1="35" x2="9" y2="43" />
+          <line x1="5.5" y1="37" x2="12.5" y2="41" />
+          <line x1="12.5" y1="37" x2="5.5" y2="41" />
+        </g>
+        {/* Warm gold fairy dot */}
+        <circle cx="38" cy="8.5" r="1.8" fill="#FEF08A" className="animate-twinkle" />
       </svg>
 
-      {/* Bottom-Right corner bracket */}
+      {/* Overhanging Top-Right Pine Garland + Swaying Golden Christmas Bells & Crimson Bow */}
       <svg
-        viewBox="0 0 28 28"
+        viewBox="0 0 74 66"
         fill="none"
-        className="absolute bottom-1.5 right-1.5 h-5 w-5 transition-opacity duration-300 group-hover:opacity-95"
-        style={{ opacity: cornerOpacity * 0.9 }}
+        className={`absolute -right-2 -top-2 z-20 drop-shadow-[0_4px_10px_rgba(2,6,23,0.72)] transition-transform duration-300 group-hover:scale-105 ${
+          showTwinBells ? "h-14 w-16" : "h-12 w-13 opacity-90"
+        }`}
       >
+        <defs>
+          <linearGradient id={`bellGold-${uid}`} x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#FEF9C3" />
+            <stop offset="40%" stopColor="#FBBF24" />
+            <stop offset="85%" stopColor="#D97706" />
+            <stop offset="100%" stopColor="#92400E" />
+          </linearGradient>
+          <linearGradient id={`bowRed-${uid}`} x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#F87171" />
+            <stop offset="50%" stopColor="#DC2626" />
+            <stop offset="100%" stopColor="#991B1B" />
+          </linearGradient>
+        </defs>
+
+        {/* Draped pine & holly garland framing top-right corner */}
         <path
-          d="M26 10V21C26 23.8 23.8 26 21 26H10"
-          stroke={cornerColor}
-          strokeWidth="1.5"
+          d="M12 10C26 6 44 7 56 16C64 22 67 34 65 48"
+          stroke="#166534"
+          strokeWidth="2.4"
           strokeLinecap="round"
         />
-        <circle cx="22.5" cy="22.5" r="1.25" fill="#FEF08A" />
+        <path
+          d="M22 11C29 4 39 3 47 8C40 11.5 31 12.5 22 11Z"
+          fill="#15803D"
+          stroke="#86EFAC"
+          strokeWidth="0.65"
+        />
+        <path
+          d="M52 15C60 15 67 21 68 29C62 27 56 22 52 15Z"
+          fill="#16A34A"
+          stroke="#86EFAC"
+          strokeWidth="0.65"
+        />
+        <path
+          d="M58 28C66 32 69 40 66 48C61 42 58 36 58 28Z"
+          fill="#15803D"
+          stroke="#4ADE80"
+          strokeWidth="0.55"
+        />
+
+        {/* Swaying Golden Jingle Bells */}
+        <g className={showTwinBells ? "animate-bell-swing" : ""}>
+          {/* Primary Golden Bell (angled left) */}
+          <g transform="rotate(14 48 18)">
+            <path
+              d="M44 19C40 20 38 25 37 31L34 35C34 36.2 35 37 36.5 37H52.5C54 37 55 36.2 55 35L52 31C51 25 49 20 44 19Z"
+              fill={`url(#bellGold-${uid})`}
+              stroke="#FEF08A"
+              strokeWidth="0.8"
+            />
+            <ellipse cx="44.5" cy="36.2" rx="7.5" ry="1.8" fill="#B45309" />
+            <circle cx="44.5" cy="38.2" r="2.3" fill="#FDE047" stroke="#B45309" strokeWidth="0.7" />
+            {/* Specular gloss */}
+            <path
+              d="M41.5 23C40.5 26 40 29 39.5 32"
+              stroke="#FEF9C3"
+              strokeWidth="1.2"
+              strokeLinecap="round"
+              strokeOpacity="0.8"
+            />
+          </g>
+
+          {/* Secondary Golden Bell (angled right, shown on selected cards & main panels) */}
+          {showTwinBells && (
+            <g transform="rotate(-18 53 20)">
+              <path
+                d="M53 20C49.5 21 47.5 25.5 46.5 30.5L44 34C44 35 44.8 35.8 46.2 35.8H59.8C61.2 35.8 62 35 62 34L59.5 30.5C58.5 25.5 56.5 21 53 20Z"
+                fill={`url(#bellGold-${uid})`}
+                stroke="#FEF08A"
+                strokeWidth="0.75"
+              />
+              <ellipse cx="53" cy="35" rx="6.5" ry="1.5" fill="#B45309" />
+              <circle cx="53" cy="36.8" r="2" fill="#FDE047" stroke="#B45309" strokeWidth="0.65" />
+            </g>
+          )}
+        </g>
+
+        {/* Crimson Velvet Ribbon Bow tying the bells */}
+        <path
+          d="M49 16C43 11 36 12 37 17C38 20.5 44 20 49 17.5Z"
+          fill={`url(#bowRed-${uid})`}
+          stroke="#FCA5A5"
+          strokeWidth="0.6"
+        />
+        <path
+          d="M50 16C56 11 63 12 62 17C61 20.5 55 20 50 17.5Z"
+          fill={`url(#bowRed-${uid})`}
+          stroke="#FCA5A5"
+          strokeWidth="0.6"
+        />
+        <circle cx="49.5" cy="16.8" r="2.7" fill="#EF4444" stroke="#FECACA" strokeWidth="0.6" />
+
+        {/* Glossy red berries & golden starlight */}
+        <circle cx="34" cy="11.5" r="2.2" fill="#EF4444" />
+        <circle cx="31.5" cy="13.5" r="1.8" fill="#DC2626" />
+        <path
+          d="M20 14L21 16.5L23.5 17.5L21 18.5L20 21L19 18.5L16.5 17.5L19 16.5L20 14Z"
+          fill="#FEF08A"
+          className="animate-twinkle"
+        />
       </svg>
     </div>
   );
 }
 
-/** Delicate golden inner frame & twin starlight sparkles for festive CTA buttons */
+/** Delicate golden inner frame, miniature holly & jingle bell ornaments for festive CTA buttons */
 export function FestiveButtonOrnaments() {
+  const uid = useId().replace(/:/g, "");
+
   return (
     <span
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]"
     >
       {/* Inner gilded double-rim */}
-      <span className="absolute inset-[3px] rounded-[13px] border border-amber-200/35" />
+      <span className="absolute inset-[3px] rounded-[13px] border border-amber-200/40" />
       {/* Top snow-gloss sheen */}
-      <span className="absolute inset-x-6 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-amber-100/80 to-transparent" />
-      {/* Left 4-point golden star */}
+      <span className="absolute inset-x-8 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-amber-100/85 to-transparent" />
+
+      {/* Left miniature holly sprig + golden jingle bell */}
       <svg
-        viewBox="0 0 16 16"
+        viewBox="0 0 36 32"
         fill="none"
-        className="animate-twinkle absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2"
+        className="absolute left-2 top-1/2 h-7 w-8 -translate-y-1/2 drop-shadow-[0_2px_4px_rgba(0,0,0,0.45)]"
       >
+        <defs>
+          <linearGradient id={`btnBell-${uid}`} x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#FEF9C3" />
+            <stop offset="50%" stopColor="#FBBF24" />
+            <stop offset="100%" stopColor="#B45309" />
+          </linearGradient>
+        </defs>
+        {/* Holly leaves */}
         <path
-          d="M8 1L9.6 6.4L15 8L9.6 9.6L8 15L6.4 9.6L1 8L6.4 6.4L8 1Z"
-          fill="#FEF08A"
+          d="M13 13C8 9 4 11 4 15C8 16 11 16 13 13Z"
+          fill="#15803D"
+          stroke="#86EFAC"
+          strokeWidth="0.6"
         />
+        <path
+          d="M14 17C9 19 6 23 9 26C12 24 14 21 14 17Z"
+          fill="#16A34A"
+          stroke="#86EFAC"
+          strokeWidth="0.6"
+        />
+        {/* Golden jingle bell */}
+        <path
+          d="M19 10C16 11 15 15 14 19L12.5 22C12.5 22.8 13.2 23.4 14.3 23.4H23.7C24.8 23.4 25.5 22.8 25.5 22L24 19C23 15 22 11 19 10Z"
+          fill={`url(#btnBell-${uid})`}
+          stroke="#FEF08A"
+          strokeWidth="0.7"
+        />
+        <circle cx="19" cy="24.6" r="1.6" fill="#FDE047" />
+        {/* Red berries */}
+        <circle cx="14.5" cy="14" r="1.9" fill="#FCA5A5" />
+        <circle cx="14.5" cy="14" r="1.3" fill="#EF4444" />
+        <circle cx="16.2" cy="11.8" r="1.3" fill="#FDE047" />
       </svg>
-      {/* Right miniature sparkle */}
+
+      {/* Right miniature pine sprig + twinkling twin golden stars */}
       <svg
-        viewBox="0 0 16 16"
+        viewBox="0 0 36 32"
         fill="none"
-        className="animate-twinkle absolute right-3 top-2 h-2.5 w-2.5"
-        style={{ animationDelay: "0.9s" }}
+        className="absolute right-2 top-1/2 h-7 w-8 -translate-y-1/2 drop-shadow-[0_2px_4px_rgba(0,0,0,0.45)]"
       >
         <path
-          d="M8 1L9.6 6.4L15 8L9.6 9.6L8 15L6.4 9.6L1 8L6.4 6.4L8 1Z"
-          fill="#FDE047"
+          d="M23 13C28 9 32 11 32 15C28 16 25 16 23 13Z"
+          fill="#15803D"
+          stroke="#86EFAC"
+          strokeWidth="0.6"
+        />
+        <path
+          d="M22 17C27 19 30 23 27 26C24 24 22 21 22 17Z"
+          fill="#16A34A"
+          stroke="#86EFAC"
+          strokeWidth="0.6"
+        />
+        <circle cx="22.5" cy="15" r="1.6" fill="#FDE047" />
+        {/* Twinkling star */}
+        <path
+          d="M15 9L16.3 13.7L21 15L16.3 16.3L15 21L13.7 16.3L9 15L13.7 13.7L15 9Z"
+          fill="#FEF08A"
+          className="animate-twinkle"
         />
       </svg>
     </span>

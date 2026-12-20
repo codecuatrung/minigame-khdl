@@ -115,7 +115,7 @@ body {
 
 .festive-major-card {
   position: relative;
-  overflow: hidden;
+  overflow: visible;
   box-shadow:
     0 12px 32px rgba(2, 6, 23, 0.48),
     inset 0 1px 0 rgba(255, 255, 255, 0.18),
@@ -137,6 +137,15 @@ body {
   }
   50% {
     transform: rotate(2deg);
+  }
+}
+
+@keyframes bellSwing {
+  0%, 100% {
+    transform: rotate(-5deg);
+  }
+  50% {
+    transform: rotate(5deg);
   }
 }
 
@@ -311,6 +320,11 @@ body {
 .animate-gentle-sway {
   animation: gentleSway 4.2s ease-in-out infinite;
   transform-origin: top center;
+}
+
+.animate-bell-swing {
+  animation: bellSwing 3.4s ease-in-out infinite;
+  transform-origin: 50% 15%;
 }
 
 .animate-twinkle {
