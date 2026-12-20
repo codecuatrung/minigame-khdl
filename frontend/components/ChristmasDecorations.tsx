@@ -855,12 +855,28 @@ export function ChristmasBackgroundScene({
         }}
       />
 
-      {/* 1. Soft Drifting Aurora Shimmer Enhancement */}
+      {/* 1. Flowing Multi-Layer Aurora Borealis Ribbons across the polar sky */}
+      <div
+        className="animate-aurora-ribbon absolute -left-[12%] -top-16 h-[290px] w-[124vw] blur-[42px] mix-blend-screen"
+        style={{
+          background:
+            "linear-gradient(108deg, transparent 6%, rgba(16,185,129,0.42) 24%, rgba(45,212,191,0.46) 44%, rgba(56,189,248,0.36) 62%, rgba(168,85,247,0.28) 78%, transparent 94%)",
+        }}
+      />
+      <div
+        className="animate-aurora-ribbon absolute -left-[8%] top-4 h-[210px] w-[116vw] blur-[36px] mix-blend-screen"
+        style={{
+          animationDelay: "-5s",
+          animationDuration: "18s",
+          background:
+            "linear-gradient(96deg, transparent 12%, rgba(52,211,153,0.34) 30%, rgba(253,224,71,0.22) 48%, rgba(56,189,248,0.38) 68%, rgba(192,132,252,0.26) 84%, transparent 96%)",
+        }}
+      />
       <div
         className="animate-aurora absolute -left-20 -top-24 h-[380px] w-[60vw] rounded-full blur-[95px]"
         style={{
           background:
-            "radial-gradient(ellipse at center, rgba(45,212,191,0.22), rgba(56,189,248,0.10) 50%, transparent 72%)",
+            "radial-gradient(ellipse at center, rgba(16,185,129,0.26), rgba(56,189,248,0.14) 50%, transparent 72%)",
         }}
       />
       <div
@@ -868,9 +884,100 @@ export function ChristmasBackgroundScene({
         style={{
           animationDelay: "-5.5s",
           background:
-            "radial-gradient(ellipse at center, rgba(251,191,36,0.14), rgba(52,211,153,0.10) 48%, transparent 72%)",
+            "radial-gradient(ellipse at center, rgba(168,85,247,0.18), rgba(52,211,153,0.14) 48%, transparent 72%)",
         }}
       />
+
+      {/* 1b. Shooting Stars streaking softly across the Christmas night sky */}
+      {fxEnabled && !subtle && (
+        <>
+          <span
+            className="shooting-star"
+            style={{ top: "8%", left: "12%", animationDelay: "1.5s", animationDuration: "9.5s" }}
+          />
+          <span
+            className="shooting-star"
+            style={{ top: "14%", left: "54%", animationDelay: "5.8s", animationDuration: "11.5s" }}
+          />
+          <span
+            className="shooting-star"
+            style={{ top: "6%", left: "34%", animationDelay: "9.2s", animationDuration: "13.5s" }}
+          />
+        </>
+      )}
+
+      {/* 1c. Dreamy Winter Bokeh Fireflies drifting in deep background */}
+      {fxEnabled && (
+        <>
+          <span
+            className="animate-bokeh absolute left-[14%] top-[36%] h-14 w-14 rounded-full bg-amber-300/20 blur-xl"
+            style={{ animationDelay: "0s" }}
+          />
+          <span
+            className="animate-bokeh absolute right-[16%] top-[28%] h-16 w-16 rounded-full bg-emerald-300/20 blur-xl"
+            style={{ animationDelay: "-2.8s", animationDuration: "11s" }}
+          />
+          <span
+            className="animate-bokeh absolute left-[28%] bottom-[26%] h-12 w-12 rounded-full bg-sky-300/20 blur-xl"
+            style={{ animationDelay: "-4.5s", animationDuration: "10s" }}
+          />
+          <span
+            className="animate-bokeh absolute right-[24%] bottom-[32%] h-14 w-14 rounded-full bg-amber-200/18 blur-xl"
+            style={{ animationDelay: "-6.2s", animationDuration: "12s" }}
+          />
+        </>
+      )}
+
+      {/* 1d. Swaying Glossy Christmas Baubles hanging along wide desktop edges */}
+      {!subtle && (
+        <>
+          {/* Left edge baubles */}
+          <div className="pointer-events-none absolute left-3 top-14 hidden xl:flex items-start gap-3 opacity-80">
+            <svg viewBox="0 0 36 120" className="animate-gentle-sway h-28 w-9 drop-shadow-[0_6px_12px_rgba(220,38,38,0.4)]">
+              <line x1="18" y1="0" x2="18" y2="74" stroke="#FDE047" strokeWidth="1.2" strokeOpacity="0.7" />
+              <rect x="13" y="72" width="10" height="6" rx="2" fill="#FBBF24" />
+              <circle cx="18" cy="95" r="16" fill="#DC2626" stroke="#FCA5A5" strokeWidth="1" />
+              <ellipse cx="13" cy="89" rx="4.5" ry="6.5" transform="rotate(-22 13 89)" fill="#FFFFFF" opacity="0.35" />
+              <path d="M8 96 Q18 103 28 96" fill="none" stroke="#FDE047" strokeWidth="1.6" strokeDasharray="3 2" />
+            </svg>
+            <svg
+              viewBox="0 0 32 90"
+              className="animate-gentle-sway h-20 w-7 drop-shadow-[0_6px_12px_rgba(251,191,36,0.4)]"
+              style={{ animationDelay: "-1.6s" }}
+            >
+              <line x1="16" y1="0" x2="16" y2="52" stroke="#FDE047" strokeWidth="1.1" strokeOpacity="0.65" />
+              <rect x="12" y="50" width="8" height="5" rx="1.5" fill="#FDE047" />
+              <circle cx="16" cy="68" r="12" fill="#F59E0B" stroke="#FEF08A" strokeWidth="1" />
+              <ellipse cx="12.5" cy="63.5" rx="3.2" ry="4.8" transform="rotate(-20 12.5 63.5)" fill="#FFFFFF" opacity="0.45" />
+            </svg>
+          </div>
+
+          {/* Right edge baubles */}
+          <div className="pointer-events-none absolute right-3 top-14 hidden xl:flex items-start gap-3 opacity-80">
+            <svg
+              viewBox="0 0 32 92"
+              className="animate-gentle-sway h-20 w-7 drop-shadow-[0_6px_12px_rgba(16,185,129,0.4)]"
+              style={{ animationDelay: "-0.9s" }}
+            >
+              <line x1="16" y1="0" x2="16" y2="54" stroke="#FDE047" strokeWidth="1.1" strokeOpacity="0.65" />
+              <rect x="12" y="52" width="8" height="5" rx="1.5" fill="#FDE047" />
+              <circle cx="16" cy="70" r="12" fill="#10B981" stroke="#A7F3D0" strokeWidth="1" />
+              <ellipse cx="12.5" cy="65.5" rx="3.2" ry="4.8" transform="rotate(-20 12.5 65.5)" fill="#FFFFFF" opacity="0.4" />
+            </svg>
+            <svg
+              viewBox="0 0 36 122"
+              className="animate-gentle-sway h-28 w-9 drop-shadow-[0_6px_12px_rgba(220,38,38,0.4)]"
+              style={{ animationDelay: "-2.3s" }}
+            >
+              <line x1="18" y1="0" x2="18" y2="76" stroke="#FDE047" strokeWidth="1.2" strokeOpacity="0.7" />
+              <rect x="13" y="74" width="10" height="6" rx="2" fill="#FBBF24" />
+              <circle cx="18" cy="97" r="16" fill="#B91C1C" stroke="#FCA5A5" strokeWidth="1" />
+              <ellipse cx="13" cy="91" rx="4.5" ry="6.5" transform="rotate(-22 13 91)" fill="#FFFFFF" opacity="0.35" />
+              <path d="M18 88 L19.8 94.2 L26 96 L19.8 97.8 L18 104 L16.2 97.8 L10 96 L16.2 94.2 Z" fill="#FEF08A" opacity="0.85" />
+            </svg>
+          </div>
+        </>
+      )}
 
       {/* 2. Twinkling Starfield */}
       {SKY_STARS.map((s, idx) => (
@@ -969,7 +1076,21 @@ export function ChristmasBackgroundScene({
       >
         <div className="animate-sleigh absolute left-0 top-0">
           <div className="relative flex items-center">
-            {/* Sparkling golden gift dust trailing behind sleigh */}
+            {/* Luminous golden comet-stardust wake trailing behind Santa's sleigh */}
+            <div
+              className="pointer-events-none absolute -left-28 bottom-8 h-10 w-44 rounded-full blur-md"
+              style={{
+                background:
+                  "linear-gradient(90deg, transparent 0%, rgba(253,224,71,0.22) 45%, rgba(254,249,195,0.52) 100%)",
+              }}
+            />
+            {/* Sparkling golden starlight & gift dust trailing behind sleigh */}
+            <span
+              className="animate-gift-drop absolute -left-8 bottom-8 text-xs text-amber-200 drop-shadow-[0_0_8px_#FDE047]"
+              style={{ animationDelay: "0.2s" }}
+            >
+              ✦
+            </span>
             <span
               className="animate-gift-drop absolute left-10 bottom-5 h-3 w-3 rounded-sm bg-amber-300 shadow-[0_0_12px_#FBBF24]"
               style={{ animationDelay: "0s" }}
@@ -982,6 +1103,18 @@ export function ChristmasBackgroundScene({
               className="animate-gift-drop absolute left-4 bottom-3 h-2.5 w-2.5 rounded-sm bg-emerald-300 shadow-[0_0_12px_#34D399]"
               style={{ animationDelay: "1.4s" }}
             />
+            <span
+              className="animate-gift-drop absolute -left-14 bottom-10 text-[10px] text-sky-200 drop-shadow-[0_0_8px_#38BDF8]"
+              style={{ animationDelay: "1.05s" }}
+            >
+              ✧
+            </span>
+            <span
+              className="animate-gift-drop absolute -left-2 bottom-12 text-xs text-yellow-200 drop-shadow-[0_0_8px_#FDE047]"
+              style={{ animationDelay: "1.8s" }}
+            >
+              ✦
+            </span>
 
             <img
               src="/images/santa-sleigh.webp"

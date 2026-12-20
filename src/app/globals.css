@@ -586,3 +586,90 @@ body {
 .animate-card-sparkle {
   animation: cardSparkleFloat 2.8s ease-in-out infinite;
 }
+
+/* Flowing Aurora Borealis Ribbons */
+@keyframes auroraCurtainWave {
+  0%, 100% {
+    transform: translate3d(-4%, 0, 0) skewX(-14deg) scaleY(1);
+    opacity: 0.58;
+  }
+  33% {
+    transform: translate3d(3%, -14px, 0) skewX(-6deg) scaleY(1.12);
+    opacity: 0.85;
+  }
+  66% {
+    transform: translate3d(6%, 8px, 0) skewX(-18deg) scaleY(0.94);
+    opacity: 0.68;
+  }
+}
+
+.animate-aurora-ribbon {
+  animation: auroraCurtainWave 14s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Shooting Stars streaking across the Christmas sky */
+@keyframes shootingStarStreak {
+  0%, 76% {
+    transform: translate3d(0, 0, 0) rotate(28deg) scaleX(0.2);
+    opacity: 0;
+  }
+  80% {
+    opacity: 1;
+  }
+  94% {
+    transform: translate3d(420px, 225px, 0) rotate(28deg) scaleX(1.15);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate3d(520px, 280px, 0) rotate(28deg) scaleX(0.4);
+    opacity: 0;
+  }
+}
+
+.shooting-star {
+  position: absolute;
+  width: 130px;
+  height: 2px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(186, 230, 253, 0.55) 55%,
+    rgba(254, 249, 195, 0.98) 92%,
+    #ffffff 100%
+  );
+  filter: drop-shadow(0 0 6px rgba(254, 240, 138, 0.9));
+  animation: shootingStarStreak 9.5s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.shooting-star::after {
+  content: "";
+  position: absolute;
+  right: -2px;
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  transform: translateY(-50%);
+  border-radius: 9999px;
+  background: #ffffff;
+  box-shadow: 0 0 10px 3px rgba(254, 240, 138, 0.95);
+}
+
+/* Slow dreamy winter bokeh orbs drifting in background */
+@keyframes bokehDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.22;
+  }
+  50% {
+    transform: translate3d(18px, -26px, 0) scale(1.22);
+    opacity: 0.5;
+  }
+}
+
+.animate-bokeh {
+  animation: bokehDrift 9s ease-in-out infinite;
+  will-change: transform, opacity;
+}
