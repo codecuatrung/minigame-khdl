@@ -826,10 +826,13 @@ const SKY_STARS = [
  */
 export function ChristmasBackgroundScene({
   subtle = false,
+  accentColor,
 }: {
   subtle?: boolean;
+  accentColor?: string;
 }) {
   const [fxEnabled] = useChristmasFx();
+  const primaryTint = accentColor || "#38BDF8";
   return (
     <>
       <div
@@ -855,36 +858,32 @@ export function ChristmasBackgroundScene({
         }}
       />
 
-      {/* 1. Flowing Multi-Layer Aurora Borealis Ribbons across the polar sky */}
+      {/* 1. Flowing Multi-Layer Aurora Borealis Ribbons (dynamically tinted by selected major) */}
       <div
-        className="animate-aurora-ribbon absolute -left-[12%] -top-16 h-[290px] w-[124vw] blur-[42px] mix-blend-screen"
+        className="animate-aurora-ribbon absolute -left-[12%] -top-16 h-[290px] w-[124vw] blur-[42px] mix-blend-screen transition-all duration-700 ease-out"
         style={{
-          background:
-            "linear-gradient(108deg, transparent 6%, rgba(16,185,129,0.42) 24%, rgba(45,212,191,0.46) 44%, rgba(56,189,248,0.36) 62%, rgba(168,85,247,0.28) 78%, transparent 94%)",
+          background: `linear-gradient(108deg, transparent 6%, ${primaryTint}6e 26%, rgba(45,212,191,0.42) 48%, ${primaryTint}58 68%, rgba(168,85,247,0.26) 82%, transparent 94%)`,
         }}
       />
       <div
-        className="animate-aurora-ribbon absolute -left-[8%] top-4 h-[210px] w-[116vw] blur-[36px] mix-blend-screen"
+        className="animate-aurora-ribbon absolute -left-[8%] top-4 h-[210px] w-[116vw] blur-[36px] mix-blend-screen transition-all duration-700 ease-out"
         style={{
           animationDelay: "-5s",
           animationDuration: "18s",
-          background:
-            "linear-gradient(96deg, transparent 12%, rgba(52,211,153,0.34) 30%, rgba(253,224,71,0.22) 48%, rgba(56,189,248,0.38) 68%, rgba(192,132,252,0.26) 84%, transparent 96%)",
+          background: `linear-gradient(96deg, transparent 12%, rgba(52,211,153,0.3) 28%, rgba(253,224,71,0.22) 48%, ${primaryTint}66 70%, rgba(192,132,252,0.24) 86%, transparent 96%)`,
         }}
       />
       <div
-        className="animate-aurora absolute -left-20 -top-24 h-[380px] w-[60vw] rounded-full blur-[95px]"
+        className="animate-aurora absolute -left-20 -top-24 h-[380px] w-[60vw] rounded-full blur-[95px] transition-all duration-700 ease-out"
         style={{
-          background:
-            "radial-gradient(ellipse at center, rgba(16,185,129,0.26), rgba(56,189,248,0.14) 50%, transparent 72%)",
+          background: `radial-gradient(ellipse at center, ${primaryTint}48, rgba(16,185,129,0.16) 50%, transparent 72%)`,
         }}
       />
       <div
-        className="animate-aurora absolute -right-16 top-6 h-[340px] w-[50vw] rounded-full blur-[100px]"
+        className="animate-aurora absolute -right-16 top-6 h-[340px] w-[50vw] rounded-full blur-[100px] transition-all duration-700 ease-out"
         style={{
           animationDelay: "-5.5s",
-          background:
-            "radial-gradient(ellipse at center, rgba(168,85,247,0.18), rgba(52,211,153,0.14) 48%, transparent 72%)",
+          background: `radial-gradient(ellipse at center, ${primaryTint}38, rgba(251,191,36,0.14) 48%, transparent 72%)`,
         }}
       />
 

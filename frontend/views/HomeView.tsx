@@ -208,43 +208,55 @@ export default function HomePage() {
     }
   };
 
+  const activeMajorConfig =
+    majors.find((m) => m.slug === selectedMajor) ?? MAJORS[0];
+
   return (
     <div className="relative min-h-screen overflow-hidden bg-[#060D1C]">
       <ChristmasViewportFrame />
       <ChristmasCursorSparkle />
       <ChristmasClickSnowburst />
-      <ChristmasBackgroundScene />
+      <ChristmasBackgroundScene accentColor={activeMajorConfig?.theme.primary} />
       <SnowfallCanvas mode="cyber" density={75} />
 
-      {/* Top Navigation */}
-      <header className="relative z-20 border-b border-slate-800/80 bg-slate-950/65 backdrop-blur-md">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-3 sm:px-4 py-2.5 sm:py-3">
-          <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
-            <HuphChristmasLogo className="h-10 w-10 sm:h-11 sm:w-11 shrink-0" />
-            <div className="min-w-0">
-              <p className="truncate text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-sky-400">
-                Trường ĐH Y tế Công cộng (HUPH)
-              </p>
-              <div className="flex items-center gap-1.5">
-                <p className="font-serif truncate text-sm sm:text-base font-bold text-white">
-                  HUPH Winter Quest 2026
+      {/* Top Navigation (optimized for both 360px mobile & desktop) */}
+      <header className="relative z-20 border-b border-slate-800/80 bg-slate-950/70 backdrop-blur-md">
+        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-3 py-2.5 sm:flex-row sm:items-center sm:justify-between sm:px-4 sm:py-3">
+          <div className="flex items-center justify-between gap-2 min-w-0">
+            <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+              <HuphChristmasLogo className="h-9 w-9 sm:h-11 sm:w-11 shrink-0" />
+              <div className="min-w-0">
+                <p className="truncate text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-sky-400">
+                  Trường ĐH Y tế Công cộng (HUPH)
                 </p>
-                <PythonSantaMascot className="h-6 w-6 shrink-0" />
+                <div className="flex items-center gap-1.5">
+                  <p className="font-serif truncate text-sm sm:text-base font-bold text-white">
+                    HUPH Winter Quest 2026
+                  </p>
+                  <PythonSantaMascot className="h-5 w-5 sm:h-6 sm:w-6 shrink-0" />
+                </div>
               </div>
             </div>
+            <Link
+              href="/gian-hang"
+              className="festive-nav-btn inline-flex sm:hidden shrink-0 items-center gap-1 rounded-xl border-amber-400/50 px-2.5 py-1.5 text-[11px] font-bold text-amber-200"
+            >
+              <Store className="h-3.5 w-3.5 text-amber-300" />
+              Gian hàng
+            </Link>
           </div>
 
           <nav
             aria-label="Điều hướng chính"
-            className="flex items-center gap-1.5 sm:gap-2 shrink-0"
+            className="flex items-center justify-between sm:justify-end gap-1.5 sm:gap-2 shrink-0 overflow-x-auto"
           >
             <Link
               href="/gian-hang"
-              className="festive-nav-btn inline-flex items-center gap-1.5 rounded-xl border-amber-400/45 px-2.5 py-1.5 text-xs font-bold text-amber-200 hover:text-white"
+              className="festive-nav-btn hidden sm:inline-flex items-center gap-1.5 rounded-xl border-amber-400/45 px-2.5 py-1.5 text-xs font-bold text-amber-200 hover:text-white"
               title="Xem Menu Gian Hàng Bánh Noel HUPH"
             >
               <Store className="h-3.5 w-3.5 text-amber-300" />
-              <span className="hidden sm:inline">Gian hàng</span>
+              <span>Gian hàng</span>
             </Link>
 
             <button

@@ -638,7 +638,7 @@ export default function PlayQuizPage() {
       <ChristmasViewportFrame />
       <ChristmasCursorSparkle />
       <ChristmasClickSnowburst />
-      <ChristmasBackgroundScene subtle />
+      <ChristmasBackgroundScene subtle accentColor={major.theme.primary} />
       <SnowfallCanvas mode={snowMode} density={score >= 9 ? 90 : 65} />
 
       {/* Sticky Top Reward Progress Bar */}

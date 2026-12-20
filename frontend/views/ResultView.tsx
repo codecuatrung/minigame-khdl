@@ -302,7 +302,7 @@ export default function ResultPage() {
       <ChristmasViewportFrame />
       <ChristmasCursorSparkle />
       <ChristmasClickSnowburst />
-      <ChristmasBackgroundScene />
+      <ChristmasBackgroundScene accentColor={major?.theme.primary} />
       <SnowfallCanvas
         mode={submission.score >= 9 ? "gold" : "cyber"}
         density={80}
