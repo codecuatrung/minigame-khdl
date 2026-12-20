@@ -104,27 +104,49 @@ body {
 }
 
 @keyframes sleighFlight {
+  /* Pass 1: Left -> Right curving from lower-left across mid-sky to upper-right */
   0% {
-    transform: translate3d(-260px, 18px, 0) rotate(-3deg);
+    transform: translate3d(-280px, 66vh, 0) rotate(-14deg) scaleX(1);
     opacity: 0;
   }
-  6% {
-    opacity: 0.95;
+  4% {
+    opacity: 0.96;
   }
-  25% {
-    transform: translate3d(24vw, -8px, 0) rotate(1.5deg);
+  18% {
+    transform: translate3d(34vw, 34vh, 0) rotate(-10deg) scaleX(1);
   }
-  50% {
-    transform: translate3d(52vw, 12px, 0) rotate(-2deg);
+  34% {
+    transform: translate3d(76vw, 16vh, 0) rotate(-4deg) scaleX(1);
   }
-  75% {
-    transform: translate3d(80vw, -10px, 0) rotate(2deg);
+  45% {
+    transform: translate3d(114vw, 12vh, 0) rotate(-2deg) scaleX(1);
+    opacity: 0.96;
   }
-  94% {
-    opacity: 0.95;
+  48% {
+    transform: translate3d(114vw, 12vh, 0) rotate(0deg) scaleX(1);
+    opacity: 0;
+  }
+
+  /* Pass 2: Right -> Left swooping across center & lower sky (flipped) */
+  52% {
+    transform: translate3d(114vw, 26vh, 0) rotate(-10deg) scaleX(-1);
+    opacity: 0;
+  }
+  56% {
+    opacity: 0.96;
+  }
+  70% {
+    transform: translate3d(62vw, 54vh, 0) rotate(-6deg) scaleX(-1);
+  }
+  84% {
+    transform: translate3d(20vw, 42vh, 0) rotate(6deg) scaleX(-1);
+  }
+  96% {
+    transform: translate3d(-280px, 60vh, 0) rotate(-6deg) scaleX(-1);
+    opacity: 0.96;
   }
   100% {
-    transform: translate3d(112vw, 6px, 0) rotate(-1deg);
+    transform: translate3d(-280px, 60vh, 0) rotate(-6deg) scaleX(-1);
     opacity: 0;
   }
 }
@@ -184,7 +206,7 @@ body {
 }
 
 .animate-sleigh {
-  animation: sleighFlight 24s linear infinite;
+  animation: sleighFlight 26s ease-in-out infinite;
   will-change: transform, opacity;
 }
 

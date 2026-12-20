@@ -398,28 +398,28 @@ export function ChristmasBackgroundScene({
         }}
       />
 
-      {/* 4. Animated Santa Claus Sleigh Delivering Gifts */}
-      <div className="animate-sleigh absolute left-0 top-16 sm:top-20">
+      {/* 4. Animated Santa Claus Sleigh Soaring Across Entire Background */}
+      <div className="animate-sleigh absolute left-0 top-0">
         <div className="relative flex items-center">
           {/* Sparkling gift particles trailing behind sleigh */}
           <span
-            className="animate-gift-drop absolute left-6 top-10 h-2.5 w-2.5 rounded-sm bg-amber-300 shadow-[0_0_8px_#FBBF24]"
+            className="animate-gift-drop absolute left-8 top-12 h-3 w-3 rounded-sm bg-amber-300 shadow-[0_0_10px_#FBBF24]"
             style={{ animationDelay: "0s" }}
           />
           <span
-            className="animate-gift-drop absolute left-14 top-9 h-2 w-2 rounded-sm bg-rose-400 shadow-[0_0_8px_#FB7185]"
-            style={{ animationDelay: "0.9s" }}
+            className="animate-gift-drop absolute left-16 top-10 h-2.5 w-2.5 rounded-sm bg-rose-400 shadow-[0_0_10px_#FB7185]"
+            style={{ animationDelay: "0.8s" }}
           />
           <span
-            className="animate-gift-drop absolute left-2 top-11 h-2 w-2 rounded-sm bg-emerald-300 shadow-[0_0_8px_#34D399]"
-            style={{ animationDelay: "1.7s" }}
+            className="animate-gift-drop absolute left-3 top-13 h-2.5 w-2.5 rounded-sm bg-emerald-300 shadow-[0_0_10px_#34D399]"
+            style={{ animationDelay: "1.6s" }}
           />
 
           <svg
             viewBox="0 0 260 76"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
-            className="h-12 w-40 sm:h-16 sm:w-56 drop-shadow-[0_0_14px_rgba(251,191,36,0.35)]"
+            className="h-16 w-52 sm:h-20 sm:w-68 drop-shadow-[0_0_18px_rgba(251,191,36,0.45)]"
           >
             {/* Golden stardust swoosh behind sleigh */}
             <path
