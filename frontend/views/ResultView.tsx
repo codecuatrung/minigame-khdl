@@ -21,6 +21,7 @@ import ChristmasAiChat from "@frontend/components/ChristmasAiChat";
 import { savePlayHistoryItem } from "@frontend/lib/playHistory";
 import { HuphChristmasLogo } from "@frontend/components/HuphChristmasLogo";
 import {
+  ChristmasBackgroundScene,
   ChristmasFairyLights,
   CozyFireplaceSticker,
   MajorChristmasSticker,
@@ -268,6 +269,7 @@ export default function ResultPage() {
 
   return (
     <div className="relative min-h-screen bg-gradient-to-b from-[#0F172A] via-[#0B1B36] to-[#090F1E] pb-16">
+      <ChristmasBackgroundScene />
       <SnowfallCanvas
         mode={submission.score >= 9 ? "gold" : "cyber"}
         density={80}

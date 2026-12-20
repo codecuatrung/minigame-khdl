@@ -18,6 +18,7 @@ import RewardProgressBar, { type Milestone } from "@frontend/components/RewardPr
 import QuestionCard, { type QuizQuestion } from "@frontend/components/QuestionCard";
 import GiftModal from "@frontend/components/GiftModal";
 import {
+  ChristmasBackgroundScene,
   ChristmasFairyLights,
   MajorChristmasSticker,
 } from "@frontend/components/ChristmasDecorations";
@@ -555,6 +556,7 @@ export default function PlayQuizPage() {
 
   return (
     <div className="relative min-h-screen" style={{ background: bgGradient }}>
+      <ChristmasBackgroundScene subtle />
       <SnowfallCanvas mode={snowMode} density={score >= 9 ? 90 : 65} />
 
       {/* Sticky Top Reward Progress Bar */}

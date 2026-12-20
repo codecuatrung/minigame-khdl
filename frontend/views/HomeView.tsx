@@ -20,6 +20,7 @@ import {
   HuphChristmasLogo,
 } from "@frontend/components/HuphChristmasLogo";
 import {
+  ChristmasBackgroundScene,
   ChristmasFairyLights,
   CozyHolidayStrip,
   MajorChristmasSticker,
@@ -189,6 +190,7 @@ export default function HomePage() {
 
   return (
     <div className="relative min-h-screen overflow-hidden bg-gradient-to-b from-[#0F172A] via-[#0B1B36] to-[#090F1E]">
+      <ChristmasBackgroundScene />
       <SnowfallCanvas mode="cyber" density={75} />
 
       {/* Top Navigation */}
