@@ -255,6 +255,91 @@ export function shuffleQuestionOptions(
   };
 }
 
+// Server-side non-repeating rotating deck per (majorSlug, difficulty) so consecutive players
+// across different devices also get fresh, non-overlapping questions until the full pool rotates.
+declare global {
+  // eslint-disable-next-line no-var
+  var __huphQuizDecks: Map<string, string[]> | undefined;
+}
+
+function getQuizDecks(): Map<string, string[]> {
+  if (!globalThis.__huphQuizDecks) {
+    globalThis.__huphQuizDecks = new Map();
+  }
+  return globalThis.__huphQuizDecks;
+}
+
+function drawFromStageDeck(
+  majorSlug: string,
+  difficulty: Difficulty,
+  pool: QuestionDTO[],
+  need: number,
+  excludeSet: Set<string>
+): QuestionDTO[] {
+  const decks = getQuizDecks();
+  const key = `${majorSlug}:${difficulty}`;
+  const byId = new Map(pool.map((q) => [q.id, q]));
+
+  // Keep only valid IDs still present in DB
+  let deck = (decks.get(key) || []).filter((id) => byId.has(id));
+  const picked: QuestionDTO[] = [];
+  const pickedIds = new Set<string>();
+
+  const takeFromDeck = (allowExcluded: boolean) => {
+    const remaining: string[] = [];
+    for (const id of deck) {
+      if (
+        picked.length < need &&
+        !pickedIds.has(id) &&
+        (allowExcluded || !excludeSet.has(id))
+      ) {
+        picked.push(byId.get(id)!);
+        pickedIds.add(id);
+      } else {
+        remaining.push(id);
+      }
+    }
+    deck = remaining;
+  };
+
+  // 1. Draw non-excluded questions from the current shuffled deck
+  takeFromDeck(false);
+
+  // 2. If more non-excluded questions are needed, replenish deck with a fresh cryptoShuffle of unseen pool
+  if (picked.length < need) {
+    const freshIds = cryptoShuffle(
+      pool.filter((q) => !excludeSet.has(q.id) && !pickedIds.has(q.id)).map((q) => q.id)
+    );
+    const inDeck = new Set(deck);
+    for (const id of freshIds) {
+      if (!inDeck.has(id)) deck.push(id);
+    }
+    takeFromDeck(false);
+  }
+
+  // 3. Fallback when client excludeSet has exhausted the entire stage pool
+  if (picked.length < need) {
+    const fallbackIds = cryptoShuffle(
+      pool.filter((q) => !pickedIds.has(q.id)).map((q) => q.id)
+    );
+    for (const id of fallbackIds) {
+      if (picked.length >= need) break;
+      picked.push(byId.get(id)!);
+      pickedIds.add(id);
+    }
+    // Remove any fallback picks from deck as well
+    deck = deck.filter((id) => !pickedIds.has(id));
+  }
+
+  // If deck is empty after this draw, pre-seed next shuffled cycle
+  if (deck.length === 0) {
+    deck = cryptoShuffle(pool.map((q) => q.id));
+  }
+  decks.set(key, deck);
+
+  return picked;
+}
+
 // Shuffle within each stage so exclusions never change the difficulty curve.
 export function getShuffledQuizQuestions(
   majorSlug: string,
@@ -277,21 +362,26 @@ export function getShuffledQuizQuestions(
   );
 
   const picked: QuestionDTO[] = [];
-  const buckets = QUIZ_STAGES.map((stage) => {
-    const pool = all.filter((q) => q.difficulty === stage.difficulty);
-    return {
-      count: stage.count,
-      candidates: [
-        ...cryptoShuffle(pool.filter((q) => !excludeSet.has(q.id))),
-        ...cryptoShuffle(pool.filter((q) => excludeSet.has(q.id))),
-      ],
-    };
-  });
+  const usedInDraw = new Set<string>(excludeSet);
+
   // Custom draws of up to 20 questions can span two rounds.
   while (picked.length < targetCount) {
     const before = picked.length;
-    for (const { count, candidates } of buckets) {
-      picked.push(...candidates.splice(0, Math.min(count, targetCount - picked.length)));
+    for (const stage of QUIZ_STAGES) {
+      const need = Math.min(stage.count, targetCount - picked.length);
+      if (need <= 0) break;
+      const stagePool = all.filter((q) => q.difficulty === stage.difficulty);
+      const drawn = drawFromStageDeck(
+        majorSlug,
+        stage.difficulty,
+        stagePool,
+        need,
+        usedInDraw
+      );
+      for (const q of drawn) {
+        picked.push(q);
+        usedInDraw.add(q.id);
+      }
     }
     if (picked.length === before) break;
   }

@@ -54,7 +54,7 @@ test.after(() => {
 test("Database migrations seed 480 questions (80 per major), 3 rewards, and default RBAC accounts", () => {
   const health = getDatabaseHealth();
   assert.equal(health.status, "ok");
-  assert.equal(health.schemaVersion, 5);
+  assert.equal(health.schemaVersion, 6);
   assert.equal(health.counts.questions, 480);
   assert.equal(health.counts.rewards, 3);
   assert.equal(health.counts.users, 2);
@@ -158,6 +158,23 @@ test("All six majors draw 4 easy, 3 medium and 3 hard questions without repeats"
     assert.equal(seen.length, 80);
     const fallback = getShuffledQuizQuestions(major.slug, { excludeIds: seen });
     assert.equal(new Set(fallback.questions.map((q) => q.id)).size, 10);
+  }
+});
+
+test("Server-side rotating deck avoids repeats across 8 consecutive rounds even without excludeIds", () => {
+  for (const major of MAJORS) {
+    // Clear deck for a clean full-cycle check
+    (globalThis as { __huphQuizDecks?: Map<string, string[]> }).__huphQuizDecks?.clear();
+    const seen = new Set<string>();
+    for (let r = 0; r < 8; r++) {
+      const { questions } = getShuffledQuizQuestions(major.slug);
+      assert.equal(questions.length, 10, major.slug);
+      for (const q of questions) {
+        assert.ok(!seen.has(q.id), `${major.slug} repeated ${q.id} on round ${r + 1}`);
+        seen.add(q.id);
+      }
+    }
+    assert.equal(seen.size, 80, major.slug);
   }
 });
 
