@@ -74,56 +74,120 @@ export function ChristmasViewportFrame() {
         </div>
       </div>
 
-      {/* Subtle Frosted Winter Viewport Frame (desktop only, pointer-events-none) */}
+      {/* Ornate Frosted Crystal & Golden Christmas Viewport Frame (desktop only, pointer-events-none) */}
       {fxEnabled && (
         <div
           aria-hidden="true"
           className="pointer-events-none fixed inset-0 z-[25] hidden sm:block"
         >
-          {/* Delicate crystal frost inset border */}
+          {/* Soft festive frost & warm gold corner vignette */}
           <div
-            className="absolute inset-1.5 rounded-2xl border border-sky-200/12"
+            className="absolute inset-0"
             style={{
-              boxShadow:
-                "inset 0 0 36px rgba(186, 230, 253, 0.08), inset 0 0 2px rgba(254, 243, 199, 0.16)",
+              background:
+                "radial-gradient(circle at 0% 0%, rgba(186, 230, 253, 0.12), transparent 24%), " +
+                "radial-gradient(circle at 100% 0%, rgba(251, 191, 36, 0.11), transparent 24%), " +
+                "radial-gradient(circle at 0% 100%, rgba(251, 191, 36, 0.09), transparent 24%), " +
+                "radial-gradient(circle at 100% 100%, rgba(186, 230, 253, 0.11), transparent 24%)",
             }}
           />
 
-          {/* 4 frosted snowflake corner filigree marks */}
+          {/* Outer frosted-gold crystal border */}
+          <div
+            className="absolute inset-1.5 rounded-2xl border border-amber-200/25"
+            style={{
+              boxShadow:
+                "inset 0 0 38px rgba(186, 230, 253, 0.09), inset 0 0 2px rgba(254, 243, 199, 0.28)",
+            }}
+          />
+
+          {/* Inner delicate icy hairline frame */}
+          <div className="absolute inset-3 rounded-xl border border-sky-200/12" />
+
+          {/* Subtle golden shimmer accent bars along top & bottom edges */}
+          <div
+            className="absolute inset-x-24 top-1.5 h-[1.5px] opacity-65"
+            style={{
+              background:
+                "linear-gradient(90deg, transparent, rgba(254, 240, 138, 0.65), rgba(186, 230, 253, 0.55), rgba(254, 240, 138, 0.65), transparent)",
+            }}
+          />
+          <div
+            className="absolute inset-x-24 bottom-1.5 h-[1.5px] opacity-55"
+            style={{
+              background:
+                "linear-gradient(90deg, transparent, rgba(186, 230, 253, 0.5), rgba(254, 240, 138, 0.6), rgba(186, 230, 253, 0.5), transparent)",
+            }}
+          />
+
+          {/* 4 lively Christmas holly, snowflake & golden filigree corner ornaments */}
           {(
             [
-              "left-2.5 top-2.5 rotate-0",
-              "right-2.5 top-2.5 rotate-90",
-              "right-2.5 bottom-2.5 rotate-180",
-              "left-2.5 bottom-2.5 -rotate-90",
+              { cls: "left-1.5 top-1.5 rotate-0", delay: "0s" },
+              { cls: "right-1.5 top-1.5 rotate-90", delay: "0.7s" },
+              { cls: "right-1.5 bottom-1.5 rotate-180", delay: "1.4s" },
+              { cls: "left-1.5 bottom-1.5 -rotate-90", delay: "2.1s" },
             ] as const
-          ).map((pos, idx) => (
+          ).map((corner, idx) => (
             <svg
               key={idx}
-              viewBox="0 0 44 44"
+              viewBox="0 0 72 72"
               fill="none"
-              className={`absolute h-10 w-10 opacity-45 ${pos}`}
+              className={`absolute h-16 w-16 drop-shadow-[0_0_8px_rgba(251,191,36,0.3)] ${corner.cls}`}
             >
+              {/* Double golden & frost corner brackets */}
               <path
-                d="M2 28V10C2 5.6 5.6 2 10 2H28"
-                stroke="#BAE6FD"
-                strokeWidth="1.2"
-                strokeLinecap="round"
-              />
-              <path
-                d="M6 19V11C6 8.2 8.2 6 11 6H19"
+                d="M3 46V15C3 8.4 8.4 3 15 3H46"
                 stroke="#FDE68A"
-                strokeWidth="0.9"
+                strokeOpacity="0.65"
+                strokeWidth="1.5"
                 strokeLinecap="round"
-                strokeOpacity="0.8"
               />
-              {/* Miniature corner snowflake */}
-              <g stroke="#E0F2FE" strokeWidth="0.9" strokeLinecap="round">
-                <line x1="12" y1="7.5" x2="12" y2="16.5" />
-                <line x1="7.5" y1="12" x2="16.5" y2="12" />
-                <line x1="8.8" y1="8.8" x2="15.2" y2="15.2" />
-                <line x1="15.2" y1="8.8" x2="8.8" y2="15.2" />
+              <path
+                d="M8.5 34V16C8.5 11.8 11.8 8.5 16 8.5H34"
+                stroke="#BAE6FD"
+                strokeOpacity="0.55"
+                strokeWidth="1"
+                strokeLinecap="round"
+              />
+
+              {/* Festive emerald holly leaves */}
+              <path
+                d="M15 15C18 8 26 7 31 11C26 15 20 17 15 15Z"
+                fill="#10B981"
+                fillOpacity="0.72"
+                stroke="#065F46"
+                strokeWidth="0.7"
+              />
+              <path
+                d="M15 15C8 18 7 26 11 31C15 26 17 20 15 15Z"
+                fill="#059669"
+                fillOpacity="0.72"
+                stroke="#064E3B"
+                strokeWidth="0.7"
+              />
+
+              {/* Bright crimson holly berries */}
+              <circle cx="14.5" cy="14.5" r="2.6" fill="#EF4444" stroke="#7F1D1D" strokeWidth="0.6" />
+              <circle cx="19" cy="16.2" r="2" fill="#DC2626" stroke="#7F1D1D" strokeWidth="0.5" />
+              <circle cx="16.2" cy="19" r="2" fill="#F87171" stroke="#7F1D1D" strokeWidth="0.5" />
+              <circle cx="13.8" cy="13.8" r="0.75" fill="#FECACA" />
+
+              {/* Frosted snowflake crystal */}
+              <g stroke="#E0F2FE" strokeOpacity="0.75" strokeWidth="0.95" strokeLinecap="round">
+                <line x1="25" y1="20.5" x2="25" y2="29.5" />
+                <line x1="20.5" y1="25" x2="29.5" y2="25" />
+                <line x1="21.8" y1="21.8" x2="28.2" y2="28.2" />
+                <line x1="28.2" y1="21.8" x2="21.8" y2="28.2" />
               </g>
+
+              {/* Twinkling golden holiday star */}
+              <path
+                d="M39 10L40.2 13L43.2 14.2L40.2 15.4L39 18.4L37.8 15.4L34.8 14.2L37.8 13L39 10Z"
+                fill="#FEF08A"
+                className="animate-twinkle"
+                style={{ animationDelay: corner.delay }}
+              />
             </svg>
           ))}
         </div>
