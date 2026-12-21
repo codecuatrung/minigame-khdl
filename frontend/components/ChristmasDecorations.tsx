@@ -169,33 +169,26 @@ export function DataPineTreeSticker({
   );
 }
 
-const MAJOR_ICON_META: Record<
-  string,
-  { src: string; alt: string; glow: string; rounded?: boolean }
-> = {
+const MAJOR_ICON_META: Record<string, { src: string; alt: string; glow: string }> = {
   "data-science": {
-    src: "/images/major-data-science-v2.jpg",
+    src: "/images/major-data-science.webp?v=2",
     alt: "Biểu tượng 3D Laptop và biểu đồ dữ liệu Khoa học dữ liệu Giáng sinh",
     glow: "rgba(56,189,248,0.52)",
-    rounded: true,
   },
   nutrition: {
-    src: "/images/major-nutrition-v2.jpg",
+    src: "/images/major-nutrition.webp",
     alt: "Biểu tượng 3D Dinh dưỡng Giáng sinh",
     glow: "rgba(251,191,36,0.42)",
-    rounded: true,
   },
   "medical-lab": {
-    src: "/images/major-medical-lab-v2.jpg",
+    src: "/images/major-medical-lab.webp",
     alt: "Biểu tượng 3D Kỹ thuật xét nghiệm y học Giáng sinh",
-    glow: "rgba(45,212,191,0.48)",
-    rounded: true,
+    glow: "rgba(192,132,252,0.45)",
   },
   rehab: {
-    src: "/images/major-rehab-v2.jpg",
-    alt: "Biểu tượng 3D Kìm tập tay & tạ Phục hồi chức năng Giáng sinh",
-    glow: "rgba(52,211,153,0.48)",
-    rounded: true,
+    src: "/images/major-rehab.webp",
+    alt: "Biểu tượng 3D Kỹ thuật phục hồi chức năng Giáng sinh",
+    glow: "rgba(251,146,60,0.45)",
   },
   "public-health": {
     src: "/images/major-public-health.webp",
@@ -203,10 +196,9 @@ const MAJOR_ICON_META: Record<
     glow: "rgba(16,185,129,0.45)",
   },
   "social-work": {
-    src: "/images/major-social-work-v2.jpg",
+    src: "/images/major-social-work.webp",
     alt: "Biểu tượng 3D Công tác xã hội Giáng sinh",
-    glow: "rgba(244,114,182,0.48)",
-    rounded: true,
+    glow: "rgba(244,114,182,0.45)",
   },
 };
 
@@ -619,7 +611,7 @@ export function MajorChristmasSticker({
     <img
       src={item.src}
       alt={item.alt}
-      className={`${item.rounded ? "rounded-xl object-cover" : "object-contain"} ${className}`}
+      className={`object-contain ${className}`}
       style={{ filter: `drop-shadow(0 2px 10px ${item.glow})` }}
       loading="lazy"
     />

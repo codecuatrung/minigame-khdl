@@ -24,12 +24,12 @@ export interface ShareCardInput {
 }
 
 const MAJOR_IMAGE_MAP: Record<string, string> = {
-  "data-science": "/images/major-data-science-v2.jpg",
-  nutrition: "/images/major-nutrition-v2.jpg",
-  "medical-lab": "/images/major-medical-lab-v2.jpg",
-  rehab: "/images/major-rehab-v2.jpg",
+  "data-science": "/images/major-data-science.webp?v=2",
+  nutrition: "/images/major-nutrition.webp",
+  "medical-lab": "/images/major-medical-lab.webp",
+  rehab: "/images/major-rehab.webp",
   "public-health": "/images/major-public-health.webp",
-  "social-work": "/images/major-social-work-v2.jpg",
+  "social-work": "/images/major-social-work.webp",
 };
 
 function loadImage(src: string): Promise<HTMLImageElement | null> {
