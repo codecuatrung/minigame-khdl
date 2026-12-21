@@ -58,7 +58,7 @@ interface CookieProduct {
   summary: string;
   flavors: Record<
     FlavorKey,
-    { label: string; dotColor: string; note: string }
+    { label: string; dotColor: string; note: string; image: string }
   >;
 }
 
@@ -91,16 +91,19 @@ const COOKIE_PRODUCTS: CookieProduct[] = [
         label: "Mix 2 vị Xanh & Đỏ",
         dotColor: "#FBBF24",
         note: "Trọn bộ sắc màu Giáng sinh: vừa có vị Matcha thanh mát vừa có Red Velvet ngọt dịu!",
+        image: "/images/bakery-crinkle-duo.webp",
       },
       green: {
         label: "Vị Xanh Matcha",
         dotColor: "#22C55E",
         note: "Thơm dịu mùi trà xanh Matcha Nhật Bản, ít ngọt, ăn cực cuốn không bị ngấy.",
+        image: "/images/bakery-crinkle-green.jpg",
       },
       red: {
         label: "Vị Đỏ Red Velvet",
         dotColor: "#EF4444",
         note: "Sắc đỏ nhung Noel nổi bật, thơm nhẹ vị cacao & vani, lên ảnh cực xinh.",
+        image: "/images/bakery-crinkle-red.jpg",
       },
     },
   },
@@ -121,16 +124,19 @@ const COOKIE_PRODUCTS: CookieProduct[] = [
         label: "Mix 2 vị Xanh & Đỏ",
         dotColor: "#FBBF24",
         note: "Hai sắc xanh – đỏ chuẩn Giáng sinh, ngập tràn socola chip đen & trắng hấp dẫn.",
+        image: "/images/bakery-chocochip-duo.webp",
       },
       green: {
         label: "Vị Xanh Matcha",
         dotColor: "#22C55E",
         note: "Matcha thơm lừng kết hợp socola chip đắng nhẹ, cân vị hoàn hảo cho tín đồ trà xanh.",
+        image: "/images/bakery-chocochip-green.jpg",
       },
       red: {
         label: "Vị Đỏ Red Velvet",
         dotColor: "#EF4444",
         note: "Cốt bánh Red Velvet mềm mịn kết hợp socola đen & socola trắng béo ngậy.",
+        image: "/images/bakery-chocochip-red.jpg",
       },
     },
   },
@@ -442,14 +448,21 @@ export default function BoothStoreView() {
                 <FestiveCardTrim active accentColor={item.accentColor} />
 
                 <div className="relative z-10">
-                  {/* Studio Bakery Photo */}
+                  {/* Studio Bakery Photo (dynamically switches between Matcha, Red Velvet, and Mix) */}
                   <div className="relative overflow-hidden rounded-2xl border border-white/15 bg-slate-900 shadow-lg">
-                    <img
-                      src={item.image}
-                      alt={`${item.name} — 2 vị Xanh Matcha & Đỏ Red Velvet`}
-                      className="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                      loading="eager"
-                    />
+                    <AnimatePresence mode="wait">
+                      <motion.img
+                        key={activeFlavor.image}
+                        src={activeFlavor.image}
+                        alt={`${item.name} — ${activeFlavor.label}`}
+                        initial={{ opacity: 0.35, scale: 1.03 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        exit={{ opacity: 0.35 }}
+                        transition={{ duration: 0.22 }}
+                        className="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        loading="eager"
+                      />
+                    </AnimatePresence>
                     <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-slate-950/85 via-slate-950/30 to-transparent" />
                     <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full border border-amber-300/60 bg-slate-950/80 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-amber-200 backdrop-blur-md">
                       <Star className="h-3 w-3 fill-amber-300 text-amber-300" />
@@ -542,7 +555,7 @@ export default function BoothStoreView() {
                               name: item.name,
                               variant: activeFlavor.label,
                               priceNum: unitPrice,
-                              image: item.image,
+                              image: activeFlavor.image,
                             },
                             e
                           )
