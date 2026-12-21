@@ -167,7 +167,6 @@ export function ChristmasCursorSparkle() {
       size: number;
       alpha: number;
       color: string;
-      kind: "star" | "gift";
       rot: number;
       vrot: number;
     }
@@ -183,7 +182,6 @@ export function ChristmasCursorSparkle() {
     const ripples: Ripple[] = [];
     const palette = ["#FEF08A", "#BAE6FD", "#FFFFFF", "#38BDF8", "#FDE047"];
     let lastSpawn = 0;
-    let moveCount = 0;
     let pointerX = -999;
     let pointerY = -999;
 
@@ -193,18 +191,15 @@ export function ChristmasCursorSparkle() {
       const now = performance.now();
       if (now - lastSpawn < 28) return;
       lastSpawn = now;
-      moveCount++;
       if (sparks.length > 52) sparks.shift();
-      const isMiniGift = moveCount % 7 === 0;
       sparks.push({
         x: e.clientX + (Math.random() - 0.5) * 8,
         y: e.clientY + (Math.random() - 0.5) * 8,
         vx: (Math.random() - 0.5) * 0.85,
-        vy: isMiniGift ? 0.7 + Math.random() * 0.9 : 0.4 + Math.random() * 0.9,
-        size: isMiniGift ? 5.2 : 1.7 + Math.random() * 2.2,
+        vy: 0.4 + Math.random() * 0.9,
+        size: 1.7 + Math.random() * 2.2,
         alpha: 0.9,
         color: palette[Math.floor(Math.random() * palette.length)],
-        kind: isMiniGift ? "gift" : "star",
         rot: (Math.random() - 0.5) * 0.6,
         vrot: (Math.random() - 0.5) * 0.06,
       });
@@ -219,10 +214,9 @@ export function ChristmasCursorSparkle() {
           y: e.clientY,
           vx: Math.cos(angle) * (1.4 + Math.random() * 1.1),
           vy: Math.sin(angle) * (1.4 + Math.random() * 1.1),
-          size: i === 0 ? 5.5 : 2.3,
+          size: 2.3,
           alpha: 0.95,
           color: i % 2 === 0 ? "#FEF08A" : "#7DD3FC",
-          kind: i === 0 ? "gift" : "star",
           rot: 0,
           vrot: 0.08,
         });
@@ -280,13 +274,13 @@ export function ChristmasCursorSparkle() {
         ctx.restore();
       }
 
-      // Trailing stars & mini red-gold gift boxes
+      // Trailing frost & gold star sparkles
       for (let i = sparks.length - 1; i >= 0; i--) {
         const s = sparks[i];
         s.x += s.vx;
         s.y += s.vy;
         s.rot += s.vrot;
-        s.alpha -= s.kind === "gift" ? 0.02 : 0.026;
+        s.alpha -= 0.026;
         if (s.alpha <= 0) {
           sparks.splice(i, 1);
           continue;
@@ -296,28 +290,19 @@ export function ChristmasCursorSparkle() {
         ctx.translate(s.x, s.y);
         ctx.rotate(s.rot);
 
-        if (s.kind === "gift") {
-          const half = s.size;
-          ctx.fillStyle = "#DC2626";
-          ctx.fillRect(-half, -half, half * 2, half * 2);
-          ctx.fillStyle = "#FDE047";
-          ctx.fillRect(-half * 0.22, -half, half * 0.44, half * 2);
-          ctx.fillRect(-half, -half * 0.22, half * 2, half * 0.44);
-        } else {
-          ctx.fillStyle = s.color;
-          ctx.beginPath();
-          const r = s.size;
-          ctx.moveTo(0, -r * 1.6);
-          ctx.lineTo(r * 0.45, -r * 0.45);
-          ctx.lineTo(r * 1.6, 0);
-          ctx.lineTo(r * 0.45, r * 0.45);
-          ctx.lineTo(0, r * 1.6);
-          ctx.lineTo(-r * 0.45, r * 0.45);
-          ctx.lineTo(-r * 1.6, 0);
-          ctx.lineTo(-r * 0.45, -r * 0.45);
-          ctx.closePath();
-          ctx.fill();
-        }
+        ctx.fillStyle = s.color;
+        ctx.beginPath();
+        const r = s.size;
+        ctx.moveTo(0, -r * 1.6);
+        ctx.lineTo(r * 0.45, -r * 0.45);
+        ctx.lineTo(r * 1.6, 0);
+        ctx.lineTo(r * 0.45, r * 0.45);
+        ctx.lineTo(0, r * 1.6);
+        ctx.lineTo(-r * 0.45, r * 0.45);
+        ctx.lineTo(-r * 1.6, 0);
+        ctx.lineTo(-r * 0.45, -r * 0.45);
+        ctx.closePath();
+        ctx.fill();
         ctx.restore();
       }
       raf = requestAnimationFrame(draw);

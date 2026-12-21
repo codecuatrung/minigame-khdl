@@ -1,9 +1,25 @@
 // Web Audio API synthesizer for festive quiz sound effects (zero broken audio assets)
 
 let audioCtx: AudioContext | null = null;
+let unlockBound = false;
 
-function getAudioContext(): AudioContext | null {
+function enableIosPlaybackSession() {
+  if (typeof navigator === "undefined") return;
+  try {
+    const nav = navigator as Navigator & {
+      audioSession?: { type?: string };
+    };
+    if (nav.audioSession && nav.audioSession.type !== "playback") {
+      nav.audioSession.type = "playback";
+    }
+  } catch {
+    // Ignore on browsers that do not support navigator.audioSession
+  }
+}
+
+function getOrCreateAudioContext(): AudioContext | null {
   if (typeof window === "undefined") return null;
+  enableIosPlaybackSession();
   if (!audioCtx) {
     const AudioCtx =
       window.AudioContext ||
@@ -13,10 +29,66 @@ function getAudioContext(): AudioContext | null {
       audioCtx = new AudioCtx();
     }
   }
-  if (audioCtx && audioCtx.state === "suspended") {
-    audioCtx.resume().catch(() => {});
-  }
   return audioCtx;
+}
+
+/**
+ * Unlock Web Audio on the first mobile touch/pointer gesture so subsequent taps
+ * play with zero latency on iOS Safari & Android Chrome.
+ */
+function bindMobileAudioUnlock() {
+  if (typeof window === "undefined" || unlockBound) return;
+  unlockBound = true;
+
+  const unlock = () => {
+    const ctx = getOrCreateAudioContext();
+    if (!ctx) return;
+    if (ctx.state !== "running") {
+      ctx.resume().catch(() => {});
+    }
+    // Play a 1-sample silent buffer to fully unlock iOS WebKit audio pipeline
+    try {
+      const buffer = ctx.createBuffer(1, 1, 22050);
+      const source = ctx.createBufferSource();
+      source.buffer = buffer;
+      source.connect(ctx.destination);
+      source.start(0);
+    } catch {
+      // ignore
+    }
+    if (ctx.state === "running") {
+      window.removeEventListener("touchstart", unlock, true);
+      window.removeEventListener("pointerdown", unlock, true);
+    }
+  };
+
+  window.addEventListener("touchstart", unlock, { capture: true, passive: true });
+  window.addEventListener("pointerdown", unlock, { capture: true, passive: true });
+}
+
+if (typeof window !== "undefined") {
+  bindMobileAudioUnlock();
+}
+
+function withRunningAudioContext(cb: (ctx: AudioContext) => void) {
+  const ctx = getOrCreateAudioContext();
+  if (!ctx) return;
+
+  if (ctx.state === "running") {
+    cb(ctx);
+    return;
+  }
+
+  // On mobile (iOS Safari / Chrome), AudioContext starts "suspended" or becomes
+  // "interrupted" after backgrounding. Wait for resume() before scheduling short notes.
+  ctx
+    .resume()
+    .then(() => {
+      if (ctx.state === "running") {
+        cb(ctx);
+      }
+    })
+    .catch(() => {});
 }
 
 function playTone(
@@ -26,29 +98,23 @@ function playTone(
   type: OscillatorType = "sine",
   gainPeak = 0.14
 ) {
-  const ctx = getAudioContext();
-  if (!ctx) return;
+  withRunningAudioContext((ctx) => {
+    const startTime = ctx.currentTime + startOffset;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, startTime);
 
-  const osc = ctx.createOscillator();
-  const gain = ctx.createGain();
-  osc.type = type;
-  osc.frequency.setValueAtTime(freq, ctx.currentTime + startOffset);
+    gain.gain.setValueAtTime(0.0001, startTime);
+    gain.gain.exponentialRampToValueAtTime(gainPeak, startTime + 0.015);
+    gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
 
-  gain.gain.setValueAtTime(0.0001, ctx.currentTime + startOffset);
-  gain.gain.exponentialRampToValueAtTime(
-    gainPeak,
-    ctx.currentTime + startOffset + 0.02
-  );
-  gain.gain.exponentialRampToValueAtTime(
-    0.0001,
-    ctx.currentTime + startOffset + duration
-  );
+    osc.connect(gain);
+    gain.connect(ctx.destination);
 
-  osc.connect(gain);
-  gain.connect(ctx.destination);
-
-  osc.start(ctx.currentTime + startOffset);
-  osc.stop(ctx.currentTime + startOffset + duration + 0.02);
+    osc.start(startTime);
+    osc.stop(startTime + duration + 0.02);
+  });
 }
 
 export function playCorrectSound(enabled = true) {
@@ -102,8 +168,8 @@ export function playBellChime(enabled = true) {
 /** Soft crystalline chime when selecting a major card or clicking a festive button */
 export function playClickSparkle(enabled = true) {
   if (!enabled) return;
-  playTone(1046.5, 0, 0.11, "sine", 0.055);
-  playTone(1567.98, 0.045, 0.14, "triangle", 0.045);
+  playTone(1046.5, 0, 0.14, "sine", 0.14);
+  playTone(1567.98, 0.05, 0.18, "triangle", 0.12);
 }
 
 // Gentle WebAudio Music-Box BGM ("Jingle Bells" chorus, defaults OFF until user clicks)

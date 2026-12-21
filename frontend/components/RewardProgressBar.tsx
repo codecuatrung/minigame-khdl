@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { Check, Gift, Lock, Sparkles } from "lucide-react";
+import { RewardStickerIcon } from "@frontend/components/RewardIcon";
 import type { RewardDTO } from "@backend/application/quizService";
 
 export type Milestone = Pick<RewardDTO, "id" | "min_score">;
@@ -101,7 +102,7 @@ export default function RewardProgressBar({
                 }`}
               >
                 {gift ? (
-                  <span className="text-sm sm:text-base leading-none">{gift.emoji}</span>
+                  <RewardStickerIcon rewardId={gift.id} emoji={gift.emoji} size="sm" />
                 ) : (
                   <Gift className="h-4 w-4 shrink-0" aria-hidden />
                 )}

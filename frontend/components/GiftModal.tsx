@@ -9,6 +9,7 @@ import {
   FestiveCardTrim,
 } from "@frontend/components/ChristmasDecorations";
 import { playBellChime } from "@frontend/lib/sound";
+import { RewardStickerIcon } from "@frontend/components/RewardIcon";
 import type { RewardDTO } from "@backend/application/quizService";
 
 interface GiftModalProps {
@@ -176,7 +177,7 @@ export default function GiftModal({
                     transition={{ duration: 0.55 }}
                     className="relative flex h-24 w-24 items-center justify-center rounded-3xl bg-gradient-to-br from-amber-400/30 to-red-500/30 border-2 border-amber-300/70 text-5xl shadow-[0_0_28px_rgba(251,191,36,0.45)]"
                   >
-                    {reward.emoji}
+                    <RewardStickerIcon rewardId={reward.id} emoji={reward.emoji} size="lg" />
                   </motion.div>
                 </div>
 

@@ -66,7 +66,7 @@ test.after(() => {
 test("Database migrations seed 480 questions (80 per major), 3 rewards, and default RBAC accounts", () => {
   const health = getDatabaseHealth();
   assert.equal(health.status, "ok");
-  assert.equal(health.schemaVersion, 10);
+  assert.equal(health.schemaVersion, 12);
   assert.equal(health.counts.questions, 480);
   assert.equal(health.counts.rewards, 3);
   assert.equal(health.counts.users, 2);
@@ -296,7 +296,7 @@ test("RBAC Auth, Atomic Gift Redemption, Inventory Update, Question Edit, Audit 
   assert.equal(auth.user.role, "admin");
   assert.ok(auth.accessToken.split(".").length === 3);
 
-  const staffAuth = authenticateCredentials("staff", "Qtrung3107", "127.0.0.1", "req-staff");
+  const staffAuth = authenticateCredentials("staff", "Staff@12345", "127.0.0.1", "req-staff");
   assert.equal(staffAuth.user.role, "staff");
 
   const meta = { ip: "127.0.0.1", requestId: "req-test" };
@@ -318,15 +318,43 @@ test("RBAC Auth, Atomic Gift Redemption, Inventory Update, Question Edit, Audit 
   const secondRedeem = redeemGift(code, auth.user, meta);
   assert.equal(secondRedeem.ok, false);
 
-  // Another QR cannot consume an exhausted limited prize or be marked as redeemed.
+  // When R3 (Bờm) runs out of stock, redeeming a top-tier QR automatically falls back
+  // to Combo Móc khoá + Sticker (deducting 1 R2 + 1 R1), then steps down to R1, then BTC participation stamp!
   const pending = getLeaderboard(20).entries.find((entry) => entry.score === 9)!;
+  const r2BeforeCombo = getRewards().find((r) => r.id === "R2")!.stock_remaining;
+  const r1BeforeCombo = getRewards().find((r) => r.id === "R1")!.stock_remaining;
   updateRewardStock("R3", 10, 0, auth.user, meta);
-  assert.equal(redeemGift(pending.code, auth.user, meta).ok, false);
-  assert.equal(findSubmissionByCode(pending.code)?.redeemed, false);
+  const comboRedeem = redeemGift(pending.code, auth.user, meta);
+  assert.equal(comboRedeem.ok, true);
+  assert.equal(comboRedeem.effectiveGift?.kind, "combo");
+  assert.deepEqual(comboRedeem.effectiveGift?.deductRewardIds, ["R2", "R1"]);
+  assert.equal(findSubmissionByCode(pending.code)?.redeemed, true);
   assert.equal(getRewards().find((r) => r.id === "R3")!.stock_remaining, 0);
-  updateRewardStock("R3", 10, 1, auth.user, meta);
-  assert.equal(redeemGift(pending.code, auth.user, meta).ok, true);
-  assert.equal(getRewards().find((r) => r.id === "R3")!.stock_remaining, 0);
+  assert.equal(getRewards().find((r) => r.id === "R2")!.stock_remaining, r2BeforeCombo - 1);
+  assert.equal(getRewards().find((r) => r.id === "R1")!.stock_remaining, r1BeforeCombo - 1);
+
+  // When R3 & R2 are both exhausted, a score-8 player steps down to R1 (Sticker);
+  // when all physical gifts are exhausted, a score-7 player receives the BTC participation stamp!
+  const pending8 = getLeaderboard(20).entries.find((entry) => entry.score === 8)!;
+  const pending7 = getLeaderboard(20).entries.find((entry) => entry.score === 7)!;
+  updateRewardStock("R2", 30, 0, auth.user, meta);
+  const r1BeforeDowngrade = getRewards().find((r) => r.id === "R1")!.stock_remaining;
+  const downgradeRedeem = redeemGift(pending8.code, auth.user, meta);
+  assert.equal(downgradeRedeem.ok, true);
+  assert.equal(downgradeRedeem.effectiveGift?.kind, "downgrade");
+  assert.deepEqual(downgradeRedeem.effectiveGift?.deductRewardIds, ["R1"]);
+  assert.equal(getRewards().find((r) => r.id === "R1")!.stock_remaining, r1BeforeDowngrade - 1);
+
+  updateRewardStock("R1", 60, 0, auth.user, meta);
+  const stampRedeem = redeemGift(pending7.code, auth.user, meta);
+  assert.equal(stampRedeem.ok, true);
+  assert.equal(stampRedeem.effectiveGift?.kind, "stamp");
+  assert.deepEqual(stampRedeem.effectiveGift?.deductRewardIds, []);
+  assert.match(stampRedeem.effectiveGift?.label || "", /Con dấu đã tham gia trò chơi của Ban tổ chức/i);
+
+  // Restore R2 & R3 stock for subsequent tests
+  updateRewardStock("R2", 30, 29, auth.user, meta);
+  updateRewardStock("R3", 10, 0, auth.user, meta);
 
   // Inventory update + Full Reward CRUD (Create, Edit, Delete)
   const updatedReward = updateRewardStock("R1", 500, 450, auth.user, meta);
@@ -519,7 +547,7 @@ test("Admin can create, update, and delete player submissions with automatic sto
 
 test("Booth bakery orders deduct stock atomically and Staff/Admin can fulfill or cancel with stock restore", () => {
   const meta = { ip: "127.0.0.1", requestId: "req-booth-test" };
-  const staffAuth = authenticateCredentials("staff", "Qtrung3107", meta.ip, meta.requestId);
+  const staffAuth = authenticateCredentials("staff", "Staff@12345", meta.ip, meta.requestId);
 
   const initialProducts = listBoothProducts();
   assert.equal(initialProducts.length, 8);

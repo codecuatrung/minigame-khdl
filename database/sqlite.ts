@@ -314,6 +314,21 @@ const MIGRATIONS: Migration[] = [
       }
     },
   },
+  {
+    version: 11,
+    name: "submission_effective_redeemed_gift_columns",
+    sql: `
+      ALTER TABLE submissions ADD COLUMN redeemed_reward_ids_json TEXT;
+      ALTER TABLE submissions ADD COLUMN redeemed_reward_label TEXT;
+    `,
+  },
+  {
+    version: 12,
+    name: "update_headband_reward_emoji",
+    apply(db) {
+      db.prepare("UPDATE rewards SET emoji = '🎀' WHERE id = 'R3' AND emoji = '🦌'").run();
+    },
+  },
 ];
 
 declare global {
@@ -511,7 +526,7 @@ function seedCoreData(db: DatabaseSync): void {
       },
       {
         username: APP_CONFIG.defaultStaffUser.toLowerCase(),
-        legacyPassword: "Staff@12345",
+        legacyPassword: "Qtrung3107",
         nextPassword: APP_CONFIG.defaultStaffPassword,
       },
     ];

@@ -45,7 +45,7 @@ export const APP_CONFIG = {
   defaultAdminUser: process.env.ADMIN_USER || "admin",
   defaultAdminPassword: process.env.ADMIN_PASSWORD || "Qtrung3107",
   defaultStaffUser: process.env.STAFF_USER || "staff",
-  defaultStaffPassword: process.env.STAFF_PASSWORD || "Qtrung3107",
+  defaultStaffPassword: process.env.STAFF_PASSWORD || "Staff@12345",
   loginMaxFailures: Number(process.env.LOGIN_MAX_FAILURES || 5),
   loginLockoutSeconds: Number(process.env.LOGIN_LOCKOUT_SECONDS || 300),
   slowRequestMs: 2000,

@@ -847,7 +847,13 @@ export default function AdminPage() {
         majorName: data.major?.name || data.submission.major_slug,
         score: data.submission.score,
         totalQuestions: data.submission.total_questions,
-        rewardText: data.highestReward
+        rewardText: data.effectiveGift
+          ? `${data.effectiveGift.emoji} ${data.effectiveGift.label}${
+              data.effectiveGift.kind !== "exact" && !data.submission.redeemed
+                ? " (tự động quy đổi)"
+                : ""
+            }`
+          : data.highestReward
           ? `${data.highestReward.emoji} ${data.highestReward.name}`
           : "Chưa đạt mốc quà",
         redeemed: Boolean(data.submission.redeemed),

@@ -60,7 +60,89 @@ export interface SubmissionDTO {
   redeemed: boolean;
   redeemed_at: string | null;
   redeemed_by: string | null;
+  redeemed_reward_ids: string[] | null;
+  redeemed_reward_label: string | null;
   created_at: string;
+}
+
+export interface EffectiveGiftResolution {
+  kind: "exact" | "combo" | "downgrade" | "stamp";
+  deductRewardIds: string[];
+  label: string;
+  shortLabel: string;
+  emoji: string;
+  fallbackNote: string | null;
+}
+
+/**
+ * Resolve the actual gift a player receives based on live reward stock:
+ * - If earned milestone is in stock -> exact reward.
+ * - If top milestone (R3, min_score highest) is out of stock and both lower tiers (R2 + R1) are in stock
+ *   -> automatic Combo (e.g., Combo Móc khoá + Sticker).
+ * - Otherwise step down progressively to the highest lower tier still in stock.
+ * - If all physical gifts are exhausted -> Participation Stamp from BTC (0 stock deducted).
+ */
+export function resolveEffectiveGift(
+  highestRewardId: string | null,
+  rewards: RewardDTO[]
+): EffectiveGiftResolution | null {
+  if (!highestRewardId) return null;
+  const sorted = [...rewards].sort((a, b) => a.min_score - b.min_score);
+  const targetIdx = sorted.findIndex((r) => r.id === highestRewardId);
+  if (targetIdx < 0) return null;
+
+  const target = sorted[targetIdx];
+  if (target.stock_remaining > 0) {
+    return {
+      kind: "exact",
+      deductRewardIds: [target.id],
+      label: target.name,
+      shortLabel: target.short_name,
+      emoji: target.emoji,
+      fallbackNote: null,
+    };
+  }
+
+  // Top milestone (tier 3+) sold out -> Combo of the 2 tiers below (Móc khoá + Sticker) if both available
+  if (targetIdx >= 2) {
+    const mid = sorted[targetIdx - 1];
+    const low = sorted[targetIdx - 2];
+    if (mid && low && mid.stock_remaining > 0 && low.stock_remaining > 0) {
+      return {
+        kind: "combo",
+        deductRewardIds: [mid.id, low.id],
+        label: `Combo ${mid.short_name} + ${low.short_name}`,
+        shortLabel: `Combo ${mid.short_name} + ${low.short_name}`,
+        emoji: "🎁",
+        fallbackNote: `Quà ${target.short_name} đã hết — hệ thống tự động đổi sang Combo ${mid.short_name} + ${low.short_name}!`,
+      };
+    }
+  }
+
+  // Step down progressively to the highest available lower tier
+  for (let i = targetIdx - 1; i >= 0; i--) {
+    const candidate = sorted[i];
+    if (candidate.stock_remaining > 0) {
+      return {
+        kind: "downgrade",
+        deductRewardIds: [candidate.id],
+        label: candidate.name,
+        shortLabel: candidate.short_name,
+        emoji: candidate.emoji,
+        fallbackNote: `Quà ${target.short_name} đã hết — hệ thống tự động đổi sang ${candidate.short_name}!`,
+      };
+    }
+  }
+
+  // All physical gifts exhausted -> Participation Stamp from BTC
+  return {
+    kind: "stamp",
+    deductRewardIds: [],
+    label: "Con dấu đã tham gia trò chơi của Ban tổ chức",
+    shortLabel: "Con dấu BTC",
+    emoji: "💮",
+    fallbackNote: "Kho quà hiện đã hết — bạn sẽ nhận Con dấu đã tham gia trò chơi của Ban tổ chức!",
+  };
 }
 
 export function normalizeStudentId(raw: string): string {
@@ -119,6 +201,12 @@ export function mapSubmissionRow(row: Record<string, unknown>): SubmissionDTO {
     redeemed: Boolean(row.redeemed),
     redeemed_at: row.redeemed_at ? String(row.redeemed_at) : null,
     redeemed_by: row.redeemed_by ? String(row.redeemed_by) : null,
+    redeemed_reward_ids: row.redeemed_reward_ids_json
+      ? (JSON.parse(String(row.redeemed_reward_ids_json)) as string[])
+      : null,
+    redeemed_reward_label: row.redeemed_reward_label
+      ? String(row.redeemed_reward_label)
+      : null,
     created_at: String(row.created_at),
   };
 }

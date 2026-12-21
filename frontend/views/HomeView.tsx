@@ -343,7 +343,10 @@ export default function HomePage() {
           <p className="mx-auto mt-1 max-w-2xl text-sm sm:text-base text-slate-300 leading-relaxed">
             Chọn một ngành, trả lời 10 câu và thử xử lý những tình huống vui mùa Noel.
             Quà sẽ được bật mí khi bạn đạt mốc. Dùng <span className="font-bold text-amber-300">mã QR</span>{" "}
-            để nhận một phần quà ở mốc cao nhất bạn đạt được.
+            để nhận <span className="font-bold text-white">1 phần quà ở mốc cao nhất bạn đạt được</span>.{" "}
+            <span className="text-sky-300 font-semibold">
+              Mỗi Mã sinh viên chỉ được chơi 1 lần duy nhất, không trùng lặp.
+            </span>
           </p>
 
           <CozyHolidayStrip />
@@ -942,10 +945,13 @@ export default function HomePage() {
                   </div>
                 </li>
                 <li>
-                  • Mỗi <strong>Mã sinh viên</strong> nhận <strong>1 Mã QR</strong> đổi 1 phần quà ở mốc cao nhất tại gian hàng BTC.
+                  • <strong>Quà nhận được là 1 phần quà ở mốc cao nhất</strong> bạn đạt được (không cộng dồn nhiều mốc). Nếu mốc cao nhất hết kho sẽ <strong>tự động đổi thành Combo Móc khoá + Sticker</strong>, rồi lui dần xuống mốc kế tiếp; khi hết toàn bộ quà sẽ nhận <strong>Con dấu đã tham gia trò chơi của Ban tổ chức</strong>.
                 </li>
                 <li>
-                  • Hệ thống tự động <strong>đảo 480 câu hỏi &amp; đáp án A/B/C/D</strong> chống trùng lặp.
+                  • <strong>Mỗi một Mã sinh viên chỉ được chơi 1 lần duy nhất và không trùng lặp</strong> (nhận 1 Mã QR đổi quà tại gian hàng BTC).
+                </li>
+                <li>
+                  • Hệ thống tự động <strong>đảo 480 câu hỏi &amp; đáp án A/B/C/D</strong> chống trùng lặp giữa các lượt chơi.
                 </li>
               </ul>
 

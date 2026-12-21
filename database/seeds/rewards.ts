@@ -37,7 +37,7 @@ export const REWARD_TIERS: RewardTier[] = [
     name: "Bờm Giáng sinh phiên bản giới hạn",
     shortName: "Bờm",
     description: "Bạn đã chinh phục mốc cao nhất! Hãy mang mã QR tới gian hàng khi chơi xong.",
-    emoji: "🦌",
+    emoji: "🎀",
     defaultStock: 10,
   },
 ];

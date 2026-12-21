@@ -37,6 +37,7 @@ import {
   FestiveCardTrim,
   MajorChristmasSticker,
 } from "@frontend/components/ChristmasDecorations";
+import { RewardStickerIcon } from "@frontend/components/RewardIcon";
 import {
   ChristmasClickSnowburst,
   ChristmasCursorSparkle,
@@ -90,6 +91,14 @@ interface ResultPayload {
   major: MajorConfig | null;
   tierCount: number;
   highestReward: RewardInfo | null;
+  effectiveGift?: {
+    kind: "exact" | "combo" | "downgrade" | "stamp";
+    deductRewardIds: string[];
+    label: string;
+    shortLabel: string;
+    emoji: string;
+    fallbackNote: string | null;
+  } | null;
   reviewItems?: ReviewItem[];
 }
 
@@ -293,8 +302,7 @@ export default function ResultPage() {
     );
   }
 
-  const { submission, major, highestReward } = data;
-  const soldOut = highestReward && !submission.redeemed && highestReward.stock_remaining <= 0;
+  const { submission, major, highestReward, effectiveGift } = data;
   const isVip = submission.score === 10;
 
   return (
@@ -396,15 +404,29 @@ export default function ResultPage() {
             <div className="mx-auto mb-5 max-w-sm rounded-2xl border border-amber-400/40 bg-amber-500/10 p-4">
               <p className="flex items-center justify-center gap-1.5 text-xs font-bold text-amber-200">
                 <Gift className="h-4 w-4" />
-                {submission.redeemed ? "Quà đã nhận" : "Quà ở mốc cao nhất"}
+                {submission.redeemed
+                  ? "Quà đã nhận"
+                  : effectiveGift && effectiveGift.kind !== "exact"
+                  ? "Quà tự động quy đổi theo kho"
+                  : "Quà ở mốc cao nhất"}
                 {" · "}{submission.unlocked_rewards.length}/{data.tierCount} mốc
               </p>
-              <h2 className="mt-1 text-xl font-extrabold text-white">
-                {highestReward.emoji} {highestReward.name}
+              <h2 className="mt-1.5 flex items-center justify-center gap-2.5 text-xl font-extrabold text-white">
+                <RewardStickerIcon
+                  rewardId={
+                    effectiveGift?.kind === "downgrade"
+                      ? effectiveGift.deductRewardIds[0] ?? highestReward.id
+                      : highestReward.id
+                  }
+                  kind={effectiveGift?.kind ?? "exact"}
+                  emoji={effectiveGift?.emoji || highestReward.emoji}
+                  size="md"
+                />
+                <span>{effectiveGift ? effectiveGift.label : highestReward.name}</span>
               </h2>
-              {soldOut && (
-                <p className="mt-2 text-sm text-amber-200">
-                  Quà ở mốc này đã hết. Vui lòng liên hệ BTC tại gian hàng.
+              {!submission.redeemed && effectiveGift?.fallbackNote && (
+                <p className="mt-2 text-xs leading-relaxed text-amber-200/95">
+                  {effectiveGift.fallbackNote}
                 </p>
               )}
             </div>
@@ -427,7 +449,7 @@ export default function ResultPage() {
                     : "bg-amber-500/20 text-amber-300 border border-amber-400/40"
                 }`}
               >
-                {submission.redeemed ? "✓ Đã nhận quà" : !highestReward ? "Chưa đạt mốc" : soldOut ? "Hết quà" : "Chưa đổi quà"}
+                {submission.redeemed ? "✓ Đã nhận quà" : !highestReward ? "Chưa đạt mốc" : effectiveGift?.kind === "stamp" ? "Con dấu BTC" : "Chưa đổi quà"}
               </span>
             </div>
 
@@ -460,8 +482,8 @@ export default function ResultPage() {
               </p>
             )}
             <p className="mt-2 text-[11px] text-slate-400">
-              {highestReward && !submission.redeemed && !soldOut
-                ? "Đưa mã QR cho BTC tại gian hàng HUPH. Quà được phát theo thứ tự đổi mã, đến khi hết kho."
+              {highestReward && !submission.redeemed
+                ? "Đưa mã QR cho BTC tại gian hàng HUPH để nhận quà (tự động quy đổi xuống mốc kế tiếp hoặc con dấu BTC nếu mốc trên hết kho)."
                 : "Bạn có thể dùng mã này để xem lại kết quả."}
             </p>
           </div>

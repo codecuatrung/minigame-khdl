@@ -8,6 +8,7 @@ import { MAJORS } from "../../database/seeds/majors";
 import { AppError } from "../infrastructure/http";
 import type { AuthUser } from "./authService";
 import {
+  type EffectiveGiftResolution,
   type RewardDTO,
   type SubmissionDTO,
   findSubmissionByCode,
@@ -16,6 +17,7 @@ import {
   getQuestionsByMajor,
   getRewards,
   mapSubmissionRow,
+  resolveEffectiveGift,
 } from "./quizService";
 
 export interface AuditLogDTO {
@@ -38,6 +40,7 @@ export function redeemGift(
   ok: boolean;
   message: string;
   submission?: SubmissionDTO;
+  effectiveGift?: EffectiveGiftResolution;
 } {
   const trimmed = codeOrStudentId.trim();
   if (!trimmed) {
@@ -75,24 +78,48 @@ export function redeemGift(
   }
 
   const db = getDatabase();
+  let effective: EffectiveGiftResolution | null = null;
   db.exec("BEGIN IMMEDIATE");
   try {
+    const liveRewards = getRewards();
+    effective = resolveEffectiveGift(submission.highest_reward_id, liveRewards);
+    if (!effective) {
+      db.exec("ROLLBACK");
+      return {
+        ok: false,
+        message: "Không tìm thấy cấu hình mốc quà hợp lệ để trao.",
+        submission,
+      };
+    }
+
     const claimed = db.prepare(
       `UPDATE submissions
-       SET redeemed = 1, redeemed_at = datetime('now', 'localtime'), redeemed_by = ?
+       SET redeemed = 1,
+           redeemed_at = datetime('now', 'localtime'),
+           redeemed_by = ?,
+           redeemed_reward_ids_json = ?,
+           redeemed_reward_label = ?
        WHERE id = ? AND redeemed = 0`
-    ).run(actor.username, submission.id);
+    ).run(
+      actor.username,
+      JSON.stringify(effective.deductRewardIds),
+      effective.label,
+      submission.id
+    );
     if (!claimed.changes) {
       db.exec("ROLLBACK");
       return { ok: false, message: "Mã này đã được đổi quà.", submission: findSubmissionByCode(submission.code)! };
     }
 
-    const deducted = db.prepare(
+    const deductStmt = db.prepare(
       "UPDATE rewards SET stock_remaining = stock_remaining - 1 WHERE id = ? AND stock_remaining > 0"
-    ).run(submission.highest_reward_id);
-    if (!deducted.changes) {
-      db.exec("ROLLBACK");
-      return { ok: false, message: "Quà ở mốc này đã hết. Mã vẫn chưa được đổi.", submission };
+    );
+    for (const rewardId of effective.deductRewardIds) {
+      const deducted = deductStmt.run(rewardId);
+      if (!deducted.changes) {
+        db.exec("ROLLBACK");
+        return { ok: false, message: "Kho quà vừa thay đổi, vui lòng thử quét lại mã.", submission };
+      }
     }
 
     db.exec("COMMIT");
@@ -110,6 +137,9 @@ export function redeemGift(
       playerName: submission.player_name,
       studentId: submission.student_id,
       rewardId: submission.highest_reward_id,
+      effectiveKind: effective.kind,
+      deductRewardIds: effective.deductRewardIds,
+      effectiveLabel: effective.label,
       score: submission.score,
     },
     ip: meta.ip,
@@ -117,10 +147,15 @@ export function redeemGift(
   });
 
   const updated = findSubmissionByCode(submission.code)!;
+  const fallbackSuffix =
+    effective.kind === "combo" || effective.kind === "downgrade" || effective.kind === "stamp"
+      ? ` (tự động đổi từ mốc ${submission.highest_reward_id})`
+      : "";
   return {
     ok: true,
-    message: `Đã xác nhận trao quà (${updated.highest_reward_id}) thành công cho ${updated.player_name} (${updated.code})!`,
+    message: `Đã xác nhận trao ${effective.emoji} ${effective.label}${fallbackSuffix} cho ${updated.player_name} (${updated.code})!`,
     submission: updated,
+    effectiveGift: effective,
   };
 }
 
@@ -706,15 +741,22 @@ export function deleteAdminSubmission(
   db.exec("BEGIN IMMEDIATE");
   try {
     db.prepare("DELETE FROM submissions WHERE id = ?").run(existing.id);
-    if (existing.redeemed && existing.highest_reward_id) {
-      const restored = db
-        .prepare(
-          `UPDATE rewards
-           SET stock_remaining = MIN(stock_total, stock_remaining + 1)
-           WHERE id = ?`
-        )
-        .run(existing.highest_reward_id);
-      stockRestored = restored.changes > 0;
+    if (existing.redeemed) {
+      const idsToRestore =
+        existing.redeemed_reward_ids !== null
+          ? existing.redeemed_reward_ids
+          : existing.highest_reward_id
+          ? [existing.highest_reward_id]
+          : [];
+      const restoreStmt = db.prepare(
+        `UPDATE rewards
+         SET stock_remaining = MIN(stock_total, stock_remaining + 1)
+         WHERE id = ?`
+      );
+      for (const rewardId of idsToRestore) {
+        const restored = restoreStmt.run(rewardId);
+        if (restored.changes > 0) stockRestored = true;
+      }
     }
     db.exec("COMMIT");
   } catch (err) {

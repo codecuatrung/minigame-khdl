@@ -217,11 +217,11 @@ function generateLocalReply(rawMessage: string): ChatReply {
     return {
       reply:
         `🎄 **Thể lệ HUPH Winter Quest (5 bước siêu nhanh):**\n` +
-        `1️⃣ Nhập **Họ tên** (không chứa số) + **Mã sinh viên** (chỉ gồm chữ số) ở Trang chủ.\n` +
+        `1️⃣ Nhập **Họ tên** (không chứa số) + **Mã sinh viên** (chỉ gồm chữ số) ở Trang chủ — **mỗi Mã sinh viên chỉ được chơi 1 lần duy nhất, không trùng lặp**.\n` +
         `2️⃣ Chọn **1 trong 6 ngành học HUPH** bạn yêu thích.\n` +
         `3️⃣ Trả lời **${pool.roundSize} câu trắc nghiệm vui nhộn** được **đảo ngẫu nhiên từ kho ${pool.minPerMajor} câu/ngành** (tổng **${pool.totalQuestions} câu**) kèm **đảo thứ tự đáp án A/B/C/D** (**20 giây/câu**, mỗi câu chọn 1 lần duy nhất).\n` +
         `4️⃣ ${DIFFICULTY_RULE} ${describeMilestones()}\n` +
-        `5️⃣ Nhận **Mã QR đổi quà + Thiệp Noel điện tử** (tải ảnh chia sẻ Story) và đưa Mã QR cho BTC tại gian hàng!`,
+        `5️⃣ Nhận **1 Mã QR** đổi **1 phần quà ở mốc cao nhất bạn đạt được** (không cộng dồn). Nếu mốc cao nhất hết quà sẽ tự động đổi sang **combo mốc dưới**, rồi lui dần; khi hết toàn bộ quà sẽ nhận **Con dấu đã tham gia trò chơi của Ban tổ chức**!`,
       mode: "local",
       suggestions: [
         "Bao nhiêu điểm thì mở quà?",

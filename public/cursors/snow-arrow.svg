@@ -1,26 +1,44 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
   <defs>
-    <linearGradient id="iceA" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#FFFFFF"/>
-      <stop offset="0.55" stop-color="#E0F2FE"/>
-      <stop offset="1" stop-color="#38BDF8"/>
-    </linearGradient>
-    <linearGradient id="giftRed" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#F87171"/>
-      <stop offset="0.55" stop-color="#DC2626"/>
+    <linearGradient id="wrapRed" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FB7185"/>
+      <stop offset="0.45" stop-color="#DC2626"/>
       <stop offset="1" stop-color="#991B1B"/>
     </linearGradient>
+    <linearGradient id="ribGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FEF9C3"/>
+      <stop offset="0.5" stop-color="#FBBF24"/>
+      <stop offset="1" stop-color="#B45309"/>
+    </linearGradient>
+    <clipPath id="arrowClip">
+      <path d="M3 2 L3 24.5 L9.2 19 L13.4 28 L17 26.3 L12.9 17.5 L21.2 17.5 Z"/>
+    </clipPath>
   </defs>
-  <!-- Crisp icy arrow pointer (tip at 3,2) -->
-  <path d="M3 2 L3 22 L8.5 17 L12 24.5 L15.2 23.1 L11.8 15.8 L19 15.8 Z" fill="url(#iceA)" stroke="#0B1E3B" stroke-width="1.5" stroke-linejoin="round"/>
-  <path d="M4.8 5.5 L4.8 16.5" stroke="#FFFFFF" stroke-width="1.1" stroke-linecap="round"/>
-  <!-- Cute mini Christmas gift box tucked at bottom-right -->
-  <g transform="translate(17,17)">
-    <rect x="1.5" y="4.5" width="11" height="9" rx="1.6" fill="url(#giftRed)" stroke="#7F1D1D" stroke-width="0.9"/>
-    <rect x="0.6" y="2.6" width="12.8" height="2.8" rx="1" fill="#EF4444" stroke="#7F1D1D" stroke-width="0.8"/>
-    <rect x="5.9" y="2.6" width="2.2" height="10.9" fill="#FDE047"/>
-    <rect x="1.5" y="7.6" width="11" height="1.9" fill="#FDE047"/>
-    <path d="M7 2.8 C5 0.2 3 0.8 3.6 2.5 C4.2 3.4 5.8 3.2 7 2.8 Z" fill="#FDE047" stroke="#B45309" stroke-width="0.5"/>
-    <path d="M7 2.8 C9 0.2 11 0.8 10.4 2.5 C9.8 3.4 8.2 3.2 7 2.8 Z" fill="#FDE047" stroke="#B45309" stroke-width="0.5"/>
+
+  <!-- Subtle dark drop outline for contrast on any background -->
+  <path d="M3 2 L3 24.5 L9.2 19 L13.4 28 L17 26.3 L12.9 17.5 L21.2 17.5 Z" fill="none" stroke="#091124" stroke-width="3" stroke-linejoin="round"/>
+
+  <!-- Gift-wrapped cursor arrow interior -->
+  <g clip-path="url(#arrowClip)">
+    <!-- Red festive wrapping paper base -->
+    <rect x="0" y="0" width="32" height="32" fill="url(#wrapRed)"/>
+    <!-- Subtle diagonal festive shimmer stripes -->
+    <path d="M0 10 L10 0 M0 18 L18 0 M4 28 L24 8" stroke="#FCA5A5" stroke-width="1" opacity="0.24"/>
+    <!-- Vertical golden gift ribbon -->
+    <rect x="7.8" y="0" width="3.4" height="32" fill="url(#ribGold)"/>
+    <!-- Horizontal golden gift ribbon -->
+    <rect x="0" y="12.2" width="26" height="3.2" fill="url(#ribGold)"/>
+    <!-- Gloss edge along left of arrow -->
+    <line x1="4.4" y1="4" x2="4.4" y2="21" stroke="#FECDD3" stroke-width="1.1" stroke-linecap="round" opacity="0.65"/>
+  </g>
+
+  <!-- Crisp golden-white border around arrow -->
+  <path d="M3 2 L3 24.5 L9.2 19 L13.4 28 L17 26.3 L12.9 17.5 L21.2 17.5 Z" fill="none" stroke="#FEF3C7" stroke-width="1.25" stroke-linejoin="round"/>
+
+  <!-- Cute golden ribbon bow tied on the wrapped cursor -->
+  <g transform="translate(9.5,13.6)">
+    <path d="M0 0 C-3.2 -3.6 -6.4 -2.2 -5.4 0.4 C-4.4 2.2 -1.8 1.5 0 0 Z" fill="url(#ribGold)" stroke="#78350F" stroke-width="0.7"/>
+    <path d="M0 0 C3.2 -3.6 6.4 -2.2 5.4 0.4 C4.4 2.2 1.8 1.5 0 0 Z" fill="url(#ribGold)" stroke="#78350F" stroke-width="0.7"/>
+    <circle cx="0" cy="0" r="1.7" fill="#FEF08A" stroke="#78350F" stroke-width="0.65"/>
   </g>
 </svg>

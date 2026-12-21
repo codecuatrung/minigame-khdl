@@ -4,6 +4,7 @@ import {
   findSubmissionByCode,
   getQuestionsByMajor,
   getRewards,
+  resolveEffectiveGift,
   restoreSubmissionFromReceipt,
 } from "@backend/application/quizService";
 import { AppError, withApiHandler } from "@backend/infrastructure/http";
@@ -28,6 +29,28 @@ export const GET = withApiHandler<{ params: Promise<{ code: string }> }>(
     );
     const highestReward =
       allRewards.find((r) => r.id === submission.highest_reward_id) ?? null;
+    const effectiveGift = submission.redeemed && submission.redeemed_reward_label
+      ? {
+          kind:
+            (submission.redeemed_reward_ids?.length ?? 0) >= 2
+              ? ("combo" as const)
+              : (submission.redeemed_reward_ids?.length ?? 0) === 0
+              ? ("stamp" as const)
+              : submission.redeemed_reward_ids?.[0] === submission.highest_reward_id
+              ? ("exact" as const)
+              : ("downgrade" as const),
+          deductRewardIds: submission.redeemed_reward_ids ?? [],
+          label: submission.redeemed_reward_label,
+          shortLabel: submission.redeemed_reward_label,
+          emoji:
+            (submission.redeemed_reward_ids?.length ?? 0) >= 2
+              ? "🎁"
+              : (submission.redeemed_reward_ids?.length ?? 0) === 0
+              ? "💮"
+              : highestReward?.emoji || "🎁",
+          fallbackNote: null,
+        }
+      : resolveEffectiveGift(submission.highest_reward_id, allRewards);
 
     const questionMap = new Map(
       getQuestionsByMajor(submission.major_slug).map((q) => [q.id, q])
@@ -55,6 +78,7 @@ export const GET = withApiHandler<{ params: Promise<{ code: string }> }>(
       major,
       unlockedRewards,
       highestReward,
+      effectiveGift,
       tierCount: allRewards.length,
       reviewItems,
     });
