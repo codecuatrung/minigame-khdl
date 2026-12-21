@@ -642,7 +642,7 @@ export default function AdminPage() {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          price: Number(d.price),
+          ...(can("booth:price") ? { price: Number(d.price) } : {}),
           stockTotal: Number(d.total),
           stockRemaining: Number(d.remaining),
         }),
@@ -1992,12 +1992,14 @@ export default function AdminPage() {
                       <div className="mt-3 grid grid-cols-3 gap-2 text-xs">
                         <div>
                           <label className="mb-1 block text-[10px] text-slate-400">
-                            Giá bán (đ)
+                            Giá bán (đ) {!can("booth:price") && <span title="Chỉ Admin mới được đổi giá">🔒</span>}
                           </label>
                           <input
                             type="number"
                             min={0}
                             step={1000}
+                            disabled={!can("booth:price")}
+                            title={!can("booth:price") ? "Chỉ tài khoản Admin mới được phép đổi giá bán" : undefined}
                             value={draft.price}
                             onChange={(e) =>
                               setBoothStockDrafts((prev) => ({
@@ -2005,7 +2007,7 @@ export default function AdminPage() {
                                 [prod.id]: { ...draft, price: e.target.value },
                               }))
                             }
-                            className="w-full rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 font-mono text-white outline-none focus:border-sky-400"
+                            className="w-full rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 font-mono text-white outline-none focus:border-sky-400 disabled:opacity-55 disabled:cursor-not-allowed"
                           />
                         </div>
                         <div>

@@ -35,6 +35,7 @@ export const ROLE_PERMISSIONS: Record<UserRole, string[]> = {
     "redeem:execute",
     "submissions:write",
     "booth:manage",
+    "booth:price",
     "rewards:write",
     "questions:write",
     "users:manage",

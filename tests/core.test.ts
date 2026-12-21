@@ -585,11 +585,32 @@ test("Booth bakery orders deduct stock atomically and Staff/Admin can fulfill or
     30
   );
 
-  // Staff updates booth stock & price directly
+  // Staff cannot change product price (403), but can update stock; Admin can update price
+  assert.throws(
+    () =>
+      updateBoothProductStock(
+        "crinkle_red",
+        { price: 22000, stockTotal: 40, stockRemaining: 35 },
+        staffAuth.user,
+        meta
+      ),
+    (err: unknown) => (err as { status?: number }).status === 403
+  );
+
+  const staffStockUpdate = updateBoothProductStock(
+    "crinkle_red",
+    { stockTotal: 40, stockRemaining: 35 },
+    staffAuth.user,
+    meta
+  );
+  assert.equal(staffStockUpdate.stock_total, 40);
+  assert.equal(staffStockUpdate.stock_remaining, 35);
+
+  const adminAuth = authenticateCredentials("admin", "Qtrung3107", meta.ip, meta.requestId);
   const updatedProd = updateBoothProductStock(
     "crinkle_red",
     { price: 22000, stockTotal: 40, stockRemaining: 35 },
-    staffAuth.user,
+    adminAuth.user,
     meta
   );
   assert.equal(updatedProd.price, 22000);

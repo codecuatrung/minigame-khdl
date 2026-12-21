@@ -421,6 +421,13 @@ export function updateBoothProductStock(
     patch.price !== undefined
       ? Math.max(0, Math.floor(Number(patch.price)))
       : existing.price;
+  if (nextPrice !== existing.price && actor.role !== "admin") {
+    throw new AppError(
+      403,
+      "Không đủ quyền đổi giá",
+      "Chỉ tài khoản Admin mới được phép thay đổi giá bán sản phẩm."
+    );
+  }
   const nextTotal =
     patch.stockTotal !== undefined
       ? Math.max(0, Math.floor(Number(patch.stockTotal)))
