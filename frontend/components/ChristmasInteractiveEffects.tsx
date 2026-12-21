@@ -74,11 +74,11 @@ export function ChristmasViewportFrame() {
         </div>
       </div>
 
-      {/* Ornate Frosted Crystal & Golden Christmas Viewport Frame (desktop only, pointer-events-none) */}
+      {/* Ornate Frosted Crystal & Golden Christmas Viewport Frame (mobile & desktop, pointer-events-none) */}
       {fxEnabled && (
         <div
           aria-hidden="true"
-          className="pointer-events-none fixed inset-0 z-[25] hidden sm:block"
+          className="pointer-events-none fixed inset-0 z-[25]"
         >
           {/* Soft festive frost & warm gold corner vignette */}
           <div
@@ -94,26 +94,26 @@ export function ChristmasViewportFrame() {
 
           {/* Outer frosted-gold crystal border */}
           <div
-            className="absolute inset-1.5 rounded-2xl border border-amber-200/25"
+            className="absolute inset-1 sm:inset-1.5 rounded-xl sm:rounded-2xl border border-amber-200/25"
             style={{
               boxShadow:
-                "inset 0 0 38px rgba(186, 230, 253, 0.09), inset 0 0 2px rgba(254, 243, 199, 0.28)",
+                "inset 0 0 28px rgba(186, 230, 253, 0.09), inset 0 0 2px rgba(254, 243, 199, 0.28)",
             }}
           />
 
-          {/* Inner delicate icy hairline frame */}
-          <div className="absolute inset-3 rounded-xl border border-sky-200/12" />
+          {/* Inner delicate icy hairline frame (desktop) */}
+          <div className="hidden sm:block absolute inset-3 rounded-xl border border-sky-200/12" />
 
           {/* Subtle golden shimmer accent bars along top & bottom edges */}
           <div
-            className="absolute inset-x-24 top-1.5 h-[1.5px] opacity-65"
+            className="absolute inset-x-12 sm:inset-x-24 top-1 sm:top-1.5 h-[1.5px] opacity-65"
             style={{
               background:
                 "linear-gradient(90deg, transparent, rgba(254, 240, 138, 0.65), rgba(186, 230, 253, 0.55), rgba(254, 240, 138, 0.65), transparent)",
             }}
           />
           <div
-            className="absolute inset-x-24 bottom-1.5 h-[1.5px] opacity-55"
+            className="absolute inset-x-12 sm:inset-x-24 bottom-1 sm:bottom-1.5 h-[1.5px] opacity-55"
             style={{
               background:
                 "linear-gradient(90deg, transparent, rgba(186, 230, 253, 0.5), rgba(254, 240, 138, 0.6), rgba(186, 230, 253, 0.5), transparent)",
@@ -123,17 +123,17 @@ export function ChristmasViewportFrame() {
           {/* 4 lively Christmas holly, snowflake & golden filigree corner ornaments */}
           {(
             [
-              { cls: "left-1.5 top-1.5 rotate-0", delay: "0s" },
-              { cls: "right-1.5 top-1.5 rotate-90", delay: "0.7s" },
-              { cls: "right-1.5 bottom-1.5 rotate-180", delay: "1.4s" },
-              { cls: "left-1.5 bottom-1.5 -rotate-90", delay: "2.1s" },
+              { cls: "left-1 top-1 sm:left-1.5 sm:top-1.5 rotate-0", delay: "0s" },
+              { cls: "right-1 top-1 sm:right-1.5 sm:top-1.5 rotate-90", delay: "0.7s" },
+              { cls: "right-1 bottom-1 sm:right-1.5 sm:bottom-1.5 rotate-180", delay: "1.4s" },
+              { cls: "left-1 bottom-1 sm:left-1.5 sm:bottom-1.5 -rotate-90", delay: "2.1s" },
             ] as const
           ).map((corner, idx) => (
             <svg
               key={idx}
               viewBox="0 0 72 72"
               fill="none"
-              className={`absolute h-16 w-16 drop-shadow-[0_0_8px_rgba(251,191,36,0.3)] ${corner.cls}`}
+              className={`absolute h-10 w-10 sm:h-16 sm:w-16 drop-shadow-[0_0_8px_rgba(251,191,36,0.3)] ${corner.cls}`}
             >
               {/* Double golden & frost corner brackets */}
               <path
