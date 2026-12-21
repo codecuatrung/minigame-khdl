@@ -33,7 +33,6 @@ import {
   PythonSantaMascot,
 } from "@frontend/components/ChristmasDecorations";
 import {
-  ChristmasBellButton,
   ChristmasClickSnowburst,
   ChristmasCursorSparkle,
   ChristmasMusicBoxToggle,
@@ -375,7 +374,6 @@ export default function BoothStoreView() {
                 </span>
               )}
             </button>
-            <ChristmasBellButton />
             <ChristmasMusicBoxToggle />
             <ChristmasFxToggle />
           </nav>

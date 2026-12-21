@@ -188,6 +188,34 @@ export function ChristmasViewportFrame() {
             <path d="M14 29 L15.5 34 L20.5 35.5 L15.5 37 L14 42 L12.5 37 L7.5 35.5 L12.5 34 Z" fill="#FEF9C3" opacity="0.85" />
           </svg>
 
+          {/* Sparse, gentle continuous ambient Christmas icon drift (lightweight pure CSS, behind UI) */}
+          {[
+            { left: "6%", emoji: "🎁", size: 15, dur: "16s", delay: "-2s", drift: "26px" },
+            { left: "19%", emoji: "⭐", size: 13, dur: "14s", delay: "-9s", drift: "-20px" },
+            { left: "34%", emoji: "🔔", size: 14, dur: "18s", delay: "-5s", drift: "22px" },
+            { left: "52%", emoji: "✨", size: 14, dur: "15s", delay: "-11s", drift: "-18px" },
+            { left: "69%", emoji: "🎄", size: 15, dur: "19s", delay: "-3s", drift: "24px" },
+            { left: "83%", emoji: "🎀", size: 14, dur: "17s", delay: "-13s", drift: "-26px" },
+            { left: "93%", emoji: "⭐", size: 13, dur: "15s", delay: "-7s", drift: "-16px" },
+          ].map((item, idx) => (
+            <span
+              key={idx}
+              className="animate-ambient-festive-fall absolute top-0 select-none drop-shadow-[0_2px_6px_rgba(2,6,23,0.45)]"
+              style={
+                {
+                  left: item.left,
+                  fontSize: `${item.size}px`,
+                  animationDelay: item.delay,
+                  "--dur": item.dur,
+                  "--drift": item.drift,
+                  "--max-op": "0.38",
+                } as React.CSSProperties
+              }
+            >
+              {item.emoji}
+            </span>
+          ))}
+
           {/* 4 rich Christmas pine, holly, berry, snowflake & golden filigree corner ornaments */}
           {(
             [
