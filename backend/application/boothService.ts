@@ -345,6 +345,60 @@ export function updateBoothOrderStatus(
   return { order: mapOrderRow(updatedRow), stockRestored };
 }
 
+export function deleteBoothOrder(
+  id: number,
+  actor: AuthUser,
+  meta: { ip: string; requestId: string }
+): { deletedId: number; code: string; stockRestored: boolean } {
+  const db = getDatabase();
+  const row = db
+    .prepare("SELECT * FROM booth_orders WHERE id = ?")
+    .get(id) as Record<string, unknown> | undefined;
+  if (!row) {
+    throw new AppError(404, "Không tìm thấy đơn hàng", `Đơn hàng #${id} không tồn tại.`);
+  }
+
+  const existing = mapOrderRow(row);
+  let stockRestored = false;
+
+  db.exec("BEGIN IMMEDIATE");
+  try {
+    if (existing.status === "pending") {
+      const restore = db.prepare(
+        `UPDATE booth_products
+         SET stock_remaining = MIN(stock_total, stock_remaining + ?)
+         WHERE id = ?`
+      );
+      for (const item of existing.items) {
+        restore.run(item.qty, item.productId);
+      }
+      stockRestored = true;
+    }
+    db.prepare("DELETE FROM booth_orders WHERE id = ?").run(existing.id);
+    db.exec("COMMIT");
+  } catch (err) {
+    db.exec("ROLLBACK");
+    throw err;
+  }
+
+  writeAuditLog({
+    actor: actor.username,
+    actorRole: actor.role,
+    action: "BOOTH_ORDER_DELETED",
+    target: existing.code,
+    detail: {
+      customerName: existing.customer_name,
+      previousStatus: existing.status,
+      totalPrice: existing.total_price,
+      stockRestored,
+    },
+    ip: meta.ip,
+    requestId: meta.requestId,
+  });
+
+  return { deletedId: existing.id, code: existing.code, stockRestored };
+}
+
 export function updateBoothProductStock(
   id: string,
   patch: {
