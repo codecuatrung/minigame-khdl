@@ -28,6 +28,25 @@ async function loadVietnameseFont(): Promise<ArrayBuffer | null> {
   }
 }
 
+function getShortMajorWish(majorSlug: string, majorName: string): string {
+  switch (majorSlug) {
+    case "data-science":
+      return "💻✨ Chúc bạn nhỏ KHDL code chạy mượt không bug, GPA tăng vọt & đón Noel thật ngọt ngào nhé! 🎄💖";
+    case "nutrition":
+      return "🥗🍪 Chúc bạn nhỏ Dinh dưỡng ăn tiệc Noel thả ga chẳng lo calo, luôn tràn đầy vitamin hạnh phúc! 🎄💖";
+    case "medical-lab":
+      return "🔬🧪 Chúc chiến binh phòng Lab soi đâu chuẩn đó, mọi chỉ số đều dương tính với niềm vui Noel! 🎄💖";
+    case "rehab":
+      return "🏃💚 Chúc bạn nhỏ PHCN dẻo dai như tuần lộc, dạo phố Noel cực chill & deadline hóa điểm A+! 🎄💖";
+    case "public-health":
+      return "🌍💚 Chúc thủ lĩnh YTCC mùa Noel bình an, sức khỏe dồi dào & lan tỏa năng lượng xanh rực rỡ! 🎄💖";
+    case "social-work":
+      return "🤝💖 Chúc sứ giả ngành CTXH mùa Noel ấm áp, gặp nhiều điều tử tế & luôn rạng rỡ nụ cười! 🎄✨";
+    default:
+      return `🎄✨ Chúc bạn ngành ${majorName} mùa Giáng Sinh thật ngọt ngào, bình an và rực rỡ niềm vui! 💖`;
+  }
+}
+
 export async function GET(req: NextRequest) {
   const { searchParams } = req.nextUrl;
   const playerName = (searchParams.get("name") || "Bạn nhỏ HUPH").slice(0, 42);
@@ -152,7 +171,7 @@ export async function GET(req: NextRequest) {
                   lineHeight: 1.45,
                 }}
               >
-                Chúc bạn ngành {majorName} một mùa Giáng Sinh thật ngọt ngào, bình an và rực rỡ niềm vui cùng HUPH! 🎄💖
+                {getShortMajorWish(majorSlug, majorName)}
               </span>
 
               {/* Pink Gift Ticket */}

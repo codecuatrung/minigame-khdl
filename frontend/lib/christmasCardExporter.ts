@@ -284,10 +284,29 @@ function fitFontSize(
 }
 
 function getSantaPraise(score: number): string {
-  if (score === 10) return "đạt điểm TUYỆT ĐỐI 10/10 — xứng danh Huyền Thoại Giáng Sinh HUPH!";
-  if (score >= 9) return `đạt ${score}/10 điểm cực kỳ xuất sắc — tỏa sáng rực rỡ nhất mùa đông này!`;
-  if (score >= 6) return `hoàn thành thử thách thật ấn tượng với ${score}/10 điểm đầy tự tin!`;
-  return `mang trọn niềm vui và năng lượng ấm áp đến với đêm Giáng Sinh HUPH (${score}/10 điểm)!`;
+  if (score === 10) return "đạt điểm TUYỆT ĐỐI 10/10 🏆 — xứng danh Huyền Thoại Giáng Sinh HUPH!";
+  if (score >= 9) return `đạt ${score}/10 điểm cực kỳ xuất sắc 🌟 — tỏa sáng rực rỡ nhất mùa đông này!`;
+  if (score >= 6) return `hoàn thành thử thách thật ấn tượng với ${score}/10 điểm đầy tự tin 🎉!`;
+  return `mang trọn niềm vui & năng lượng ấm áp đến với đêm Giáng Sinh HUPH (${score}/10 điểm) 🎄!`;
+}
+
+function getMajorChristmasWish(majorSlug: string): string {
+  switch (majorSlug) {
+    case "data-science":
+      return "💻✨ Chúc bạn nhỏ KHDL mùa Noel này code chạy mượt không một con bug 🐞❌, model hội tụ chuẩn 100% 🎯, GPA tăng vọt như đồ thị đi lên 📈 và sớm tìm được 'nửa kia' khớp dữ liệu trái tim nhé! ❤️❄️🎄";
+    case "nutrition":
+      return "🥗🍪 Chúc bạn nhỏ Dinh dưỡng mùa Giáng Sinh ăn tiệc Noel thỏa thích chẳng lo thừa calo 😋✨, tràn đầy vitamin hạnh phúc 🍊💛, dáng xinh da đẹp và lan tỏa năng lượng sống khỏe mỗi ngày nhé! 🎄🎀💖";
+    case "medical-lab":
+      return "🔬🧪 Chúc chiến binh phòng Lab mùa Noel này soi đâu chuẩn đó ✨, mọi chỉ số đều 'dương tính' với hạnh phúc & may mắn 💯❤️, qua môn vèo vèo và luôn rạng rỡ trong áo blouse trắng nhé! 🥼❄️🎄";
+    case "rehab":
+      return "🏃💚 Chúc bạn nhỏ PHCN mùa đông này xương khớp dẻo dai như tuần lộc 🦌✨, dạo phố Noel cả tối không mỏi chân, deadline tự 'phục hồi' thành điểm A+ 💯 và tràn ngập năng lượng tích cực nhé! 🎄🌟💖";
+    case "public-health":
+      return "🌍💚 Chúc thủ lĩnh Y tế Công cộng mùa Giáng Sinh luôn bình an, sức khỏe dồi dào 💪✨, lan tỏa thật nhiều năng lượng xanh & yêu thương tới cộng đồng 🌿🤝, học tập xuất sắc nhé! 🎄🎁💖";
+    case "social-work":
+      return "🤝💖 Chúc sứ giả yêu thương ngành CTXH mùa Giáng Sinh thật ngọt ngào & ấm áp 🕯️✨, trái tim luôn đầy ắp niềm vui, gặp thật nhiều điều tử tế 🌈🎁 và luôn tỏa sáng nụ cười dịu dàng nhé! 🎄❄️🎀";
+    default:
+      return "🎄✨ Chúc bạn nhỏ HUPH một mùa Giáng Sinh thật ngọt ngào, bình an, học tập thật tốt, qua môn rực rỡ 💯 và luôn giữ nụ cười ấm áp bên bạn bè & người thương nhé! 🎁❄️💖";
+  }
 }
 
 /**
@@ -321,9 +340,7 @@ export async function renderChristmasShareCardDataUrl(
   const sansFont =
     rootStyle.getPropertyValue("--font-sans").trim() ||
     '"Segoe UI", system-ui, Arial, sans-serif';
-  const serifFont =
-    rootStyle.getPropertyValue("--font-serif").trim() ||
-    '"Times New Roman", serif';
+  const serifFont = '"Times New Roman", Times, serif';
 
   const [mascotImg, siteQrImg] = await Promise.all([
     loadImage("/images/mascot-noel-boy.webp?v=4"),
@@ -421,12 +438,12 @@ export async function renderChristmasShareCardDataUrl(
   ctx.stroke();
 
   // 4. Dear Player Salutation
-  y += isStory ? 74 : 54;
+  y += isStory ? 68 : 48;
   ctx.fillStyle = "#BE185D";
-  ctx.font = `600 ${isStory ? 30 : 25}px ${serifFont}`;
+  ctx.font = `italic 700 ${isStory ? 31 : 25}px ${serifFont}`;
   ctx.fillText("Gửi bạn nhỏ thân mến,", innerLeft, y);
 
-  y += isStory ? 68 : 54;
+  y += isStory ? 64 : 50;
   const nameSize = fitFontSize(
     ctx,
     `${input.playerName} ✨`,
@@ -439,30 +456,30 @@ export async function renderChristmasShareCardDataUrl(
   ctx.font = `700 ${nameSize}px ${serifFont}`;
   ctx.fillText(`${input.playerName} ✨`, innerLeft, y);
 
-  // 5. Heartfelt Letter Body from Santa Claus (with personalized Christmas wish!)
-  y += isStory ? 54 : 38;
+  // 5. Heartfelt, Fun & Major-Tailored Letter Body from Santa Claus
+  y += isStory ? 52 : 36;
   const majorName = input.major?.name || input.majorSlug;
   const praise = getSantaPraise(input.score);
-  const para1 = `Ông già Noel ở Bắc Cực vừa nhận được tin vui: bạn đã tham gia hành trình ngành ${majorName} và ${praise}`;
-  const para2 = `Nhân dịp Giáng Sinh 2026, Ông già Noel gửi tặng bạn bức thư nhỏ này cùng lời chúc một mùa Noel thật ngọt ngào, bình an, học tập thật tốt và luôn giữ nụ cười rạng rỡ nhé! 🎄💖`;
+  const para1 = `🎅 Ông già Noel ở Bắc Cực vừa nhận được tin vui: bạn đã tham gia hành trình ngành ${majorName} và ${praise}`;
+  const para2 = getMajorChristmasWish(input.majorSlug);
 
-  const bodyFontSize = isStory ? 28 : 23;
+  const bodyFontSize = isStory ? 29 : 23.5;
   const bodyLineH = isStory ? 46 : 36;
   ctx.fillStyle = "#4C1D35";
-  ctx.font = `500 ${bodyFontSize}px ${serifFont}`;
+  ctx.font = `400 ${bodyFontSize}px ${serifFont}`;
 
   for (const line of wrapText(ctx, para1, innerW)) {
     ctx.fillText(line, innerLeft, y);
     y += bodyLineH;
   }
 
-  y += isStory ? 18 : 10;
+  y += isStory ? 20 : 12;
   for (const line of wrapText(ctx, para2, innerW)) {
     ctx.fillText(line, innerLeft, y);
     y += bodyLineH;
   }
 
-  y += isStory ? 36 : 22;
+  y += isStory ? 34 : 20;
 
   // 6. Soft Blush Achievement & Gift Voucher Box inside the Letter
   const boxH = isStory ? 228 : 176;
