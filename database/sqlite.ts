@@ -302,10 +302,10 @@ const MIGRATIONS: Migration[] = [
       const defaults: Array<[string, string, string, string, number, number, number]> = [
         ["crinkle_green", "Bánh Quy Nứt Tuyết", "Vị Xanh Matcha", "cookie", 5500, 30, 1],
         ["crinkle_red", "Bánh Quy Nứt Tuyết", "Vị Đỏ Red Velvet", "cookie", 5500, 30, 2],
-        ["crinkle_mix", "Bánh Quy Nứt Tuyết", "Mix 2 vị Xanh & Đỏ", "cookie", 5500, 30, 3],
+        ["crinkle_mix", "Bánh Quy Nứt Tuyết", "Mix 2 vị Xanh & Đỏ (2 cái)", "cookie", 10000, 30, 3],
         ["chocochip_green", "Cookie Chocochip Mềm", "Vị Xanh Matcha", "cookie", 6000, 30, 4],
         ["chocochip_red", "Cookie Chocochip Mềm", "Vị Đỏ Red Velvet", "cookie", 6000, 30, 5],
-        ["chocochip_mix", "Cookie Chocochip Mềm", "Mix 2 vị Xanh & Đỏ", "cookie", 6000, 30, 6],
+        ["chocochip_mix", "Cookie Chocochip Mềm", "Mix 2 vị Xanh & Đỏ (2 cái)", "cookie", 11000, 30, 6],
       ];
       for (const [id, name, variant, category, price, stock, order] of defaults) {
         seed.run(id, name, variant, category, price, stock, stock, order);
@@ -334,6 +334,18 @@ const MIGRATIONS: Migration[] = [
       db.prepare("UPDATE booth_products SET price = 5500 WHERE id LIKE 'crinkle_%' AND price = 20000").run();
       db.prepare("UPDATE booth_products SET price = 6000 WHERE id LIKE 'chocochip_%' AND price = 20000").run();
       db.prepare("DELETE FROM booth_products WHERE category = 'combo' OR id LIKE 'combo_%'").run();
+    },
+  },
+  {
+    version: 14,
+    name: "update_booth_mix_combo_prices",
+    apply(db) {
+      db.prepare(
+        "UPDATE booth_products SET variant = 'Mix 2 vị Xanh & Đỏ (2 cái)', price = 10000 WHERE id = 'crinkle_mix' AND price IN (20000, 5500)"
+      ).run();
+      db.prepare(
+        "UPDATE booth_products SET variant = 'Mix 2 vị Xanh & Đỏ (2 cái)', price = 11000 WHERE id = 'chocochip_mix' AND price IN (20000, 6000)"
+      ).run();
     },
   },
 ];

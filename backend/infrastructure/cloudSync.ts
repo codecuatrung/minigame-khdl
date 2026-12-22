@@ -9,7 +9,7 @@ import { getDatabase } from "../../database/sqlite";
 import { logEvent } from "./logger";
 
 const STATE_BLOB_PATH = "huph-live-state-v1.json";
-const CURRENT_SNAPSHOT_VERSION = 2;
+const CURRENT_SNAPSHOT_VERSION = 3;
 
 interface CloudSnapshot {
   version: number;
@@ -128,7 +128,9 @@ export async function syncFromCloud(force = false): Promise<void> {
             (id, name, variant, category, price, stock_total, stock_remaining, sort_order)
           VALUES (?, ?, ?, ?, ?, ?, ?, ?)
         `);
-        const isLegacyPricing = (Number(snap.version) || 1) < 2;
+        const snapVersion = Number(snap.version) || 1;
+        const isLegacyPricing = snapVersion < 2;
+        const isLegacyMixPricing = snapVersion < 3;
         for (const p of snap.booth_products) {
           const id = String(p.id);
           const category = String(p.category || "cookie");
@@ -136,15 +138,25 @@ export async function syncFromCloud(force = false): Promise<void> {
             needsCloudUpgrade = true;
             continue;
           }
+          let variant = String(p.variant);
           let price = Number(p.price);
           if (isLegacyPricing && price === 20000) {
             if (id.startsWith("crinkle_")) price = 5500;
             else if (id.startsWith("chocochip_")) price = 6000;
           }
+          if (isLegacyMixPricing) {
+            if (id === "crinkle_mix" && (price === 20000 || price === 5500)) {
+              price = 10000;
+              variant = "Mix 2 vị Xanh & Đỏ (2 cái)";
+            } else if (id === "chocochip_mix" && (price === 20000 || price === 6000)) {
+              price = 11000;
+              variant = "Mix 2 vị Xanh & Đỏ (2 cái)";
+            }
+          }
           insP.run(
             id,
             String(p.name),
-            String(p.variant),
+            variant,
             category,
             price,
             Number(p.stock_total),

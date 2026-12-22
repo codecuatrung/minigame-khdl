@@ -66,7 +66,7 @@ test.after(() => {
 test("Database migrations seed 480 questions (80 per major), 3 rewards, and default RBAC accounts", () => {
   const health = getDatabaseHealth();
   assert.equal(health.status, "ok");
-  assert.equal(health.schemaVersion, 13);
+  assert.equal(health.schemaVersion, 14);
   assert.equal(health.counts.questions, 480);
   assert.equal(health.counts.rewards, 3);
   assert.equal(health.counts.users, 2);
@@ -565,7 +565,7 @@ test("Booth bakery orders deduct stock atomically and Staff/Admin can fulfill or
   });
   assert.ok(order.code.startsWith("HUPH-BANH-"));
   assert.equal(order.total_items, 3);
-  assert.equal(order.total_price, 17000);
+  assert.equal(order.total_price, 22000);
   assert.equal(order.status, "pending");
   assert.equal(
     listBoothProducts().find((p) => p.id === "crinkle_green")!.stock_remaining,
@@ -575,7 +575,7 @@ test("Booth bakery orders deduct stock atomically and Staff/Admin can fulfill or
   // Staff views dashboard & cancels order -> stock automatically restored
   const dash = getAdminBoothDashboard("pending");
   assert.equal(dash.summary.pendingOrders, 1);
-  assert.equal(dash.summary.totalRevenue, 17000);
+  assert.equal(dash.summary.totalRevenue, 22000);
 
   const cancelled = updateBoothOrderStatus(order.id, "cancelled", staffAuth.user, meta);
   assert.equal(cancelled.stockRestored, true);

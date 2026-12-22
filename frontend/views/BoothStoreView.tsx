@@ -56,7 +56,7 @@ interface CookieProduct {
   summary: string;
   flavors: Record<
     FlavorKey,
-    { label: string; dotColor: string; note: string; image: string }
+    { label: string; dotColor: string; note: string; image: string; priceNum: number; unit: string }
   >;
 }
 
@@ -86,22 +86,28 @@ const COOKIE_PRODUCTS: CookieProduct[] = [
       "Vỏ ngoài nứt vân phủ lớp đường bột trắng mịn như tuyết rơi, bên trong mềm ẩm đậm vị tan ngay trong miệng.",
     flavors: {
       mix: {
-        label: "Mix 2 vị Xanh & Đỏ",
+        label: "Mix 2 vị Xanh & Đỏ (2 cái)",
         dotColor: "#FBBF24",
-        note: "Trọn bộ sắc màu Giáng sinh: vừa có vị Matcha thanh mát vừa có Red Velvet ngọt dịu!",
+        note: "Combo 2 cái (1 Xanh Matcha + 1 Đỏ Red Velvet) — chỉ 10.000đ, tiết kiệm 1.000đ!",
         image: "/images/bakery-crinkle-duo.webp",
+        priceNum: 10000,
+        unit: "/ 2 cái",
       },
       green: {
         label: "Vị Xanh Matcha",
         dotColor: "#22C55E",
         note: "Thơm dịu mùi trà xanh Matcha Nhật Bản, ít ngọt, ăn cực cuốn không bị ngấy.",
         image: "/images/bakery-crinkle-green.jpg",
+        priceNum: 5500,
+        unit: "/ cái",
       },
       red: {
         label: "Vị Đỏ Red Velvet",
         dotColor: "#EF4444",
         note: "Sắc đỏ nhung Noel nổi bật, thơm nhẹ vị cacao & vani, lên ảnh cực xinh.",
         image: "/images/bakery-crinkle-red.jpg",
+        priceNum: 5500,
+        unit: "/ cái",
       },
     },
   },
@@ -119,22 +125,28 @@ const COOKIE_PRODUCTS: CookieProduct[] = [
       "Cốt bánh dày mềm thơm lừng mùi bơ nướng, phủ đầy hạt socola chip giòn nhẹ — ăn trời lạnh siêu dính!",
     flavors: {
       mix: {
-        label: "Mix 2 vị Xanh & Đỏ",
+        label: "Mix 2 vị Xanh & Đỏ (2 cái)",
         dotColor: "#FBBF24",
-        note: "Hai sắc xanh – đỏ chuẩn Giáng sinh, ngập tràn socola chip đen & trắng hấp dẫn.",
+        note: "Combo 2 cái (1 Xanh Matcha + 1 Đỏ Red Velvet) — chỉ 11.000đ, tiết kiệm 1.000đ!",
         image: "/images/bakery-chocochip-duo.webp",
+        priceNum: 11000,
+        unit: "/ 2 cái",
       },
       green: {
         label: "Vị Xanh Matcha",
         dotColor: "#22C55E",
         note: "Matcha thơm lừng kết hợp socola chip đắng nhẹ, cân vị hoàn hảo cho tín đồ trà xanh.",
         image: "/images/bakery-chocochip-green.jpg",
+        priceNum: 6000,
+        unit: "/ cái",
       },
       red: {
         label: "Vị Đỏ Red Velvet",
         dotColor: "#EF4444",
         note: "Cốt bánh Red Velvet mềm mịn kết hợp socola đen & socola trắng béo ngậy.",
         image: "/images/bakery-chocochip-red.jpg",
+        priceNum: 6000,
+        unit: "/ cái",
       },
     },
   },
@@ -408,7 +420,7 @@ export default function BoothStoreView() {
             const prodKey = `${item.id}_${activeFlavorKey}`;
             const liveProd = liveStockMap[prodKey];
             const remaining = liveProd ? liveProd.stock_remaining : 30;
-            const unitPrice = liveProd ? liveProd.price : item.priceNum;
+            const unitPrice = liveProd ? liveProd.price : activeFlavor.priceNum;
             const soldOut = remaining <= 0;
 
             return (
@@ -460,7 +472,7 @@ export default function BoothStoreView() {
                           {formatVnd(unitPrice)}
                         </p>
                         <p className="text-[10px] font-semibold text-slate-300 mt-0.5">
-                          {item.unit}
+                          {activeFlavor.unit}
                         </p>
                       </div>
                     </div>
@@ -555,7 +567,11 @@ export default function BoothStoreView() {
                           : "border-emerald-400/40 bg-emerald-500/15 text-emerald-300"
                       }`}
                     >
-                      {soldOut ? "Hết hàng" : `Còn ${remaining} cái`}
+                      {soldOut
+                        ? "Hết hàng"
+                        : activeFlavorKey === "mix"
+                        ? `Còn ${remaining} set`
+                        : `Còn ${remaining} cái`}
                     </span>
                   </div>
                 </div>
