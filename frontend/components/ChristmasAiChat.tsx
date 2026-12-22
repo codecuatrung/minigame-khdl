@@ -223,7 +223,7 @@ export default function ChristmasAiChat() {
 
         <motion.img
           key={hopKey > 0 ? `hop-${hopKey}` : "idle"}
-          src="/images/mascot-noel-boy.webp?v=2"
+          src="/images/mascot-noel-boy.webp?v=3"
           alt="Cậu Bạn Noel tóc pixie đội nón ông già Noel ngồi ôm hộp quà Giáng Sinh"
           draggable={false}
           className="relative z-10 h-32 w-auto sm:h-40 select-none object-contain drop-shadow-[0_12px_22px_rgba(2,6,23,0.75)]"
