@@ -286,19 +286,19 @@ function fitFontSize(
 function getMajorChristmasWish(majorSlug: string): string {
   switch (majorSlug) {
     case "data-science":
-      return "Chúc bạn một mùa Giáng Sinh an lành, nhiều sức khỏe, học tập hiệu quả và gặt hái thật nhiều thành công trên hành trình Khoa học dữ liệu. 🎄";
+      return "Nhân dịp mùa Giáng Sinh an lành, kính chúc bạn luôn dồi dào sức khỏe, giữ vững tư duy sắc bén cùng sự kiên trì trong học tập và nghiên cứu, để mỗi bước đi trên hành trình Khoa học dữ liệu đều mang lại những thành quả xứng đáng. Mong rằng mùa đông này sẽ mang đến cho bạn thật nhiều bình an, niềm vui và những kỷ niệm thật ấm áp bên gia đình, bạn bè.";
     case "nutrition":
-      return "Chúc bạn một mùa Giáng Sinh ấm áp, bình an, luôn khỏe mạnh và lan tỏa nhiều năng lượng tích cực cùng ngành Dinh dưỡng. 🎄";
+      return "Nhân dịp mùa Giáng Sinh an lành, kính chúc bạn luôn mạnh khỏe, học tập thật tốt và giữ trọn niềm đam mê với con đường chăm sóc sức khỏe, nâng cao chất lượng cuộc sống cùng ngành Dinh dưỡng. Mong rằng mùa lễ hội cuối năm sẽ mang đến cho bạn thật nhiều bình yên, niềm vui và những khoảnh khắc ấm áp, trọn vẹn bên những người thân yêu.";
     case "medical-lab":
-      return "Chúc bạn một mùa Giáng Sinh an lành, vững vàng chuyên môn, học tập thật tốt và luôn tự hào với hành trình Xét nghiệm y học. 🎄";
+      return "Nhân dịp mùa Giáng Sinh an lành, kính chúc bạn luôn dồi dào sức khỏe, vững vàng chuyên môn và giữ mãi sự tỉ mỉ, tận tâm của người làm nghề y trên hành trình Kỹ thuật xét nghiệm y học. Mong rằng mùa đông này sẽ gửi đến bạn thật nhiều niềm vui, sự bình an và những kết quả rực rỡ trong chặng đường học tập sắp tới.";
     case "rehab":
-      return "Chúc bạn một mùa Giáng Sinh ấm áp, dồi dào sức khỏe, học tập thật tốt và luôn giữ vững nhiệt huyết với ngành Phục hồi chức năng. 🎄";
+      return "Nhân dịp mùa Giáng Sinh an lành, kính chúc bạn luôn mạnh khỏe, tràn đầy năng lượng tích cực và giữ vững ngọn lửa nhiệt huyết trên hành trình mang lại sự hồi phục, niềm hy vọng cho mọi người cùng ngành Phục hồi chức năng. Chúc bạn đón một mùa lễ hội thật ấm áp, bình yên và đáng nhớ bên gia đình, bạn bè.";
     case "public-health":
-      return "Chúc bạn một mùa Giáng Sinh bình an, nhiều sức khỏe và tiếp tục lan tỏa những giá trị tốt đẹp cho cộng đồng cùng Y tế công cộng. 🎄";
+      return "Nhân dịp mùa Giáng Sinh an lành, kính chúc bạn luôn bình an, dồi dào sức khỏe, học tập thật tốt và tiếp tục lan tỏa những giá trị nhân văn, tốt đẹp vì sức khỏe cộng đồng cùng ngành Y tế công cộng. Mong rằng mùa đông năm nay sẽ mang đến cho bạn thật nhiều niềm vui, sự ấm áp và những kỷ niệm thật đẹp.";
     case "social-work":
-      return "Chúc bạn một mùa Giáng Sinh an lành, ấm áp, luôn giữ trọn sự tử tế và niềm vui trên hành trình Công tác xã hội. 🎄";
+      return "Nhân dịp mùa Giáng Sinh an lành, kính chúc bạn luôn mạnh khỏe, giữ mãi trái tim ấm áp, sự tử tế và thật nhiều nghị lực để tiếp tục lan tỏa yêu thương, sẻ chia đến với cộng đồng cùng ngành Công tác xã hội. Chúc bạn một mùa lễ hội thật bình yên, hạnh phúc và gặp thật nhiều điều tốt đẹp trong năm mới sắp tới.";
     default:
-      return "Chúc bạn một mùa Giáng Sinh an lành, ấm áp, nhiều sức khỏe và thật nhiều niềm vui bên gia đình, bạn bè. 🎄";
+      return "Nhân dịp mùa Giáng Sinh an lành, kính chúc bạn luôn dồi dào sức khỏe, học tập thật tốt, giữ trọn niềm tin trên con đường mình đã chọn và gặt hái thật nhiều thành công. Mong rằng mùa đông này sẽ mang đến cho bạn thật nhiều bình an, niềm vui và những khoảnh khắc ấm áp bên gia đình, bạn bè.";
   }
 }
 
@@ -450,13 +450,13 @@ export async function renderChristmasShareCardDataUrl(
   ctx.fillText(input.playerName, innerLeft, y);
 
   // 5. Simple, Sincere & Meaningful Christmas Letter Body
-  y += isStory ? 52 : 36;
+  y += isStory ? 46 : 32;
   const majorName = input.major?.name || input.majorSlug;
   const para1 = `Chúc mừng bạn đã hoàn thành thử thách Giáng Sinh ngành ${majorName} với kết quả ${input.score}/${input.totalQuestions} điểm.`;
   const para2 = getMajorChristmasWish(input.majorSlug);
 
-  const bodyFontSize = isStory ? 30 : 24;
-  const bodyLineH = isStory ? 48 : 38;
+  const bodyFontSize = isStory ? 27 : 21.5;
+  const bodyLineH = isStory ? 42 : 33;
   ctx.fillStyle = "#4C1D35";
   ctx.font = `400 ${bodyFontSize}px ${serifFont}`;
 
@@ -465,16 +465,16 @@ export async function renderChristmasShareCardDataUrl(
     y += bodyLineH;
   }
 
-  y += isStory ? 20 : 12;
+  y += isStory ? 18 : 10;
   for (const line of wrapText(ctx, para2, innerW)) {
     ctx.fillText(line, innerLeft, y);
     y += bodyLineH;
   }
 
-  y += isStory ? 34 : 20;
+  y += isStory ? 30 : 18;
 
   // 6. Soft Blush Achievement & Gift Voucher Box inside the Letter
-  const boxH = isStory ? 228 : 176;
+  const boxH = isStory ? 216 : 162;
   ctx.save();
   drawRoundedRect(ctx, innerLeft, y, innerW, boxH, 28);
   const boxGrad = ctx.createLinearGradient(innerLeft, y, innerLeft + innerW, y + boxH);
