@@ -1,9 +1,9 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
-import { QRCodeSVG } from "qrcode.react";
+import { QRCodeCanvas, QRCodeSVG } from "qrcode.react";
 import confetti from "canvas-confetti";
 import {
   BookOpen,
@@ -115,6 +115,7 @@ export default function ResultPage() {
   const [cardPreviewUrl, setCardPreviewUrl] = useState<string | null>(null);
   const [generatingCard, setGeneratingCard] = useState(false);
   const [shareStatus, setShareStatus] = useState("");
+  const siteQrRef = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {
     let receiptParam = "";
@@ -180,6 +181,7 @@ export default function ResultPage() {
       setGeneratingCard(true);
       setShareStatus("");
       try {
+        const siteQrDataUrl = siteQrRef.current?.toDataURL("image/png") || undefined;
         const url = await renderChristmasShareCardDataUrl({
           playerName: data.submission.player_name,
           majorSlug: data.submission.major_slug,
@@ -191,6 +193,7 @@ export default function ResultPage() {
           unlockedCount: data.submission.unlocked_rewards.length,
           tierCount: data.tierCount,
           format,
+          siteQrDataUrl,
         });
         setCardPreviewUrl(url);
         return url;
@@ -232,6 +235,58 @@ export default function ResultPage() {
     link.click();
     document.body.removeChild(link);
     setShareStatus("Đã lưu ảnh thiệp PNG về máy! Bạn có thể đăng ngay lên Facebook / Story.");
+  };
+
+  const buildPublicShareUrl = () => {
+    if (!data) return "https://huphminigame.vercel.app";
+    const origin =
+      typeof window !== "undefined" ? window.location.origin : "https://huphminigame.vercel.app";
+    const params = new URLSearchParams({
+      name: data.submission.player_name,
+      major: data.submission.major_slug,
+      score: String(data.submission.score),
+      total: String(data.submission.total_questions),
+      time: String(data.submission.duration_seconds),
+      ...(data.highestReward
+        ? {
+            tier: data.highestReward.tier_name,
+            reward: data.highestReward.name,
+          }
+        : {}),
+    });
+    return `${origin}/share?${params.toString()}`;
+  };
+
+  const handleShareZalo = async () => {
+    if (!data) return;
+    const shareUrl = buildPublicShareUrl();
+    const shareText = `🎄 Mình vừa đạt ${data.submission.score}/${data.submission.total_questions} điểm tại HUPH Winter Quest 2026! Bấm vào thiệp để chơi cùng mình nha: ${shareUrl}`;
+
+    // On mobile browsers supporting Web Share API, sharing the rich /share URL lets user pick Zalo directly -> Zalo renders clickable card with OG image!
+    if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
+      try {
+        await navigator.share({
+          title: `Thiệp Giáng Sinh HUPH của ${data.submission.player_name}`,
+          text: `🎄 Mình vừa đạt ${data.submission.score}/${data.submission.total_questions} điểm tại HUPH Winter Quest 2026!`,
+          url: shareUrl,
+        });
+        setShareStatus("Đã mở bảng chia sẻ — chọn Zalo để gửi thiệp có sẵn ảnh & link bấm vào web!");
+        return;
+      } catch (err) {
+        if ((err as Error)?.name === "AbortError") return;
+      }
+    }
+
+    // Desktop fallback: copy the clickable rich-preview link + open Zalo Web
+    try {
+      await navigator.clipboard?.writeText(shareText);
+    } catch {
+      // ignore
+    }
+    window.open("https://chat.zalo.me/", "_blank", "noopener,noreferrer");
+    setShareStatus(
+      "Đã copy link thiệp Zalo (kèm ảnh preview động)! Dán (Ctrl+V) vào khung chat hoặc Nhật ký Zalo là hiện ảnh bấm vào web ngay."
+    );
   };
 
   const handleNativeShareCard = async () => {
@@ -710,11 +765,23 @@ export default function ResultPage() {
               <button
                 type="button"
                 disabled={generatingCard || !cardPreviewUrl}
+                onClick={handleShareZalo}
+                className="inline-flex items-center gap-2 rounded-2xl border border-sky-400/60 bg-[#0068FF] px-5 py-3 text-sm font-extrabold text-white shadow-[0_0_20px_rgba(0,104,255,0.4)] transition hover:bg-[#0056D6] disabled:opacity-60 cursor-pointer"
+              >
+                <span className="inline-flex h-5 w-5 items-center justify-center rounded-md bg-white text-[11px] font-black text-[#0068FF]">
+                  Z
+                </span>
+                Chia sẻ Zalo
+              </button>
+
+              <button
+                type="button"
+                disabled={generatingCard || !cardPreviewUrl}
                 onClick={handleNativeShareCard}
                 className="festive-nav-btn inline-flex items-center gap-2 rounded-2xl px-5 py-3 text-sm font-bold text-amber-200 hover:text-white disabled:opacity-60 cursor-pointer"
               >
                 <Share2 className="h-4 w-4 text-amber-300" />
-                Chia sẻ MXH
+                Gửi ảnh MXH
               </button>
             </div>
 
@@ -724,6 +791,17 @@ export default function ResultPage() {
           </div>
         </div>
       )}
+
+      {/* Offscreen QR canvas embedded into exported PNG cards ("Quét chơi ngay") */}
+      <div className="hidden" aria-hidden="true">
+        <QRCodeCanvas
+          ref={siteQrRef}
+          value="https://huphminigame.vercel.app"
+          size={180}
+          level="M"
+          includeMargin
+        />
+      </div>
 
       <ChristmasAiChat />
     </div>

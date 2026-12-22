@@ -1,5 +1,5 @@
-// High-resolution client-side Christmas Greeting & Achievement Card exporter (4:5 Feed & 9:16 Story)
-// Uses local 3D WebP assets + HTML5 Canvas so it works reliably on mobile & desktop without CORS issues.
+// High-resolution client-side Pastel Pink "Letter from Santa Claus" Christmas Card exporter (4:5 Feed & 9:16 Story)
+// Uses local WebP assets + HTML5 Canvas so it works reliably on mobile & desktop without CORS issues.
 
 import type { MajorConfig } from "@database/seeds/majors";
 
@@ -21,16 +21,8 @@ export interface ShareCardInput {
   unlockedCount: number;
   tierCount: number;
   format: ShareCardFormat;
+  siteQrDataUrl?: string;
 }
-
-const MAJOR_IMAGE_MAP: Record<string, string> = {
-  "data-science": "/images/major-data-science.webp?v=2",
-  nutrition: "/images/major-nutrition.webp",
-  "medical-lab": "/images/major-medical-lab.webp",
-  rehab: "/images/major-rehab.webp",
-  "public-health": "/images/major-public-health.webp",
-  "social-work": "/images/major-social-work.webp",
-};
 
 function loadImage(src: string): Promise<HTMLImageElement | null> {
   return new Promise((resolve) => {
@@ -60,40 +52,26 @@ function drawRoundedRect(
   ctx.closePath();
 }
 
-function drawImageCover(
-  ctx: CanvasRenderingContext2D,
-  img: HTMLImageElement,
-  w: number,
-  h: number
-) {
-  const scale = Math.max(w / img.naturalWidth, h / img.naturalHeight);
-  const drawW = img.naturalWidth * scale;
-  const drawH = img.naturalHeight * scale;
-  const dx = (w - drawW) / 2;
-  const dy = (h - drawH) / 2;
-  ctx.drawImage(img, dx, dy, drawW, drawH);
-}
-
 function drawFourPointStar(
   ctx: CanvasRenderingContext2D,
   cx: number,
   cy: number,
   r: number,
   color: string,
-  alpha = 0.9
+  alpha = 0.85
 ) {
   ctx.save();
   ctx.globalAlpha = alpha;
   ctx.fillStyle = color;
   ctx.beginPath();
   ctx.moveTo(cx, cy - r);
-  ctx.lineTo(cx + r * 0.26, cy - r * 0.26);
+  ctx.lineTo(cx + r * 0.25, cy - r * 0.25);
   ctx.lineTo(cx + r, cy);
-  ctx.lineTo(cx + r * 0.26, cy + r * 0.26);
+  ctx.lineTo(cx + r * 0.25, cy + r * 0.25);
   ctx.lineTo(cx, cy + r);
-  ctx.lineTo(cx - r * 0.26, cy + r * 0.26);
+  ctx.lineTo(cx - r * 0.25, cy + r * 0.25);
   ctx.lineTo(cx - r, cy);
-  ctx.lineTo(cx - r * 0.26, cy - r * 0.26);
+  ctx.lineTo(cx - r * 0.25, cy - r * 0.25);
   ctx.closePath();
   ctx.fill();
   ctx.restore();
@@ -104,190 +82,166 @@ function drawSnowflake(
   cx: number,
   cy: number,
   r: number,
-  alpha = 0.38
+  color = "rgba(255, 255, 255, 0.72)"
 ) {
   ctx.save();
   ctx.translate(cx, cy);
-  ctx.strokeStyle = `rgba(224, 242, 254, ${alpha})`;
-  ctx.lineWidth = Math.max(1.2, r * 0.11);
+  ctx.strokeStyle = color;
+  ctx.lineWidth = Math.max(1.5, r * 0.11);
   ctx.lineCap = "round";
   for (let i = 0; i < 6; i++) {
     ctx.rotate(Math.PI / 3);
     ctx.beginPath();
     ctx.moveTo(0, 0);
     ctx.lineTo(0, -r);
-    // tiny side branches
-    ctx.moveTo(0, -r * 0.58);
-    ctx.lineTo(-r * 0.24, -r * 0.78);
-    ctx.moveTo(0, -r * 0.58);
-    ctx.lineTo(r * 0.24, -r * 0.78);
+    ctx.moveTo(0, -r * 0.56);
+    ctx.lineTo(-r * 0.25, -r * 0.78);
+    ctx.moveTo(0, -r * 0.56);
+    ctx.lineTo(r * 0.25, -r * 0.78);
     ctx.stroke();
   }
   ctx.restore();
 }
 
-function drawBokehOrbs(ctx: CanvasRenderingContext2D, W: number, H: number) {
-  const orbs: Array<[number, number, number, string, number]> = [
-    [130, 210, 120, "#FDE047", 0.14],
-    [W - 120, 320, 145, "#F43F5E", 0.13],
-    [110, H * 0.62, 130, "#38BDF8", 0.12],
-    [W - 110, H * 0.74, 150, "#FBBF24", 0.15],
-    [W * 0.3, H - 140, 110, "#10B981", 0.13],
-    [W * 0.78, 170, 90, "#FEF08A", 0.16],
-  ];
-  for (const [ox, oy, or, color, alpha] of orbs) {
-    ctx.save();
-    ctx.globalAlpha = alpha;
-    const g = ctx.createRadialGradient(ox, oy, 4, ox, oy, or);
-    g.addColorStop(0, color);
-    g.addColorStop(0.55, color);
-    g.addColorStop(1, "rgba(0,0,0,0)");
-    ctx.fillStyle = g;
-    ctx.beginPath();
-    ctx.arc(ox, oy, or, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
-  }
-}
-
-function drawFairyLightsArc(
-  ctx: CanvasRenderingContext2D,
-  x1: number,
-  x2: number,
-  yTop: number,
-  sag: number
-) {
-  ctx.save();
-  // Wire
-  ctx.beginPath();
-  ctx.moveTo(x1, yTop);
-  ctx.quadraticCurveTo((x1 + x2) / 2, yTop + sag, x2, yTop);
-  ctx.strokeStyle = "rgba(253, 224, 71, 0.42)";
-  ctx.lineWidth = 2.5;
-  ctx.stroke();
-
-  const colors = ["#FDE047", "#F43F5E", "#34D399", "#38BDF8", "#FBBF24"];
-  const count = 13;
-  for (let i = 1; i < count; i++) {
-    const t = i / count;
-    const bx = (1 - t) * (1 - t) * x1 + 2 * (1 - t) * t * ((x1 + x2) / 2) + t * t * x2;
-    const by = (1 - t) * (1 - t) * yTop + 2 * (1 - t) * t * (yTop + sag) + t * t * yTop;
-    const color = colors[i % colors.length];
-
-    // Outer glow halo
-    const glow = ctx.createRadialGradient(bx, by + 6, 2, bx, by + 6, 26);
-    glow.addColorStop(0, color);
-    glow.addColorStop(0.4, `${color}66`);
-    glow.addColorStop(1, "rgba(0,0,0,0)");
-    ctx.fillStyle = glow;
-    ctx.beginPath();
-    ctx.arc(bx, by + 6, 26, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Bulb
-    ctx.fillStyle = color;
-    ctx.beginPath();
-    ctx.ellipse(bx, by + 7, 5.5, 8.5, 0, 0, Math.PI * 2);
-    ctx.fill();
-    // Specular highlight
-    ctx.fillStyle = "#FFFFFF";
-    ctx.beginPath();
-    ctx.arc(bx - 1.5, by + 4.5, 2, 0, Math.PI * 2);
-    ctx.fill();
-  }
-  ctx.restore();
-}
-
-function drawCornerGarland(
+/** Classic festive candy-cane / airmail diagonal striped border */
+function drawAirmailBorder(
   ctx: CanvasRenderingContext2D,
   x: number,
   y: number,
-  flipX: boolean,
-  withBells: boolean
+  w: number,
+  h: number,
+  radius: number,
+  thickness: number
 ) {
   ctx.save();
+  drawRoundedRect(ctx, x, y, w, h, radius);
+  ctx.clip();
+
+  // Fill soft cream base
+  ctx.fillStyle = "#FFF5F7";
+  ctx.fillRect(x, y, w, h);
+
+  // Diagonal festive stripes (rose-red, blush-pink, warm-gold)
+  const stripeW = 28;
+  const colors = ["#F43F5E", "#FFF5F7", "#FDA4AF", "#FFF5F7", "#F59E0B", "#FFF5F7"];
   ctx.translate(x, y);
-  if (flipX) ctx.scale(-1, 1);
-
-  const leaves: Array<[number, number, number, number, number, string]> = [
-    [16, 18, 44, 14, -0.35, "#15803D"],
-    [36, 10, 40, 13, -0.05, "#16A34A"],
-    [10, 40, 38, 13, 1.15, "#16A34A"],
-    [25, 29, 34, 12, 0.45, "#14532D"],
-  ];
-  for (const [lx, ly, rx, ry, rot, fill] of leaves) {
-    ctx.save();
-    ctx.translate(lx, ly);
-    ctx.rotate(rot);
-    ctx.beginPath();
-    ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
-    ctx.fillStyle = fill;
-    ctx.fill();
-    ctx.strokeStyle = "rgba(134, 239, 172, 0.5)";
-    ctx.lineWidth = 1.4;
-    ctx.stroke();
-    ctx.restore();
+  ctx.rotate(-Math.PI / 4);
+  const diag = Math.ceil(Math.sqrt(w * w + h * h)) + 200;
+  let idx = 0;
+  for (let sx = -diag; sx < diag * 2; sx += stripeW) {
+    ctx.fillStyle = colors[idx % colors.length];
+    ctx.fillRect(sx, -diag, stripeW, diag * 3);
+    idx++;
   }
+  ctx.restore();
 
-  const berries: Array<[number, number, number]> = [
-    [18, 22, 8],
-    [31, 17, 7],
-    [15, 35, 6.5],
-  ];
-  for (const [bx, by, br] of berries) {
-    ctx.beginPath();
-    ctx.arc(bx, by, br, 0, Math.PI * 2);
-    ctx.fillStyle = "#DC2626";
-    ctx.fill();
-    ctx.beginPath();
-    ctx.arc(bx - br * 0.3, by - br * 0.3, br * 0.28, 0, Math.PI * 2);
-    ctx.fillStyle = "#FECACA";
-    ctx.fill();
-  }
+  // Punch inner ivory letter sheet over the stripes
+  ctx.save();
+  drawRoundedRect(
+    ctx,
+    x + thickness,
+    y + thickness,
+    w - thickness * 2,
+    h - thickness * 2,
+    Math.max(14, radius - thickness * 0.7)
+  );
+  const paperGrad = ctx.createLinearGradient(0, y, 0, y + h);
+  paperGrad.addColorStop(0, "#FFFDFB");
+  paperGrad.addColorStop(0.55, "#FFF7F9");
+  paperGrad.addColorStop(1, "#FFF0F5");
+  ctx.fillStyle = paperGrad;
+  ctx.shadowColor = "rgba(190, 24, 93, 0.12)";
+  ctx.shadowBlur = 18;
+  ctx.fill();
 
-  if (withBells) {
-    const drawBell = (bx: number, by: number, angle: number, s: number) => {
-      ctx.save();
-      ctx.translate(bx, by);
-      ctx.rotate(angle);
-      ctx.scale(s, s);
-      const bellGrad = ctx.createLinearGradient(-18, 0, 18, 36);
-      bellGrad.addColorStop(0, "#FEF9C3");
-      bellGrad.addColorStop(0.45, "#FBBF24");
-      bellGrad.addColorStop(1, "#B45309");
-      ctx.beginPath();
-      ctx.moveTo(0, 0);
-      ctx.bezierCurveTo(-15, 3, -18, 18, -22, 30);
-      ctx.lineTo(22, 30);
-      ctx.bezierCurveTo(18, 18, 15, 3, 0, 0);
-      ctx.closePath();
-      ctx.fillStyle = bellGrad;
-      ctx.fill();
-      ctx.strokeStyle = "#FEF08A";
-      ctx.lineWidth = 1.6;
-      ctx.stroke();
+  // Delicate rose-gold inner hairline border
+  drawRoundedRect(
+    ctx,
+    x + thickness + 14,
+    y + thickness + 14,
+    w - (thickness + 14) * 2,
+    h - (thickness + 14) * 2,
+    Math.max(10, radius - thickness - 4)
+  );
+  ctx.strokeStyle = "rgba(244, 114, 182, 0.35)";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.restore();
+}
 
-      ctx.beginPath();
-      ctx.arc(0, 33, 5.5, 0, Math.PI * 2);
-      ctx.fillStyle = "#FDE047";
-      ctx.fill();
-      ctx.restore();
-    };
+/** Cute North Pole Postage Stamp in the top-right corner of the Santa letter */
+function drawNorthPoleStamp(ctx: CanvasRenderingContext2D, x: number, y: number, size: number) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(0.06);
 
-    drawBell(30, 34, 0.22, 0.95);
-    drawBell(48, 38, -0.28, 0.82);
+  // Scalloped stamp outer card
+  drawRoundedRect(ctx, 0, 0, size, size * 1.18, 10);
+  ctx.fillStyle = "#FFFFFF";
+  ctx.shadowColor = "rgba(159, 18, 57, 0.18)";
+  ctx.shadowBlur = 12;
+  ctx.fill();
+  ctx.strokeStyle = "#FDA4AF";
+  ctx.lineWidth = 2.5;
+  ctx.setLineDash([6, 4]);
+  ctx.stroke();
+  ctx.setLineDash([]);
 
-    ctx.fillStyle = "#DC2626";
-    ctx.beginPath();
-    ctx.ellipse(26, 28, 15, 8, -0.3, 0, Math.PI * 2);
-    ctx.ellipse(50, 28, 15, 8, 0.3, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.beginPath();
-    ctx.arc(38, 29, 7, 0, Math.PI * 2);
-    ctx.fillStyle = "#EF4444";
-    ctx.fill();
-  }
+  // Inner rose-red stamp art
+  drawRoundedRect(ctx, 9, 9, size - 18, size * 1.18 - 18, 6);
+  const stampGrad = ctx.createLinearGradient(0, 9, size, size);
+  stampGrad.addColorStop(0, "#FB7185");
+  stampGrad.addColorStop(1, "#E11D48");
+  ctx.fillStyle = stampGrad;
+  ctx.fill();
 
+  ctx.textAlign = "center";
+  ctx.fillStyle = "#FFF1F2";
+  ctx.font = '800 13px "Plus Jakarta Sans", system-ui, sans-serif';
+  ctx.fillText("NORTH POLE", size / 2, 28);
+
+  ctx.font = '40px "Segoe UI Emoji", "Apple Color Emoji", sans-serif';
+  ctx.fillText("🎅", size / 2, size * 0.68);
+
+  ctx.fillStyle = "#FEF08A";
+  ctx.font = '800 13px "Plus Jakarta Sans", system-ui, sans-serif';
+  ctx.fillText("NOEL 2026", size / 2, size * 1.18 - 17);
+
+  // Vintage circular postmark overlapping bottom-left of stamp
+  ctx.beginPath();
+  ctx.arc(-8, size * 0.92, 34, 0, Math.PI * 2);
+  ctx.strokeStyle = "rgba(190, 24, 93, 0.42)";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.fillStyle = "rgba(190, 24, 93, 0.55)";
+  ctx.font = '800 11px "Plus Jakarta Sans", system-ui, sans-serif';
+  ctx.fillText("HUPH", -8, size * 0.92 - 3);
+  ctx.fillText("24·12", -8, size * 0.92 + 12);
+
+  ctx.restore();
+}
+
+/** Glossy Crimson Wax Seal with Snowflake */
+function drawWaxSeal(ctx: CanvasRenderingContext2D, cx: number, cy: number, r: number) {
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(cx, cy, r, 0, Math.PI * 2);
+  const grad = ctx.createRadialGradient(cx - r * 0.3, cy - r * 0.3, 4, cx, cy, r);
+  grad.addColorStop(0, "#FB7185");
+  grad.addColorStop(0.55, "#E11D48");
+  grad.addColorStop(1, "#9F1239");
+  ctx.fillStyle = grad;
+  ctx.shadowColor = "rgba(159, 18, 57, 0.35)";
+  ctx.shadowBlur = 14;
+  ctx.fill();
+
+  ctx.beginPath();
+  ctx.arc(cx, cy, r * 0.78, 0, Math.PI * 2);
+  ctx.strokeStyle = "rgba(255, 228, 230, 0.55)";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  drawSnowflake(ctx, cx, cy, r * 0.44, "#FFF1F2");
   ctx.restore();
 }
 
@@ -329,16 +283,15 @@ function fitFontSize(
   return minSize;
 }
 
-function getChristmasTitle(score: number): string {
-  if (score === 10) return "HUYỀN THOẠI GIÁNG SINH HUPH";
-  if (score >= 9) return "SIÊU SAO MÙA ĐÔNG HUPH";
-  if (score >= 6) return "CHIẾN BINH NOEL XUẤT SẮC";
-  if (score >= 3) return "NGƯỜI BẠN GIÁNG SINH HUPH";
-  return "GỬI TRAO HƠI ẤM GIÁNG SINH";
+function getSantaPraise(score: number): string {
+  if (score === 10) return "đạt điểm TUYỆT ĐỐI 10/10 — xứng danh Huyền Thoại Giáng Sinh HUPH!";
+  if (score >= 9) return `đạt ${score}/10 điểm cực kỳ xuất sắc — tỏa sáng rực rỡ nhất mùa đông này!`;
+  if (score >= 6) return `hoàn thành thử thách thật ấn tượng với ${score}/10 điểm đầy tự tin!`;
+  return `mang trọn niềm vui và năng lượng ấm áp đến với đêm Giáng Sinh HUPH (${score}/10 điểm)!`;
 }
 
 /**
- * Render a crisp 1080x1350 (Feed) or 1080x1920 (Story) Christmas greeting & achievement PNG
+ * Render a dreamy Pastel Pink "Letter from Santa Claus" Christmas Greeting Card (4:5 Feed & 9:16 Story)
  * Intentionally excludes student_id and secret QR redemption code for safe social media sharing.
  */
 export async function renderChristmasShareCardDataUrl(
@@ -356,404 +309,283 @@ export async function renderChristmasShareCardDataUrl(
     throw new Error("Trình duyệt không hỗ trợ xuất ảnh Canvas.");
   }
 
-  const accent = input.major?.theme.primary || "#38BDF8";
-  const majorImgSrc =
-    MAJOR_IMAGE_MAP[input.majorSlug] || "/images/major-data-science.webp?v=2";
+  const [mascotImg, siteQrImg] = await Promise.all([
+    loadImage("/images/mascot-noel-boy.webp?v=4"),
+    input.siteQrDataUrl ? loadImage(input.siteQrDataUrl) : Promise.resolve(null),
+  ]);
 
-  // Preload local WebP assets in parallel
-  const [bgImg, heroBannerImg, majorImg, mascotImg, sleighImg] =
-    await Promise.all([
-      loadImage("/images/winter-wonderland-bg.webp"),
-      loadImage("/images/hero-title-python.webp?v=emerald"),
-      loadImage(majorImgSrc),
-      loadImage("/images/mascot-noel-boy.webp?v=4"),
-      loadImage("/images/santa-sleigh.webp"),
-    ]);
-
-  // 1. Rich Winter-Velvet Background + Aurora + Bokeh
-  if (bgImg) {
-    drawImageCover(ctx, bgImg, W, H);
-    const veil = ctx.createLinearGradient(0, 0, 0, H);
-    veil.addColorStop(0, "rgba(7, 15, 34, 0.72)");
-    veil.addColorStop(0.45, "rgba(10, 21, 46, 0.68)");
-    veil.addColorStop(0.8, "rgba(22, 12, 32, 0.78)");
-    veil.addColorStop(1, "rgba(6, 13, 28, 0.92)");
-    ctx.fillStyle = veil;
-    ctx.fillRect(0, 0, W, H);
-  } else {
-    const grad = ctx.createLinearGradient(0, 0, 0, H);
-    grad.addColorStop(0, "#09152B");
-    grad.addColorStop(0.5, "#0E2244");
-    grad.addColorStop(1, "#060D1C");
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, W, H);
-  }
-
-  // Warm bokeh lights + central spotlight
-  drawBokehOrbs(ctx, W, H);
-  const aurora = ctx.createRadialGradient(W / 2, H * 0.4, 30, W / 2, H * 0.4, 580);
-  aurora.addColorStop(0, `${accent}3A`);
-  aurora.addColorStop(0.5, "rgba(251, 191, 36, 0.14)");
-  aurora.addColorStop(1, "rgba(6, 13, 28, 0)");
-  ctx.fillStyle = aurora;
+  // 1. Dreamy Pastel Pink Winter Background
+  const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+  bgGrad.addColorStop(0, "#FFD6E5");
+  bgGrad.addColorStop(0.45, "#FFE8F0");
+  bgGrad.addColorStop(0.75, "#FBCFE8");
+  bgGrad.addColorStop(1, "#F9A8D4");
+  ctx.fillStyle = bgGrad;
   ctx.fillRect(0, 0, W, H);
 
-  // Delicate snow dots & geometric snowflakes
-  for (let i = 0; i < 72; i++) {
-    const sx = ((i * 173 + 47) % (W - 60)) + 30;
-    const sy = ((i * 293 + 31) % (H - 60)) + 30;
-    const sr = 1.8 + (i % 4);
-    ctx.beginPath();
-    ctx.arc(sx, sy, sr, 0, Math.PI * 2);
-    ctx.fillStyle = i % 3 === 0 ? "rgba(254, 240, 138, 0.58)" : "rgba(224, 242, 254, 0.48)";
-    ctx.fill();
-  }
-  drawSnowflake(ctx, 118, 260, 26, 0.34);
-  drawSnowflake(ctx, W - 118, 340, 30, 0.32);
-  drawSnowflake(ctx, 128, H - 310, 28, 0.28);
-  drawSnowflake(ctx, W - 132, H - 410, 22, 0.3);
-  drawFourPointStar(ctx, 150, 200, 15, "#FEF08A", 0.9);
-  drawFourPointStar(ctx, W - 148, 245, 14, "#BAE6FD", 0.85);
-  drawFourPointStar(ctx, 140, H - 220, 14, "#BAE6FD", 0.8);
-
-  if (sleighImg && isStory) {
+  // Soft pastel bokeh orbs
+  const bokehs: Array<[number, number, number, string, number]> = [
+    [130, 160, 170, "#FFFFFF", 0.45],
+    [W - 100, 240, 190, "#FFF1F2", 0.48],
+    [150, H - 180, 180, "#FDE68A", 0.25],
+    [W - 140, H - 150, 200, "#FFFFFF", 0.42],
+  ];
+  for (const [bx, by, br, col, al] of bokehs) {
     ctx.save();
-    ctx.globalAlpha = 0.82;
-    ctx.drawImage(sleighImg, 74, 132, 230, 128);
+    ctx.globalAlpha = al;
+    const g = ctx.createRadialGradient(bx, by, 10, bx, by, br);
+    g.addColorStop(0, col);
+    g.addColorStop(1, "rgba(255,255,255,0)");
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(bx, by, br, 0, Math.PI * 2);
+    ctx.fill();
     ctx.restore();
   }
 
-  // 2. Luxury Frosted Glass Card Panel with Double Gold-Foil Border
-  const padX = 52;
-  const padY = isStory ? 86 : 48;
+  // Snowflakes & sparkles around background
+  drawSnowflake(ctx, 84, 110, 28, "rgba(255,255,255,0.85)");
+  drawSnowflake(ctx, W - 82, 130, 24, "rgba(255,255,255,0.8)");
+  drawSnowflake(ctx, 64, H - 110, 26, "rgba(255,255,255,0.78)");
+  drawSnowflake(ctx, W - 70, H - 96, 30, "rgba(255,255,255,0.82)");
+  drawFourPointStar(ctx, 190, 68, 12, "#FFFFFF", 0.9);
+  drawFourPointStar(ctx, W - 210, H - 56, 14, "#FFFBEB", 0.9);
+
+  // 2. Main Santa Letter Stationery with Candy-Cane Airmail Frame
+  const padX = 48;
+  const padY = isStory ? 84 : 46;
   const cardW = W - padX * 2;
   const cardH = H - padY * 2;
+  const borderThick = 16;
 
-  ctx.save();
-  drawRoundedRect(ctx, padX, padY, cardW, cardH, 46);
-  const panelGrad = ctx.createLinearGradient(0, padY, 0, padY + cardH);
-  panelGrad.addColorStop(0, "rgba(12, 25, 52, 0.78)");
-  panelGrad.addColorStop(0.52, "rgba(10, 19, 40, 0.84)");
-  panelGrad.addColorStop(1, "rgba(15, 23, 42, 0.92)");
-  ctx.fillStyle = panelGrad;
-  ctx.fill();
+  drawAirmailBorder(ctx, padX, padY, cardW, cardH, 42, borderThick);
 
-  const borderGrad = ctx.createLinearGradient(padX, padY, padX + cardW, padY + cardH);
-  borderGrad.addColorStop(0, "#FEF08A");
-  borderGrad.addColorStop(0.35, "#F59E0B");
-  borderGrad.addColorStop(0.68, accent);
-  borderGrad.addColorStop(1, "#FDE047");
-  ctx.strokeStyle = borderGrad;
-  ctx.lineWidth = 4.5;
-  ctx.stroke();
+  // Subtle decorative horizontal letter lines in the middle paper area
+  const innerLeft = padX + borderThick + 54;
+  const innerRight = padX + cardW - borderThick - 54;
+  const innerW = innerRight - innerLeft;
 
-  // Inner golden filigree border
-  drawRoundedRect(ctx, padX + 16, padY + 16, cardW - 32, cardH - 32, 34);
-  ctx.strokeStyle = "rgba(254, 243, 199, 0.28)";
-  ctx.lineWidth = 1.6;
-  ctx.stroke();
-  ctx.restore();
-
-  // Draped glowing fairy lights inside top of card
-  drawFairyLightsArc(ctx, padX + 74, padX + cardW - 74, padY + 18, isStory ? 66 : 52);
-
-  // Corner pine garlands & golden bells
-  drawCornerGarland(ctx, padX + 10, padY + 10, false, false);
-  drawCornerGarland(ctx, padX + cardW - 10, padY + 10, true, true);
-
-  // 3. Top Header Crest
-  let y = isStory ? padY + 122 : padY + 94;
-  ctx.textAlign = "center";
-
-  ctx.fillStyle = "#FDE68A";
-  ctx.font = '800 20px "Plus Jakarta Sans", system-ui, sans-serif';
-  ctx.fillText("✦  MERRY CHRISTMAS 2026  ✦", W / 2, y);
-  y += 30;
-
-  ctx.fillStyle = "#7DD3FC";
-  ctx.font = '700 21px "Plus Jakarta Sans", system-ui, sans-serif';
-  ctx.fillText("TRƯỜNG ĐẠI HỌC Y TẾ CÔNG CỘNG (HUPH)", W / 2, y);
-
-  // 4. 3D Emerald Title Banner
-  y += 16;
-  if (heroBannerImg) {
-    const bannerW = isStory ? 740 : 620;
-    const bannerH = (heroBannerImg.naturalHeight / heroBannerImg.naturalWidth) * bannerW;
-    ctx.drawImage(heroBannerImg, (W - bannerW) / 2, y, bannerW, bannerH);
-    y += bannerH + (isStory ? 24 : 12);
-  } else {
-    y += 62;
-    ctx.fillStyle = "#FDE047";
-    ctx.font = '900 52px Georgia, "Times New Roman", serif';
-    ctx.fillText("HUPH WINTER QUEST 2026", W / 2, y);
-    y += 40;
-  }
-
-  // 5. Metallic Gold Foil Rank Ribbon
-  const titleText = `★  ${getChristmasTitle(input.score)}  ★`;
-  ctx.font = '900 22px "Plus Jakarta Sans", system-ui, sans-serif';
-  const pillW = Math.min(cardW - 120, ctx.measureText(titleText).width + 78);
-  const pillH = 50;
-  ctx.save();
-  drawRoundedRect(ctx, (W - pillW) / 2, y, pillW, pillH, 25);
-  const ribbonGrad = ctx.createLinearGradient((W - pillW) / 2, y, (W + pillW) / 2, y + pillH);
-  ribbonGrad.addColorStop(0, "#FEF08A");
-  ribbonGrad.addColorStop(0.5, "#F59E0B");
-  ribbonGrad.addColorStop(1, "#FDE047");
-  ctx.fillStyle = ribbonGrad;
-  ctx.shadowColor = "rgba(251, 191, 36, 0.45)";
-  ctx.shadowBlur = 18;
-  ctx.fill();
-  ctx.restore();
-
-  ctx.fillStyle = "#1E1B18";
-  ctx.font = '900 22px "Plus Jakarta Sans", system-ui, sans-serif';
-  ctx.fillText(titleText, W / 2, y + 33);
-  y += pillH + (isStory ? 54 : 32);
-
-  // 6. Centerpiece Showcase: 3D Major Orb + Circular Progress Score Medal
-  const orbR = isStory ? 112 : 98;
-  const centerY = y + orbR;
-  const leftX = W / 2 - (isStory ? 182 : 168);
-  const rightX = W / 2 + (isStory ? 182 : 168);
-
-  // Left: 3D Major Crest Orb
-  ctx.save();
-  ctx.shadowColor = `${accent}66`;
-  ctx.shadowBlur = 28;
-  ctx.beginPath();
-  ctx.arc(leftX, centerY, orbR, 0, Math.PI * 2);
-  const iconBg = ctx.createRadialGradient(leftX - 24, centerY - 26, 12, leftX, centerY, orbR + 4);
-  iconBg.addColorStop(0, "rgba(255, 255, 255, 0.18)");
-  iconBg.addColorStop(0.68, "rgba(15, 23, 42, 0.9)");
-  iconBg.addColorStop(1, "rgba(8, 15, 32, 0.98)");
-  ctx.fillStyle = iconBg;
-  ctx.fill();
-  ctx.lineWidth = 5;
-  ctx.strokeStyle = accent;
-  ctx.stroke();
-  ctx.restore();
-
-  if (majorImg) {
-    const imgSize = orbR * 1.42;
-    ctx.drawImage(majorImg, leftX - imgSize / 2, centerY - imgSize / 2, imgSize, imgSize);
-  }
-  drawFourPointStar(ctx, leftX - orbR + 14, centerY - orbR + 18, 11, "#FEF08A", 0.95);
-
-  // Right: Circular Progress Score Gauge
-  const progress = Math.max(0, Math.min(1, input.score / Math.max(1, input.totalQuestions)));
-  const ringColor = input.score >= 9 ? "#FBBF24" : input.score >= 3 ? "#10B981" : "#38BDF8";
-
-  ctx.save();
-  ctx.beginPath();
-  ctx.arc(rightX, centerY, orbR, 0, Math.PI * 2);
-  ctx.fillStyle = "rgba(8, 16, 34, 0.94)";
-  ctx.fill();
-  // Base track ring
-  ctx.lineWidth = 10;
-  ctx.strokeStyle = "rgba(148, 163, 184, 0.2)";
-  ctx.stroke();
-
-  // Glowing progress arc
-  ctx.shadowColor = `${ringColor}88`;
-  ctx.shadowBlur = 18;
-  ctx.beginPath();
-  ctx.arc(
-    rightX,
-    centerY,
-    orbR,
-    -Math.PI / 2,
-    -Math.PI / 2 + Math.PI * 2 * progress
-  );
-  ctx.strokeStyle = ringColor;
-  ctx.lineWidth = 10;
-  ctx.lineCap = "round";
-  ctx.stroke();
-  ctx.restore();
-
-  ctx.fillStyle = "#FFFFFF";
-  ctx.font = `900 ${isStory ? 76 : 66}px "Plus Jakarta Sans", system-ui, sans-serif`;
-  ctx.fillText(`${input.score}/${input.totalQuestions}`, rightX, centerY + 14);
-
-  // Sleek time pill inside score orb
-  const timeLabel = `⚡ ${input.durationSeconds} giây`;
-  ctx.font = '700 19px "Plus Jakarta Sans", system-ui, sans-serif';
-  const timeW = ctx.measureText(timeLabel).width + 28;
-  drawRoundedRect(ctx, rightX - timeW / 2, centerY + 34, timeW, 30, 15);
-  ctx.fillStyle = "rgba(255, 255, 255, 0.1)";
-  ctx.fill();
-  ctx.fillStyle = "#E2E8F0";
-  ctx.fillText(timeLabel, rightX, centerY + 55);
-
-  y = centerY + orbR + (isStory ? 54 : 36);
-
-  // 7. Player Name Spotlight (auto-sized so long Vietnamese names always fit beautifully)
-  ctx.fillStyle = "#94A3B8";
-  ctx.font = '700 18px "Plus Jakarta Sans", system-ui, sans-serif';
-  ctx.fillText("VINH DANH NGƯỜI CHƠI", W / 2, y);
-  y += isStory ? 58 : 48;
-
-  const nameFontSize = fitFontSize(
+  // Vintage North Pole Stamp on top-right
+  drawNorthPoleStamp(
     ctx,
-    input.playerName,
-    cardW - 120,
-    isStory ? 58 : 50,
-    30,
-    (s) => `700 ${s}px Georgia, "Times New Roman", serif`
+    padX + cardW - borderThick - (isStory ? 142 : 126),
+    padY + borderThick + 28,
+    isStory ? 104 : 90
   );
-  ctx.save();
-  ctx.font = `700 ${nameFontSize}px Georgia, "Times New Roman", serif`;
-  ctx.fillStyle = "#FFFFFF";
-  ctx.shadowColor = "rgba(254, 240, 138, 0.35)";
-  ctx.shadowBlur = 16;
-  ctx.fillText(input.playerName, W / 2, y);
-  ctx.restore();
-  y += isStory ? 28 : 20;
 
-  // Major Pill Badge
-  const majorLabel = `🎓 Ngành ${input.major?.name || input.majorSlug}`;
-  ctx.font = '700 24px "Plus Jakarta Sans", system-ui, sans-serif';
-  const majorW = Math.min(cardW - 110, ctx.measureText(majorLabel).width + 52);
-  drawRoundedRect(ctx, (W - majorW) / 2, y, majorW, 44, 22);
-  ctx.fillStyle = `${accent}24`;
+  // 3. Letter Header (From Santa Claus)
+  let y = padY + borderThick + (isStory ? 86 : 64);
+  ctx.textAlign = "left";
+
+  // Top rose pill badge
+  const badgeText = "✉  THƯ GIÁNG SINH TỪ ÔNG GIÀ NOEL";
+  ctx.font = `800 ${isStory ? 21 : 19}px "Plus Jakarta Sans", system-ui, sans-serif`;
+  const badgeW = ctx.measureText(badgeText).width + 40;
+  drawRoundedRect(ctx, innerLeft, y - 32, badgeW, 44, 22);
+  ctx.fillStyle = "#FFE4E6";
   ctx.fill();
-  ctx.strokeStyle = `${accent}88`;
+  ctx.strokeStyle = "#FDA4AF";
   ctx.lineWidth = 1.8;
   ctx.stroke();
-  ctx.fillStyle = "#F8FAFC";
-  ctx.fillText(majorLabel, W / 2, y + 30);
-  y += 44 + (isStory ? 44 : 26);
+  ctx.fillStyle = "#BE123C";
+  ctx.fillText(badgeText, innerLeft + 20, y - 3);
 
-  // 8. Golden Ticket Reward Showcase
-  const boxW = cardW - 104;
-  const boxH = isStory ? 174 : 138;
-  const boxX = (W - boxW) / 2;
+  y += isStory ? 44 : 34;
+  ctx.fillStyle = "#9D174D";
+  ctx.font = `700 ${isStory ? 22 : 19}px "Plus Jakarta Sans", system-ui, sans-serif`;
+  ctx.fillText("HUPH WINTER QUEST 2026 • ĐH Y TẾ CÔNG CỘNG", innerLeft, y);
 
-  ctx.save();
-  drawRoundedRect(ctx, boxX, y, boxW, boxH, 30);
-  const rewardGrad = ctx.createLinearGradient(boxX, y, boxX + boxW, y + boxH);
-  rewardGrad.addColorStop(0, "rgba(185, 28, 28, 0.36)");
-  rewardGrad.addColorStop(0.5, "rgba(15, 23, 42, 0.88)");
-  rewardGrad.addColorStop(1, "rgba(6, 95, 70, 0.38)");
-  ctx.fillStyle = rewardGrad;
-  ctx.fill();
-  ctx.strokeStyle = "rgba(253, 224, 71, 0.78)";
-  ctx.lineWidth = 2.6;
+  // Divider with tiny heart/star
+  y += isStory ? 34 : 24;
+  ctx.strokeStyle = "rgba(244, 114, 182, 0.35)";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(innerLeft, y);
+  ctx.lineTo(innerRight - (isStory ? 130 : 115), y);
   ctx.stroke();
 
-  // Ticket side notches
-  ctx.fillStyle = "rgba(10, 19, 40, 0.96)";
-  ctx.beginPath();
-  ctx.arc(boxX, y + boxH / 2, 13, 0, Math.PI * 2);
-  ctx.arc(boxX + boxW, y + boxH / 2, 13, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.restore();
+  // 4. Dear Player Salutation
+  y += isStory ? 74 : 54;
+  ctx.fillStyle = "#BE185D";
+  ctx.font = `italic 600 ${isStory ? 30 : 25}px Georgia, "Times New Roman", serif`;
+  ctx.fillText("Gửi bạn nhỏ thân mến,", innerLeft, y);
 
-  ctx.fillStyle = "#FDE047";
-  ctx.font = `800 ${isStory ? 24 : 22}px "Plus Jakarta Sans", system-ui, sans-serif`;
-  ctx.fillText(
-    input.highestReward
-      ? `🎁 ĐÃ MỞ KHÓA ${input.highestReward.tier_name.toUpperCase()} • ${input.unlockedCount}/${input.tierCount} MỐC QUÀ`
-      : "🎄 HOÀN THÀNH THỬ THÁCH GIÁNG SINH HUPH",
-    W / 2,
-    y + (isStory ? 58 : 48)
-  );
-
-  const rewardMainText = input.highestReward
-    ? `${input.highestReward.emoji} ${input.highestReward.name}`
-    : "Chúc bạn mùa Noel ấm áp & rực rỡ niềm vui!";
-  const rewardFontSize = fitFontSize(
+  y += isStory ? 68 : 54;
+  const nameSize = fitFontSize(
     ctx,
-    rewardMainText,
-    boxW - 72,
-    isStory ? 34 : 30,
-    22,
+    `${input.playerName} ✨`,
+    innerW,
+    isStory ? 62 : 52,
+    32,
     (s) => `700 ${s}px Georgia, "Times New Roman", serif`
   );
+  ctx.fillStyle = "#881337";
+  ctx.font = `700 ${nameSize}px Georgia, "Times New Roman", serif`;
+  ctx.fillText(`${input.playerName} ✨`, innerLeft, y);
+
+  // 5. Heartfelt Letter Body from Santa Claus (with personalized Christmas wish!)
+  y += isStory ? 54 : 38;
+  const majorName = input.major?.name || input.majorSlug;
+  const praise = getSantaPraise(input.score);
+  const para1 = `Ông già Noel ở Bắc Cực vừa nhận được tin vui: bạn đã tham gia hành trình ngành ${majorName} và ${praise}`;
+  const para2 = `Nhân dịp Giáng Sinh 2026, Ông già Noel gửi tặng bạn bức thư nhỏ này cùng lời chúc một mùa Noel thật ngọt ngào, bình an, học tập thật tốt và luôn giữ nụ cười rạng rỡ nhé! 🎄💖`;
+
+  const bodyFontSize = isStory ? 29 : 23.5;
+  const bodyLineH = isStory ? 46 : 36;
+  ctx.fillStyle = "#4C1D35";
+  ctx.font = `500 ${bodyFontSize}px Georgia, "Times New Roman", serif`;
+
+  for (const line of wrapText(ctx, para1, innerW)) {
+    ctx.fillText(line, innerLeft, y);
+    y += bodyLineH;
+  }
+
+  y += isStory ? 18 : 10;
+  for (const line of wrapText(ctx, para2, innerW)) {
+    ctx.fillText(line, innerLeft, y);
+    y += bodyLineH;
+  }
+
+  y += isStory ? 36 : 22;
+
+  // 6. Soft Blush Achievement & Gift Voucher Box inside the Letter
+  const boxH = isStory ? 228 : 176;
+  ctx.save();
+  drawRoundedRect(ctx, innerLeft, y, innerW, boxH, 28);
+  const boxGrad = ctx.createLinearGradient(innerLeft, y, innerLeft + innerW, y + boxH);
+  boxGrad.addColorStop(0, "#FFF1F2");
+  boxGrad.addColorStop(0.5, "#FFE4EC");
+  boxGrad.addColorStop(1, "#FEF3C7");
+  ctx.fillStyle = boxGrad;
+  ctx.fill();
+  ctx.strokeStyle = "#F472B6";
+  ctx.lineWidth = 2.5;
+  ctx.stroke();
+  ctx.restore();
+
+  // Wax seal perched on top-right corner of the gift voucher
+  drawWaxSeal(ctx, innerRight - 14, y + 10, isStory ? 34 : 28);
+
+  // Score & time pills inside voucher
+  ctx.textAlign = "left";
+  const pillY = y + (isStory ? 34 : 24);
+  const scorePillText = `⭐ Điểm: ${input.score}/${input.totalQuestions}`;
+  const timePillText = `⚡ Thời gian: ${input.durationSeconds} giây`;
+  ctx.font = `800 ${isStory ? 24 : 20}px "Plus Jakarta Sans", system-ui, sans-serif`;
+  const spW = ctx.measureText(scorePillText).width + 38;
+  const tpW = ctx.measureText(timePillText).width + 38;
+
+  drawRoundedRect(ctx, innerLeft + 28, pillY, spW, isStory ? 48 : 40, 24);
+  ctx.fillStyle = "#E11D48";
+  ctx.fill();
   ctx.fillStyle = "#FFFFFF";
-  ctx.font = `700 ${rewardFontSize}px Georgia, "Times New Roman", serif`;
-  ctx.fillText(rewardMainText, W / 2, y + (isStory ? 118 : 98));
+  ctx.fillText(scorePillText, innerLeft + 47, pillY + (isStory ? 32 : 27));
 
-  y += boxH + (isStory ? 56 : 30);
+  drawRoundedRect(ctx, innerLeft + 42 + spW, pillY, tpW, isStory ? 48 : 40, 24);
+  ctx.fillStyle = "#FFFFFF";
+  ctx.fill();
+  ctx.strokeStyle = "#FDA4AF";
+  ctx.lineWidth = 1.8;
+  ctx.stroke();
+  ctx.fillStyle = "#9F1239";
+  ctx.fillText(timePillText, innerLeft + 61 + spW, pillY + (isStory ? 32 : 27));
 
-  // 9. Personalized Holiday Quote (left-aligned nicely on Story/Feed when mascot sits on right)
-  const footerY = padY + cardH - (isStory ? 96 : 62);
-  const mascotH = isStory ? 250 : 168;
+  // Reward line inside voucher
+  const rewY = pillY + (isStory ? 88 : 70);
+  ctx.fillStyle = "#BE123C";
+  ctx.font = `800 ${isStory ? 22 : 18}px "Plus Jakarta Sans", system-ui, sans-serif`;
+  ctx.fillText(
+    input.highestReward
+      ? `🎁 QUÀ TẶNG ĐÃ MỞ KHÓA (${input.highestReward.tier_name.toUpperCase()}):`
+      : "🎄 KỶ NIỆM THAM GIA GIÁNG SINH HUPH 2026:",
+    innerLeft + 28,
+    rewY
+  );
+
+  const rewardText = input.highestReward
+    ? `${input.highestReward.emoji} ${input.highestReward.name}`
+    : "Chúc bạn mùa Giáng Sinh tràn đầy yêu thương & may mắn!";
+  const rewardSize = fitFontSize(
+    ctx,
+    rewardText,
+    innerW - 70,
+    isStory ? 34 : 28,
+    20,
+    (s) => `700 ${s}px Georgia, "Times New Roman", serif`
+  );
+  ctx.fillStyle = "#881337";
+  ctx.font = `700 ${rewardSize}px Georgia, "Times New Roman", serif`;
+  ctx.fillText(rewardText, innerLeft + 28, rewY + (isStory ? 48 : 38));
+
+  // 7. Bottom Row: Scannable Site QR (left) + Signature (center) + Cute Admin Mascot (right)
+  const footerY = padY + cardH - borderThick - (isStory ? 66 : 48);
+  const mascotH = isStory ? 265 : 196;
   const mascotW = mascotImg
     ? (mascotImg.naturalWidth / mascotImg.naturalHeight) * mascotH
     : 0;
+  const qrSize = isStory ? 148 : 114;
 
-  // Draw quote block safely above footer & clear of mascot
-  const quoteMaxW = mascotImg ? cardW - mascotW - 140 : cardW - 148;
-  const quoteCenterX = mascotImg ? padX + 56 + quoteMaxW / 2 : W / 2;
+  // Signature block positioned gracefully
+  const sigY = isStory ? y + boxH + 84 : y + boxH + 54;
+  const sigX = siteQrImg ? innerLeft + qrSize + 44 : innerLeft;
+  ctx.textAlign = "left";
+  ctx.fillStyle = "#9D174D";
+  ctx.font = `italic 600 ${isStory ? 27 : 22}px Georgia, "Times New Roman", serif`;
+  ctx.fillText("Thân thương gửi đến bạn,", sigX, sigY);
 
-  const greeting = `“Chúc ${input.playerName} một mùa Giáng sinh an lành, rực rỡ niềm vui và thật nhiều kỷ niệm đẹp cùng HUPH!”`;
-  ctx.fillStyle = "#E2E8F0";
-  ctx.font = `italic 600 ${isStory ? 26 : 23}px Georgia, "Times New Roman", serif`;
-  const greetingLines = wrapText(ctx, greeting, quoteMaxW);
-  const lineH = isStory ? 38 : 32;
-  let qy = y + (isStory ? 16 : 8);
-  for (const line of greetingLines) {
-    ctx.fillText(line, quoteCenterX, qy);
-    qy += lineH;
+  ctx.fillStyle = "#BE123C";
+  ctx.font = `700 ${isStory ? 34 : 27}px Georgia, "Times New Roman", serif`;
+  ctx.fillText("Ông già Noel & Admin HUPH 🎅💌", sigX, sigY + (isStory ? 46 : 36));
+
+  // Scannable QR Code Badge on bottom-left
+  if (siteQrImg) {
+    const qx = innerLeft;
+    const qyBox = footerY - qrSize - (isStory ? 68 : 48);
+    ctx.save();
+    drawRoundedRect(ctx, qx - 8, qyBox - 8, qrSize + 16, qrSize + 40, 18);
+    ctx.fillStyle = "#FFFFFF";
+    ctx.shadowColor = "rgba(190, 24, 93, 0.16)";
+    ctx.shadowBlur = 14;
+    ctx.fill();
+    ctx.strokeStyle = "#FBCFE8";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.drawImage(siteQrImg, qx, qyBox, qrSize, qrSize);
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#9F1239";
+    ctx.font = `800 ${isStory ? 15 : 12.5}px "Plus Jakarta Sans", system-ui, sans-serif`;
+    ctx.fillText("QUÉT CHƠI NGAY", qx + qrSize / 2, qyBox + qrSize + 22);
   }
 
-  // 10. Cute Chibi Admin Mascot Cameo sitting on bottom-right above footer
+  // Cute Chibi Admin Mascot on bottom-right
   if (mascotImg) {
-    const mx = padX + cardW - mascotW - 42;
-    const my = footerY - mascotH - 26;
-
-    // Soft golden halo behind mascot
+    const mx = innerRight - mascotW + 14;
+    const my = footerY - mascotH - 22;
     ctx.save();
-    const mGlow = ctx.createRadialGradient(
-      mx + mascotW / 2,
-      my + mascotH * 0.55,
-      10,
-      mx + mascotW / 2,
-      my + mascotH * 0.55,
-      mascotW * 0.72
-    );
-    mGlow.addColorStop(0, "rgba(253, 224, 71, 0.28)");
-    mGlow.addColorStop(1, "rgba(253, 224, 71, 0)");
-    ctx.fillStyle = mGlow;
-    ctx.beginPath();
-    ctx.arc(mx + mascotW / 2, my + mascotH * 0.55, mascotW * 0.72, 0, Math.PI * 2);
-    ctx.fill();
-
-    ctx.shadowColor = "rgba(2, 6, 23, 0.65)";
-    ctx.shadowBlur = 18;
+    ctx.shadowColor = "rgba(159, 18, 57, 0.22)";
+    ctx.shadowBlur = 16;
     ctx.drawImage(mascotImg, mx, my, mascotW, mascotH);
     ctx.restore();
   }
 
-  // 11. Clean Social-Share Footer Pill
-  ctx.strokeStyle = "rgba(253, 224, 71, 0.24)";
+  // 8. Clean Pink-Rose Footer CTA
+  ctx.textAlign = "center";
+  ctx.strokeStyle = "rgba(244, 114, 182, 0.3)";
   ctx.lineWidth = 1.5;
   ctx.beginPath();
-  ctx.moveTo(padX + 90, footerY - 38);
-  ctx.lineTo(padX + cardW - 90, footerY - 38);
+  ctx.moveTo(innerLeft + 20, footerY - 26);
+  ctx.lineTo(innerRight - 20, footerY - 26);
   ctx.stroke();
 
-  const ctaText = "✨ Chơi cùng mình tại: huphminigame.vercel.app ✨";
-  ctx.font = '800 24px "Plus Jakarta Sans", system-ui, sans-serif';
-  const ctaW = Math.min(cardW - 100, ctx.measureText(ctaText).width + 52);
-  drawRoundedRect(ctx, (W - ctaW) / 2, footerY - 22, ctaW, 42, 21);
-  ctx.fillStyle = "rgba(251, 191, 36, 0.14)";
-  ctx.fill();
-  ctx.strokeStyle = "rgba(253, 224, 71, 0.45)";
-  ctx.lineWidth = 1.5;
-  ctx.stroke();
+  ctx.fillStyle = "#BE123C";
+  ctx.font = `800 ${isStory ? 24 : 21}px "Plus Jakarta Sans", system-ui, sans-serif`;
+  ctx.fillText("✨ Nhận thư Giáng Sinh của riêng bạn tại: huphminigame.vercel.app ✨", W / 2, footerY + 6);
 
-  ctx.fillStyle = "#FEF08A";
-  ctx.fillText(ctaText, W / 2, footerY + 7);
-
-  ctx.fillStyle = "#94A3B8";
-  ctx.font = '600 20px "Plus Jakarta Sans", system-ui, sans-serif';
-  ctx.fillText(
-    "Merry Christmas 2026  •  #HUPHWinterQuest  #HUPH",
-    W / 2,
-    footerY + 46
-  );
+  ctx.fillStyle = "#9D174D";
+  ctx.font = `600 ${isStory ? 19 : 17}px "Plus Jakarta Sans", system-ui, sans-serif`;
+  ctx.fillText("Merry Christmas 2026  •  #HUPHWinterQuest  #ThuGuiTuOngGiaNoel", W / 2, footerY + 36);
 
   return canvas.toDataURL("image/png");
 }
