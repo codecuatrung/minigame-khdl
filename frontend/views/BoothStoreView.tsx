@@ -8,14 +8,12 @@ import {
   ArrowLeft,
   ArrowRight,
   CheckCircle2,
-  Flame,
   Gift,
   Minus,
   Plus,
   Receipt,
   ShoppingBag,
   ShoppingCart,
-  Sparkles,
   Star,
   Store,
   Trash2,
@@ -33,6 +31,7 @@ import {
   PythonSantaMascot,
 } from "@frontend/components/ChristmasDecorations";
 import {
+  ChristmasBellButton,
   ChristmasClickSnowburst,
   ChristmasCursorSparkle,
   ChristmasMusicBoxToggle,
@@ -78,9 +77,9 @@ const COOKIE_PRODUCTS: CookieProduct[] = [
     badge: "BEST-SELLER NOEL",
     name: "Bánh Quy Nứt Tuyết",
     englishName: "Christmas Crinkle Cookies",
-    priceNum: 20000,
-    price: "20.000đ",
-    unit: "/ túi",
+    priceNum: 5500,
+    price: "5.500đ",
+    unit: "/ cái",
     image: "/images/bakery-crinkle-duo.webp",
     accentColor: "#10B981",
     summary:
@@ -111,9 +110,9 @@ const COOKIE_PRODUCTS: CookieProduct[] = [
     badge: "MỀM TAN CHẢY",
     name: "Cookie Chocochip Mềm",
     englishName: "Soft Chocochip Cookies",
-    priceNum: 20000,
-    price: "20.000đ",
-    unit: "/ túi",
+    priceNum: 6000,
+    price: "6.000đ",
+    unit: "/ cái",
     image: "/images/bakery-chocochip-duo.webp",
     accentColor: "#F43F5E",
     summary:
@@ -138,31 +137,6 @@ const COOKIE_PRODUCTS: CookieProduct[] = [
         image: "/images/bakery-chocochip-red.jpg",
       },
     },
-  },
-];
-
-const BOOTH_COMBOS = [
-  {
-    id: "duo-cookie",
-    tag: "TIẾT KIỆM 5K",
-    title: "Combo Song Sắc Xanh – Đỏ",
-    items: "1 túi Crinkle Tuyết + 1 túi Cookie Chocochip (tự chọn vị Xanh / Đỏ / Mix)",
-    priceNum: 35000,
-    price: "35.000đ",
-    perk: "Tặng ngay lượt chơi Minigame săn quà Mốc 3 Limit!",
-    accent: "#FBBF24",
-    image: "/images/bakery-crinkle-duo.webp",
-  },
-  {
-    id: "warm-winter",
-    tag: "ẤM TAY MÙA ĐÔNG",
-    title: "Combo Bánh Noel & Nước Nóng",
-    items: "1 túi Bánh Noel (Crinkle hoặc Chocochip) + 1 ly Cacao nóng Marshmallow",
-    priceNum: 30000,
-    price: "30.000đ",
-    perk: "Vừa ấm tay vừa vào chơi 10 câu hỏi rinh quà xinh!",
-    accent: "#38BDF8",
-    image: "/images/bakery-chocochip-duo.webp",
   },
 ];
 
@@ -374,6 +348,7 @@ export default function BoothStoreView() {
                 </span>
               )}
             </button>
+            <ChristmasBellButton />
             <ChristmasMusicBoxToggle />
             <ChristmasFxToggle />
           </nav>
@@ -430,6 +405,11 @@ export default function BoothStoreView() {
           {COOKIE_PRODUCTS.map((item, idx) => {
             const activeFlavorKey = selectedFlavor[item.id] ?? "mix";
             const activeFlavor = item.flavors[activeFlavorKey];
+            const prodKey = `${item.id}_${activeFlavorKey}`;
+            const liveProd = liveStockMap[prodKey];
+            const remaining = liveProd ? liveProd.stock_remaining : 30;
+            const unitPrice = liveProd ? liveProd.price : item.priceNum;
+            const soldOut = remaining <= 0;
 
             return (
               <motion.article
@@ -477,7 +457,7 @@ export default function BoothStoreView() {
                       </div>
                       <div className="rounded-xl border border-amber-300/60 bg-slate-950/85 px-3 py-1.5 text-right backdrop-blur-md">
                         <p className="font-mono text-base sm:text-lg font-black text-amber-300 leading-none">
-                          {item.price}
+                          {formatVnd(unitPrice)}
                         </p>
                         <p className="text-[10px] font-semibold text-slate-300 mt-0.5">
                           {item.unit}
@@ -535,140 +515,53 @@ export default function BoothStoreView() {
                 </div>
 
                 {/* Add to Cart Button + Perk */}
-                {(() => {
-                  const prodKey = `${item.id}_${activeFlavorKey}`;
-                  const liveProd = liveStockMap[prodKey];
-                  const remaining = liveProd ? liveProd.stock_remaining : 30;
-                  const unitPrice = liveProd ? liveProd.price : item.priceNum;
-                  const soldOut = remaining <= 0;
-                  return (
-                    <div className="relative z-10 mt-5 space-y-2.5 border-t border-slate-700/60 pt-4">
-                      <button
-                        type="button"
-                        disabled={soldOut}
-                        onClick={(e) =>
-                          addToCart(
-                            {
-                              key: prodKey,
-                              name: item.name,
-                              variant: activeFlavor.label,
-                              priceNum: unitPrice,
-                              image: activeFlavor.image,
-                            },
-                            e
-                          )
-                        }
-                        className="cta-shimmer festive-cta relative inline-flex w-full items-center justify-center gap-2 rounded-2xl px-8 py-3 text-sm font-extrabold text-white transition hover:brightness-110 active:scale-[0.99] disabled:opacity-50 cursor-pointer"
-                      >
-                        <FestiveButtonOrnaments />
-                        <Plus className="relative z-10 h-4 w-4 text-amber-200" />
-                        <span className="relative z-10">
-                          {soldOut
-                            ? `Tạm hết (${activeFlavor.label})`
-                            : `Thêm vào giỏ (${activeFlavor.label}) · ${formatVnd(unitPrice)}`}
-                        </span>
-                      </button>
-                      <div className="flex items-center justify-between gap-2 text-[11px]">
-                        <span className="inline-flex items-center gap-1.5 font-semibold text-amber-200/90">
-                          <Gift className="h-3.5 w-3.5 text-amber-400" />
-                          Tặng 1 lượt chơi Minigame
-                        </span>
-                        <span
-                          className={`rounded-full border px-2.5 py-0.5 font-mono font-bold ${
-                            soldOut
-                              ? "border-red-400/45 bg-red-500/15 text-red-300"
-                              : remaining <= 5
-                              ? "border-amber-400/50 bg-amber-500/15 text-amber-300"
-                              : "border-emerald-400/40 bg-emerald-500/15 text-emerald-300"
-                          }`}
-                        >
-                          {soldOut ? "Hết hàng" : `Còn ${remaining} túi`}
-                        </span>
-                      </div>
-                    </div>
-                  );
-                })()}
-              </motion.article>
-            );
-          })}
-        </section>
-
-        {/* Combo Deals Section */}
-        <section className="glass-card relative mt-8 rounded-3xl p-5 sm:p-7">
-          <FestiveCardTrim variant="panel" accentColor="#FBBF24" />
-          <div className="relative z-10">
-            <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-2">
-                <Flame className="h-5 w-5 text-amber-400" />
-                <h2 className="font-serif text-lg sm:text-xl font-bold text-white">
-                  Combo Giáng Sinh Siêu Hời Tại Gian Hàng
-                </h2>
-              </div>
-              <span className="text-xs text-slate-300">
-                Chọn combo vào giỏ → Giơ phiếu tại quầy lấy bánh ngay!
-              </span>
-            </div>
-
-            <div className="grid gap-4 sm:grid-cols-2">
-              {BOOTH_COMBOS.map((combo) => (
-                <div
-                  key={combo.id}
-                  className="flex flex-col justify-between rounded-2xl border border-slate-700/80 bg-slate-900/75 p-4 sm:p-5 transition hover:border-amber-400/50"
-                >
-                  <div>
-                    <div className="flex items-start justify-between gap-3">
-                      <div>
-                        <span
-                          className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider"
-                          style={{
-                            backgroundColor: `${combo.accent}22`,
-                            color: combo.accent,
-                            border: `1px solid ${combo.accent}55`,
-                          }}
-                        >
-                          <Sparkles className="h-3 w-3" />
-                          {combo.tag}
-                        </span>
-                        <h3 className="font-serif mt-2 text-base sm:text-lg font-bold text-white">
-                          {combo.title}
-                        </h3>
-                      </div>
-                      <span className="font-mono text-lg sm:text-xl font-black text-amber-300 shrink-0">
-                        {combo.price}
-                      </span>
-                    </div>
-                    <p className="mt-2 text-xs sm:text-sm text-slate-300 leading-relaxed">
-                      {combo.items}
-                    </p>
-                    <p className="mt-2.5 inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-300">
-                      <ShoppingBag className="h-3.5 w-3.5" />
-                      {combo.perk}
-                    </p>
-                  </div>
-
+                <div className="relative z-10 mt-5 space-y-2.5 border-t border-slate-700/60 pt-4">
                   <button
                     type="button"
+                    disabled={soldOut}
                     onClick={(e) =>
                       addToCart(
                         {
-                          key: `combo_${combo.id}`,
-                          name: combo.title,
-                          variant: combo.tag,
-                          priceNum: combo.priceNum,
-                          image: combo.image,
+                          key: prodKey,
+                          name: item.name,
+                          variant: activeFlavor.label,
+                          priceNum: unitPrice,
+                          image: activeFlavor.image,
                         },
                         e
                       )
                     }
-                    className="festive-nav-btn mt-4 inline-flex w-full items-center justify-center gap-1.5 rounded-xl border-amber-400/45 py-2.5 text-xs font-extrabold text-amber-200 hover:text-white cursor-pointer"
+                    className="cta-shimmer festive-cta relative inline-flex w-full items-center justify-center gap-2 rounded-2xl px-8 py-3 text-sm font-extrabold text-white transition hover:brightness-110 active:scale-[0.99] disabled:opacity-50 cursor-pointer"
                   >
-                    <Plus className="h-3.5 w-3.5 text-amber-300" />
-                    Thêm Combo vào giỏ · {combo.price}
+                    <FestiveButtonOrnaments />
+                    <Plus className="relative z-10 h-4 w-4 text-amber-200" />
+                    <span className="relative z-10">
+                      {soldOut
+                        ? `Tạm hết (${activeFlavor.label})`
+                        : `Thêm vào giỏ (${activeFlavor.label}) · ${formatVnd(unitPrice)}`}
+                    </span>
                   </button>
+                  <div className="flex items-center justify-between gap-2 text-[11px]">
+                    <span className="inline-flex items-center gap-1.5 font-semibold text-amber-200/90">
+                      <Gift className="h-3.5 w-3.5 text-amber-400" />
+                      Tặng 1 lượt chơi Minigame
+                    </span>
+                    <span
+                      className={`rounded-full border px-2.5 py-0.5 font-mono font-bold ${
+                        soldOut
+                          ? "border-red-400/45 bg-red-500/15 text-red-300"
+                          : remaining <= 5
+                          ? "border-amber-400/50 bg-amber-500/15 text-amber-300"
+                          : "border-emerald-400/40 bg-emerald-500/15 text-emerald-300"
+                      }`}
+                    >
+                      {soldOut ? "Hết hàng" : `Còn ${remaining} cái`}
+                    </span>
+                  </div>
                 </div>
-              ))}
-            </div>
-          </div>
+              </motion.article>
+            );
+          })}
         </section>
 
         {/* Bottom CTA to jump straight into Minigame */}

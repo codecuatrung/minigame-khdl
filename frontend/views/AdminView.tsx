@@ -1956,7 +1956,7 @@ export default function AdminPage() {
               <div className="relative z-10 mb-4 flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <h2 className="font-serif text-base font-extrabold text-white">
-                    Tồn Kho Bánh &amp; Combo Gian Hàng (Đồng bộ trực tiếp lên /gian-hang)
+                    Tồn Kho Bánh Gian Hàng (Đồng bộ trực tiếp lên /gian-hang)
                   </h2>
                   <p className="text-xs text-slate-400">
                     Cập nhật số lượng bánh thực tế mang ra trại — tự động trừ khi khách đặt và hoàn lại khi hủy đơn
@@ -1997,7 +1997,7 @@ export default function AdminPage() {
                           <input
                             type="number"
                             min={0}
-                            step={1000}
+                            step={500}
                             disabled={!can("booth:price")}
                             title={!can("booth:price") ? "Chỉ tài khoản Admin mới được phép đổi giá bán" : undefined}
                             value={draft.price}

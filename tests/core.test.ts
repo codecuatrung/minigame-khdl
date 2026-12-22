@@ -66,7 +66,7 @@ test.after(() => {
 test("Database migrations seed 480 questions (80 per major), 3 rewards, and default RBAC accounts", () => {
   const health = getDatabaseHealth();
   assert.equal(health.status, "ok");
-  assert.equal(health.schemaVersion, 12);
+  assert.equal(health.schemaVersion, 13);
   assert.equal(health.counts.questions, 480);
   assert.equal(health.counts.rewards, 3);
   assert.equal(health.counts.users, 2);
@@ -550,22 +550,22 @@ test("Booth bakery orders deduct stock atomically and Staff/Admin can fulfill or
   const staffAuth = authenticateCredentials("staff", "Staff@12345", meta.ip, meta.requestId);
 
   const initialProducts = listBoothProducts();
-  assert.equal(initialProducts.length, 8);
+  assert.equal(initialProducts.length, 6);
   const crinkleGreen = initialProducts.find((p) => p.id === "crinkle_green")!;
   assert.equal(crinkleGreen.stock_remaining, 30);
 
-  // Customer places order for 2 Matcha Crinkle + 1 Duo Combo
+  // Customer places order for 2 Matcha Crinkle + 1 Mix Chocochip
   const { order } = createBoothOrder({
     customerName: "Nguyễn Lan Anh",
     note: "Ít ngọt",
     items: [
       { productId: "crinkle_green", qty: 2 },
-      { productId: "combo_duo-cookie", qty: 1 },
+      { productId: "chocochip_mix", qty: 1 },
     ],
   });
   assert.ok(order.code.startsWith("HUPH-BANH-"));
   assert.equal(order.total_items, 3);
-  assert.equal(order.total_price, 75000);
+  assert.equal(order.total_price, 17000);
   assert.equal(order.status, "pending");
   assert.equal(
     listBoothProducts().find((p) => p.id === "crinkle_green")!.stock_remaining,
@@ -575,7 +575,7 @@ test("Booth bakery orders deduct stock atomically and Staff/Admin can fulfill or
   // Staff views dashboard & cancels order -> stock automatically restored
   const dash = getAdminBoothDashboard("pending");
   assert.equal(dash.summary.pendingOrders, 1);
-  assert.equal(dash.summary.totalRevenue, 75000);
+  assert.equal(dash.summary.totalRevenue, 17000);
 
   const cancelled = updateBoothOrderStatus(order.id, "cancelled", staffAuth.user, meta);
   assert.equal(cancelled.stockRestored, true);
