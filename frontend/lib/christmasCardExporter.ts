@@ -431,50 +431,99 @@ export async function renderChristmasShareCardDataUrl(
   ctx.stroke();
 
   // 4. Dear Player Salutation
-  y += isStory ? 68 : 48;
+  y += isStory ? 66 : 44;
   ctx.fillStyle = "#BE185D";
-  ctx.font = `italic 700 ${isStory ? 31 : 25}px ${serifFont}`;
+  ctx.font = `italic 700 ${isStory ? 34 : 26}px ${serifFont}`;
   ctx.fillText("Thân gửi,", innerLeft, y);
 
-  y += isStory ? 64 : 50;
+  y += isStory ? 68 : 50;
   const nameSize = fitFontSize(
     ctx,
     input.playerName,
     innerW,
-    isStory ? 60 : 50,
-    30,
+    isStory ? 66 : 52,
+    32,
     (s) => `700 ${s}px ${serifFont}`
   );
   ctx.fillStyle = "#881337";
   ctx.font = `700 ${nameSize}px ${serifFont}`;
   ctx.fillText(input.playerName, innerLeft, y);
 
-  // 5. Simple, Sincere & Meaningful Christmas Letter Body
-  y += isStory ? 46 : 32;
+  // 5. Sincere, Meaningful Christmas Letter Body with subtle stationery ruled lines
+  y += isStory ? 54 : 36;
   const majorName = input.major?.name || input.majorSlug;
   const para1 = `Chúc mừng bạn đã hoàn thành thử thách Giáng Sinh ngành ${majorName} với kết quả ${input.score}/${input.totalQuestions} điểm.`;
   const para2 = getMajorChristmasWish(input.majorSlug);
+  const para3 = isStory
+    ? "Từng nỗ lực nhỏ hôm nay đều là hành trang quý giá cho tương lai phía trước. Chúc bạn bước sang năm mới thật tự tin, vững vàng và gặt hái thêm nhiều thành công mới."
+    : "";
 
-  const bodyFontSize = isStory ? 27 : 21.5;
-  const bodyLineH = isStory ? 42 : 33;
+  const bodyFontSize = isStory ? 31 : 23.5;
+  const bodyLineH = isStory ? 49 : 36;
   ctx.fillStyle = "#4C1D35";
   ctx.font = `400 ${bodyFontSize}px ${serifFont}`;
 
-  for (const line of wrapText(ctx, para1, innerW)) {
-    ctx.fillText(line, innerLeft, y);
-    y += bodyLineH;
+  const drawRuledParagraph = (text: string) => {
+    for (const line of wrapText(ctx, text, innerW)) {
+      ctx.fillText(line, innerLeft, y);
+      // Subtle stationery writing line under each line of the letter
+      ctx.save();
+      ctx.strokeStyle = "rgba(244, 114, 182, 0.16)";
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(innerLeft, y + 10);
+      ctx.lineTo(innerRight, y + 10);
+      ctx.stroke();
+      ctx.restore();
+      y += bodyLineH;
+    }
+  };
+
+  drawRuledParagraph(para1);
+  y += isStory ? 20 : 12;
+  drawRuledParagraph(para2);
+  if (para3) {
+    y += 20;
+    drawRuledParagraph(para3);
   }
 
-  y += isStory ? 18 : 10;
-  for (const line of wrapText(ctx, para2, innerW)) {
-    ctx.fillText(line, innerLeft, y);
-    y += bodyLineH;
+  // Decorative festive snowflake divider between letter and gift voucher
+  const footerY = padY + cardH - borderThick - (isStory ? 46 : 34);
+  const mascotH = isStory ? 285 : 210;
+  const mascotW = mascotImg
+    ? (mascotImg.naturalWidth / mascotImg.naturalHeight) * mascotH
+    : 0;
+  const qrSize = isStory ? 164 : 122;
+  const bottomAreaTop = footerY - Math.max(mascotH, qrSize + 44) - (isStory ? 36 : 24);
+
+  const boxH = isStory ? 250 : 186;
+  // Center the voucher naturally in the space between the letter end and bottom row
+  const availableMid = bottomAreaTop - y;
+  const voucherY =
+    availableMid > boxH + 40
+      ? y + Math.round((availableMid - boxH) / 2)
+      : y + (isStory ? 28 : 18);
+
+  if (voucherY - y >= 28) {
+    const divY = Math.round((y + voucherY) / 2) - 4;
+    ctx.save();
+    ctx.strokeStyle = "rgba(244, 114, 182, 0.32)";
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(innerLeft + 40, divY);
+    ctx.lineTo(W / 2 - 48, divY);
+    ctx.moveTo(W / 2 + 48, divY);
+    ctx.lineTo(innerRight - 40, divY);
+    ctx.stroke();
+    drawSnowflake(ctx, W / 2, divY, 13, "rgba(225, 29, 72, 0.55)");
+    drawFourPointStar(ctx, W / 2 - 28, divY, 6, "#F472B6", 0.7);
+    drawFourPointStar(ctx, W / 2 + 28, divY, 6, "#F472B6", 0.7);
+    ctx.restore();
   }
 
-  y += isStory ? 30 : 18;
+  y = voucherY;
 
   // 6. Soft Blush Achievement & Gift Voucher Box inside the Letter
-  const boxH = isStory ? 216 : 162;
   ctx.save();
   drawRoundedRect(ctx, innerLeft, y, innerW, boxH, 28);
   const boxGrad = ctx.createLinearGradient(innerLeft, y, innerLeft + innerW, y + boxH);
@@ -489,34 +538,50 @@ export async function renderChristmasShareCardDataUrl(
   ctx.restore();
 
   // Wax seal perched on top-right corner of the gift voucher
-  drawWaxSeal(ctx, innerRight - 14, y + 10, isStory ? 34 : 28);
+  drawWaxSeal(ctx, innerRight - 14, y + 10, isStory ? 36 : 28);
 
-  // Score & time pills inside voucher
+  // Score & time & major pills inside voucher
   ctx.textAlign = "left";
   const pillY = y + (isStory ? 34 : 24);
   const scorePillText = `⭐ Điểm: ${input.score}/${input.totalQuestions}`;
-  const timePillText = `⚡ Thời gian: ${input.durationSeconds} giây`;
+  const timePillText = `⚡ ${input.durationSeconds} giây`;
+  const majorPillText = `🎓 ${input.major?.shortName || majorName}`;
   ctx.font = `800 ${isStory ? 24 : 20}px ${sansFont}`;
-  const spW = ctx.measureText(scorePillText).width + 38;
-  const tpW = ctx.measureText(timePillText).width + 38;
+  const spW = ctx.measureText(scorePillText).width + 36;
+  const tpW = ctx.measureText(timePillText).width + 34;
+  const mpW = ctx.measureText(majorPillText).width + 34;
 
-  drawRoundedRect(ctx, innerLeft + 28, pillY, spW, isStory ? 48 : 40, 24);
+  const pillH = isStory ? 48 : 40;
+  const pillTextOffsetY = isStory ? 32 : 27;
+
+  drawRoundedRect(ctx, innerLeft + 28, pillY, spW, pillH, 24);
   ctx.fillStyle = "#E11D48";
   ctx.fill();
   ctx.fillStyle = "#FFFFFF";
-  ctx.fillText(scorePillText, innerLeft + 47, pillY + (isStory ? 32 : 27));
+  ctx.fillText(scorePillText, innerLeft + 46, pillY + pillTextOffsetY);
 
-  drawRoundedRect(ctx, innerLeft + 42 + spW, pillY, tpW, isStory ? 48 : 40, 24);
+  drawRoundedRect(ctx, innerLeft + 40 + spW, pillY, tpW, pillH, 24);
   ctx.fillStyle = "#FFFFFF";
   ctx.fill();
   ctx.strokeStyle = "#FDA4AF";
   ctx.lineWidth = 1.8;
   ctx.stroke();
   ctx.fillStyle = "#9F1239";
-  ctx.fillText(timePillText, innerLeft + 61 + spW, pillY + (isStory ? 32 : 27));
+  ctx.fillText(timePillText, innerLeft + 57 + spW, pillY + pillTextOffsetY);
+
+  if (innerLeft + 52 + spW + tpW + mpW < innerRight - 42) {
+    drawRoundedRect(ctx, innerLeft + 52 + spW + tpW, pillY, mpW, pillH, 24);
+    ctx.fillStyle = "#FFF7ED";
+    ctx.fill();
+    ctx.strokeStyle = "#FDBA74";
+    ctx.lineWidth = 1.8;
+    ctx.stroke();
+    ctx.fillStyle = "#9A3412";
+    ctx.fillText(majorPillText, innerLeft + 69 + spW + tpW, pillY + pillTextOffsetY);
+  }
 
   // Reward line inside voucher
-  const rewY = pillY + (isStory ? 88 : 70);
+  const rewY = pillY + (isStory ? 96 : 74);
   ctx.fillStyle = "#BE123C";
   ctx.font = `800 ${isStory ? 22 : 18}px ${sansFont}`;
   ctx.fillText(
@@ -529,43 +594,42 @@ export async function renderChristmasShareCardDataUrl(
 
   const rewardText = input.highestReward
     ? `${input.highestReward.emoji} ${input.highestReward.name}`
-    : "Chúc bạn mùa Giáng Sinh tràn đầy yêu thương & may mắn!";
+    : "Chúc bạn mùa Giáng Sinh bình an & thật nhiều may mắn!";
   const rewardSize = fitFontSize(
     ctx,
     rewardText,
     innerW - 70,
-    isStory ? 32 : 26,
+    isStory ? 34 : 27,
     20,
     (s) => `700 ${s}px ${serifFont}`
   );
   ctx.fillStyle = "#881337";
   ctx.font = `700 ${rewardSize}px ${serifFont}`;
-  ctx.fillText(rewardText, innerLeft + 28, rewY + (isStory ? 48 : 38));
+  ctx.fillText(rewardText, innerLeft + 28, rewY + (isStory ? 52 : 40));
 
-  // 7. Bottom Row: Scannable Site QR (left) + Signature (center) + Cute Admin Mascot (right)
-  const footerY = padY + cardH - borderThick - (isStory ? 48 : 36);
-  const mascotH = isStory ? 265 : 196;
-  const mascotW = mascotImg
-    ? (mascotImg.naturalWidth / mascotImg.naturalHeight) * mascotH
-    : 0;
-  const qrSize = isStory ? 148 : 114;
+  // 7. Bottom Row: Scannable Site QR (left) + Centered Signature (middle) + Cute Admin Mascot (right)
+  const qx = innerLeft;
+  const qyBox = footerY - qrSize - (isStory ? 62 : 46);
 
-  // Signature block positioned gracefully
-  const sigY = isStory ? y + boxH + 84 : y + boxH + 54;
-  const sigX = siteQrImg ? innerLeft + qrSize + 44 : innerLeft;
-  ctx.textAlign = "left";
+  // Center signature vertically aligned with QR & Mascot so the bottom row feels cohesive & full
+  const sigCenterX =
+    siteQrImg && mascotImg
+      ? (qx + qrSize + 24 + (innerRight - mascotW)) / 2
+      : innerLeft + innerW / 2;
+  const sigBaseY = footerY - (isStory ? 156 : 118);
+
+  ctx.textAlign = "center";
   ctx.fillStyle = "#9D174D";
-  ctx.font = `italic 600 ${isStory ? 26 : 21}px ${serifFont}`;
-  ctx.fillText("Thân mến,", sigX, sigY);
+  ctx.font = `italic 600 ${isStory ? 28 : 22}px ${serifFont}`;
+  ctx.fillText("Thân mến,", sigCenterX, sigBaseY);
 
   ctx.fillStyle = "#BE123C";
-  ctx.font = `700 ${isStory ? 32 : 26}px ${serifFont}`;
-  ctx.fillText("Ông già Noel & Admin HUPH", sigX, sigY + (isStory ? 44 : 34));
+  ctx.font = `700 ${isStory ? 34 : 26}px ${serifFont}`;
+  ctx.fillText("Ông già Noel", sigCenterX, sigBaseY + (isStory ? 44 : 34));
+  ctx.fillText("& Admin HUPH", sigCenterX, sigBaseY + (isStory ? 84 : 64));
 
   // Scannable QR Code Badge on bottom-left
   if (siteQrImg) {
-    const qx = innerLeft;
-    const qyBox = footerY - qrSize - (isStory ? 62 : 44);
     ctx.save();
     drawRoundedRect(ctx, qx - 8, qyBox - 8, qrSize + 16, qrSize + 40, 18);
     ctx.fillStyle = "#FFFFFF";
@@ -580,7 +644,7 @@ export async function renderChristmasShareCardDataUrl(
     ctx.drawImage(siteQrImg, qx, qyBox, qrSize, qrSize);
     ctx.textAlign = "center";
     ctx.fillStyle = "#9F1239";
-    ctx.font = `800 ${isStory ? 15 : 12.5}px ${sansFont}`;
+    ctx.font = `800 ${isStory ? 15.5 : 12.5}px ${sansFont}`;
     ctx.fillText("QUÉT CHƠI NGAY", qx + qrSize / 2, qyBox + qrSize + 22);
   }
 
