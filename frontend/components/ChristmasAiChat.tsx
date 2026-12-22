@@ -180,11 +180,11 @@ export default function ChristmasAiChat() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 6, scale: 0.94 }}
             transition={{ type: "spring", stiffness: 320, damping: 24 }}
-            className="pointer-events-auto relative mb-2 max-w-[245px] sm:max-w-[285px] rounded-2xl border border-amber-300/55 bg-slate-950/92 px-3.5 py-2.5 text-left shadow-[0_10px_30px_rgba(2,6,23,0.65),0_0_20px_rgba(251,191,36,0.18)] backdrop-blur-md"
+            className="pointer-events-auto relative mb-2 max-w-[265px] sm:max-w-[310px] rounded-2xl border border-amber-300/55 bg-slate-950/92 px-4 py-3 text-left shadow-[0_10px_30px_rgba(2,6,23,0.65),0_0_20px_rgba(251,191,36,0.18)] backdrop-blur-md"
           >
             <div className="mb-1 flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-wider text-amber-300">
-                🎅 Cậu Bạn Noel
+              <span className="inline-flex items-center gap-1 text-xs sm:text-[13px] font-extrabold uppercase tracking-wider text-amber-300">
+                🎅 Admin
               </span>
               <button
                 type="button"
@@ -193,10 +193,10 @@ export default function ChristmasAiChat() {
                 title="Ẩn câu thoại"
                 className="rounded-md p-0.5 text-slate-400 transition hover:bg-slate-800 hover:text-white cursor-pointer"
               >
-                <X className="h-3 w-3" />
+                <X className="h-3.5 w-3.5" />
               </button>
             </div>
-            <p className="text-xs sm:text-[13px] font-medium leading-relaxed text-slate-100">
+            <p className="text-[13px] sm:text-sm font-medium leading-relaxed text-slate-100">
               {activeLine.text}
             </p>
             {/* Speech bubble pointer */}
@@ -211,8 +211,8 @@ export default function ChristmasAiChat() {
         whileHover={{ scale: 1.07 }}
         whileTap={{ scale: 0.93 }}
         onClick={handleMascotClick}
-        aria-label="Chạm vào Cậu Bạn Noel để xem câu thoại mới"
-        title="Chạm vào Cậu Bạn Noel nha~ 🎅🎁"
+        aria-label="Chạm vào Admin để xem câu thoại mới"
+        title="Chạm vào Admin nha~ 🎅🎁"
         className="pointer-events-auto group relative flex flex-col items-center focus:outline-none cursor-pointer"
       >
         {/* Warm festive glow aura behind mascot */}
@@ -223,8 +223,8 @@ export default function ChristmasAiChat() {
 
         <motion.img
           key={hopKey > 0 ? `hop-${hopKey}` : "idle"}
-          src="/images/mascot-noel-boy.webp?v=3"
-          alt="Cậu Bạn Noel tóc pixie đội nón ông già Noel ngồi ôm hộp quà Giáng Sinh"
+          src="/images/mascot-noel-boy.webp?v=4"
+          alt="Admin chibi đội nón ông già Noel áo lông cổ ngồi ôm laptop và cầm hộp quà Giáng Sinh"
           draggable={false}
           className="relative z-10 h-32 w-auto sm:h-40 select-none object-contain drop-shadow-[0_12px_22px_rgba(2,6,23,0.75)]"
           animate={
