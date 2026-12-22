@@ -9,6 +9,7 @@ import { getDatabase } from "../../database/sqlite";
 import { logEvent } from "./logger";
 
 const STATE_BLOB_PATH = "huph-live-state-v1.json";
+const CURRENT_SNAPSHOT_VERSION = 2;
 
 interface CloudSnapshot {
   version: number;
@@ -63,6 +64,7 @@ export async function syncFromCloud(force = false): Promise<void> {
     }
 
     const db = getDatabase();
+    let needsCloudUpgrade = (Number(snap.version) || 1) < CURRENT_SNAPSHOT_VERSION;
     db.exec("BEGIN IMMEDIATE");
     try {
       if (Array.isArray(snap.rewards) && snap.rewards.length > 0) {
@@ -126,13 +128,25 @@ export async function syncFromCloud(force = false): Promise<void> {
             (id, name, variant, category, price, stock_total, stock_remaining, sort_order)
           VALUES (?, ?, ?, ?, ?, ?, ?, ?)
         `);
+        const isLegacyPricing = (Number(snap.version) || 1) < 2;
         for (const p of snap.booth_products) {
+          const id = String(p.id);
+          const category = String(p.category || "cookie");
+          if (category === "combo" || id.startsWith("combo_")) {
+            needsCloudUpgrade = true;
+            continue;
+          }
+          let price = Number(p.price);
+          if (isLegacyPricing && price === 20000) {
+            if (id.startsWith("crinkle_")) price = 5500;
+            else if (id.startsWith("chocochip_")) price = 6000;
+          }
           insP.run(
-            String(p.id),
+            id,
             String(p.name),
             String(p.variant),
-            String(p.category || "cookie"),
-            Number(p.price),
+            category,
+            price,
             Number(p.stock_total),
             Number(p.stock_remaining),
             Number(p.sort_order || 0)
@@ -189,6 +203,9 @@ export async function syncFromCloud(force = false): Promise<void> {
 
       db.exec("COMMIT");
       globalThis.__huphCloudVersionTs = snap.updatedAt;
+      if (needsCloudUpgrade) {
+        await syncToCloud();
+      }
     } catch (err) {
       db.exec("ROLLBACK");
       throw err;
@@ -210,7 +227,7 @@ export async function syncToCloud(): Promise<void> {
     const db = getDatabase();
     const updatedAt = Date.now();
     const snapshot: CloudSnapshot = {
-      version: 1,
+      version: CURRENT_SNAPSHOT_VERSION,
       updatedAt,
       rewards: db.prepare("SELECT * FROM rewards ORDER BY min_score ASC").all() as Array<
         Record<string, unknown>
