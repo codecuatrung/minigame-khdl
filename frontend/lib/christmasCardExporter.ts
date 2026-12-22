@@ -309,6 +309,22 @@ export async function renderChristmasShareCardDataUrl(
     throw new Error("Trình duyệt không hỗ trợ xuất ảnh Canvas.");
   }
 
+  // Wait for Next.js Vietnamese web fonts (Lora & Plus Jakarta Sans) so diacritics render cleanly
+  if (typeof document !== "undefined" && document.fonts?.ready) {
+    try {
+      await document.fonts.ready;
+    } catch {
+      // ignore
+    }
+  }
+  const rootStyle = getComputedStyle(document.documentElement);
+  const sansFont =
+    rootStyle.getPropertyValue("--font-sans").trim() ||
+    '"Segoe UI", system-ui, Arial, sans-serif';
+  const serifFont =
+    rootStyle.getPropertyValue("--font-serif").trim() ||
+    '"Times New Roman", serif';
+
   const [mascotImg, siteQrImg] = await Promise.all([
     loadImage("/images/mascot-noel-boy.webp?v=4"),
     input.siteQrDataUrl ? loadImage(input.siteQrDataUrl) : Promise.resolve(null),
@@ -379,7 +395,7 @@ export async function renderChristmasShareCardDataUrl(
 
   // Top rose pill badge
   const badgeText = "✉  THƯ GIÁNG SINH TỪ ÔNG GIÀ NOEL";
-  ctx.font = `800 ${isStory ? 21 : 19}px "Plus Jakarta Sans", system-ui, sans-serif`;
+  ctx.font = `800 ${isStory ? 21 : 19}px ${sansFont}`;
   const badgeW = ctx.measureText(badgeText).width + 40;
   drawRoundedRect(ctx, innerLeft, y - 32, badgeW, 44, 22);
   ctx.fillStyle = "#FFE4E6";
@@ -392,7 +408,7 @@ export async function renderChristmasShareCardDataUrl(
 
   y += isStory ? 44 : 34;
   ctx.fillStyle = "#9D174D";
-  ctx.font = `700 ${isStory ? 22 : 19}px "Plus Jakarta Sans", system-ui, sans-serif`;
+  ctx.font = `700 ${isStory ? 22 : 19}px ${sansFont}`;
   ctx.fillText("HUPH WINTER QUEST 2026 • ĐH Y TẾ CÔNG CỘNG", innerLeft, y);
 
   // Divider with tiny heart/star
@@ -407,7 +423,7 @@ export async function renderChristmasShareCardDataUrl(
   // 4. Dear Player Salutation
   y += isStory ? 74 : 54;
   ctx.fillStyle = "#BE185D";
-  ctx.font = `italic 600 ${isStory ? 30 : 25}px Georgia, "Times New Roman", serif`;
+  ctx.font = `600 ${isStory ? 30 : 25}px ${serifFont}`;
   ctx.fillText("Gửi bạn nhỏ thân mến,", innerLeft, y);
 
   y += isStory ? 68 : 54;
@@ -415,12 +431,12 @@ export async function renderChristmasShareCardDataUrl(
     ctx,
     `${input.playerName} ✨`,
     innerW,
-    isStory ? 62 : 52,
-    32,
-    (s) => `700 ${s}px Georgia, "Times New Roman", serif`
+    isStory ? 60 : 50,
+    30,
+    (s) => `700 ${s}px ${serifFont}`
   );
   ctx.fillStyle = "#881337";
-  ctx.font = `700 ${nameSize}px Georgia, "Times New Roman", serif`;
+  ctx.font = `700 ${nameSize}px ${serifFont}`;
   ctx.fillText(`${input.playerName} ✨`, innerLeft, y);
 
   // 5. Heartfelt Letter Body from Santa Claus (with personalized Christmas wish!)
@@ -430,10 +446,10 @@ export async function renderChristmasShareCardDataUrl(
   const para1 = `Ông già Noel ở Bắc Cực vừa nhận được tin vui: bạn đã tham gia hành trình ngành ${majorName} và ${praise}`;
   const para2 = `Nhân dịp Giáng Sinh 2026, Ông già Noel gửi tặng bạn bức thư nhỏ này cùng lời chúc một mùa Noel thật ngọt ngào, bình an, học tập thật tốt và luôn giữ nụ cười rạng rỡ nhé! 🎄💖`;
 
-  const bodyFontSize = isStory ? 29 : 23.5;
+  const bodyFontSize = isStory ? 28 : 23;
   const bodyLineH = isStory ? 46 : 36;
   ctx.fillStyle = "#4C1D35";
-  ctx.font = `500 ${bodyFontSize}px Georgia, "Times New Roman", serif`;
+  ctx.font = `500 ${bodyFontSize}px ${serifFont}`;
 
   for (const line of wrapText(ctx, para1, innerW)) {
     ctx.fillText(line, innerLeft, y);
@@ -471,7 +487,7 @@ export async function renderChristmasShareCardDataUrl(
   const pillY = y + (isStory ? 34 : 24);
   const scorePillText = `⭐ Điểm: ${input.score}/${input.totalQuestions}`;
   const timePillText = `⚡ Thời gian: ${input.durationSeconds} giây`;
-  ctx.font = `800 ${isStory ? 24 : 20}px "Plus Jakarta Sans", system-ui, sans-serif`;
+  ctx.font = `800 ${isStory ? 24 : 20}px ${sansFont}`;
   const spW = ctx.measureText(scorePillText).width + 38;
   const tpW = ctx.measureText(timePillText).width + 38;
 
@@ -493,7 +509,7 @@ export async function renderChristmasShareCardDataUrl(
   // Reward line inside voucher
   const rewY = pillY + (isStory ? 88 : 70);
   ctx.fillStyle = "#BE123C";
-  ctx.font = `800 ${isStory ? 22 : 18}px "Plus Jakarta Sans", system-ui, sans-serif`;
+  ctx.font = `800 ${isStory ? 22 : 18}px ${sansFont}`;
   ctx.fillText(
     input.highestReward
       ? `🎁 QUÀ TẶNG ĐÃ MỞ KHÓA (${input.highestReward.tier_name.toUpperCase()}):`
@@ -509,16 +525,16 @@ export async function renderChristmasShareCardDataUrl(
     ctx,
     rewardText,
     innerW - 70,
-    isStory ? 34 : 28,
+    isStory ? 32 : 26,
     20,
-    (s) => `700 ${s}px Georgia, "Times New Roman", serif`
+    (s) => `700 ${s}px ${serifFont}`
   );
   ctx.fillStyle = "#881337";
-  ctx.font = `700 ${rewardSize}px Georgia, "Times New Roman", serif`;
+  ctx.font = `700 ${rewardSize}px ${serifFont}`;
   ctx.fillText(rewardText, innerLeft + 28, rewY + (isStory ? 48 : 38));
 
   // 7. Bottom Row: Scannable Site QR (left) + Signature (center) + Cute Admin Mascot (right)
-  const footerY = padY + cardH - borderThick - (isStory ? 66 : 48);
+  const footerY = padY + cardH - borderThick - (isStory ? 48 : 36);
   const mascotH = isStory ? 265 : 196;
   const mascotW = mascotImg
     ? (mascotImg.naturalWidth / mascotImg.naturalHeight) * mascotH
@@ -530,17 +546,17 @@ export async function renderChristmasShareCardDataUrl(
   const sigX = siteQrImg ? innerLeft + qrSize + 44 : innerLeft;
   ctx.textAlign = "left";
   ctx.fillStyle = "#9D174D";
-  ctx.font = `italic 600 ${isStory ? 27 : 22}px Georgia, "Times New Roman", serif`;
+  ctx.font = `600 ${isStory ? 26 : 21}px ${serifFont}`;
   ctx.fillText("Thân thương gửi đến bạn,", sigX, sigY);
 
   ctx.fillStyle = "#BE123C";
-  ctx.font = `700 ${isStory ? 34 : 27}px Georgia, "Times New Roman", serif`;
+  ctx.font = `700 ${isStory ? 32 : 26}px ${serifFont}`;
   ctx.fillText("Ông già Noel & Admin HUPH 🎅💌", sigX, sigY + (isStory ? 46 : 36));
 
   // Scannable QR Code Badge on bottom-left
   if (siteQrImg) {
     const qx = innerLeft;
-    const qyBox = footerY - qrSize - (isStory ? 68 : 48);
+    const qyBox = footerY - qrSize - (isStory ? 62 : 44);
     ctx.save();
     drawRoundedRect(ctx, qx - 8, qyBox - 8, qrSize + 16, qrSize + 40, 18);
     ctx.fillStyle = "#FFFFFF";
@@ -555,14 +571,14 @@ export async function renderChristmasShareCardDataUrl(
     ctx.drawImage(siteQrImg, qx, qyBox, qrSize, qrSize);
     ctx.textAlign = "center";
     ctx.fillStyle = "#9F1239";
-    ctx.font = `800 ${isStory ? 15 : 12.5}px "Plus Jakarta Sans", system-ui, sans-serif`;
+    ctx.font = `800 ${isStory ? 15 : 12.5}px ${sansFont}`;
     ctx.fillText("QUÉT CHƠI NGAY", qx + qrSize / 2, qyBox + qrSize + 22);
   }
 
   // Cute Chibi Admin Mascot on bottom-right
   if (mascotImg) {
     const mx = innerRight - mascotW + 14;
-    const my = footerY - mascotH - 22;
+    const my = footerY - mascotH - 18;
     ctx.save();
     ctx.shadowColor = "rgba(159, 18, 57, 0.22)";
     ctx.shadowBlur = 16;
@@ -570,22 +586,18 @@ export async function renderChristmasShareCardDataUrl(
     ctx.restore();
   }
 
-  // 8. Clean Pink-Rose Footer CTA
+  // 8. Clean Minimal Pink-Rose Footer
   ctx.textAlign = "center";
   ctx.strokeStyle = "rgba(244, 114, 182, 0.3)";
   ctx.lineWidth = 1.5;
   ctx.beginPath();
-  ctx.moveTo(innerLeft + 20, footerY - 26);
-  ctx.lineTo(innerRight - 20, footerY - 26);
+  ctx.moveTo(innerLeft + 20, footerY - 22);
+  ctx.lineTo(innerRight - 20, footerY - 22);
   ctx.stroke();
 
-  ctx.fillStyle = "#BE123C";
-  ctx.font = `800 ${isStory ? 24 : 21}px "Plus Jakarta Sans", system-ui, sans-serif`;
-  ctx.fillText("✨ Nhận thư Giáng Sinh của riêng bạn tại: huphminigame.vercel.app ✨", W / 2, footerY + 6);
-
   ctx.fillStyle = "#9D174D";
-  ctx.font = `600 ${isStory ? 19 : 17}px "Plus Jakarta Sans", system-ui, sans-serif`;
-  ctx.fillText("Merry Christmas 2026  •  #HUPHWinterQuest  #ThuGuiTuOngGiaNoel", W / 2, footerY + 36);
+  ctx.font = `700 ${isStory ? 21 : 18}px ${sansFont}`;
+  ctx.fillText("Merry Christmas 2026  •  #HUPHWinterQuest  #ThuGuiTuOngGiaNoel", W / 2, footerY + 12);
 
   return canvas.toDataURL("image/png");
 }

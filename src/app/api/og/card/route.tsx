@@ -4,6 +4,30 @@ import { MAJORS } from "@database/seeds/majors";
 
 export const runtime = "nodejs";
 
+let cachedViFont: ArrayBuffer | null = null;
+async function loadVietnameseFont(): Promise<ArrayBuffer | null> {
+  if (cachedViFont) return cachedViFont;
+  try {
+    const cssRes = await fetch(
+      "https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@700&display=swap",
+      {
+        headers: {
+          "User-Agent": "Mozilla/5.0 (compatible; MSIE 10.0; Windows NT 6.1; Trident/6.0)",
+        },
+      }
+    );
+    const css = await cssRes.text();
+    const match = css.match(/src:\s*url\(([^)]+)\)\s*format\(['"]truetype['"]\)/i) || css.match(/url\((https:\/\/[^)]+\.ttf)\)/i);
+    if (!match?.[1]) return null;
+    const fontRes = await fetch(match[1]);
+    if (!fontRes.ok) return null;
+    cachedViFont = await fontRes.arrayBuffer();
+    return cachedViFont;
+  } catch {
+    return null;
+  }
+}
+
 export async function GET(req: NextRequest) {
   const { searchParams } = req.nextUrl;
   const playerName = (searchParams.get("name") || "Bạn nhỏ HUPH").slice(0, 42);
@@ -16,6 +40,7 @@ export async function GET(req: NextRequest) {
 
   const major = MAJORS.find((m) => m.slug === majorSlug);
   const majorName = major?.name || "Đại học Y tế Công cộng";
+  const viFontData = await loadVietnameseFont();
 
   return new ImageResponse(
     (
@@ -28,7 +53,7 @@ export async function GET(req: NextRequest) {
           justifyContent: "center",
           padding: "24px",
           background: "linear-gradient(135deg, #FFD6E5 0%, #FFE8F0 50%, #F9A8D4 100%)",
-          fontFamily: "sans-serif",
+          fontFamily: viFontData ? '"Be Vietnam Pro", sans-serif' : "sans-serif",
         }}
       >
         {/* Stationery Letter Paper */}
@@ -197,10 +222,10 @@ export async function GET(req: NextRequest) {
               paddingTop: "12px",
             }}
           >
-            <span style={{ fontSize: "21px", fontWeight: 800, color: "#BE123C" }}>
-              ✨ Bấm vào thiệp để nhận thư &amp; chơi cùng mình tại huphminigame.vercel.app ✨
+            <span style={{ fontSize: "20px", fontWeight: 700, color: "#BE123C" }}>
+              Merry Christmas 2026 • #HUPHWinterQuest
             </span>
-            <span style={{ fontSize: "17px", fontWeight: 700, color: "#9D174D" }}>
+            <span style={{ fontSize: "19px", fontWeight: 700, color: "#9D174D" }}>
               Thân thương, Ông già Noel 🎅💌
             </span>
           </div>
@@ -210,6 +235,18 @@ export async function GET(req: NextRequest) {
     {
       width: 1200,
       height: 630,
+      ...(viFontData
+        ? {
+            fonts: [
+              {
+                name: "Be Vietnam Pro",
+                data: viFontData,
+                style: "normal" as const,
+                weight: 700 as const,
+              },
+            ],
+          }
+        : {}),
     }
   );
 }
