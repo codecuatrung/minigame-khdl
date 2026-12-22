@@ -31,19 +31,19 @@ async function loadVietnameseFont(): Promise<ArrayBuffer | null> {
 function getShortMajorWish(majorSlug: string, majorName: string): string {
   switch (majorSlug) {
     case "data-science":
-      return "💻✨ Chúc bạn nhỏ KHDL code chạy mượt không bug, GPA tăng vọt & đón Noel thật ngọt ngào nhé! 🎄💖";
+      return "Chúc bạn một mùa Giáng Sinh an lành, nhiều sức khỏe và thật nhiều thành công cùng Khoa học dữ liệu. 🎄";
     case "nutrition":
-      return "🥗🍪 Chúc bạn nhỏ Dinh dưỡng ăn tiệc Noel thả ga chẳng lo calo, luôn tràn đầy vitamin hạnh phúc! 🎄💖";
+      return "Chúc bạn một mùa Giáng Sinh ấm áp, bình an, luôn khỏe mạnh và nhiều niềm vui cùng ngành Dinh dưỡng. 🎄";
     case "medical-lab":
-      return "🔬🧪 Chúc chiến binh phòng Lab soi đâu chuẩn đó, mọi chỉ số đều dương tính với niềm vui Noel! 🎄💖";
+      return "Chúc bạn một mùa Giáng Sinh an lành, học tập thật tốt và vững vàng trên hành trình Xét nghiệm y học. 🎄";
     case "rehab":
-      return "🏃💚 Chúc bạn nhỏ PHCN dẻo dai như tuần lộc, dạo phố Noel cực chill & deadline hóa điểm A+! 🎄💖";
+      return "Chúc bạn một mùa Giáng Sinh ấm áp, dồi dào sức khỏe và luôn nhiệt huyết cùng Phục hồi chức năng. 🎄";
     case "public-health":
-      return "🌍💚 Chúc thủ lĩnh YTCC mùa Noel bình an, sức khỏe dồi dào & lan tỏa năng lượng xanh rực rỡ! 🎄💖";
+      return "Chúc bạn một mùa Giáng Sinh bình an, nhiều sức khỏe và lan tỏa giá trị tốt đẹp cùng Y tế công cộng. 🎄";
     case "social-work":
-      return "🤝💖 Chúc sứ giả ngành CTXH mùa Noel ấm áp, gặp nhiều điều tử tế & luôn rạng rỡ nụ cười! 🎄✨";
+      return "Chúc bạn một mùa Giáng Sinh an lành, ấm áp và luôn giữ trọn niềm vui trên hành trình Công tác xã hội. 🎄";
     default:
-      return `🎄✨ Chúc bạn ngành ${majorName} mùa Giáng Sinh thật ngọt ngào, bình an và rực rỡ niềm vui! 💖`;
+      return `Chúc bạn ngành ${majorName} một mùa Giáng Sinh an lành, ấm áp và nhiều niềm vui bên người thân. 🎄`;
   }
 }
 
@@ -150,7 +150,7 @@ export async function GET(req: NextRequest) {
                   fontWeight: 700,
                 }}
               >
-                Gửi bạn nhỏ thân mến,
+                Thân gửi,
               </span>
               <span
                 style={{
@@ -161,7 +161,7 @@ export async function GET(req: NextRequest) {
                   lineHeight: 1.15,
                 }}
               >
-                {playerName} ✨
+                {playerName}
               </span>
               <span
                 style={{
